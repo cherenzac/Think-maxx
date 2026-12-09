@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThinkMax — small tools, built in the open</title>
+<style>
+  :root {
+    --ink: #1c1c1e;
+    --muted: #5a5a5e;
+    --line: #d9d9de;
+    --card: #ffffff;
+    --page: #f6f6f8;
+    --accent: #0b5fff;
+    --tag-shipped: #0a7a3d;
+    --tag-shipped-bg: #e2f4e8;
+    --tag-planned: #6b5b00;
+    --tag-planned-bg: #fdf3c4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--page);
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  header { margin-bottom: 1.5rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  .tagline { font-size: 1.125rem; margin: 0; }
+  .note { color: var(--muted); font-size: 0.95rem; margin: 0.5rem 0 0; }
+  h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; }
+  .cards { display: grid; gap: 1rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.25rem;
+  }
+  .card h3 { margin: 0 0 0.25rem; font-size: 1.2rem; }
+  .badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.1rem 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .badge.shipped { color: var(--tag-shipped); background: var(--tag-shipped-bg); }
+  .badge.planned { color: var(--tag-planned); background: var(--tag-planned-bg); }
+  .card dl { margin: 0.75rem 0 0; }
+  .card dt { font-weight: 700; margin-top: 0.6rem; }
+  .card dd { margin: 0.1rem 0 0; }
+  .card code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--page);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+    word-break: break-word;
+  }
+  .card a { color: var(--accent); }
+  .card a:hover { text-decoration-thickness: 2px; }
+  .open {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+  .planned-list { list-style: none; padding: 0; margin: 0; }
+  .planned-list li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .planned-list strong { display: block; }
+  .planned-list span { color: var(--muted); font-size: 0.95rem; }
+  footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 560px) {
+    h1 { font-size: 1.6rem; }
+    main { padding: 1rem 0.9rem 2.5rem; }
+    .card { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>ThinkMax</h1>
+    <p class="tagline">ThinkMax is a daily sandbox of small, working tools — one idea a day, built in the open.</p>
+    <p class="note">Every project below is self-contained: working code plus a README that explains how to run it. No build step, no external dependencies.</p>
+  </header>
+
+  <h2>Shipped</h2>
+  <div class="cards">
+
+    <section class="card">
+      <span class="badge shipped">Shipped</span>
+      <h3>csv-to-markdown</h3>
+      <dl>
+        <dt>What does this solve?</dt>
+        <dd>Turning a CSV file into a Markdown table without opening a spreadsheet or installing anything.</dd>
+        <dt>What can I try?</dt>
+        <dd>Run <code>node csv-to-markdown.js sample.csv</code> and see the table printed to your terminal. Quoted fields containing commas stay in one cell.</dd>
+        <dt>What evidence is available?</dt>
+        <dd>The README shows the exact input and output, and documents the edge cases: an empty CSV prints a clear message, a missing file or no argument exits with an error. A sample CSV is included so you can run it as-is.</dd>
+        <dt>Where&rsquo;s the code?</dt>
+        <dd><a href="csv-to-markdown/README.md">csv-to-markdown / README.md</a> — the README links the script and the sample file.</dd>
+      </dl>
+      <a class="open" href="csv-to-markdown/README.md">Open csv-to-markdown &rarr;</a>
+    </section>
+
+    <section class="card">
+      <span class="badge shipped">Shipped</span>
+      <h3>retry-lab</h3>
+      <dl>
+        <dt>What does this solve?</dt>
+        <dd>It answers a plain question: when does one retry after test feedback actually earn its keep on a small bug fix?</dd>
+        <dt>What can I try?</dt>
+        <dd>Open the demo, pick one of five synthetic JavaScript bug-fix tasks (keys 1&ndash;5), then step through the trace with the arrow keys: first patch, test feedback, one bounded retry, outcome.</dd>
+        <dt>What evidence is available?</dt>
+        <dd>Each task shows whether the first attempt solved it, a retry rescued it, or it remains unresolved, with the test result and a patch excerpt behind each outcome. Totals across all five tasks are shown, with token and latency figures clearly labeled as illustrative and the data source labeled Simulated.</dd>
+        <dt>Where&rsquo;s the code?</dt>
+        <dd><a href="retry-lab/">retry-lab /</a> — static files, no build step.</dd>
+      </dl>
+      <a class="open" href="retry-lab/">Open retry-lab &rarr;</a>
+    </section>
+
+    <section class="card">
+      <span class="badge shipped">Shipped</span>
+      <h3>json-diff-viewer</h3>
+      <dl>
+        <dt>What does this solve?</dt>
+        <dd>Comparing two JSON blobs by eye is slow and error-prone. Paste both and the differences are highlighted for you.</dd>
+        <dt>What can I try?</dt>
+        <dd>Open the page, paste two JSON blobs, and read the diff: added, removed, and changed keys are highlighted.</dd>
+        <dt>What evidence is available?</dt>
+        <dd>Invalid JSON shows a clear error instead of crashing, and empty inputs show a helpful empty state instead of a blank page. The page works offline and on mobile width.</dd>
+        <dt>Where&rsquo;s the code?</dt>
+        <dd><a href="json-diff-viewer/">json-diff-viewer /</a> — a single static HTML file.</dd>
+      </dl>
+      <a class="open" href="json-diff-viewer/">Open json-diff-viewer &rarr;</a>
+    </section>
+
+  </div>
+
+  <h2>Planned</h2>
+  <p class="note">Ideas in the queue. Not built yet.</p>
+  <ul class="planned-list">
+    <li><strong>pomodoro-timer <span class="badge planned">Planned</span></strong><span>Tiny terminal Pomodoro timer with sound-free visual cues.</span></li>
+    <li><strong>commit-message-linter <span class="badge planned">Planned</span></strong><span>Checks a commit message against a simple style guide.</span></li>
+    <li><strong>url-title-fetcher <span class="badge planned">Planned</span></strong><span>Fetches a URL and prints its page title.</span></li>
+    <li><strong>password-generator <span class="badge planned">Planned</span></strong><span>Generates a passphrase from word lists.</span></li>
+    <li><strong>habit-streak-tracker <span class="badge planned">Planned</span></strong><span>Single-page local tracker with streak counts, local storage only.</span></li>
+    <li><strong>meeting-notes-generator <span class="badge planned">Planned</span></strong><span>Generates a dated meeting-notes Markdown file from a template.</span></li>
+    <li><strong>rss-headline-digest <span class="badge planned">Planned</span></strong><span>Fetches an RSS feed and prints the day&rsquo;s headlines.</span></li>
+    <li><strong>interview-question-shuffler <span class="badge planned">Planned</span></strong><span>Shuffles a deck of interview questions, one per run.</span></li>
+    <li><strong>daily-standup-generator <span class="badge planned">Planned</span></strong><span>Turns yesterday&rsquo;s log into a standup draft.</span></li>
+    <li><strong>color-palette-from-text <span class="badge planned">Planned</span></strong><span>Extracts hex colors from pasted CSS and shows swatches.</span></li>
+  </ul>
+
+  <footer>
+    <p>ThinkMax is a daily sandbox: one small idea a day, working code, no placeholders. This page is a single static file with no external dependencies — it works offline.</p>
+  </footer>
+</main>
+</body>
+</html>
