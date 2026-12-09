@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retry Lab — When does one retry earn its keep?</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --ink: #1d1d1f;
+    --muted: #5c5c60;
+    --card: #ffffff;
+    --line: #ddd8cf;
+    --accent: #1f6feb;
+    --good: #1a7f37;
+    --good-bg: #dafbe1;
+    --warn: #9a6700;
+    --warn-bg: #fff8c5;
+    --bad: #cf222e;
+    --bad-bg: #ffebe9;
+    --code-bg: #24292f;
+    --code-ink: #e6edf3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+  h3 { font-size: 1rem; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .lede { font-size: 1.1rem; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #e8e4db;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .task-list { display: grid; gap: 12px; }
+  .task-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+  .task-btn:hover, .task-btn:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 1px; }
+  .task-btn .key {
+    display: inline-block;
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    margin-right: 8px;
+    background: var(--bg);
+  }
+  .task-btn .cat { color: var(--muted); font-size: 0.9rem; }
+  .outcome-tag {
+    float: right;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tag-solved { background: var(--good-bg); color: var(--good); }
+  .tag-rescued { background: var(--warn-bg); color: var(--warn); }
+  .tag-unresolved { background: var(--bad-bg); color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .num { font-weight: 700; }
+  .good { color: var(--good); font-weight: 700; }
+  .bad { color: var(--bad); font-weight: 700; }
+  .note { font-size: 0.85rem; color: var(--muted); }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+  .step-dot {
+    flex: 1 1 100px;
+    font-size: 0.82rem;
+    text-align: center;
+    padding: 8px 6px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--muted);
+  }
+  .step-dot.active { border-color: var(--accent); background: #ddf4ff; color: var(--ink); font-weight: 700; }
+  .step-dot.done { background: var(--good-bg); color: var(--good); border-color: var(--good-bg); }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-ink);
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    margin: 0 0 12px;
+  }
+  pre .add { color: #7ee787; }
+  pre .del { color: #ffa198; }
+  .test-line { font-weight: 700; }
+  .pass { color: var(--good); }
+  .fail { color: var(--bad); }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  button.nav {
+    font: inherit;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    cursor: pointer;
+  }
+  button.nav.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.nav:disabled { opacity: 0.45; cursor: default; }
+  kbd {
+    font-family: inherit;
+    font-size: 0.85rem;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 0 5px;
+    background: var(--card);
+  }
+  .hidden { display: none; }
+  footer { margin-top: 32px; font-size: 0.85rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">Data source: Simulated</span>
+  <h1>Retry Lab</h1>
+  <p class="lede">When does one retry earn its keep?</p>
+  <p>Five ordinary JavaScript bug-fix tasks. Each one gets a first patch, a
+  test result, and at most one retry. The same first attempt feeds both the
+  baseline path (stop after the first patch) and the retry path (one bounded
+  retry). A fixed scorer — the same hidden tests for both paths — decides the
+  final comparison. These are fixtures, not measured model runs.</p>
+
+  <!-- Overview: shown before a task is selected -->
+  <section id="overview">
+    <h2>The five tasks</h2>
+    <p class="note">Pick a task to walk its trace. Keyboard: <kbd>1</kbd>–<kbd>5</kbd> pick a task.</p>
+    <div class="task-list" id="task-list"></div>
+
+    <h2>Overall: baseline vs. one retry</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Path</th><th>Solved</th><th>Tokens*</th><th>Latency*</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Baseline (first patch only)</td><td class="num">1 / 5</td><td>1,240</td><td>1.8 s</td></tr>
+          <tr><td>One bounded retry</td><td class="num good">4 / 5</td><td>2,180</td><td>3.4 s</td></tr>
+        </tbody>
+      </table>
+      <p class="note">* Token and latency figures are illustrative, not measured. The retry path
+      costs roughly 1.8&times; the tokens and latency of the baseline and fixes three
+      tasks the baseline misses. One task stays unresolved either way.</p>
+    </div>
+
+    <h2>Totals across the five tasks</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Outcome</th><th>Tasks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Solved on the first attempt</td><td class="num">1</td></tr>
+          <tr><td>Rescued by the retry</td><td class="num">3</td></tr>
+          <tr><td>Still unresolved</td><td class="num">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Task detail: shown after a task is selected -->
+  <section id="detail" class="hidden" aria-live="polite">
+    <p><button class="nav" id="back-btn">&larr; All five tasks</button></p>
+    <h2 id="detail-title"></h2>
+    <p id="detail-bug" class="lede"></p>
+
+    <div class="steps" id="step-dots" role="list"></div>
+
+    <div class="card" id="step-card">
+      <h3 id="step-heading"></h3>
+      <div id="step-body"></div>
+    </div>
+
+    <div class="card">
+      <h3>Baseline vs. retry on this task</h3>
+      <table>
+        <thead>
+          <tr><th>Path</th><th>Result</th><th>Tokens*</th><th>Latency*</th></tr>
+        </thead>
+        <tbody id="compare-body"></tbody>
+      </table>
+      <p class="note">* Illustrative figures. Same first attempt feeds both paths; the fixed
+      scorer runs the same hidden tests on each.</p>
+    </div>
+
+    <div class="controls">
+      <button class="nav" id="prev-btn">&larr; Previous step</button>
+      <button class="nav primary" id="next-btn">Next step &rarr;</button>
+    </div>
+    <p class="note">Keyboard: <kbd>1</kbd>–<kbd>5</kbd> pick a task,
+    <kbd>&larr;</kbd> / <kbd>&rarr;</kbd> step through the trace,
+    <kbd>Esc</kbd> back to the overview.</p>
+  </section>
+
+  <footer>
+    <p>Retry Lab. All tasks, code, and figures are synthetic fixtures.
+    Data source: Simulated. Token and latency figures are illustrative.</p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+
+// Five synthetic bug-fix tasks. Same first attempt feeds the baseline path
+// and the retry path; a fixed scorer (the hidden tests) decides the outcome.
+var TASKS = [
+  {
+    id: 1,
+    title: "Clamp a score to 0–100",
+    category: "Boundary condition",
+    bug: "A score can arrive below 0 or above 100. Clamp it into range before saving.",
+    firstPatch: "// First patch\nfunction clampScore(score) {\n-  return score;\n+  return Math.min(score, 100);\n}",
+    firstTest: { passed: false, text: "FAIL — clampScore(-5) returned -5, expected 0. 3 of 4 hidden tests passed." },
+    retryPatch: "// Retry patch (bounded: one retry)\nfunction clampScore(score) {\n-  return Math.min(score, 100);\n+  return Math.max(0, Math.min(score, 100));\n}",
+    retryTest: { passed: true, text: "PASS — all 4 hidden tests passed, including clampScore(-5) = 0 and clampScore(250) = 100." },
+    outcome: "rescued",
+    outcomeLabel: "Rescued by retry",
+    baseline: "Missed — lower bound unchecked",
+    retry: "Solved",
+    tokens: { baseline: 210, retry: 380 },
+    latency: { baseline: "0.3 s", retry: "0.6 s" }
+  },
+  {
+    id: 2,
+    title: "Parse a price with commas",
+    category: "Parsing",
+    bug: "Prices arrive as strings like \"1,234.50\". Parse them into numbers for the checkout total.",
+    firstPatch: "// First patch\nfunction parsePrice(text) {\n-  return text;\n+  return Number(text);\n}",
+    firstTest: { passed: false, text: "FAIL — parsePrice(\"1,234.50\") returned NaN, expected 1234.5. 2 of 3 hidden tests passed." },
+    retryPatch: "// Retry patch (bounded: one retry)\nfunction parsePrice(text) {\n-  return Number(text);\n+  return Number(text.replace(/,/g, \"\"));\n}",
+    retryTest: { passed: true, text: "PASS — all 3 hidden tests passed, including parsePrice(\"1,234.50\") = 1234.5." },
+    outcome: "rescued",
+    outcomeLabel: "Rescued by retry",
+    baseline: "Missed — comma not stripped",
+    retry: "Solved",
+    tokens: { baseline: 240, retry: 420 },
+    latency: { baseline: "0.3 s", retry: "0.6 s" }
+  },
+  {
+    id: 3,
+    title: "Sort numbers, not strings",
+    category: "Sorting",
+    bug: "A list of scores [3, 20, 100] must sort numerically. The default sort treats them as text.",
+    firstPatch: "// First patch\nfunction sortScores(scores) {\n-  return scores.sort();\n+  return scores.sort((a, b) => a - b);\n}",
+    firstTest: { passed: true, text: "PASS — all 3 hidden tests passed. sortScores([3, 20, 100]) = [3, 20, 100]." },
+    retryPatch: null,
+    retryTest: null,
+    outcome: "solved",
+    outcomeLabel: "Solved first try",
+    baseline: "Solved",
+    retry: "Solved (no retry needed)",
+    tokens: { baseline: 190, retry: 190 },
+    latency: { baseline: "0.3 s", retry: "0.3 s" }
+  },
+  {
+    id: 4,
+    title: "Double-increment a counter",
+    category: "State update",
+    bug: "Tapping a button twice in one handler must raise the counter by 2, not 1. The handler reads stale state.",
+    firstPatch: "// First patch\nfunction bumpTwice(count, setCount) {\n-  setCount(count + 1);\n-  setCount(count + 1);\n+  setCount(count + 1);\n+  setCount(count + 1);\n}",
+    firstTest: { passed: false, text: "FAIL — counter went from 0 to 1, expected 2. Both calls read the same stale value. 1 of 2 hidden tests passed." },
+    retryPatch: "// Retry patch (bounded: one retry)\nfunction bumpTwice(count, setCount) {\n-  setCount(count + 1);\n-  setCount(count + 1);\n+  setCount(c => c + 1);\n+  setCount(c => c + 1);\n}",
+    retryTest: { passed: true, text: "PASS — all 2 hidden tests passed. Counter goes from 0 to 2." },
+    outcome: "rescued",
+    outcomeLabel: "Rescued by retry",
+    baseline: "Missed — stale state",
+    retry: "Solved",
+    tokens: { baseline: 260, retry: 470 },
+    latency: { baseline: "0.4 s", retry: "0.7 s" }
+  },
+  {
+    id: 5,
+    title: "Parse a date without shifting the day",
+    category: "Parsing",
+    bug: "A date string \"2026-12-08\" must parse to Dec 8 in local time. The naive parse lands on Dec 7 in some time zones.",
+    firstPatch: "// First patch\nfunction parseDate(text) {\n-  return text;\n+  return new Date(text);\n}",
+    firstTest: { passed: false, text: "FAIL — parseDate(\"2026-12-08\") read as Dec 7, expected Dec 8. 1 of 3 hidden tests passed." },
+    retryPatch: "// Retry patch (bounded: one retry)\nfunction parseDate(text) {\n-  return new Date(text);\n+  const [y, m, d] = text.split(\"-\").map(Number);\n+  return new Date(y, m, d); // month is 0-based, so m needs - 1\n}",
+    retryTest: { passed: false, text: "FAIL — parseDate(\"2026-12-08\") read as Jan 8, 2027. The retry fixed the zone shift but introduced a month off-by-one. 1 of 3 hidden tests passed." },
+    outcome: "unresolved",
+    outcomeLabel: "Still unresolved",
+    baseline: "Missed — day shifted",
+    retry: "Missed — month off by one",
+    tokens: { baseline: 340, retry: 720 },
+    latency: { baseline: "0.5 s", retry: "1.2 s" }
+  }
+];
+
+var STEP_NAMES = ["First patch", "Feedback: test result", "Retry patch", "Outcome"];
+var currentTask = null;
+var currentStep = 0;
+
+var overviewEl = document.getElementById("overview");
+var detailEl = document.getElementById("detail");
+var taskListEl = document.getElementById("task-list");
+
+function outcomeTag(task) {
+  var cls = task.outcome === "solved" ? "tag-solved"
+    : task.outcome === "rescued" ? "tag-rescued" : "tag-unresolved";
+  return '<span class="outcome-tag ' + cls + '">' + task.outcomeLabel + "</span>";
+}
+
+// Build the overview task list.
+TASKS.forEach(function (task) {
+  var btn = document.createElement("button");
+  btn.className = "task-btn";
+  btn.type = "button";
+  btn.innerHTML = outcomeTag(task)
+    + '<span class="key">' + task.id + "</span>"
+    + "<strong>" + task.title + "</strong><br>"
+    + '<span class="cat">' + task.category + "</span>";
+  btn.addEventListener("click", function () { selectTask(task.id); });
+  taskListEl.appendChild(btn);
+});
+
+function stepCount(task) {
+  // A task solved on the first try has no retry step: 3 steps instead of 4.
+  return task.outcome === "solved" ? 3 : 4;
+}
+
+function renderDetail() {
+  var task = currentTask;
+  document.getElementById("detail-title").textContent = task.id + ". " + task.title;
+  document.getElementById("detail-bug").textContent = task.bug;
+
+  // Step dots.
+  var dots = document.getElementById("step-dots");
+  dots.innerHTML = "";
+  var names = task.outcome === "solved"
+    ? ["First patch", "Feedback: test result", "Outcome"]
+    : STEP_NAMES;
+  names.forEach(function (name, i) {
+    var dot = document.createElement("span");
+    dot.className = "step-dot" + (i === currentStep ? " active" : i < currentStep ? " done" : "");
+    dot.setAttribute("role", "listitem");
+    dot.textContent = (i + 1) + ". " + name;
+    dots.appendChild(dot);
+  });
+
+  // Step body.
+  var heading = document.getElementById("step-heading");
+  var body = document.getElementById("step-body");
+  var last = stepCount(task) - 1;
+  if (currentStep === 0) {
+    heading.textContent = "Step 1 — First patch";
+    body.innerHTML = "<pre>" + escapeHtml(task.firstPatch) + "</pre>"
+      + "<p>This is the single attempt both paths share. The baseline stops here; the retry path continues only if the tests fail.</p>";
+  } else if (currentStep === 1) {
+    heading.textContent = "Step 2 — Feedback: test result";
+    body.innerHTML = '<p class="test-line ' + (task.firstTest.passed ? "pass" : "fail") + '">'
+      + (task.firstTest.passed ? "✓ " : "✗ ") + escapeHtml(task.firstTest.text) + "</p>"
+      + "<p>" + (task.firstTest.passed
+        ? "The first patch passes every hidden test, so no retry is spent."
+        : "The fixed scorer reports the failure. The retry gets exactly one more attempt, with this feedback attached.") + "</p>";
+  } else if (currentStep === last && task.outcome === "solved") {
+    heading.textContent = "Step 3 — Outcome";
+    body.innerHTML = outcomeHtml(task);
+  } else if (currentStep === 2) {
+    heading.textContent = "Step 3 — Retry patch (one bounded retry)";
+    body.innerHTML = "<pre>" + escapeHtml(task.retryPatch) + "</pre>"
+      + '<p class="test-line ' + (task.retryTest.passed ? "pass" : "fail") + '">'
+      + (task.retryTest.passed ? "✓ " : "✗ ") + escapeHtml(task.retryTest.text) + "</p>";
+  } else {
+    heading.textContent = "Step 4 — Outcome";
+    body.innerHTML = outcomeHtml(task);
+  }
+
+  // Per-task comparison.
+  var cmp = document.getElementById("compare-body");
+  cmp.innerHTML = "<tr><td>Baseline (first patch only)</td><td class=\""
+    + (task.baseline === "Solved" ? "good" : "bad") + "\">" + task.baseline + "</td><td>"
+    + task.tokens.baseline + "</td><td>" + task.latency.baseline + "</td></tr>"
+    + "<tr><td>One bounded retry</td><td class=\""
+    + (task.retry.indexOf("Solved") === 0 ? "good" : "bad") + "\">" + task.retry + "</td><td>"
+    + task.tokens.retry + "</td><td>" + task.latency.retry + "</td></tr>";
+
+  document.getElementById("prev-btn").disabled = currentStep === 0;
+  document.getElementById("next-btn").disabled = currentStep === last;
+  document.getElementById("next-btn").textContent = currentStep === last ? "End of trace" : "Next step \u2192";
+}
+
+function outcomeHtml(task) {
+  var cls = task.outcome === "solved" ? "pass" : task.outcome === "rescued" ? "pass" : "fail";
+  var symbol = task.outcome === "unresolved" ? "✗ " : "✓ ";
+  var note = task.outcome === "solved"
+    ? "The first patch passed every hidden test. The retry path spends nothing extra."
+    : task.outcome === "rescued"
+      ? "The first patch failed, the feedback pointed at the miss, and one bounded retry fixed it."
+      : "The first patch failed, and the single retry traded one bug for another. The budget is spent; the task stays open.";
+  return '<p class="test-line ' + cls + '">' + symbol + task.outcomeLabel + "</p><p>" + note + "</p>";
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function selectTask(id) {
+  currentTask = TASKS[id - 1];
+  currentStep = 0;
+  overviewEl.classList.add("hidden");
+  detailEl.classList.remove("hidden");
+  renderDetail();
+  window.scrollTo(0, 0);
+}
+
+function showOverview() {
+  currentTask = null;
+  detailEl.classList.add("hidden");
+  overviewEl.classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+function step(delta) {
+  if (!currentTask) return;
+  var next = currentStep + delta;
+  if (next >= 0 && next < stepCount(currentTask)) {
+    currentStep = next;
+    renderDetail();
+  }
+}
+
+document.getElementById("back-btn").addEventListener("click", showOverview);
+document.getElementById("prev-btn").addEventListener("click", function () { step(-1); });
+document.getElementById("next-btn").addEventListener("click", function () { step(1); });
+
+document.addEventListener("keydown", function (event) {
+  if (event.key >= "1" && event.key <= "5") {
+    selectTask(Number(event.key));
+    return;
+  }
+  if (event.key === "Escape") { showOverview(); return; }
+  if (!currentTask) return;
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+    event.preventDefault();
+    step(1);
+  } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+    event.preventDefault();
+    step(-1);
+  }
+});
+</script>
+</body>
+</html>
