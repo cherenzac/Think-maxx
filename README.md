@@ -4,6 +4,9 @@ A lab for practical weekly AI ideas and reproducible experiments. Each experimen
 
 ## Start here
 
+- [Studio index](site/index.html) · Open locally in a browser to explore and filter the project catalog.
+- [Website project briefs](PORTFOLIO.md)
+
 - [How the autonomous maintainer works](AGENTS.md)
 - [Experiment backlog](BACKLOG.md)
 
