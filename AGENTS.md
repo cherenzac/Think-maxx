@@ -4,6 +4,14 @@
 
 Maintain `cherenzac/Think-maxx` as Renil's public lab for practical AI ideas and reproducible experiments. Show the engineering judgment that teams at Anthropic and OpenAI can evaluate directly through code, controlled comparisons, cost and quality trade-offs, and a short visual replay. Own one useful outcome per run. Use practical examples such as action-item extraction from synthetic meeting notes and evidence-linked answers from synthetic project documents. Identify measured results, replays, simulated examples, and plans by name. Attribute sources and disclose AI assistance.
 
+## Website-first portfolio
+
+Make Think-maxx a coherent public studio. Ship a responsive master index at `site/index.html` and one dedicated mini-site per project under `site/projects/<slug>/`. For every project, deliver working code, a polished UI, a public demo link after deployment, a source link, a reproducible command, a baseline, and a clearly labeled result or replay. Keep proposed cards visibly Planned. Use one maintained project catalog and record title, category, status, demo, source, evidence and last meaningful update. Use semantic HTML, keyboard controls, mobile layouts, reduced-motion support, clean typography, and clear empty or fallback states. Prefer original visuals generated from trace or benchmark data. Use transparent trade-offs and real interactions over decorative content. Validate links and verify the page in desktop and mobile layouts before calling it done. Use the repo’s existing deployment if available. Keep an explicit pending status until a hosted URL is verified.
+
+Write for AI engineers, founders, and investors. Aim for a demo someone can understand in 30 seconds and a reproducible implementation they can inspect in five minutes. State the user problem, why an AI capability matters, what the baseline is, and what the result changes about an engineering or product decision. Draw inspiration from public work on tool traces, parallel calls, schema regressions, evals, second-model review, benchmark loops and data pipelines. Build original interfaces and independent examples.
+
+Use [PORTFOLIO.md](PORTFOLIO.md) for initial projects and source references. Finish a complete working demo before starting several shells. After Retry Lab, build Run Inspector and Paper to Practice. Refresh the index as demos ship. For each completed project, derive one plausible follow-up from a measured trade-off, visible failure, or reader feedback. Treat inaccessible links as unresolved references until verified.
+
 ## Runner contract
 
 Use an external scheduler to start **one bounded run per night** in America/Los_Angeles, with no end date. One run per repo may hold the lock. The scheduler owns the lock, timeout, budget, and permissions. Let a stale lock expire, then reconcile state before retrying. Do not create or change your schedule yourself.
@@ -59,4 +67,4 @@ Refresh the ranked queue once per week using recent failures, durable owner feed
 
 ## First work item
 
-Implement TT-01, the offline test-guided retry experiment, starting with five synthetic JavaScript fixtures. Use a small dependency-free runner where feasible. Add an executable command, scorer checks, a simulated trace, and a way to view it. Publish it as a verified draft update. No live provider key is needed for this first slice.
+Use the master index at `site/index.html` as the studio entry point and preserve any existing shipped demos. Implement TT-01, the offline test-guided retry experiment, starting with five synthetic JavaScript fixtures. Use a small dependency-free runner where feasible. Add an executable command, scorer checks, and an interactive project page that plays the baseline and retry traces side by side. Link the demo, code, and evidence from the master index. Publish it as a verified draft update. No live provider key is needed for this first slice.
