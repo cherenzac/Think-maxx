@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Diff Viewer</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 16px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    color: #1a1a1a;
+    background: #fafafa;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  p { margin: 0 0 16px; }
+  .inputs { display: flex; flex-direction: column; gap: 12px; }
+  @media (min-width: 700px) {
+    .inputs { flex-direction: row; }
+    .inputs .field { flex: 1; }
+  }
+  .field label { display: block; font-weight: 600; margin-bottom: 4px; }
+  textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 8px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    border: 1px solid #999;
+    border-radius: 6px;
+    resize: vertical;
+    background: #fff;
+  }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  button {
+    padding: 8px 16px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #555;
+    background: #1a73e8;
+    color: #fff;
+    cursor: pointer;
+  }
+  button.secondary { background: #fff; color: #1a1a1a; }
+  button:hover { opacity: 0.9; }
+  .error {
+    border: 1px solid #b3261e;
+    background: #fce8e6;
+    color: #b3261e;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+  }
+  .empty-state {
+    border: 1px dashed #888;
+    background: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    color: #555;
+  }
+  .summary { font-weight: 600; margin-bottom: 8px; }
+  .summary .added { color: #137333; }
+  .summary .removed { color: #b3261e; }
+  .summary .changed { color: #b06000; }
+  .summary .unchanged { color: #555; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    table-layout: fixed;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: 0.9rem;
+  }
+  th { background: #f0f0f0; }
+  td.key { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  td.val { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  tr.added td { background: #ceead6; }
+  tr.removed td { background: #fad2cf; }
+  tr.changed td { background: #feefc3; }
+  .badge {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  tr.added .badge { background: #137333; color: #fff; }
+  tr.removed .badge { background: #b3261e; color: #fff; }
+  tr.changed .badge { background: #b06000; color: #fff; }
+  tr.unchanged .badge { background: #e0e0e0; color: #333; }
+  .legend { font-size: 0.9rem; color: #555; }
+  .legend span { margin-right: 12px; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+  .swatch.added { background: #ceead6; border: 1px solid #137333; }
+  .swatch.removed { background: #fad2cf; border: 1px solid #b3261e; }
+  .swatch.changed { background: #feefc3; border: 1px solid #b06000; }
+</style>
+</head>
+<body>
+<h1>JSON Diff Viewer</h1>
+<p>Paste two JSON blobs below and compare them. Added, removed, and changed keys are highlighted. Everything runs in your browser; nothing is uploaded.</p>
+
+<div class="inputs">
+  <div class="field">
+    <label for="left">Original JSON</label>
+    <textarea id="left" placeholder='{"name": "Alice", "role": "admin"}' spellcheck="false"></textarea>
+  </div>
+  <div class="field">
+    <label for="right">New JSON</label>
+    <textarea id="right" placeholder='{"name": "Alice", "role": "editor"}' spellcheck="false"></textarea>
+  </div>
+</div>
+
+<div class="buttons">
+  <button id="diffBtn" type="button">Compare</button>
+  <button id="exampleBtn" type="button" class="secondary">Try an example</button>
+  <button id="clearBtn" type="button" class="secondary">Clear</button>
+</div>
+
+<p class="legend">
+  <span><span class="swatch added"></span>Added</span>
+  <span><span class="swatch removed"></span>Removed</span>
+  <span><span class="swatch changed"></span>Changed</span>
+</p>
+
+<div id="error" class="error" hidden></div>
+
+<div id="emptyState" class="empty-state">
+  Nothing to compare yet. Paste JSON into both boxes and press <strong>Compare</strong>,
+  or press <strong>Try an example</strong> to load a sample pair and see a diff right away.
+</div>
+
+<div id="results" hidden>
+  <p class="summary" id="summary"></p>
+  <table>
+    <thead>
+      <tr><th style="width:28%">Key</th><th style="width:12%">Status</th><th style="width:30%">Original</th><th style="width:30%">New</th></tr>
+    </thead>
+    <tbody id="diffBody"></tbody>
+  </table>
+</div>
+
+<script>
+"use strict";
+
+// Flatten a JSON value into leaf entries: { path, value }.
+// Objects recurse by key, arrays recurse by index. Leaves are scalars and
+// empty containers. Paths use dot notation for keys and [n] for indices.
+function flatten(value, path, out) {
+  if (value !== null && typeof value === "object") {
+    var keys = Array.isArray(value)
+      ? value.map(function (_, i) { return i; })
+      : Object.keys(value);
+    if (keys.length === 0) {
+      out.push({ path: path || "(root)", value: value });
+      return out;
+    }
+    keys.forEach(function (k) {
+      var childPath = Array.isArray(value)
+        ? path + "[" + k + "]"
+        : (path ? path + "." + k : String(k));
+      flatten(value[k], childPath, out);
+    });
+    return out;
+  }
+  out.push({ path: path || "(root)", value: value });
+  return out;
+}
+
+function valuesEqual(a, b) {
+  // JSON leaf values: strict equality covers strings, numbers, booleans,
+  // and null. NaN cannot appear in valid JSON. Empty containers ({} and [])
+  // are emitted as leaves, so compare objects by value rather than by
+  // reference: two distinct empty containers are equal.
+  if (a !== null && b !== null && typeof a === "object" && typeof b === "object") {
+    return JSON.stringify(a) === JSON.stringify(b);
+  }
+  return a === b;
+}
+
+function displayValue(v) {
+  if (v === undefined) return "—";
+  return JSON.stringify(v);
+}
+
+// Compare two parsed JSON values. Returns rows sorted by path:
+// { path, status: "added"|"removed"|"changed"|"unchanged", left, right }
+function diffJson(left, right) {
+  var leftMap = Object.create(null);
+  var rightMap = Object.create(null);
+  flatten(left, "", []).forEach(function (e) { leftMap[e.path] = e.value; });
+  flatten(right, "", []).forEach(function (e) { rightMap[e.path] = e.value; });
+
+  var paths = Object.create(null);
+  Object.keys(leftMap).forEach(function (p) { paths[p] = true; });
+  Object.keys(rightMap).forEach(function (p) { paths[p] = true; });
+
+  var rows = Object.keys(paths).sort().map(function (p) {
+    var inLeft = Object.prototype.hasOwnProperty.call(leftMap, p);
+    var inRight = Object.prototype.hasOwnProperty.call(rightMap, p);
+    if (inLeft && !inRight) {
+      return { path: p, status: "removed", left: leftMap[p], right: undefined };
+    }
+    if (!inLeft && inRight) {
+      return { path: p, status: "added", left: undefined, right: rightMap[p] };
+    }
+    if (valuesEqual(leftMap[p], rightMap[p])) {
+      return { path: p, status: "unchanged", left: leftMap[p], right: rightMap[p] };
+    }
+    return { path: p, status: "changed", left: leftMap[p], right: rightMap[p] };
+  });
+  return rows;
+}
+
+var leftEl = document.getElementById("left");
+var rightEl = document.getElementById("right");
+var errorEl = document.getElementById("error");
+var emptyEl = document.getElementById("emptyState");
+var resultsEl = document.getElementById("results");
+var summaryEl = document.getElementById("summary");
+var bodyEl = document.getElementById("diffBody");
+
+function showError(message) {
+  errorEl.textContent = message;
+  errorEl.hidden = false;
+  emptyEl.hidden = true;
+  resultsEl.hidden = true;
+}
+
+function showEmpty() {
+  errorEl.hidden = true;
+  resultsEl.hidden = true;
+  emptyEl.hidden = false;
+}
+
+function compare() {
+  var leftText = leftEl.value.trim();
+  var rightText = rightEl.value.trim();
+
+  if (!leftText && !rightText) {
+    showEmpty();
+    return;
+  }
+  if (!leftText || !rightText) {
+    showError("Both boxes need JSON. The " +
+      (!leftText ? "Original" : "New") + " box is empty.");
+    return;
+  }
+
+  var left, right;
+  try {
+    left = JSON.parse(leftText);
+  } catch (e) {
+    showError("Original JSON is invalid: " + e.message);
+    return;
+  }
+  try {
+    right = JSON.parse(rightText);
+  } catch (e) {
+    showError("New JSON is invalid: " + e.message);
+    return;
+  }
+
+  var rows = diffJson(left, right);
+  var counts = { added: 0, removed: 0, changed: 0, unchanged: 0 };
+  rows.forEach(function (r) { counts[r.status]++; });
+
+  summaryEl.innerHTML = "";
+  var parts = [
+    ["added", counts.added, "added"],
+    ["removed", counts.removed, "removed"],
+    ["changed", counts.changed, "changed"],
+    ["unchanged", counts.unchanged, "unchanged"]
+  ];
+  parts.forEach(function (part, i) {
+    if (i > 0) summaryEl.appendChild(document.createTextNode(" · "));
+    var span = document.createElement("span");
+    span.className = part[0];
+    span.textContent = part[1] + " " + part[2];
+    summaryEl.appendChild(span);
+  });
+
+  bodyEl.innerHTML = "";
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    tr.className = r.status;
+    var keyTd = document.createElement("td");
+    keyTd.className = "key";
+    keyTd.textContent = r.path;
+    var statusTd = document.createElement("td");
+    var badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = r.status;
+    statusTd.appendChild(badge);
+    var leftTd = document.createElement("td");
+    leftTd.className = "val";
+    leftTd.textContent = displayValue(r.left);
+    var rightTd = document.createElement("td");
+    rightTd.className = "val";
+    rightTd.textContent = displayValue(r.right);
+    tr.appendChild(keyTd);
+    tr.appendChild(statusTd);
+    tr.appendChild(leftTd);
+    tr.appendChild(rightTd);
+    bodyEl.appendChild(tr);
+  });
+
+  errorEl.hidden = true;
+  emptyEl.hidden = true;
+  resultsEl.hidden = false;
+}
+
+var EXAMPLE_LEFT = {
+  "name": "Alice",
+  "role": "admin",
+  "team": "Acme Widgets",
+  "settings": { "theme": "light", "notifications": true },
+  "tags": ["beta", "early-access"]
+};
+
+var EXAMPLE_RIGHT = {
+  "name": "Alice",
+  "role": "editor",
+  "team": "Acme Widgets",
+  "settings": { "theme": "dark", "notifications": true, "language": "en" },
+  "tags": ["beta", "early-access", "power-user"]
+};
+
+document.getElementById("diffBtn").addEventListener("click", compare);
+document.getElementById("exampleBtn").addEventListener("click", function () {
+  leftEl.value = JSON.stringify(EXAMPLE_LEFT, null, 2);
+  rightEl.value = JSON.stringify(EXAMPLE_RIGHT, null, 2);
+  compare();
+});
+document.getElementById("clearBtn").addEventListener("click", function () {
+  leftEl.value = "";
+  rightEl.value = "";
+  showEmpty();
+});
+</script>
+</body>
+</html>
