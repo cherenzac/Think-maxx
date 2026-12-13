@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ThinkMax Projects</title>
+<meta name="description" content="Every ThinkMax sandbox project, live and queued, ranked by complexity, fun, effort, and usefulness.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f5ef;
+    --surface: #ffffff;
+    --surface-2: #efe9dc;
+    --text: #1d1a14;
+    --muted: #5c5546;
+    --border: #d8d0bf;
+    --accent: #7a3b06;
+    --accent-bg: #fdeeda;
+    --live-bg: #dcf2e3;
+    --live-text: #14532d;
+    --queued-bg: #e8e4f5;
+    --queued-text: #3b2d6b;
+    --focus: #b45309;
+    --shadow: 0 1px 3px rgba(29, 26, 20, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --surface: #221f1a;
+      --surface-2: #2c2822;
+      --text: #f2ede3;
+      --muted: #c4bba8;
+      --border: #453f34;
+      --accent: #f5b26b;
+      --accent-bg: #3a2a16;
+      --live-bg: #173b27;
+      --live-text: #a7e8c0;
+      --queued-bg: #2e2752;
+      --queued-text: #cfc6f5;
+      --focus: #f5b26b;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  header { padding: 1.5rem 0 0.5rem; }
+  h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+  h3 { font-size: 1.08rem; margin: 0; line-height: 1.3; }
+  p { margin: 0.4rem 0; }
+  a { color: var(--accent); text-underline-offset: 0.15em; }
+  a:hover { text-decoration-thickness: 0.14em; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .lede { color: var(--muted); max-width: 46rem; font-size: 1.05rem; }
+  .counts { font-weight: 600; margin-top: 0.75rem; }
+  section { margin-top: 1.75rem; }
+  .how {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 1rem 1.1rem;
+  }
+  .how ul { margin: 0.4rem 0 0.2rem; padding-left: 1.25rem; }
+  .how li { margin: 0.25rem 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.92em;
+    background: var(--surface-2);
+    padding: 0.08em 0.32em;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 1rem 0 0.25rem;
+  }
+  .filters .label { font-weight: 600; margin-right: 0.25rem; }
+  button {
+    font: inherit;
+    cursor: pointer;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.42rem 1rem;
+  }
+  button:hover { border-color: var(--accent); }
+  button[aria-pressed="true"] {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .showing { color: var(--muted); margin: 0.35rem 0 0; }
+  ol.projects {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .rank {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0.12rem 0.6rem;
+    white-space: nowrap;
+  }
+  .badge-live { background: var(--live-bg); color: var(--live-text); }
+  .badge-queued { background: var(--queued-bg); color: var(--queued-text); }
+  .type { color: var(--muted); font-size: 0.9rem; }
+  .summary { color: var(--muted); flex: 1; }
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem 1rem;
+    margin: 0;
+    padding: 0.65rem 0 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .scores div { display: flex; justify-content: space-between; gap: 0.5rem; }
+  .scores dt { color: var(--muted); }
+  .scores dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .combined {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    background: var(--accent-bg);
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+    font-weight: 700;
+  }
+  .combined .value { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  .commit { font-size: 0.9rem; color: var(--muted); margin: 0; }
+  footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ThinkMax Projects</h1>
+    <p class="lede">One small, self-contained project at a time: tools, games, websites, and explainers. Every project, live and queued, ranked on the same four scores so the best next build is easy to spot.</p>
+    <p class="counts" id="counts"></p>
+  </header>
+
+  <main>
+    <section class="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How the ranking works</h2>
+      <p>Each project is scored from 1 to 5 on four axes:</p>
+      <ul>
+        <li><strong>Complexity</strong> — 1 is a tiny script, 5 is many moving parts.</li>
+        <li><strong>Fun</strong> — 1 is dry, 5 is hard to put down.</li>
+        <li><strong>Effort</strong> — 1 is quick to build, 5 is a big build. Effort counts against the combined score.</li>
+        <li><strong>Usefulness</strong> — 1 is a curiosity, 5 is something people reach for again.</li>
+      </ul>
+      <p>Combined score = <code>fun + usefulness + complexity + (6 - effort)</code>, out of 20. Projects sort by combined score, highest first. Ties break by usefulness, then fun, then name A to Z. Rank numbers are global: filtering never renumbers them.</p>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">All projects, ranked</h2>
+      <div class="filters" role="group" aria-label="Filter projects by status">
+        <span class="label" id="filter-label">Show:</span>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="live" aria-pressed="false">Live</button>
+        <button type="button" data-filter="queued" aria-pressed="false">Queued</button>
+      </div>
+      <p class="showing" id="showing" aria-live="polite"></p>
+      <ol class="projects" id="project-list"></ol>
+      <noscript>
+        <p>This page ranks its projects with JavaScript. Turn JavaScript on to see the list; the data and scoring rules are in the README next to this file.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer>
+    <p>ThinkMax is a sandbox of small builds. Connector-shaped ideas here use mock or simulated data only, never a real account. Scores are opinions, updated as projects ship; the page re-ranks itself from its data.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+
+// Nightly runs: edit this data only. Re-score a project, flip its status
+// from "queued" to "live", add its commit SHA, or append a new entry.
+// The page sorts and ranks itself; no other code changes are needed.
+// Combined score = fun + usefulness + complexity + (6 - effort), max 20.
+const PROJECTS = [
+  {
+    "slug": "csv-to-markdown",
+    "name": "CSV to Markdown",
+    "summary": "Command-line tool that turns a CSV file into a clean Markdown table, quoted fields and all.",
+    "type": "Tool (CLI)",
+    "status": "live",
+    "commit": "ea2c1cb10c227055702a47dc0e5b24ace56a8e74",
+    "path": "../csv-to-markdown/README.md",
+    "scores": { "complexity": 2, "fun": 2, "effort": 1, "usefulness": 4 }
+  },
+  {
+    "slug": "index",
+    "name": "ThinkMax Index",
+    "summary": "The sandbox front door: a single page linking to every shipped project.",
+    "type": "Website",
+    "status": "live",
+    "commit": "801afed9df353a78d0d62eadfcdca8dab6c2ed01",
+    "path": "../index.html",
+    "scores": { "complexity": 1, "fun": 2, "effort": 1, "usefulness": 3 }
+  },
+  {
+    "slug": "retry-lab",
+    "name": "Retry Lab",
+    "summary": "Interactive demo of retry strategies: watch fixed delays, backoff, and jitter race against a flaky fictional service.",
+    "type": "Interactive demo",
+    "status": "live",
+    "commit": "6322ea689423ca3144e7cce6ecd3ed1d6ac56050",
+    "path": "../retry-lab/index.html",
+    "scores": { "complexity": 3, "fun": 4, "effort": 2, "usefulness": 4 }
+  },
+  {
+    "slug": "json-diff-viewer",
+    "name": "JSON Diff Viewer",
+    "summary": "Paste two JSON documents and see exactly what changed, key by key, in the browser.",
+    "type": "Tool (web)",
+    "status": "live",
+    "commit": "ca1351a0ee0eedc5d98385d08eab52682c773a6b",
+    "path": "../json-diff-viewer/index.html",
+    "scores": { "complexity": 3, "fun": 3, "effort": 2, "usefulness": 5 }
+  },
+  {
+    "slug": "pomodoro-timer",
+    "name": "Pomodoro Timer",
+    "summary": "A small focus timer that cycles work and break intervals from the terminal.",
+    "type": "Tool (CLI)",
+    "status": "live",
+    "commit": "c81e9b3aeaf49e4086177e0e4b4c7b1832c2f48b",
+    "path": "../pomodoro-timer/README.md",
+    "scores": { "complexity": 2, "fun": 3, "effort": 2, "usefulness": 4 }
+  },
+  {
+    "slug": "holiday-ai-game",
+    "name": "Holiday AI Game (Sleigh Packer)",
+    "summary": "Pack a sleigh against an AI elf: a knapsack puzzle where every gift trades weight against cheer.",
+    "type": "Game (web)",
+    "status": "live",
+    "commit": "9f85fcb0b2013a0538d69a6efb04062608a7bec6",
+    "path": "../holiday-ai-game/index.html",
+    "scores": { "complexity": 4, "fun": 5, "effort": 3, "usefulness": 2 }
+  },
+  {
+    "slug": "ai-feed",
+    "name": "AI Feed",
+    "summary": "A low-key AI news feed: one-line summary cards with a source and a link to each original story. Fourteen items in the first edition.",
+    "type": "Website",
+    "status": "live",
+    "commit": "92d1a1617cf98e2e4433e65c304434c5c20aa5ab",
+    "path": "../ai-feed/index.html",
+    "scores": { "complexity": 2, "fun": 4, "effort": 2, "usefulness": 3 }
+  },
+  {
+    "slug": "agent-pattern-library",
+    "name": "Agent Pattern Library",
+    "summary": "A multi-page site explaining six AI agent patterns, each with its own page plus a side-by-side comparison.",
+    "type": "Website / explainer",
+    "status": "live",
+    "commit": "a775f6b962323f064db1ba1e5072d4f1bbffa6c5",
+    "path": "../agent-pattern-library/site/index.html",
+    "scores": { "complexity": 3, "fun": 3, "effort": 3, "usefulness": 5 }
+  },
+  {
+    "slug": "projects",
+    "name": "ThinkMax Projects (this page)",
+    "summary": "The common website for the whole list: every live and queued project, scored and ranked in one place.",
+    "type": "Website",
+    "status": "live",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 3, "fun": 2, "effort": 2, "usefulness": 4 }
+  },
+  {
+    "slug": "context-window-quest",
+    "name": "Context Window Quest",
+    "summary": "Turn-based terminal game: spend a limited token budget across eight rounds, choosing how much context to load for each task.",
+    "type": "Game (terminal)",
+    "status": "live",
+    "commit": "824878e0aa9bccc34f6377de765edde2bc88e4eb",
+    "path": "../context-window-quest/README.md",
+    "scores": { "complexity": 4, "fun": 5, "effort": 3, "usefulness": 4 }
+  },
+  {
+    "slug": "commit-message-linter",
+    "name": "Commit Message Linter",
+    "summary": "Checks a commit message against a simple style guide and explains each violation in plain words.",
+    "type": "Tool (CLI)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 2, "fun": 2, "effort": 1, "usefulness": 4 }
+  },
+  {
+    "slug": "prompt-injection-defense-game",
+    "name": "Prompt Injection Defense Game",
+    "summary": "Terminal game: fictional incoming instructions arrive one at a time and you classify each as follow, ignore, or escalate, with a one-line verdict.",
+    "type": "Game (terminal)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 3, "fun": 4, "effort": 2, "usefulness": 5 }
+  },
+  {
+    "slug": "github-garden",
+    "name": "GitHub Garden",
+    "summary": "Mock commit history grows a garden, one plant per fictional project, with growth stages for commit streaks. Simulated data only; no account access.",
+    "type": "Website / visual toy",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 3, "fun": 5, "effort": 2, "usefulness": 2 }
+  },
+  {
+    "slug": "calendar-tetris",
+    "name": "Calendar Tetris",
+    "summary": "A mock week renders as falling blocks: meetings stack into columns and free gaps glow as scoring space. Simulated week only; no calendar access.",
+    "type": "Game (web)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 4, "fun": 5, "effort": 3, "usefulness": 3 }
+  },
+  {
+    "slug": "habit-streak-tracker",
+    "name": "Habit Streak Tracker",
+    "summary": "Single-page tracker for daily habits with streak counts, stored only in the browser on your own device.",
+    "type": "Tool (web)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 2, "fun": 3, "effort": 2, "usefulness": 4 }
+  },
+  {
+    "slug": "inbox-weather-report",
+    "name": "Inbox Weather Report",
+    "summary": "A mock inbox becomes a weather forecast: unread volume is cloud cover, urgent threads are storms, clear threads are sunshine. Simulated messages only; no mailbox access.",
+    "type": "Website / explainer",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 2, "fun": 4, "effort": 2, "usefulness": 3 }
+  },
+  {
+    "slug": "color-palette-from-text",
+    "name": "Color Palette from Text",
+    "summary": "Paste CSS text and get every hex color in it back as a row of labeled swatches.",
+    "type": "Tool (web)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 2, "fun": 3, "effort": 1, "usefulness": 3 }
+  },
+  {
+    "slug": "bug-hunt-checklist",
+    "name": "Bug Hunt Checklist",
+    "summary": "Paste a small JavaScript snippet and get a checklist of common bug patterns, each with a plain-language explanation and a fix pattern.",
+    "type": "Tool (web)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 3, "fun": 3, "effort": 2, "usefulness": 4 }
+  },
+  {
+    "slug": "playlist-dj-battle",
+    "name": "Playlist DJ Battle",
+    "summary": "Two fictional playlists face off round by round on tempo, energy, danceability, and mood. Simulated track stats only; no account access.",
+    "type": "Game (web)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 3, "fun": 5, "effort": 2, "usefulness": 2 }
+  },
+  {
+    "slug": "binary-search-game",
+    "name": "Binary Search Game",
+    "summary": "Guess a hidden number with higher/lower feedback while the search range shrinks, then watch the computer solve it in at most seven guesses.",
+    "type": "Game (web) / explainer",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 2, "fun": 4, "effort": 1, "usefulness": 4 }
+  },
+  {
+    "slug": "token-budget-visualizer",
+    "name": "Token Budget Visualizer",
+    "summary": "Static explainer of a fictional agent run: proportional bars and a cost table show where the tokens went, category by category.",
+    "type": "Website / explainer",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 3, "fun": 2, "effort": 2, "usefulness": 5 }
+  },
+  {
+    "slug": "places-bingo",
+    "name": "Places Bingo",
+    "summary": "A bingo card of generic cafes, parks, viewpoints, and odd spots, with mock place cards to check off. Simulated places only; no location or account data.",
+    "type": "Game (web)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 2, "fun": 4, "effort": 2, "usefulness": 2 }
+  },
+  {
+    "slug": "sqlite-agent-memory-demo",
+    "name": "SQLite Agent Memory Demo",
+    "summary": "A runnable SQL demo of an agent memory store: schema, fictional seed notes, and named queries for recent notes, tags, search, and pruning.",
+    "type": "Principle demo (SQL)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 3, "fun": 2, "effort": 2, "usefulness": 4 }
+  },
+  {
+    "slug": "trip-postcard",
+    "name": "Trip Postcard",
+    "summary": "Fictional cheapest-weekend flight options become a postcard-style itinerary with mock stays, sights, and a day-by-day plan. Simulated fares and places only; no booking or account access.",
+    "type": "Website",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 3, "fun": 4, "effort": 3, "usefulness": 2 }
+  },
+  {
+    "slug": "password-generator",
+    "name": "Password Generator",
+    "summary": "Command-line tool that generates a memorable passphrase from word lists.",
+    "type": "Tool (CLI)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 2, "fun": 2, "effort": 1, "usefulness": 4 }
+  },
+  {
+    "slug": "meeting-notes-generator",
+    "name": "Meeting Notes Generator",
+    "summary": "Generates a dated meeting-notes Markdown file from a simple template.",
+    "type": "Tool (CLI)",
+    "status": "queued",
+    "commit": "",
+    "path": "",
+    "scores": { "complexity": 1, "fun": 1, "effort": 1, "usefulness": 3 }
+  }
+];
+
+function combinedScore(project) {
+  const s = project.scores;
+  return s.fun + s.usefulness + s.complexity + (6 - s.effort);
+}
+
+// Highest combined first; ties break by usefulness desc, fun desc, name A-Z.
+function rankProjects(projects) {
+  return projects
+    .map(function (project) {
+      return { project: project, combined: combinedScore(project) };
+    })
+    .sort(function (a, b) {
+      if (b.combined !== a.combined) return b.combined - a.combined;
+      if (b.project.scores.usefulness !== a.project.scores.usefulness) {
+        return b.project.scores.usefulness - a.project.scores.usefulness;
+      }
+      if (b.project.scores.fun !== a.project.scores.fun) {
+        return b.project.scores.fun - a.project.scores.fun;
+      }
+      return a.project.name.localeCompare(b.project.name);
+    })
+    .map(function (entry, index) {
+      entry.rank = index + 1;
+      return entry;
+    });
+}
+
+const RANKED = rankProjects(PROJECTS);
+let activeFilter = "all";
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function scoreRow(label, value) {
+  const row = el("div");
+  row.appendChild(el("dt", "", label));
+  row.appendChild(el("dd", "", value + " / 5"));
+  return row;
+}
+
+function renderCard(entry) {
+  const project = entry.project;
+  const card = el("li", "card");
+
+  const top = el("div", "card-top");
+  top.appendChild(el("span", "rank", "#" + entry.rank));
+
+  const heading = el("h3");
+  if (project.path) {
+    const link = el("a", "", project.name);
+    link.href = project.path;
+    heading.appendChild(link);
+  } else {
+    heading.textContent = project.name;
+  }
+  top.appendChild(heading);
+
+  const isLive = project.status === "live";
+  top.appendChild(el("span", "badge " + (isLive ? "badge-live" : "badge-queued"), isLive ? "Live" : "Queued"));
+  card.appendChild(top);
+
+  card.appendChild(el("p", "type", project.type + " · " + project.slug));
+  card.appendChild(el("p", "summary", project.summary));
+
+  const scores = el("dl", "scores");
+  scores.appendChild(scoreRow("Complexity", project.scores.complexity));
+  scores.appendChild(scoreRow("Fun", project.scores.fun));
+  scores.appendChild(scoreRow("Effort", project.scores.effort));
+  scores.appendChild(scoreRow("Usefulness", project.scores.usefulness));
+  card.appendChild(scores);
+
+  const combined = el("p", "combined");
+  combined.appendChild(el("span", "", "Combined score"));
+  combined.appendChild(el("span", "value", entry.combined + " / 20"));
+  card.appendChild(combined);
+
+  const commitLine = el("p", "commit");
+  if (isLive && project.commit) {
+    commitLine.appendChild(document.createTextNode("Commit "));
+    const commitLink = el("a", "", project.commit.slice(0, 7));
+    commitLink.href = "https://github.com/cherenzac/Think-maxx/commit/" + project.commit;
+    commitLink.setAttribute("aria-label", "Commit " + project.commit.slice(0, 7) + " for " + project.name);
+    commitLine.appendChild(commitLink);
+  } else if (isLive) {
+    commitLine.textContent = "Live — this page";
+  } else {
+    commitLine.textContent = "Queued — not built yet";
+  }
+  card.appendChild(commitLine);
+
+  return card;
+}
+
+function render() {
+  const list = document.getElementById("project-list");
+  const showing = document.getElementById("showing");
+  const visible = RANKED.filter(function (entry) {
+    return activeFilter === "all" || entry.project.status === activeFilter;
+  });
+
+  list.replaceChildren.apply(list, visible.map(renderCard));
+
+  const label = activeFilter === "all" ? "all projects" : activeFilter + " projects";
+  showing.textContent = "Showing " + visible.length + " of " + RANKED.length +
+    " (" + label + "). Rank numbers are global and do not change when filtered.";
+}
+
+function renderCounts() {
+  const live = PROJECTS.filter(function (p) { return p.status === "live"; }).length;
+  const queued = PROJECTS.length - live;
+  document.getElementById("counts").textContent =
+    PROJECTS.length + " projects: " + live + " live, " + queued + " queued.";
+}
+
+document.querySelectorAll("[data-filter]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    activeFilter = button.getAttribute("data-filter");
+    document.querySelectorAll("[data-filter]").forEach(function (other) {
+      other.setAttribute("aria-pressed", String(other === button));
+    });
+    render();
+  });
+});
+
+renderCounts();
+render();
+</script>
+</body>
+</html>
