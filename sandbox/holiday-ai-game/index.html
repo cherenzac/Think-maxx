@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday AI Game: Sleigh Packer</title>
+<style>
+  :root {
+    --pine: #14532d;
+    --pine-dark: #0b2e1a;
+    --cranberry: #b91c1c;
+    --gold: #d97706;
+    --cream: #fffbeb;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --card: #ffffff;
+    --line: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, var(--pine-dark), var(--pine) 55%, #166534);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { color: var(--cream); text-align: center; margin-bottom: 20px; }
+  h1 { margin: 0 0 8px; font-size: clamp(28px, 6vw, 44px); }
+  header p { margin: 0 auto; max-width: 620px; line-height: 1.5; }
+  .panel {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+  .meters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .meter {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .meter .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .meter .value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .meter.over .value { color: var(--cranberry); }
+  .bar { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+  .bar > div { height: 100%; width: 0; background: var(--gold); transition: width 0.2s ease; }
+  .bar.over > div { background: var(--cranberry); }
+  .gifts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .gift {
+    display: block;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    background: #fff;
+  }
+  .gift:hover { border-color: var(--gold); }
+  .gift.selected { border-color: var(--pine); background: #f0fdf4; }
+  .gift input { margin-right: 8px; }
+  .gift .name { font-weight: 700; }
+  .gift .stats { color: var(--muted); margin-top: 6px; font-size: 14px; line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  button {
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button.primary { background: var(--cranberry); color: #fff; }
+  button.secondary { background: var(--pine); color: #fff; }
+  button.ghost { background: var(--cream); color: var(--ink); border: 1px solid var(--line); }
+  button:focus-visible, .gift:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .result {
+    border-radius: 12px;
+    background: var(--cream);
+    border: 1px solid #fde68a;
+    padding: 14px 16px;
+    line-height: 1.55;
+    min-height: 54px;
+  }
+  .how { color: var(--cream); line-height: 1.6; margin-top: 20px; font-size: 15px; }
+  .how strong { color: #fde68a; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Sleigh Packer</h1>
+    <p>A holiday AI game. Pack the sleigh with as much joy as you can,
+    without going over the weight limit. Then see if you can beat the
+    AI elf, who checks every possible combination.</p>
+  </header>
+
+  <section class="panel" aria-label="Game">
+    <div class="meters">
+      <div class="meter" id="weightMeter">
+        <div class="label">Sleigh weight</div>
+        <div class="value"><span id="weightNow">0</span> / <span id="weightCap">24</span> kg</div>
+      </div>
+      <div class="meter">
+        <div class="label">Your joy score</div>
+        <div class="value" id="joyNow">0</div>
+      </div>
+      <div class="meter">
+        <div class="label">Best this session</div>
+        <div class="value" id="bestNow">0</div>
+      </div>
+    </div>
+    <div class="bar" id="weightBar" aria-hidden="true"><div id="weightFill"></div></div>
+
+    <div class="gifts" id="giftGrid"></div>
+
+    <div class="actions">
+      <button type="button" class="primary" id="checkBtn">Check my packing</button>
+      <button type="button" class="secondary" id="hintBtn">Ask the AI elf for a hint</button>
+      <button type="button" class="ghost" id="newBtn">New round</button>
+    </div>
+
+    <div class="result" id="result" role="status" aria-live="polite">
+      Pick some gifts, then check your packing. The AI elf already knows
+      the best possible score. Can you match it?
+    </div>
+  </section>
+
+  <p class="how">
+    <strong>How the AI elf plays:</strong> this is the classic knapsack
+    problem. With 8 gifts there are 256 possible combinations, and the
+    elf scores every one that fits, using dynamic programming, then
+    keeps the best. You are using intuition. The elf is using search.
+    That gap is the game.
+  </p>
+</main>
+
+<script>
+"use strict";
+
+var GIFT_POOL = [
+  "Wooden train", "Board game", "Knit scarf", "Story book",
+  "Toy telescope", "Puzzle box", "Plush reindeer", "Art kit",
+  "Snow globe", "Music box", "Building blocks", "Hot cocoa set",
+  "Kite", "Chess set", "Plant kit", "Card game"
+];
+var CAPACITY = 24;
+var GIFTS_PER_ROUND = 8;
+
+function makeRound(random) {
+  var rand = random || Math.random;
+  var pool = GIFT_POOL.slice();
+  var gifts = [];
+  for (var i = 0; i < GIFTS_PER_ROUND; i++) {
+    var idx = Math.floor(rand() * pool.length);
+    var name = pool.splice(idx, 1)[0];
+    gifts.push({
+      id: i,
+      name: name,
+      weight: 2 + Math.floor(rand() * 8),
+      joy: 5 + Math.floor(rand() * 26)
+    });
+  }
+  return gifts;
+}
+
+function scoreSelection(gifts, selectedIds) {
+  var weight = 0;
+  var joy = 0;
+  gifts.forEach(function (gift) {
+    if (selectedIds.indexOf(gift.id) !== -1) {
+      weight += gift.weight;
+      joy += gift.joy;
+    }
+  });
+  return { weight: weight, joy: joy };
+}
+
+/* Dynamic programming knapsack: best joy and the gift ids that achieve it. */
+function optimalPacking(gifts, capacity) {
+  var table = [];
+  var i, w;
+  for (i = 0; i <= gifts.length; i++) {
+    table.push(new Array(capacity + 1).fill(0));
+  }
+  for (i = 1; i <= gifts.length; i++) {
+    var gift = gifts[i - 1];
+    for (w = 0; w <= capacity; w++) {
+      var skip = table[i - 1][w];
+      var take = gift.weight <= w
+        ? table[i - 1][w - gift.weight] + gift.joy
+        : -Infinity;
+      table[i][w] = Math.max(skip, take);
+    }
+  }
+  var ids = [];
+  w = capacity;
+  for (i = gifts.length; i > 0; i--) {
+    if (table[i][w] !== table[i - 1][w]) {
+      ids.push(gifts[i - 1].id);
+      w -= gifts[i - 1].weight;
+    }
+  }
+  ids.reverse();
+  return { joy: table[gifts.length][capacity], ids: ids };
+}
+
+function judge(gifts, selectedIds, capacity) {
+  var score = scoreSelection(gifts, selectedIds);
+  var best = optimalPacking(gifts, capacity);
+  return {
+    weight: score.weight,
+    joy: score.joy,
+    overCapacity: score.weight > capacity,
+    bestJoy: best.joy,
+    bestIds: best.ids,
+    matchedBest: score.weight <= capacity && score.joy === best.joy
+  };
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    makeRound: makeRound,
+    scoreSelection: scoreSelection,
+    optimalPacking: optimalPacking,
+    judge: judge,
+    CAPACITY: CAPACITY
+  };
+}
+
+if (typeof document !== "undefined") {
+  var gifts = makeRound();
+  var bestThisSession = 0;
+  var grid = document.getElementById("giftGrid");
+  var result = document.getElementById("result");
+
+  function selectedIds() {
+    var ids = [];
+    grid.querySelectorAll("input[type=checkbox]:checked").forEach(function (box) {
+      ids.push(Number(box.value));
+    });
+    return ids;
+  }
+
+  function refresh() {
+    var score = scoreSelection(gifts, selectedIds());
+    document.getElementById("weightNow").textContent = score.weight;
+    document.getElementById("weightCap").textContent = CAPACITY;
+    document.getElementById("joyNow").textContent = score.joy;
+    document.getElementById("bestNow").textContent = bestThisSession;
+    var over = score.weight > CAPACITY;
+    document.getElementById("weightMeter").classList.toggle("over", over);
+    var bar = document.getElementById("weightBar");
+    bar.classList.toggle("over", over);
+    document.getElementById("weightFill").style.width =
+      Math.min(100, (score.weight / CAPACITY) * 100) + "%";
+    grid.querySelectorAll(".gift").forEach(function (card) {
+      var box = card.querySelector("input[type=checkbox]");
+      card.classList.toggle("selected", box.checked);
+    });
+  }
+
+  function render() {
+    grid.innerHTML = "";
+    gifts.forEach(function (gift) {
+      var label = document.createElement("label");
+      label.className = "gift";
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = gift.id;
+      box.addEventListener("change", refresh);
+      var name = document.createElement("span");
+      name.className = "name";
+      name.textContent = gift.name;
+      var stats = document.createElement("div");
+      stats.className = "stats";
+      stats.textContent = gift.weight + " kg, " + gift.joy + " joy";
+      label.appendChild(box);
+      label.appendChild(name);
+      label.appendChild(stats);
+      grid.appendChild(label);
+    });
+    refresh();
+  }
+
+  document.getElementById("checkBtn").addEventListener("click", function () {
+    var verdict = judge(gifts, selectedIds(), CAPACITY);
+    if (verdict.overCapacity) {
+      result.textContent = "Too heavy. Your sleigh is " + verdict.weight +
+        " kg and the limit is " + CAPACITY + " kg. Take something off.";
+      return;
+    }
+    if (verdict.joy > bestThisSession) bestThisSession = verdict.joy;
+    refresh();
+    if (verdict.matchedBest) {
+      result.textContent = "Perfect packing. You matched the AI elf at " +
+        verdict.joy + " joy. That is the best score this round allows.";
+    } else {
+      var names = verdict.bestIds.map(function (id) { return gifts[id].name; });
+      result.textContent = "You scored " + verdict.joy + " joy. The AI elf " +
+        "found " + verdict.bestJoy + " joy with: " + names.join(", ") +
+        ". Try to close the gap, or start a new round.";
+    }
+  });
+
+  document.getElementById("hintBtn").addEventListener("click", function () {
+    var verdict = judge(gifts, selectedIds(), CAPACITY);
+    var missing = verdict.bestIds.filter(function (id) {
+      return selectedIds().indexOf(id) === -1;
+    });
+    if (verdict.matchedBest) {
+      result.textContent = "The AI elf says: you already have the best packing.";
+    } else if (missing.length > 0) {
+      result.textContent = "The AI elf whispers: the best packing includes " +
+        "the " + gifts[missing[0]].name + ".";
+    } else {
+      result.textContent = "The AI elf whispers: you have the right gifts, " +
+        "but something extra is weighing the sleigh down.";
+    }
+  });
+
+  document.getElementById("newBtn").addEventListener("click", function () {
+    gifts = makeRound();
+    render();
+    result.textContent = "New round. Pick some gifts, then check your packing.";
+  });
+
+  render();
+}
+</script>
+</body>
+</html>
