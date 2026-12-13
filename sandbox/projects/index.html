@@ -3,200 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>ThinkMax Projects</title>
-<meta name="description" content="Every ThinkMax sandbox project, live and queued, ranked by complexity, fun, effort, and usefulness.">
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #f7f5ef;
-    --surface: #ffffff;
-    --surface-2: #efe9dc;
-    --text: #1d1a14;
-    --muted: #5c5546;
-    --border: #d8d0bf;
-    --accent: #7a3b06;
-    --accent-bg: #fdeeda;
-    --live-bg: #dcf2e3;
-    --live-text: #14532d;
-    --queued-bg: #e8e4f5;
-    --queued-text: #3b2d6b;
-    --focus: #b45309;
-    --shadow: 0 1px 3px rgba(29, 26, 20, 0.12);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #171512;
-      --surface: #221f1a;
-      --surface-2: #2c2822;
-      --text: #f2ede3;
-      --muted: #c4bba8;
-      --border: #453f34;
-      --accent: #f5b26b;
-      --accent-bg: #3a2a16;
-      --live-bg: #173b27;
-      --live-text: #a7e8c0;
-      --queued-bg: #2e2752;
-      --queued-text: #cfc6f5;
-      --focus: #f5b26b;
-      --shadow: none;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-  }
-  .wrap { max-width: 72rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
-  header { padding: 1.5rem 0 0.5rem; }
-  h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; margin: 0 0 0.5rem; }
-  h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
-  h3 { font-size: 1.08rem; margin: 0; line-height: 1.3; }
-  p { margin: 0.4rem 0; }
-  a { color: var(--accent); text-underline-offset: 0.15em; }
-  a:hover { text-decoration-thickness: 0.14em; }
-  :focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
-  .lede { color: var(--muted); max-width: 46rem; font-size: 1.05rem; }
-  .counts { font-weight: 600; margin-top: 0.75rem; }
-  section { margin-top: 1.75rem; }
-  .how {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    padding: 1rem 1.1rem;
-  }
-  .how ul { margin: 0.4rem 0 0.2rem; padding-left: 1.25rem; }
-  .how li { margin: 0.25rem 0; }
-  code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.92em;
-    background: var(--surface-2);
-    padding: 0.08em 0.32em;
-    border-radius: 5px;
-    overflow-wrap: anywhere;
-  }
-  .filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-    margin: 1rem 0 0.25rem;
-  }
-  .filters .label { font-weight: 600; margin-right: 0.25rem; }
-  button {
-    font: inherit;
-    cursor: pointer;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 0.42rem 1rem;
-  }
-  button:hover { border-color: var(--accent); }
-  button[aria-pressed="true"] {
-    background: var(--accent-bg);
-    border-color: var(--accent);
-    color: var(--accent);
-    font-weight: 700;
-  }
-  .showing { color: var(--muted); margin: 0.35rem 0 0; }
-  ol.projects {
-    list-style: none;
-    margin: 1rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: 1rem;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    padding: 1rem 1.1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-    min-width: 0;
-  }
-  .card-top {
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    flex-wrap: wrap;
-  }
-  .rank {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--accent);
-    white-space: nowrap;
-  }
-  .badge {
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    border: 1px solid currentColor;
-    border-radius: 999px;
-    padding: 0.12rem 0.6rem;
-    white-space: nowrap;
-  }
-  .badge-live { background: var(--live-bg); color: var(--live-text); }
-  .badge-queued { background: var(--queued-bg); color: var(--queued-text); }
-  .type { color: var(--muted); font-size: 0.9rem; }
-  .summary { color: var(--muted); flex: 1; }
-  .scores {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.3rem 1rem;
-    margin: 0;
-    padding: 0.65rem 0 0;
-    border-top: 1px solid var(--border);
-    font-size: 0.92rem;
-  }
-  .scores div { display: flex; justify-content: space-between; gap: 0.5rem; }
-  .scores dt { color: var(--muted); }
-  .scores dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .combined {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5rem;
-    background: var(--accent-bg);
-    border-radius: 8px;
-    padding: 0.45rem 0.7rem;
-    font-weight: 700;
-  }
-  .combined .value { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-  .commit { font-size: 0.9rem; color: var(--muted); margin: 0; }
-  footer {
-    margin-top: 2.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
-  }
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ThinkMax Projects — Every Daily AI Experiment, Ranked</title>
+<meta name="description" content="Every ThinkMax project, live and queued, stack-ranked on complexity, fun, effort, and usefulness. Daily AI experiments built in the open: tools, games, websites, and explainers.">
+<meta name="keywords" content="ThinkMax projects, daily AI experiments built in the open, small AI tools, AI agent demos, project index">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/projects/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="ThinkMax Projects — Every Daily AI Experiment, Ranked">
+<meta property="og:description" content="Every ThinkMax project, live and queued, stack-ranked on complexity, fun, effort, and usefulness. Daily AI experiments built in the open: tools, games, websites, and explainers.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/projects/">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>ThinkMax Projects</h1>
-    <p class="lede">One small, self-contained project at a time: tools, games, websites, and explainers. Every project, live and queued, ranked on the same four scores so the best next build is easy to spot.</p>
-    <p class="counts" id="counts"></p>
+<div class="wrap wrap-wide">
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/" aria-current="page">Projects</a>
+    </nav>
   </header>
-
+  <p class="kicker">The workshop index</p>
+  <h1>Projects, ranked</h1>
+  <p class="lede">One small, self-contained project at a time: tools, games,
+  websites, and explainers. Every project, live and queued, ranked on the
+  same four scores so the best next build is easy to spot.</p>
+  <p class="counts" id="counts"></p>
   <main>
     <section class="how" aria-labelledby="how-heading">
       <h2 id="how-heading">How the ranking works</h2>
@@ -224,13 +60,22 @@
         <p>This page ranks its projects with JavaScript. Turn JavaScript on to see the list; the data and scoring rules are in the README next to this file.</p>
       </noscript>
     </section>
-  </main>
-
-  <footer>
-    <p>ThinkMax is a sandbox of small builds. Connector-shaped ideas here use mock or simulated data only, never a real account. Scores are opinions, updated as projects ship; the page re-ranks itself from its data.</p>
+    </main>
+  <p class="note small">ThinkMax is a sandbox of small builds. Connector-shaped
+  ideas here use mock or simulated data only, never a real account. Scores are
+  opinions, updated as projects ship; the page re-ranks itself from its data.</p>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity. Static pages, no
+    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
   </footer>
 </div>
-
 <script>
 "use strict";
 

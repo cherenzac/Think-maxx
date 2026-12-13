@@ -3,43 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="One AI leadership story a day from the Bay Area: the person, the consequential decision, and why it matters, with a stack-ranked index of AI transformation leaders.">
-<title>AI Leadership, One Story a Day</title>
-<style>
-  :root { color-scheme: light dark; --bg:#f7f5ef; --surface:#fff; --text:#1d1a14; --muted:#5c5546; --line:#ddd5c4; --accent:#14532d; --gold:#b45309; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#14120e; --surface:#201d17; --text:#f3efe4; --muted:#b8b09c; --line:#3a352a; --accent:#86efac; --gold:#fbbf24; } }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:Georgia, "Times New Roman", serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  main { max-width:920px; margin:0 auto; padding:28px 18px 56px; }
-  .kicker { font-family:system-ui,sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:13px; color:var(--gold); font-weight:700; }
-  h1 { font-size:clamp(32px,6vw,52px); line-height:1.1; margin:8px 0; }
-  h2 { font-size:28px; margin:36px 0 10px; }
-  .lede { font-size:19px; color:var(--muted); max-width:700px; }
-  .featured { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:24px; margin-top:24px; display:grid; grid-template-columns:96px 1fr; gap:20px; }
-  .monogram { width:96px; height:96px; border-radius:50%; background:var(--accent); color:var(--bg); display:flex; align-items:center; justify-content:center; font-family:system-ui,sans-serif; font-size:34px; font-weight:800; }
-  .featured h2 { margin:0 0 6px; font-size:30px; }
-  .meta { font-family:system-ui,sans-serif; color:var(--muted); font-size:14px; }
-  a { color:var(--accent); }
-  .links { font-family:system-ui,sans-serif; font-size:14px; display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; }
-  .controls { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; font-family:system-ui,sans-serif; }
-  button { border:1px solid var(--line); background:var(--surface); color:var(--text); border-radius:999px; padding:9px 16px; font-weight:700; cursor:pointer; }
-  button[aria-pressed="true"] { background:var(--accent); color:var(--bg); }
-  input[type="search"] { flex:1; min-width:200px; border:1px solid var(--line); border-radius:999px; padding:9px 16px; background:var(--surface); color:var(--text); font-size:15px; }
-  .leader { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:10px; display:grid; grid-template-columns:52px 1fr auto; gap:14px; align-items:center; }
-  .rank { font-family:system-ui,sans-serif; font-weight:800; font-size:20px; color:var(--gold); }
-  .leader .name { font-weight:700; font-size:18px; }
-  .leader .sub { color:var(--muted); font-size:15px; }
-  .badge { font-family:system-ui,sans-serif; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; border:1px solid var(--line); border-radius:999px; padding:4px 10px; white-space:nowrap; }
-  .score { font-family:system-ui,sans-serif; text-align:right; }
-  .score .total { font-size:22px; font-weight:800; }
-  .score .axes { color:var(--muted); font-size:12px; }
-  footer { color:var(--muted); font-size:14px; margin-top:36px; border-top:1px solid var(--line); padding-top:16px; }
-  @media (max-width:560px) { .featured { grid-template-columns:1fr; } .leader { grid-template-columns:40px 1fr; } .score { grid-column:2; text-align:left; } }
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AI Leadership, One Story a Day — Bay Area AI Transformation Leaders</title>
+<meta name="description" content="One AI leadership story a day: a Bay Area AI transformation leader, one consequential decision from the last three years, and why it matters. With a stack-ranked index of AI leadership stories.">
+<meta name="keywords" content="AI leadership stories, one AI leadership story a day, Bay Area AI transformation leaders, AI leadership, ThinkMax">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/ai-leadership/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="AI Leadership, One Story a Day — Bay Area AI Transformation Leaders">
+<meta property="og:description" content="One AI leadership story a day: a Bay Area AI transformation leader, one consequential decision from the last three years, and why it matters. With a stack-ranked index of AI leadership stories.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/ai-leadership/">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<main>
+<div class="wrap wrap-wide">
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/" aria-current="page">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
   <p class="kicker">Bay Area AI Leadership</p>
   <h1>One story a day.</h1>
   <p class="lede">Every day, one person and one consequential decision from the
@@ -48,7 +36,7 @@
   keeps every person, so the list grows into a map of who is actually
   steering this inflection point.</p>
 
-  <section class="featured" aria-label="Today's story">
+  <article class="featured" aria-label="Today's story">
     <div class="monogram" aria-hidden="true">DA</div>
     <div>
       <p class="meta">Dec 13, 2026 · Story #1 · Anthropic, San Francisco</p>
@@ -65,7 +53,7 @@
         <a href="https://x.com/DarioAmodei" target="_blank" rel="noopener noreferrer">X: @DarioAmodei</a>
       </div>
     </div>
-  </section>
+  </article>
 
   <h2>The stack rank</h2>
   <p>Scored 1 to 5 on consequence, transformation, reach, and story strength.
@@ -82,7 +70,7 @@
   <div id="list"></div>
   <noscript><p>JavaScript is off, so the ranked list cannot render. The featured story above still works.</p></noscript>
 
-  <footer>
+  <section aria-label="How this page stays safe">
     <p>How this page stays safe: it is a static page with no forms, no
     accounts, no tracking, no external scripts, and no network calls. A
     content-security policy blocks injected content, every outbound link is
@@ -90,9 +78,20 @@
     hotlinked photos, with a link to the official bio page for the real
     image. Nothing here can be posted to, so there is nothing for bots to
     abuse. Stories use public sources only and link to them.</p>
+  </section>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity. Static pages, no
+    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
   </footer>
-</main>
-
+</div>
 <script>
 "use strict";
 /* One entry per leader. status: "featured" once their story runs, else

@@ -3,93 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>AI Feed — top AI activity, one line each</title>
-<meta name="description" content="A simple social-style feed of top AI activity: one-line summaries, source, date, and a link to the original.">
-<style>
-  :root {
-    --bg: #0f1115;
-    --card: #1a1d24;
-    --card-border: #262b36;
-    --text: #e8eaf0;
-    --muted: #9aa3b2;
-    --accent: #6ea8fe;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.45;
-  }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
-  header h1 { font-size: 28px; margin: 8px 0 4px; letter-spacing: -0.02em; }
-  header p { color: var(--muted); margin: 0 0 4px; font-size: 15px; }
-  .updated { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
-  .filters button {
-    background: var(--card);
-    color: var(--muted);
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 14px;
-    cursor: pointer;
-  }
-  .filters button.active { background: var(--accent); border-color: var(--accent); color: #0b0e14; font-weight: 600; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 16px;
-  }
-  .visual {
-    height: 120px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-  }
-  .visual svg { width: 56px; height: 56px; opacity: 0.92; }
-  .chip {
-    background: rgba(0,0,0,0.35);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
-  .body { padding: 16px 20px 18px; }
-  .summary { font-size: 17px; font-weight: 600; margin: 0 0 10px; letter-spacing: -0.01em; }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; color: var(--muted); }
-  .meta a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  .meta a:hover { text-decoration: underline; }
-  .empty { color: var(--muted); text-align: center; padding: 32px 0; }
-  footer { color: var(--muted); font-size: 13px; margin-top: 28px; }
-  footer a { color: var(--accent); text-decoration: none; }
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AI Feed — Top AI Activity, One Line Each</title>
+<meta name="description" content="The ThinkMax AI feed: top AI activity in one-line summaries with source, date, and a link to the original. Models, research, policy, and industry moves, refreshed nightly.">
+<meta name="keywords" content="AI feed, top AI activity, AI news summaries, daily AI experiments built in the open, ThinkMax">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/ai-feed/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="AI Feed — Top AI Activity, One Line Each">
+<meta property="og:description" content="The ThinkMax AI feed: top AI activity in one-line summaries with source, date, and a link to the original. Models, research, policy, and industry moves, refreshed nightly.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/ai-feed/">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>AI Feed</h1>
-    <p>Top AI activity, one line each. Models, research, industry moves, and what the communities are arguing about.</p>
-    <div class="updated" id="updated"></div>
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/" aria-current="page">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
   </header>
-
-  <nav class="filters" id="filters" aria-label="Filter by category"></nav>
-  <main id="feed"></main>
-
-  <footer>
-    Summaries are written in plain words; the original post or article is linked on every card.
-    Sources are public posts and reporting only. Part of <a href="../index.html">ThinkMax</a>.
+  <main>
+    <p class="kicker">The daily wire</p>
+    <h1>AI Feed</h1>
+    <p class="lede">Top AI activity, one line each. Models, research,
+    industry moves, and what the communities are arguing about. Summaries in
+    plain words; the original is linked on every item.</p>
+    <p class="updated" id="updated"></p>
+    <nav class="filters" id="filters" aria-label="Filter by category"></nav>
+    <div id="feed"></div>
+    <noscript><p>JavaScript is off, so the feed cannot render. The items and
+    their sources are in this page's source.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity. Static pages, no
+    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
   </footer>
 </div>
-
 <script>
 // ---- Feed data -------------------------------------------------------------
 // Nightly refresh: replace the items below with the newest top AI activity.
@@ -199,16 +160,16 @@ const FEED_ITEMS = [
   }
 ];
 
-// ---- Card visuals (CSS gradients + inline SVG, no external images) --------
+// ---- Card visuals (flat color + inline SVG, no external images) --------
 const CATEGORY_STYLE = {
-  Models:    { gradient: "linear-gradient(135deg,#1d4ed8,#38bdf8)", icon: '<rect x="7" y="7" width="18" height="18" rx="3"/><rect x="13" y="13" width="6" height="6" rx="1"/><path d="M12 7V3M20 7V3M12 29v-4M20 29v-4M7 12H3M7 20H3M29 12h-4M29 20h-4"/>' },
-  Safety:    { gradient: "linear-gradient(135deg,#b45309,#f59e0b)", icon: '<path d="M16 3l10 4v8c0 7-4.5 11.5-10 14C10.5 26.5 6 22 6 15V7z"/><path d="M11.5 16l3 3 6-6"/>' },
-  Industry:  { gradient: "linear-gradient(135deg,#6d28d9,#c084fc)", icon: '<rect x="4" y="10" width="24" height="16" rx="3"/><path d="M11 10V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3M4 17h24"/>' },
-  Policy:    { gradient: "linear-gradient(135deg,#0f766e,#2dd4bf)", icon: '<path d="M16 4v22M8 28h16M16 7H7m9 0h9M7 7l-3.5 7a4.5 4.5 0 0 0 7 0zM25 7l-3.5 7a4.5 4.5 0 0 0 7 0z"/>' },
-  Community: { gradient: "linear-gradient(135deg,#be185d,#fb7185)", icon: '<circle cx="11" cy="11" r="4.5"/><circle cx="23" cy="13" r="3.5"/><path d="M3.5 27c.8-4.4 3.8-7 7.5-7s6.7 2.6 7.5 7M20.5 20.6c3.2.3 5.4 2.5 6 6.4"/>' },
-  Research:  { gradient: "linear-gradient(135deg,#15803d,#4ade80)", icon: '<path d="M13 3h6M14 3v8.5L6.5 24a3 3 0 0 0 2.6 4.5h13.8A3 3 0 0 0 25.5 24L18 11.5V3"/><path d="M9.5 19h13"/>' }
+  Models:    { gradient: "#14532d", icon: '<rect x="7" y="7" width="18" height="18" rx="3"/><rect x="13" y="13" width="6" height="6" rx="1"/><path d="M12 7V3M20 7V3M12 29v-4M20 29v-4M7 12H3M7 20H3M29 12h-4M29 20h-4"/>' },
+  Safety:    { gradient: "#9a3412", icon: '<path d="M16 3l10 4v8c0 7-4.5 11.5-10 14C10.5 26.5 6 22 6 15V7z"/><path d="M11.5 16l3 3 6-6"/>' },
+  Industry:  { gradient: "#3f3a2e", icon: '<rect x="4" y="10" width="24" height="16" rx="3"/><path d="M11 10V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3M4 17h24"/>' },
+  Policy:    { gradient: "#1f4d3a", icon: '<path d="M16 4v22M8 28h16M16 7H7m9 0h9M7 7l-3.5 7a4.5 4.5 0 0 0 7 0zM25 7l-3.5 7a4.5 4.5 0 0 0 7 0z"/>' },
+  Community: { gradient: "#7c2d12", icon: '<circle cx="11" cy="11" r="4.5"/><circle cx="23" cy="13" r="3.5"/><path d="M3.5 27c.8-4.4 3.8-7 7.5-7s6.7 2.6 7.5 7M20.5 20.6c3.2.3 5.4 2.5 6 6.4"/>' },
+  Research:  { gradient: "#365314", icon: '<path d="M13 3h6M14 3v8.5L6.5 24a3 3 0 0 0 2.6 4.5h13.8A3 3 0 0 0 25.5 24L18 11.5V3"/><path d="M9.5 19h13"/>' }
 };
-const FALLBACK_STYLE = { gradient: "linear-gradient(135deg,#334155,#94a3b8)", icon: '<circle cx="16" cy="16" r="11"/><path d="M16 10v7l5 3"/>' };
+const FALLBACK_STYLE = { gradient: "#44403c", icon: '<circle cx="16" cy="16" r="11"/><path d="M16 10v7l5 3"/>' };
 
 function iconSvg(paths) {
   return '<svg viewBox="0 0 32 32" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
