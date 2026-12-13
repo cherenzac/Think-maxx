@@ -1,0 +1,92 @@
+[
+  {
+    "failure_mode": "A confident but wrong plan gets followed faithfully, so every step succeeds on its own while the overall result misses the goal.",
+    "how_it_works": [
+      "A planner reads the goal and writes an ordered list of small, checkable steps.",
+      "An executor takes one step at a time and reports what it did and what changed.",
+      "After each step, the result is compared with what the plan expected.",
+      "If reality differs from the plan, the planner revises the remaining steps before work continues.",
+      "The run ends when every step is done or the planner decides the goal cannot be reached."
+    ],
+    "name": "Planner-Executor",
+    "slug": "planner-executor",
+    "summary": "Split the work into a plan made first and steps carried out second.",
+    "tradeoff": "Costs an extra planning pass and replanning time, but saves repeated work on long tasks where order matters.",
+    "when_to_use": "Use it when a task has several dependent steps and doing them in the wrong order would waste effort or cause rework, such as preparing a multi-part report or migrating a set of files."
+  },
+  {
+    "failure_mode": "The gate becomes a rubber stamp when the reviewer shares the creator's assumptions, or a bottleneck when every small change needs full review.",
+    "how_it_works": [
+      "A creator produces a draft or a proposed change.",
+      "A reviewer who did not create it checks the work against a written list of criteria.",
+      "The reviewer either approves it or sends it back with specific, fixable findings.",
+      "The creator fixes the findings and resubmits the work for another check.",
+      "Only an approved version moves forward to the next stage."
+    ],
+    "name": "Reviewer Gate",
+    "slug": "reviewer-gate",
+    "summary": "Nothing ships until a separate reviewer checks it against clear criteria.",
+    "tradeoff": "Adds latency and a second pass over the work, but catches errors that the creator is blind to.",
+    "when_to_use": "Use it when a mistake is expensive or hard to undo, such as publishing a document, sending a message, or changing shared data."
+  },
+  {
+    "failure_mode": "The agent loops on the same mistake, or fixes the reported error by breaking something the checker does not cover.",
+    "how_it_works": [
+      "The agent makes a first attempt at the task.",
+      "A checker runs and produces a concrete result, such as a failing test or a format error.",
+      "The exact error message is added to the context for the next attempt.",
+      "The agent revises only what the feedback points to and tries again.",
+      "The loop stops on success or after a fixed number of attempts, whichever comes first."
+    ],
+    "name": "Retry with Feedback",
+    "slug": "retry-with-feedback",
+    "summary": "When an attempt fails, feed the exact error back in and try again.",
+    "tradeoff": "Each retry costs another round of time and tokens, so a firm attempt limit keeps a stuck loop from running up the bill.",
+    "when_to_use": "Use it when failures are cheap, detectable, and informative, such as code that must pass tests or output that must match a required format."
+  },
+  {
+    "failure_mode": "The agent calls tools in circles, trusts a faulty tool result without checking it, or keeps gathering information long after it has enough to answer.",
+    "how_it_works": [
+      "The agent reads the goal and decides what information or action it needs next.",
+      "It calls one tool with specific arguments instead of guessing the result.",
+      "The tool returns an observation, which is added to the working context.",
+      "The agent decides whether the goal is met or another tool call is needed.",
+      "The loop ends with a final answer grounded in the observations it collected."
+    ],
+    "name": "Tool-Use Loop",
+    "slug": "tool-use-loop",
+    "summary": "The agent alternates between deciding, calling a tool, and reading the result.",
+    "tradeoff": "Tool calls add latency and can fail in their own ways, but they replace confident guesses with checked facts.",
+    "when_to_use": "Use it when the answer depends on information or actions outside the model, such as looking up records, running a calculation, or updating a file."
+  },
+  {
+    "failure_mode": "Stale or wrong memories get retrieved with confidence, or the search returns near-matches that crowd out the fact that actually matters.",
+    "how_it_works": [
+      "Facts, notes, or documents are saved in a store outside the conversation.",
+      "Each saved item is indexed so it can be found by topic or keyword.",
+      "When a new task arrives, the agent searches the store for relevant items.",
+      "Only the best-matching items are added to the prompt, with their sources noted.",
+      "New facts learned during the task are written back for future sessions."
+    ],
+    "name": "Memory and Retrieval",
+    "slug": "memory-and-retrieval",
+    "summary": "Store useful facts outside the prompt and fetch only the relevant ones.",
+    "tradeoff": "Saves prompt space and tokens on large context, but adds storage, indexing, and the work of keeping stored facts current.",
+    "when_to_use": "Use it when useful context is too large to include every time, or when facts from earlier sessions should carry over to later ones."
+  },
+  {
+    "failure_mode": "The test set drifts away from real use, so scores climb while real quality falls, or the agent is tuned to pass the tests rather than do the task.",
+    "how_it_works": [
+      "Collect a fixed set of representative test cases with known good outcomes.",
+      "Run the current version against every case and record the scores.",
+      "Make one change, such as editing a prompt or swapping a step.",
+      "Run the same cases again and compare the new scores with the baseline.",
+      "Keep the change only if the scores improve, and add new failure cases to the set."
+    ],
+    "name": "Eval Loop",
+    "slug": "eval-loop",
+    "summary": "Measure quality on a fixed set of cases before and after every change.",
+    "tradeoff": "Running the full set costs time and tokens on every change, but it turns guesswork about quality into a measured comparison.",
+    "when_to_use": "Use it when you are improving a prompt, model, or workflow and need to know whether a change helped or quietly made things worse."
+  }
+]

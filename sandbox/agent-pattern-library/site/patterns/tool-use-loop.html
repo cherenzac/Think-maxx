@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool-Use Loop | Agent Pattern Library</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<p class="site-title">Agent Pattern Library</p>
+<nav aria-label="Site">
+<ul>
+<li><a href="../index.html">Pattern library home</a></li>
+<li><a href="../compare.html">Compare all patterns</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main>
+<div class="wrap">
+<h1>Tool-Use Loop</h1>
+<p class="lede">The agent alternates between deciding, calling a tool, and reading the result.</p>
+<p class="slug">Pattern slug: <code>tool-use-loop</code></p>
+<h2>When to use it</h2>
+<p>Use it when the answer depends on information or actions outside the model, such as looking up records, running a calculation, or updating a file.</p>
+<h2>How it works</h2>
+<ol class="steps">
+<li>The agent reads the goal and decides what information or action it needs next.</li>
+<li>It calls one tool with specific arguments instead of guessing the result.</li>
+<li>The tool returns an observation, which is added to the working context.</li>
+<li>The agent decides whether the goal is met or another tool call is needed.</li>
+<li>The loop ends with a final answer grounded in the observations it collected.</li>
+</ol>
+<h2>Failure mode</h2>
+<p>The agent calls tools in circles, trusts a faulty tool result without checking it, or keeps gathering information long after it has enough to answer.</p>
+<h2>Tradeoff</h2>
+<p>Tool calls add latency and can fail in their own ways, but they replace confident guesses with checked facts.</p>
+<p class="back-links"><a href="../index.html">Back to the pattern library home page</a> or <a href="../compare.html">compare all patterns in one table</a>.</p>
+</div>
+</main>
+<footer>
+<div class="wrap">
+<p>Agent Pattern Library: a static reference generated from patterns.json. No JavaScript required.</p>
+</div>
+</footer>
+</body>
+</html>
