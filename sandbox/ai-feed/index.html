@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>AI Feed — top AI activity, one line each</title>
 <meta name="description" content="A simple social-style feed of top AI activity: one-line summaries, source, date, and a link to the original.">
 <style>
@@ -218,6 +219,11 @@ function formatDate(iso) {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
+function safeUrl(u) {
+  // Feed data is refreshed from third-party sources: only ever link https.
+  return /^https:\/\//i.test(u) ? u : "#";
+}
+
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -256,7 +262,7 @@ function renderFeed() {
         '<div class="meta">' +
           "<span>" + escapeHtml(item.source) + "</span>" +
           "<span>" + formatDate(item.date) + "</span>" +
-          '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">Read original &#8599;</a>' +
+          '<a href="' + escapeHtml(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">Read original &#8599;</a>' +
         "</div>" +
       "</div>" +
     "</article>";

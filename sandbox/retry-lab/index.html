@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Retry Lab — When does one retry earn its keep?</title>
 <style>
   :root {
@@ -338,7 +339,7 @@ var taskListEl = document.getElementById("task-list");
 function outcomeTag(task) {
   var cls = task.outcome === "solved" ? "tag-solved"
     : task.outcome === "rescued" ? "tag-rescued" : "tag-unresolved";
-  return '<span class="outcome-tag ' + cls + '">' + task.outcomeLabel + "</span>";
+  return '<span class="outcome-tag ' + cls + '">' + escapeHtml(task.outcomeLabel) + "</span>";
 }
 
 // Build the overview task list.
@@ -347,9 +348,9 @@ TASKS.forEach(function (task) {
   btn.className = "task-btn";
   btn.type = "button";
   btn.innerHTML = outcomeTag(task)
-    + '<span class="key">' + task.id + "</span>"
-    + "<strong>" + task.title + "</strong><br>"
-    + '<span class="cat">' + task.category + "</span>";
+    + '<span class="key">' + escapeHtml(String(task.id)) + "</span>"
+    + "<strong>" + escapeHtml(task.title) + "</strong><br>"
+    + '<span class="cat">' + escapeHtml(task.category) + "</span>";
   btn.addEventListener("click", function () { selectTask(task.id); });
   taskListEl.appendChild(btn);
 });
@@ -409,10 +410,10 @@ function renderDetail() {
   // Per-task comparison.
   var cmp = document.getElementById("compare-body");
   cmp.innerHTML = "<tr><td>Baseline (first patch only)</td><td class=\""
-    + (task.baseline === "Solved" ? "good" : "bad") + "\">" + task.baseline + "</td><td>"
+    + (task.baseline === "Solved" ? "good" : "bad") + "\">" + escapeHtml(task.baseline) + "</td><td>"
     + task.tokens.baseline + "</td><td>" + task.latency.baseline + "</td></tr>"
     + "<tr><td>One bounded retry</td><td class=\""
-    + (task.retry.indexOf("Solved") === 0 ? "good" : "bad") + "\">" + task.retry + "</td><td>"
+    + (task.retry.indexOf("Solved") === 0 ? "good" : "bad") + "\">" + escapeHtml(task.retry) + "</td><td>"
     + task.tokens.retry + "</td><td>" + task.latency.retry + "</td></tr>";
 
   document.getElementById("prev-btn").disabled = currentStep === 0;
