@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Batch Resize — Resize Many Images Without Uploading Them</title>
+<meta name="description" content="Resize up to 12 images to one shared width and quality, locally in the page, and download JPEGs. Never upscales. No account, no upload.">
+<meta name="keywords" content="batch image resize, compress images, Squoosh alternative, ThinkMax">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/batch-resize/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Batch Resize — Resize Many Images Without Uploading Them">
+<meta property="og:description" content="Resize up to 12 images to one shared width and quality, locally in the page, and download JPEGs. Never upscales. No account, no upload.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/batch-resize/">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tool { margin: 1.5rem 0 2rem; }
+  .tool label { font-family: var(--sans); font-size: 0.92rem; font-weight: 700; display: grid; gap: 0.3rem; margin-bottom: 0.8rem; }
+  .tool input, .tool select, .tool textarea {
+    font-family: var(--sans); font-size: 1rem; min-height: 44px; width: 100%;
+    padding: 0.5rem 0.7rem; border: 1px solid var(--line-strong);
+    border-radius: 0.4rem; background: var(--paper); color: var(--ink);
+  }
+  .tool textarea { font-family: var(--mono); font-size: 0.9rem; min-height: 9rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+  .buttons button {
+    font-family: var(--sans); font-size: 0.95rem; min-height: 44px;
+    padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  }
+  .buttons button:hover { border-color: var(--rust); }
+  .buttons button.primary { background: var(--ink); color: var(--paper); }
+  .result { border-top: 2px solid var(--line-strong); padding-top: 0.8rem; margin-top: 1.2rem; }
+  .verdict { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .good { color: var(--green); font-weight: 700; }
+  .bad { color: var(--rust); font-weight: 700; }
+  .muted { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  canvas.preview, img.preview { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  ol.steps li, ul.plain li { margin-bottom: 0.7rem; overflow-wrap: anywhere; }
+  .mono { font-family: var(--mono); font-size: 0.88rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Images, as a tool</p>
+    <h1>Batch Resize</h1>
+    <p class="lede">One width, one quality, up to 12 images, nothing uploaded. The batch job single-image tools make you repeat by hand.</p>
+
+    <section class="tool" aria-label="Batch Resize tool">
+      <label>Images, up to 12. Nothing is uploaded.
+        <input id="files" type="file" accept="image/*" multiple>
+      </label>
+      <div class="two">
+        <label>Target width in pixels
+          <input id="width" type="number" min="16" max="8000" value="1200">
+        </label>
+        <label>JPEG quality, 10 to 100
+          <input id="quality" type="number" min="10" max="100" value="82">
+        </label>
+      </div>
+      <div class="buttons">
+        <button type="button" class="primary" id="run">Resize</button>
+        <button type="button" id="sample">Load sample images</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="verdict" id="verdict">Pick images, set a width, resize. Smaller images are never upscaled.</p>
+        <ul class="plain" id="results"></ul>
+      </div>
+      <h2>How it works</h2>
+      <p>Each image is drawn to the target width with its aspect ratio kept,
+      then exported as a JPEG you download one by one. Transparency is
+      composited on white. The work happens in this page, so client photos
+      and screenshots never leave the machine.</p>
+    </section>
+
+    <p class="note small">Built for ThinkMax after studying single-image compression workflows and their batch gap. It runs fully offline in this page.
+    No account, no upload, no tracking. Your files stay on your machine.</p>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity. Static pages, no
+    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) { node.className = className; }
+  if (text !== undefined) { node.textContent = text; }
+  return node;
+}
+function download(name, blob) {
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+  link.href = url; link.download = name;
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+}
+function downloadText(name, text, type) {
+  download(name, new Blob([text], { type: type || "text/plain" }));
+}
+
+/* CORE START */
+function resizedSize(width, height, targetWidth) {
+  if (width <= targetWidth) { return { width: width, height: height, changed: false }; }
+  return { width: targetWidth,
+    height: Math.max(1, Math.round(height * targetWidth / width)), changed: true };
+}
+/* CORE END */
+
+var pending = [];
+function addPending(name, img) { pending.push({ name: name, img: img }); }
+document.getElementById("files").addEventListener("change", function () {
+  pending = [];
+  var files = Array.prototype.slice.call(this.files || []);
+  var verdict = document.getElementById("verdict");
+  if (files.length > 12) {
+    verdict.textContent = "Rejected: " + files.length +
+      " images picked, limit is 12. Pick fewer and try again.";
+    this.value = "";
+    return;
+  }
+  var loaded = 0;
+  files.forEach(function (file) {
+    var img = new Image();
+    img.onload = function () {
+      addPending(file.name, img);
+      loaded++;
+      verdict.textContent = loaded + " of " + files.length + " images loaded. Ready to resize.";
+    };
+    img.onerror = function () {
+      verdict.textContent = "Could not read " + file.name + ". It was skipped.";
+    };
+    img.src = URL.createObjectURL(file);
+  });
+});
+document.getElementById("sample").addEventListener("click", function () {
+  pending = [];
+  [[400, 200, "sample-wide.png"], [20, 20, "sample-tiny.png"]].forEach(function (spec) {
+    var c = document.createElement("canvas"); c.width = spec[0]; c.height = spec[1];
+    var g = c.getContext("2d");
+    g.fillStyle = "#14532d"; g.fillRect(0, 0, spec[0], spec[1]);
+    g.fillStyle = "#ffffff"; g.font = "16px sans-serif";
+    g.fillText(spec[0] + "x" + spec[1], 8, 24);
+    var img = new Image();
+    img.onload = function () {
+      addPending(spec[2], img);
+      document.getElementById("verdict").textContent =
+        pending.length + " sample images loaded. Set width 200 and resize.";
+    };
+    img.src = c.toDataURL("image/png");
+  });
+  document.getElementById("width").value = "200";
+});
+document.getElementById("run").addEventListener("click", function () {
+  var verdict = document.getElementById("verdict");
+  var list = document.getElementById("results");
+  list.textContent = "";
+  if (!pending.length) { verdict.textContent = "Pick images first, or load the samples."; return; }
+  var target = Math.max(16, Number(document.getElementById("width").value) || 1200);
+  var quality = Math.max(10, Math.min(100, Number(document.getElementById("quality").value) || 82)) / 100;
+  pending.forEach(function (item) {
+    var size = resizedSize(item.img.naturalWidth, item.img.naturalHeight, target);
+    var c = document.createElement("canvas");
+    c.width = size.width; c.height = size.height;
+    var g = c.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(item.img, 0, 0, size.width, size.height);
+    var li = el("li");
+    li.appendChild(el("span", "", item.name + ": " +
+      item.img.naturalWidth + "x" + item.img.naturalHeight + " to " +
+      size.width + "x" + size.height + (size.changed ? "" : " (unchanged, never upscale)") + " "));
+    var row = el("span", "buttons");
+    var button = el("button", "", "Download JPEG"); button.type = "button";
+    button.addEventListener("click", function () {
+      c.toBlob(function (blob) {
+        if (blob) {
+          download(item.name.replace(/\.[^.]+$/, "") + "-" + size.width + "w.jpg", blob);
+        }
+      }, "image/jpeg", quality);
+    });
+    row.appendChild(button);
+    li.appendChild(row);
+    list.appendChild(li);
+  });
+  verdict.textContent = pending.length + " images resized to width " + target +
+    " at quality " + Math.round(quality * 100) + ". Download each one.";
+});
+
+</script>
+</body>
+</html>

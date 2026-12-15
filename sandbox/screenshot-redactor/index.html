@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Screenshot Redactor — Flatten Private Regions into the Pixels</title>
+<meta name="description" content="Draw opaque boxes over names, tokens, and numbers, then export a flattened PNG that cannot be un-redacted. Offline, local, manual, honest.">
+<meta name="keywords" content="screenshot redaction, blur sensitive info, privacy tool, ThinkMax">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/screenshot-redactor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Screenshot Redactor — Flatten Private Regions into the Pixels">
+<meta property="og:description" content="Draw opaque boxes over names, tokens, and numbers, then export a flattened PNG that cannot be un-redacted. Offline, local, manual, honest.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/screenshot-redactor/">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tool { margin: 1.5rem 0 2rem; }
+  .tool label { font-family: var(--sans); font-size: 0.92rem; font-weight: 700; display: grid; gap: 0.3rem; margin-bottom: 0.8rem; }
+  .tool input, .tool select, .tool textarea {
+    font-family: var(--sans); font-size: 1rem; min-height: 44px; width: 100%;
+    padding: 0.5rem 0.7rem; border: 1px solid var(--line-strong);
+    border-radius: 0.4rem; background: var(--paper); color: var(--ink);
+  }
+  .tool textarea { font-family: var(--mono); font-size: 0.9rem; min-height: 9rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+  .buttons button {
+    font-family: var(--sans); font-size: 0.95rem; min-height: 44px;
+    padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  }
+  .buttons button:hover { border-color: var(--rust); }
+  .buttons button.primary { background: var(--ink); color: var(--paper); }
+  .result { border-top: 2px solid var(--line-strong); padding-top: 0.8rem; margin-top: 1.2rem; }
+  .verdict { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .good { color: var(--green); font-weight: 700; }
+  .bad { color: var(--rust); font-weight: 700; }
+  .muted { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  canvas.preview, img.preview { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  ol.steps li, ul.plain li { margin-bottom: 0.7rem; overflow-wrap: anywhere; }
+  .mono { font-family: var(--mono); font-size: 0.88rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Privacy, as a tool</p>
+    <h1>Screenshot Redactor</h1>
+    <p class="lede">Share the screenshot, not the secrets in it. Boxes are painted into the pixels and exported flat. No layer to peel off.</p>
+
+    <section class="tool" aria-label="Screenshot Redactor tool">
+      <label>Screenshot to redact
+        <input id="file" type="file" accept="image/*">
+      </label>
+      <div class="buttons">
+        <button type="button" id="sample">Load sample screenshot</button>
+        <button type="button" id="undo" disabled>Undo last box</button>
+        <button type="button" id="clear" disabled>Clear boxes</button>
+        <button type="button" class="primary" id="export" disabled>Download redacted PNG</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="verdict" id="verdict">Load a screenshot, then drag boxes over anything private.</p>
+        <canvas id="canvas" class="preview" width="640" height="360" hidden></canvas>
+      </div>
+      <h2>How it works</h2>
+      <p>Boxes are painted into the pixels and exported as one flat PNG.
+      There is no layer to peel off and no original hiding underneath.
+      Check the exported file before you share it.</p>
+      <p>Manual only. This tool does not detect names, tokens, or faces for
+      you. If you miss a region, it ships. Look twice.</p>
+    </section>
+
+    <p class="note small">Built for ThinkMax after studying screenshot markup and redaction workflows. It runs fully offline in this page.
+    No account, no upload, no tracking. Your files stay on your machine.</p>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity. Static pages, no
+    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) { node.className = className; }
+  if (text !== undefined) { node.textContent = text; }
+  return node;
+}
+function download(name, blob) {
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+  link.href = url; link.download = name;
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+}
+function downloadText(name, text, type) {
+  download(name, new Blob([text], { type: type || "text/plain" }));
+}
+
+/* CORE START */
+function clampBox(box, width, height) {
+  var x = Math.max(0, Math.min(box.x, width));
+  var y = Math.max(0, Math.min(box.y, height));
+  var x2 = Math.max(0, Math.min(box.x + box.w, width));
+  var y2 = Math.max(0, Math.min(box.y + box.h, height));
+  return { x: Math.min(x, x2), y: Math.min(y, y2),
+           w: Math.abs(x2 - x), h: Math.abs(y2 - y) };
+}
+/* CORE END */
+
+var baseImage = null, boxes = [], dragStart = null;
+var canvas = document.getElementById("canvas");
+
+function draw() {
+  if (!baseImage) { return; }
+  var g = canvas.getContext("2d");
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, canvas.width, canvas.height);
+  g.drawImage(baseImage, 0, 0);
+  g.fillStyle = "#000000";
+  boxes.forEach(function (box) { g.fillRect(box.x, box.y, box.w, box.h); });
+  document.getElementById("undo").disabled = !boxes.length;
+  document.getElementById("clear").disabled = !boxes.length;
+  document.getElementById("export").disabled = false;
+  document.getElementById("verdict").textContent =
+    boxes.length + " redaction box" + (boxes.length === 1 ? "" : "es") +
+    ". Drag to add another. Export flattens them into the pixels.";
+}
+function setImage(img) {
+  baseImage = img; boxes = [];
+  canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+  canvas.hidden = false;
+  draw();
+}
+document.getElementById("file").addEventListener("change", function () {
+  var file = this.files && this.files[0];
+  if (!file) { return; }
+  var img = new Image();
+  img.onload = function () { setImage(img); };
+  img.src = URL.createObjectURL(file);
+});
+document.getElementById("sample").addEventListener("click", function () {
+  var c = document.createElement("canvas"); c.width = 640; c.height = 360;
+  var g = c.getContext("2d");
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 640, 360);
+  g.fillStyle = "#1d1a14"; g.font = "24px Georgia";
+  g.fillText("Account summary", 40, 55);
+  g.font = "17px sans-serif"; g.fillStyle = "#333333";
+  g.fillText("Name: Alex Example", 40, 110);
+  g.fillText("Email: alex@example.com", 40, 145);
+  g.fillText("Token: XXXX-XXXX-XXXX", 40, 180);
+  g.fillText("Balance: $12,345.67", 40, 215);
+  g.fillText("Plan: Team, renews next month", 40, 250);
+  var img = new Image();
+  img.onload = function () { setImage(img); };
+  img.src = c.toDataURL("image/png");
+});
+function canvasPoint(event) {
+  var rect = canvas.getBoundingClientRect();
+  return {
+    x: (event.clientX - rect.left) * canvas.width / rect.width,
+    y: (event.clientY - rect.top) * canvas.height / rect.height
+  };
+}
+canvas.addEventListener("pointerdown", function (event) {
+  if (!baseImage) { return; }
+  dragStart = canvasPoint(event);
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener("pointerup", function (event) {
+  if (!dragStart) { return; }
+  var end = canvasPoint(event);
+  var box = clampBox({ x: dragStart.x, y: dragStart.y,
+    w: end.x - dragStart.x, h: end.y - dragStart.y }, canvas.width, canvas.height);
+  dragStart = null;
+  if (box.w >= 2 && box.h >= 2) { boxes.push(box); }
+  draw();
+});
+document.getElementById("undo").addEventListener("click", function () { boxes.pop(); draw(); });
+document.getElementById("clear").addEventListener("click", function () { boxes = []; draw(); });
+document.getElementById("export").addEventListener("click", function () {
+  if (!boxes.length &&
+      !window.confirm("No redaction boxes. Export the image unchanged?")) { return; }
+  draw();
+  canvas.toBlob(function (blob) {
+    if (blob) { download("redacted.png", blob); }
+  }, "image/png");
+});
+
+</script>
+</body>
+</html>

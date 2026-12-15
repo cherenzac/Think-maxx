@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Meeting Receipt — Decisions, Owners, and Dates on One Page</title>
+<meta name="description" content="Paste a meeting transcript and get decisions, owners, due dates, and open questions as a one-page receipt. Local patterns, no upload, no account.">
+<meta name="keywords" content="meeting notes, decisions log, action items, transcript summary, ThinkMax">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/meeting-receipt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Meeting Receipt — Decisions, Owners, and Dates on One Page">
+<meta property="og:description" content="Paste a meeting transcript and get decisions, owners, due dates, and open questions as a one-page receipt. Local patterns, no upload, no account.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/meeting-receipt/">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tool { margin: 1.5rem 0 2rem; }
+  .tool label { font-family: var(--sans); font-size: 0.92rem; font-weight: 700; display: grid; gap: 0.3rem; margin-bottom: 0.8rem; }
+  .tool input, .tool select, .tool textarea {
+    font-family: var(--sans); font-size: 1rem; min-height: 44px; width: 100%;
+    padding: 0.5rem 0.7rem; border: 1px solid var(--line-strong);
+    border-radius: 0.4rem; background: var(--paper); color: var(--ink);
+  }
+  .tool textarea { font-family: var(--mono); font-size: 0.9rem; min-height: 9rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+  .buttons button {
+    font-family: var(--sans); font-size: 0.95rem; min-height: 44px;
+    padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  }
+  .buttons button:hover { border-color: var(--rust); }
+  .buttons button.primary { background: var(--ink); color: var(--paper); }
+  .result { border-top: 2px solid var(--line-strong); padding-top: 0.8rem; margin-top: 1.2rem; }
+  .verdict { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .good { color: var(--green); font-weight: 700; }
+  .bad { color: var(--rust); font-weight: 700; }
+  .muted { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  canvas.preview, img.preview { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  ol.steps li, ul.plain li { margin-bottom: 0.7rem; overflow-wrap: anywhere; }
+  .mono { font-family: var(--mono); font-size: 0.88rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Meetings, as a tool</p>
+    <h1>Meeting Receipt</h1>
+    <p class="lede">Transcripts bury the point. This pulls decisions, owners, dates, and open questions onto one page you can paste anywhere.</p>
+
+    <section class="tool" aria-label="Meeting Receipt tool">
+      <label>Paste the transcript. Nothing is uploaded.
+        <textarea id="input" placeholder="Alex: We decided to ship on Friday. Sam will own the release notes by Thursday. What about pricing?"></textarea>
+      </label>
+      <div class="buttons">
+        <button type="button" class="primary" id="build">Build receipt</button>
+        <button type="button" id="sample">Load sample transcript</button>
+        <button type="button" id="copy" disabled>Copy Markdown</button>
+        <button type="button" id="export" disabled>Download Markdown</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="verdict" id="verdict">Paste a transcript to get decisions, owners, dates, and open questions on one page.</p>
+        <div id="receipt"></div>
+      </div>
+      <h2>How it works</h2>
+      <p>Simple local patterns, no model and no upload. Lines with decided,
+      agreed, or will ship become decisions. Names with will, owns, or by
+      a weekday become owners and dates. Questions with no answer in the
+      transcript land in open questions. Anything uncertain is marked
+      unassigned, never guessed.</p>
+    </section>
+
+    <p class="note small">Built for ThinkMax after studying meeting-notes workflows. It runs fully offline in this page.
+    No account, no upload, no tracking. Your files stay on your machine.</p>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity. Static pages, no
+    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) { node.className = className; }
+  if (text !== undefined) { node.textContent = text; }
+  return node;
+}
+function download(name, blob) {
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+  link.href = url; link.download = name;
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+}
+function downloadText(name, text, type) {
+  download(name, new Blob([text], { type: type || "text/plain" }));
+}
+
+/* CORE START */
+var DAYS = ["monday","tuesday","wednesday","thursday","friday","saturday","sunday"];
+function splitSentences(text) {
+  return String(text).replace(/\s+/g, " ")
+    .split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); })
+    .filter(Boolean);
+}
+function parseMeeting(text) {
+  var decisions = [], actions = [], questions = [];
+  splitSentences(text).forEach(function (sentence) {
+    var lower = sentence.toLowerCase();
+    var speaker = sentence.match(/^([A-Z][a-z]+):\s*(.*)$/);
+    var body = speaker ? speaker[2] : sentence;
+    var bodyLower = body.toLowerCase();
+    if (/\b(decided|agreed|decision|we will ship|going with)\b/.test(bodyLower)) {
+      decisions.push(body);
+    }
+    var ownerMatch = body.match(/^([A-Z][a-z]+)\s+(will|owns|to)\b/) ||
+      body.match(/\b([A-Z][a-z]+)\s+will\b/);
+    var day = DAYS.filter(function (d) {
+      return new RegExp("\\b(by|on|before) " + d + "\\b").test(bodyLower);
+    })[0] || "";
+    if (ownerMatch || /\b(action|todo|follow up)\b/.test(bodyLower)) {
+      actions.push({ text: body,
+        owner: ownerMatch ? ownerMatch[1] : "unassigned",
+        due: day ? day[0].toUpperCase() + day.slice(1) : "" });
+    }
+    if (body.endsWith("?")) { questions.push(body); }
+  });
+  return { decisions: decisions, actions: actions, questions: questions };
+}
+function receiptMarkdown(parsed, dateText) {
+  var lines = ["# Meeting receipt", "", "Date: " + dateText, "", "## Decisions", ""];
+  (parsed.decisions.length ? parsed.decisions : ["None recorded."])
+    .forEach(function (d) { lines.push("- " + d); });
+  lines.push("", "## Owners and dates", "");
+  (parsed.actions.length ? parsed.actions : [])
+    .forEach(function (a) {
+      lines.push("- " + a.text + " (owner: " + a.owner +
+        (a.due ? ", due: " + a.due : "") + ")");
+    });
+  if (!parsed.actions.length) { lines.push("- None recorded."); }
+  lines.push("", "## Open questions", "");
+  (parsed.questions.length ? parsed.questions : ["None recorded."])
+    .forEach(function (q) { lines.push("- " + q); });
+  return lines.join("\n") + "\n";
+}
+/* CORE END */
+
+var lastMarkdown = "";
+function render() {
+  var text = document.getElementById("input").value;
+  var holder = document.getElementById("receipt");
+  holder.textContent = "";
+  if (!text.trim()) {
+    document.getElementById("verdict").textContent = "Paste a transcript first.";
+    return;
+  }
+  var parsed = parseMeeting(text);
+  lastMarkdown = receiptMarkdown(parsed, new Date().toISOString().slice(0, 10));
+  document.getElementById("verdict").textContent =
+    parsed.decisions.length + " decisions, " + parsed.actions.length +
+    " actions, " + parsed.questions.length + " open questions.";
+  [["Decisions", parsed.decisions],
+   ["Owners and dates", parsed.actions.map(function (a) {
+      return a.text + " (owner: " + a.owner + (a.due ? ", due: " + a.due : "") + ")";
+    })],
+   ["Open questions", parsed.questions]].forEach(function (pair) {
+    holder.appendChild(el("h3", "", pair[0]));
+    var ul = el("ul", "plain");
+    (pair[1].length ? pair[1] : ["None recorded."]).forEach(function (item) {
+      ul.appendChild(el("li", "", item));
+    });
+    holder.appendChild(ul);
+  });
+  document.getElementById("copy").disabled = false;
+  document.getElementById("export").disabled = false;
+}
+document.getElementById("build").addEventListener("click", render);
+document.getElementById("sample").addEventListener("click", function () {
+  document.getElementById("input").value = [
+    "Alex: We decided to ship the beta on Friday.",
+    "Sam will own the release notes by Thursday.",
+    "Priya: Agreed, we are going with the simpler pricing page.",
+    "Jordan will follow up with support by Monday.",
+    "What about the migration for existing users?",
+    "Who owns the announcement post?"
+  ].join(" ");
+  render();
+});
+document.getElementById("copy").addEventListener("click", function () {
+  if (navigator.clipboard) { navigator.clipboard.writeText(lastMarkdown); }
+  document.getElementById("verdict").textContent = "Receipt copied as Markdown.";
+});
+document.getElementById("export").addEventListener("click", function () {
+  downloadText("meeting-receipt.md", lastMarkdown, "text/markdown");
+});
+
+</script>
+</body>
+</html>

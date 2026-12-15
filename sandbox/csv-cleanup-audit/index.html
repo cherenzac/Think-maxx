@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>CSV Cleanup with Audit — Dedupe Rows and Prove What Went</title>
+<meta name="description" content="Remove duplicate CSV rows by a chosen key, keep blank keys, and export cleaned data plus an audit of every removed row. Offline, local, reconciled counts.">
+<meta name="keywords" content="CSV deduplicate, remove duplicates, data cleaning, audit trail, ThinkMax">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/csv-cleanup-audit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="CSV Cleanup with Audit — Dedupe Rows and Prove What Went">
+<meta property="og:description" content="Remove duplicate CSV rows by a chosen key, keep blank keys, and export cleaned data plus an audit of every removed row. Offline, local, reconciled counts.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/csv-cleanup-audit/">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tool { margin: 1.5rem 0 2rem; }
+  .tool label { font-family: var(--sans); font-size: 0.92rem; font-weight: 700; display: grid; gap: 0.3rem; margin-bottom: 0.8rem; }
+  .tool input, .tool select, .tool textarea {
+    font-family: var(--sans); font-size: 1rem; min-height: 44px; width: 100%;
+    padding: 0.5rem 0.7rem; border: 1px solid var(--line-strong);
+    border-radius: 0.4rem; background: var(--paper); color: var(--ink);
+  }
+  .tool textarea { font-family: var(--mono); font-size: 0.9rem; min-height: 9rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+  .buttons button {
+    font-family: var(--sans); font-size: 0.95rem; min-height: 44px;
+    padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  }
+  .buttons button:hover { border-color: var(--rust); }
+  .buttons button.primary { background: var(--ink); color: var(--paper); }
+  .result { border-top: 2px solid var(--line-strong); padding-top: 0.8rem; margin-top: 1.2rem; }
+  .verdict { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .good { color: var(--green); font-weight: 700; }
+  .bad { color: var(--rust); font-weight: 700; }
+  .muted { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  canvas.preview, img.preview { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  ol.steps li, ul.plain li { margin-bottom: 0.7rem; overflow-wrap: anywhere; }
+  .mono { font-family: var(--mono); font-size: 0.88rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Data, as a tool</p>
+    <h1>CSV Cleanup with Audit</h1>
+    <p class="lede">The spreadsheet button deletes silently. This one keeps the first record, retains blank keys, and hands you an audit of every row it removed.</p>
+
+    <section class="tool" aria-label="CSV Cleanup tool">
+      <label>Paste CSV, or load the sample
+        <textarea id="input" placeholder="email,name&#10;alex@example.com,Alex&#10;alex@example.com,Alex again"></textarea>
+      </label>
+      <label>CSV file
+        <input id="file" type="file" accept=".csv,text/csv,text/plain">
+      </label>
+      <div class="buttons">
+        <button type="button" id="load">Read columns</button>
+        <button type="button" id="sample">Load sample CSV</button>
+      </div>
+      <label>Dedupe by column
+        <select id="key"><option value="">Read the CSV first</option></select>
+      </label>
+      <div class="buttons">
+        <button type="button" class="primary" id="run">Clean duplicates</button>
+        <button type="button" id="export-clean" disabled>Download cleaned CSV</button>
+        <button type="button" id="export-audit" disabled>Download audit CSV</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="verdict" id="verdict">Paste CSV, read columns, pick the key, clean.</p>
+        <p class="mono" id="preview"></p>
+      </div>
+      <h2>How it works</h2>
+      <p>The first row per trimmed key is kept. Rows with a blank key are
+      always retained, because blank is not a duplicate of blank. Every
+      removed row lands in an audit file with its reason, and counts
+      reconcile: rows in equals rows kept plus rows removed. Quoted commas
+      and line breaks survive. Cells that look like spreadsheet formulas
+      are flagged in the audit and kept as text.</p>
+    </section>
+
+    <p class="note small">Built for ThinkMax after studying spreadsheet duplicate-removal workflows. It runs fully offline in this page.
+    No account, no upload, no tracking. Your files stay on your machine.</p>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity. Static pages, no
+    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) { node.className = className; }
+  if (text !== undefined) { node.textContent = text; }
+  return node;
+}
+function download(name, blob) {
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+  link.href = url; link.download = name;
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+}
+function downloadText(name, text, type) {
+  download(name, new Blob([text], { type: type || "text/plain" }));
+}
+
+/* CORE START */
+function parseCsv(text) {
+  var rows = [], row = [], field = "", quoted = false;
+  var s = String(text).replace(/\r\n/g, "\n");
+  for (var i = 0; i < s.length; i++) {
+    var ch = s[i];
+    if (quoted) {
+      if (ch === '"') {
+        if (s[i + 1] === '"') { field += '"'; i++; }
+        else { quoted = false; }
+      } else { field += ch; }
+    } else if (ch === '"') { quoted = true; }
+    else if (ch === ",") { row.push(field); field = ""; }
+    else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+    else { field += ch; }
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(function (r) {
+    return r.length > 1 || (r.length === 1 && r[0].trim() !== "");
+  });
+}
+function toCsv(rows) {
+  return rows.map(function (row) {
+    return row.map(function (field) {
+      var text = String(field === undefined ? "" : field);
+      return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+    }).join(",");
+  }).join("\n") + "\n";
+}
+function dedupeCsv(rows, keyIndex) {
+  var header = rows[0] || [];
+  var seen = {}, kept = [header], removed = [];
+  rows.slice(1).forEach(function (row, i) {
+    var key = String(row[keyIndex] === undefined ? "" : row[keyIndex]).trim();
+    var formula = row.some(function (f) { return /^[=+@-]/.test(String(f).trim()); });
+    if (key !== "" && seen[key]) {
+      removed.push({ rowNumber: i + 2, key: key, row: row,
+        reason: "duplicate key, first occurrence kept" +
+          (formula ? "; formula-looking cell present" : "") });
+    } else {
+      if (key !== "") { seen[key] = true; }
+      kept.push(row);
+    }
+  });
+  return { kept: kept, removed: removed,
+    totalIn: Math.max(0, rows.length - 1) };
+}
+/* CORE END */
+
+var rows = [], lastClean = "", lastAudit = "";
+function readColumns() {
+  rows = parseCsv(document.getElementById("input").value);
+  var select = document.getElementById("key");
+  select.textContent = "";
+  if (rows.length < 2) {
+    document.getElementById("verdict").textContent =
+      "Need a header row and at least one data row.";
+    select.appendChild(el("option", "", "Read the CSV first"));
+    return false;
+  }
+  rows[0].forEach(function (name, i) {
+    var option = el("option", "", name || ("column " + (i + 1)));
+    option.value = String(i);
+    select.appendChild(option);
+  });
+  document.getElementById("verdict").textContent =
+    (rows.length - 1) + " data rows, " + rows[0].length +
+    " columns. Pick the dedupe key and clean.";
+  return true;
+}
+document.getElementById("load").addEventListener("click", readColumns);
+document.getElementById("sample").addEventListener("click", function () {
+  document.getElementById("input").value = [
+    "email,name,note",
+    "alex@example.com,Alex,First",
+    "alex@example.com,Alex again,Duplicate",
+    ",No email one,Blank key",
+    ",No email two,Blank key again",
+    'sam@example.com,Sam,"Quoted, with comma"',
+    "sam@example.com,Sam again,Duplicate"
+  ].join("\n");
+  readColumns();
+});
+document.getElementById("file").addEventListener("change", function () {
+  var file = this.files && this.files[0];
+  if (!file) { return; }
+  file.text().then(function (text) {
+    document.getElementById("input").value = text;
+    readColumns();
+  });
+});
+document.getElementById("run").addEventListener("click", function () {
+  if (!rows.length && !readColumns()) { return; }
+  var keyIndex = Number(document.getElementById("key").value || 0);
+  var result = dedupeCsv(rows, keyIndex);
+  lastClean = toCsv(result.kept);
+  var auditRows = [["removed_row_number", "key", "reason"].concat(rows[0])];
+  result.removed.forEach(function (item) {
+    auditRows.push([item.rowNumber, item.key, item.reason].concat(item.row));
+  });
+  lastAudit = toCsv(auditRows);
+  document.getElementById("verdict").textContent =
+    result.totalIn + " rows in, " + (result.kept.length - 1) + " kept, " +
+    result.removed.length + " removed. Counts reconcile: " +
+    result.totalIn + " = " + (result.kept.length - 1) + " + " + result.removed.length + ".";
+  document.getElementById("preview").textContent = lastClean;
+  document.getElementById("export-clean").disabled = false;
+  document.getElementById("export-audit").disabled = false;
+});
+document.getElementById("export-clean").addEventListener("click", function () {
+  downloadText("cleaned.csv", lastClean, "text/csv");
+});
+document.getElementById("export-audit").addEventListener("click", function () {
+  downloadText("removed-rows-audit.csv", lastAudit, "text/csv");
+});
+
+</script>
+</body>
+</html>

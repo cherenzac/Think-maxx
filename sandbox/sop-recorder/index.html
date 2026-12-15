@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>SOP Recorder — Turn a Workflow into a Written Guide</title>
+<meta name="description" content="Record a workflow step by step with screenshots, reorder steps, and export a Markdown or printable HTML guide you own. Offline, no account, no per-seat fee.">
+<meta name="keywords" content="SOP creator, process documentation, how-to guide, step recorder, ThinkMax">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/sop-recorder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="SOP Recorder — Turn a Workflow into a Written Guide">
+<meta property="og:description" content="Record a workflow step by step with screenshots, reorder steps, and export a Markdown or printable HTML guide you own. Offline, no account, no per-seat fee.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/sop-recorder/">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tool { margin: 1.5rem 0 2rem; }
+  .tool label { font-family: var(--sans); font-size: 0.92rem; font-weight: 700; display: grid; gap: 0.3rem; margin-bottom: 0.8rem; }
+  .tool input, .tool select, .tool textarea {
+    font-family: var(--sans); font-size: 1rem; min-height: 44px; width: 100%;
+    padding: 0.5rem 0.7rem; border: 1px solid var(--line-strong);
+    border-radius: 0.4rem; background: var(--paper); color: var(--ink);
+  }
+  .tool textarea { font-family: var(--mono); font-size: 0.9rem; min-height: 9rem; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+  .buttons button {
+    font-family: var(--sans); font-size: 0.95rem; min-height: 44px;
+    padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink);
+  }
+  .buttons button:hover { border-color: var(--rust); }
+  .buttons button.primary { background: var(--ink); color: var(--paper); }
+  .result { border-top: 2px solid var(--line-strong); padding-top: 0.8rem; margin-top: 1.2rem; }
+  .verdict { font-family: var(--mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  .good { color: var(--green); font-weight: 700; }
+  .bad { color: var(--rust); font-weight: 700; }
+  .muted { color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+  canvas.preview, img.preview { max-width: 100%; height: auto; border: 1px solid var(--line); background: #fff; }
+  ol.steps li, ul.plain li { margin-bottom: 0.7rem; overflow-wrap: anywhere; }
+  .mono { font-family: var(--mono); font-size: 0.88rem; overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">Documentation, as a tool</p>
+    <h1>SOP Recorder</h1>
+    <p class="lede">Click through a workflow once. Get numbered steps with screenshots, exported as plain files you own. No subscription, no account, no upload.</p>
+
+    <section class="tool" aria-label="SOP Recorder tool">
+      <label>Guide title
+        <input id="title" type="text" value="How to do the thing" maxlength="120">
+      </label>
+      <div class="two">
+        <label>Step title
+          <input id="step-title" type="text" maxlength="120" placeholder="Open settings">
+        </label>
+        <label>Screenshot for this step, optional
+          <input id="step-image" type="file" accept="image/*">
+        </label>
+      </div>
+      <label>Instruction
+        <textarea id="step-text" placeholder="Click Settings in the top right, then choose General."></textarea>
+      </label>
+      <div class="buttons">
+        <button type="button" class="primary" id="add">Add step</button>
+        <button type="button" id="sample">Load sample guide</button>
+        <button type="button" id="export-md">Download Markdown</button>
+        <button type="button" id="export-html">Download printable HTML</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="verdict" id="verdict">No steps yet. Add one, or load the sample.</p>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <h2>How it works</h2>
+      <p>Record a workflow once, step by step, with a screenshot and a plain
+      instruction for each step. Reorder or delete steps, then export a
+      Markdown guide you own or a printable HTML page with the screenshots
+      embedded. No per-seat subscription, no account, no upload.</p>
+      <p>Redact screenshots first with the Screenshot Redactor tool if they
+      show names, tokens, or numbers. This tool does not detect sensitive
+      content for you.</p>
+    </section>
+
+    <p class="note small">Built for ThinkMax after studying step-capture documentation workflows. It runs fully offline in this page.
+    No account, no upload, no tracking. Your files stay on your machine.</p>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../ai-leadership/">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity. Static pages, no
+    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) { node.className = className; }
+  if (text !== undefined) { node.textContent = text; }
+  return node;
+}
+function download(name, blob) {
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+  link.href = url; link.download = name;
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+}
+function downloadText(name, text, type) {
+  download(name, new Blob([text], { type: type || "text/plain" }));
+}
+
+/* CORE START */
+function guideMarkdown(title, steps, dateText) {
+  var lines = ["# " + title, "", "Last verified: " + dateText, ""];
+  steps.forEach(function (step, i) {
+    lines.push("## " + (i + 1) + ". " + step.title, "");
+    if (step.text) { lines.push(step.text, ""); }
+    if (step.imageName) { lines.push("Screenshot: " + step.imageName, ""); }
+  });
+  return lines.join("\n");
+}
+function moveStep(steps, index, delta) {
+  var target = index + delta;
+  if (index < 0 || index >= steps.length || target < 0 || target >= steps.length) {
+    return steps.slice();
+  }
+  var copy = steps.slice();
+  var tmp = copy[index]; copy[index] = copy[target]; copy[target] = tmp;
+  return copy;
+}
+/* CORE END */
+
+var steps = [];
+function render() {
+  var list = document.getElementById("steps");
+  list.textContent = "";
+  document.getElementById("verdict").textContent = steps.length ?
+    steps.length + " step" + (steps.length === 1 ? "" : "s") + ". Export when ready." :
+    "No steps yet. Add one, or load the sample.";
+  steps.forEach(function (step, i) {
+    var li = el("li");
+    li.appendChild(el("strong", "", step.title));
+    if (step.text) { li.appendChild(el("p", "", step.text)); }
+    if (step.imageData) {
+      var img = el("img", "preview"); img.src = step.imageData; img.alt = step.title;
+      li.appendChild(img);
+    }
+    var row = el("div", "buttons");
+    [["Up", -1], ["Down", 1]].forEach(function (pair) {
+      var b = el("button", "", pair[0]); b.type = "button";
+      b.addEventListener("click", function () { steps = moveStep(steps, i, pair[1]); render(); });
+      row.appendChild(b);
+    });
+    var del = el("button", "", "Delete"); del.type = "button";
+    del.addEventListener("click", function () { steps.splice(i, 1); render(); });
+    row.appendChild(del);
+    li.appendChild(row);
+    list.appendChild(li);
+  });
+}
+document.getElementById("add").addEventListener("click", function () {
+  var title = document.getElementById("step-title").value.trim();
+  var text = document.getElementById("step-text").value.trim();
+  var fileInput = document.getElementById("step-image");
+  var file = fileInput.files && fileInput.files[0];
+  if (!title) {
+    document.getElementById("verdict").textContent = "Give the step a title first.";
+    return;
+  }
+  function finish(imageData) {
+    steps.push({ title: title, text: text,
+      imageName: file ? file.name : "", imageData: imageData || "" });
+    document.getElementById("step-title").value = "";
+    document.getElementById("step-text").value = "";
+    fileInput.value = "";
+    render();
+  }
+  if (file) {
+    var reader = new FileReader();
+    reader.onload = function () { finish(String(reader.result)); };
+    reader.readAsDataURL(file);
+  } else { finish(""); }
+});
+document.getElementById("sample").addEventListener("click", function () {
+  document.getElementById("title").value = "How to export a weekly report";
+  steps = [
+    { title: "Open Reports", text: "Click Reports in the left sidebar.", imageName: "", imageData: "" },
+    { title: "Pick the week", text: "Choose the week ending Friday. Check the dates twice.", imageName: "", imageData: "" },
+    { title: "Export CSV", text: "Click Export, choose CSV, and save the file where the team can find it.", imageName: "", imageData: "" }
+  ];
+  render();
+});
+function todayText() { return new Date().toISOString().slice(0, 10); }
+document.getElementById("export-md").addEventListener("click", function () {
+  if (!steps.length) { document.getElementById("verdict").textContent = "Add a step before exporting."; return; }
+  downloadText("guide.md", guideMarkdown(
+    document.getElementById("title").value.trim() || "Guide", steps, todayText()), "text/markdown");
+});
+document.getElementById("export-html").addEventListener("click", function () {
+  if (!steps.length) { document.getElementById("verdict").textContent = "Add a step before exporting."; return; }
+  var title = document.getElementById("title").value.trim() || "Guide";
+  var parts = ["<!DOCTYPE html><html><head><meta charset='utf-8'><title></title></head><body>"];
+  var holder = document.createElement("div");
+  holder.appendChild(el("h1", "", title));
+  holder.appendChild(el("p", "", "Last verified: " + todayText()));
+  steps.forEach(function (step, i) {
+    holder.appendChild(el("h2", "", (i + 1) + ". " + step.title));
+    if (step.text) { holder.appendChild(el("p", "", step.text)); }
+    if (step.imageData) {
+      var img = el("img"); img.src = step.imageData; img.alt = step.title;
+      img.style.maxWidth = "100%"; holder.appendChild(img);
+    }
+  });
+  parts.push(holder.innerHTML, "</body></html>");
+  downloadText("guide.html", parts.join("\n"), "text/html");
+});
+render();
+
+</script>
+</body>
+</html>
