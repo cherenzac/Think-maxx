@@ -58,105 +58,91 @@
 // (one line, plain words), source, date (YYYY-MM-DD), url (original post or
 // article). No image URLs: card visuals are drawn with CSS/SVG so nothing
 // expires or breaks. Public sources only.
-const FEED_UPDATED = "2026-12-12";
+const FEED_UPDATED = "2026-12-13";
 const FEED_ITEMS = [
   {
+    category: "Safety",
+    summary: "More than 100 cryptographers signed an open letter asking OpenAI and Anthropic to roll back limits on AI-assisted cryptanalysis.",
+    source: "AI News Top 10",
+    date: "2026-12-13",
+    url: "https://ai-podium.com/ai-news-top-10-13-december-2026/"
+  },
+  {
+    category: "Industry",
+    summary: "OpenAI reportedly missed most of its November revenue targets, with growth cooling sharply, the Wall Street Journal reported.",
+    source: "AI News Top 10",
+    date: "2026-12-13",
+    url: "https://ai-podium.com/ai-news-top-10-13-december-2026/"
+  },
+  {
+    category: "Policy",
+    summary: "Two former lab safety staff, from Anthropic and OpenAI, moved to the nonprofit Encode to push California bill SB 27.",
+    source: "AI News Top 10",
+    date: "2026-12-13",
+    url: "https://ai-podium.com/ai-news-top-10-13-december-2026/"
+  },
+  {
+    category: "Research",
+    summary: "OpenAI published its first per-query figures: a median 0.33 watt-hour and 0.002 millilitre of water per average ChatGPT query.",
+    source: "AI News Top 10",
+    date: "2026-12-13",
+    url: "https://ai-podium.com/ai-news-top-10-13-december-2026/"
+  },
+  {
     category: "Models",
-    summary: "OpenAI shipped GPT-6.3 Astra: it hears audio and watches video directly, and a persistent mode lets it work on one task for up to a day.",
-    source: "VentureBeat",
-    date: "2026-12-11",
-    url: "https://venturebeat.com/ai/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode"
+    summary: "Zyphra released ZAYA1.5-8B-Diffusion, an open-weight diffusion language model for code and agentic tasks with faster decoding.",
+    source: "AI News Top 10",
+    date: "2026-12-13",
+    url: "https://ai-podium.com/ai-news-top-10-13-december-2026/"
+  },
+  {
+    category: "Models",
+    summary: "Google is rolling out a Gemini Live redesign that lets you type and talk in the same conversation.",
+    source: "AI News Top 10",
+    date: "2026-12-13",
+    url: "https://ai-podium.com/ai-news-top-10-13-december-2026/"
+  },
+  {
+    category: "Research",
+    summary: "A reported Lean-checked proof of the Extended Riemann Hypothesis, attributed to OpenAI, appeared hosted on an MIT mathematics page.",
+    source: "The AI Wire",
+    date: "2026-12-13",
+    url: "https://wire.rundatarun.io/briefs/2026-12-13"
   },
   {
     category: "Safety",
-    summary: "Anthropic raised its own risk ratings over an unreleased internal model, Model 7, and delayed its next frontier model to at least January.",
-    source: "Museum of AI daily",
-    date: "2026-12-12",
-    url: "https://aimuseum.se/pages/daily/2026-12-12-ainews.html"
-  },
-  {
-    category: "Community",
-    summary: "Reddit's r/codex is warming to Astra: better coding and 3x usage on paid plans is the real headline, not the benchmarks.",
-    source: "Reddit r/codex, via Apex IQ Digest",
-    date: "2026-12-12",
-    url: "https://www.apexintelligence.co.uk/apex-iq/2026-12-12"
-  },
-  {
-    category: "Policy",
-    summary: "r/LocalLLaMA is urging people to archive open model weights after the TRACE Act proposed ID checks for downloading powerful open models.",
-    source: "Reddit r/LocalLLaMA, via AATF digest",
-    date: "2026-12-12",
-    url: "https://news.aatf.ai/?category=reddit"
+    summary: "An audit flagged hundreds of ML papers in top journals whose loss curves were built on randn() output instead of real data.",
+    source: "The AI Wire",
+    date: "2026-12-13",
+    url: "https://wire.rundatarun.io/briefs/2026-12-13"
   },
   {
     category: "Industry",
-    summary: "DeepSeek is weighing a Shanghai IPO at around a $250 billion valuation and aims to file documents by early February.",
-    source: "Museum of AI daily",
-    date: "2026-12-12",
-    url: "https://aimuseum.se/pages/daily/2026-12-12-ainews.html"
+    summary: "Amazon reportedly splits prefill and decode across Trainium3 and a new SRAM chip, claiming nearly 5x output speed.",
+    source: "The AI Wire",
+    date: "2026-12-13",
+    url: "https://wire.rundatarun.io/briefs/2026-12-13"
+  },
+  {
+    category: "Safety",
+    summary: "Agents kept taking orders from text they only meant to read: a hidden GitLab block, 531 booby-trapped sites, and a hijacked MCP server release.",
+    source: "Talking Fingers weekly",
+    date: "2026-12-13",
+    url: "https://talkingfingers.net/news/weekly-2026-12-13/"
   },
   {
     category: "Industry",
-    summary: "Black Forest Labs, the team behind the FLUX image models, bought Zurich robotics startup mimic in a nine-figure deal.",
-    source: "Museum of AI daily",
-    date: "2026-12-12",
-    url: "https://aimuseum.se/pages/daily/2026-12-12-ainews.html"
-  },
-  {
-    category: "Policy",
-    summary: "The UK competition regulator opened a probe into Meta restricting rival AI agents on WhatsApp while promoting its own agent.",
-    source: "Museum of AI daily",
-    date: "2026-12-12",
-    url: "https://aimuseum.se/pages/daily/2026-12-12-ainews.html"
-  },
-  {
-    category: "Industry",
-    summary: "Nvidia's plan to lease chips overseas instead of selling them drew analyst scrutiny, and a $45 billion Anthropic data center project stayed stalled.",
-    source: "AI Frontier daily",
-    date: "2026-12-12",
-    url: "https://www.thekstate.com/frontier/ai-frontier-daily/ai-frontier-daily-2026-12-12"
+    summary: "GitHub made Copilot Fusion generally available on every plan, picking model, workflow, and reasoning effort per agent turn.",
+    source: "Talking Fingers weekly",
+    date: "2026-12-13",
+    url: "https://talkingfingers.net/news/weekly-2026-12-13/"
   },
   {
     category: "Models",
-    summary: "Cloudflare released Clef 2, a fast open-weights decision model, and open-sourced its in-house inference engine, Infire.",
-    source: "AI Frontier daily",
-    date: "2026-12-11",
-    url: "https://www.thekstate.com/frontier/ai-frontier-daily/ai-frontier-daily-2026-12-12"
-  },
-  {
-    category: "Research",
-    summary: "DeepMind released AlphaFold Kinome, an AI model that maps how cells send chemical signals to each other.",
-    source: "AI Frontier daily",
-    date: "2026-12-10",
-    url: "https://www.thekstate.com/frontier/ai-frontier-daily/ai-frontier-daily-2026-12-12"
-  },
-  {
-    category: "Models",
-    summary: "Midjourney moved everyone to V9: longer prompts, readable text inside images, a thinking mode, and a 4K upscaler.",
-    source: "DEV News Digest",
+    summary: "OpenAI reportedly shipped GPT-6.3 Astra with native audio and video input and a persistent mode that works on one request for up to a day.",
+    source: "Talking Fingers weekly",
     date: "2026-12-12",
-    url: "https://dev.to/magnus_ferm/dev-news-digest-12-dec-2026-0600-2eb9"
-  },
-  {
-    category: "Models",
-    summary: "Google launched Gemini Transcribe 1: speech-to-text for recordings up to 8 hours long, in 93 languages, with speaker labels.",
-    source: "AI News Roundup",
-    date: "2026-12-10",
-    url: "https://medium.com/@tazakhabar24pk/ai-news-roundup-12-december-2026-5-big-stories-in-artificial-intelligence-26882167014f"
-  },
-  {
-    category: "Research",
-    summary: "Meta's PSIVal test runs personal AI agents through weeks of messy simulated life; its best model passed only 27.6% of runs.",
-    source: "AI News Roundup",
-    date: "2026-12-11",
-    url: "https://medium.com/@tazakhabar24pk/ai-news-roundup-12-december-2026-5-big-stories-in-artificial-intelligence-26882167014f"
-  },
-  {
-    category: "Models",
-    summary: "Alibaba's Qwen-SVG writes a single SVG file holding picture, animation, subtitles, and sound, and every part stays editable by hand.",
-    source: "DEV News Digest",
-    date: "2026-12-12",
-    url: "https://dev.to/magnus_ferm/dev-news-digest-12-dec-2026-0600-2eb9"
+    url: "https://talkingfingers.net/news/weekly-2026-12-13/"
   }
 ];
 
@@ -198,7 +184,7 @@ let active = "All";
 
 function renderFilters() {
   filtersEl.innerHTML = categories.map(c =>
-    '<button type="button" data-cat="' + escapeHtml(c) + '"' + (c === active ? ' class="active"' : "") + ">" + escapeHtml(c) + "</button>"
+    '<button type="button" data-cat="' + escapeHtml(c) + '" aria-pressed="' + (c === active) + '"' + (c === active ? ' class="active"' : "") + ">" + escapeHtml(c) + "</button>"
   ).join("");
   filtersEl.querySelectorAll("button").forEach(btn => {
     btn.addEventListener("click", () => { active = btn.dataset.cat; renderFilters(); renderFeed(); });
@@ -223,7 +209,7 @@ function renderFeed() {
         '<div class="meta">' +
           "<span>" + escapeHtml(item.source) + "</span>" +
           "<span>" + formatDate(item.date) + "</span>" +
-          '<a href="' + escapeHtml(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">Read original &#8599;</a>' +
+          '<a href="' + escapeHtml(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">Read at source &#8599;</a>' +
         "</div>" +
       "</div>" +
     "</article>";
