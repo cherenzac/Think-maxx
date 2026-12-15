@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Desk Ten · ThinkMax</title>
+<style>
+*{box-sizing:border-box}body{background:#faf7f0;color:#1d1a14;margin:0 auto;padding:0 4vw 4rem;max-width:1220px;font:16px/1.55 system-ui}header,footer{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px double;padding:22px 0 12px;gap:10px}header b{font: bold 30px Georgia}small,footer,label{font:13px/1.5 monospace;color:#685b48}main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:5vw;margin:36px 0}nav a{display:block;padding:12px 8px;border-bottom:1px solid #d8d0bf;text-decoration:none;color:inherit;font-weight:550}nav a[aria-current],button{background:#14532d;color:white}nav span{font:13px monospace;margin-right:12px;opacity:.8}h1{font:normal clamp(36px,5vw,60px)/1 Georgia;margin:14px 0}p{margin:12px 0 20px;max-width:65ch}label{display:block;margin-top:14px}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #a89c89;max-width:100%;border-radius:4px}textarea,pre{width:100%;font:14px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{display:block;min-height:135px;margin-top:5px;resize:vertical}input,select{display:block;background:white;color:#201d17}input[type=color]{width:100%;height:60px;padding:4px}button{cursor:pointer;margin:14px 8px 0 0;font-weight:600;border:1px solid #14532d}button:hover{background:#0a371e;color:white}.alt{background:transparent;color:#14532d}#status{color:#9a3412;margin-top:18px;font-weight:600}#out{overflow-wrap:anywhere;max-height:55vh;overflow:auto}#out a{display:block;color:#14532d;padding:6px 0}canvas,img{max-width:100%;height:auto;display:block;margin:12px 0}#mask{touch-action:none;cursor:crosshair;outline:1px solid #aaa}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair>*{min-width:0}footer{border-top:1px solid;border-bottom:0}summary{cursor:pointer;color:#14532d}details{margin-top:24px;border-top:1px solid #d8d0bf;padding-top:14px}button:focus-visible,a:focus-visible{outline:3px solid #c66d30}
+@media(max-width:730px){main{display:block;margin:12px 0}nav{display:grid;grid-template-columns:1fr 1fr;margin-bottom:24px;font-size:14px}nav a{padding:7px 3px}nav span{margin-right:5px}.pair{display:block}header small{font-size:11px}}
+</style>
+<header><b>Desk Ten</b><small>THINKMAX &nbsp; / &nbsp; LOCAL UTILITIES</small></header>
+<main><nav aria-label="Choose a tool"></nav><section id="work"></section></main>
+<footer>Runs in your browser · No uploads or analytics · Export before switching tools</footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), nav=document.querySelector('nav')
+const text=(id,label)=>'<label>'+label+'<textarea spellcheck="false" id="'+id+'"></textarea></label>'
+const file=(id,label,accept='',multi=false)=>'<label>'+label+'<input type="file" id="'+id+'" accept="'+accept+'" '+(multi?'multiple':'')+'></label>'
+const num=(id,label,value)=>'<label>'+label+'<input type="number" id="'+id+'" value="'+value+'"></label>'
+const pair=(a,b)=>'<div class="pair">'+a+b+'</div>'
+const img='image/png,image/jpeg,image/webp'
+const tools=[
+['tabs','Tab archive','Paste a OneTab export or one URL per line. Save a portable backup and reopen individual links later. Keep backups private.','Build archive',file('import','Optional · restore a text backup','.txt')+text('a','Links · URL | title'),'OneTab','Import a duplicate and a malformed URL, export, then reopen the file in a fresh session.'],
+['json','JSON desk','Format a response and inspect a nested value with a JSON Pointer. Leave the pointer blank for the entire document.','Inspect',text('a','JSON')+'<label>Pointer · e.g. /items/0/name<input id="pointer"></label>','JSON Formatter','Inspect an array element and check a missing property returns an error.'],
+['resize','Batch resize','Shrink up to 12 images. Preserve aspect ratio, never upscale and flatten transparency onto white. Download each JPEG separately.','Make JPEGs',file('pics','PNG, JPEG or WebP',img,true)+pair(num('width','Maximum width · px',1200),num('quality','JPEG quality · 1–100',82)),'Squoosh','Try a wide image and a smaller one together. Check both exported dimensions.'],
+['csv','CSV cleanup','Keep the first row for each key. Compare trimmed, case-sensitive values. Rows with blank keys stay in the file. Review untrusted CSV as plain text before using spreadsheets.','Remove duplicates',text('a','Comma-separated data with header')+num('key','Key column · starts at 1',1),'Excel Remove Duplicates','Test quoted commas, embedded line breaks, duplicate and empty keys.'],
+['twins','File twins','Compare selected files by SHA-256. Only files of matching size need hashing. Nothing is deleted. Limit 100 MB per file.','Find matches',file('files','Choose at least two files','',true),'Czkawka','Use different filenames with identical bytes and one same-size decoy.'],
+['mask','Screen cover','Drag solid rectangles over private details. Inspect every edge before sharing. Undo removes the last rectangle.','Export flat PNG',file('pic','Screenshot',img)+'<canvas id="mask" hidden></canvas><button class="alt" id="undo">Undo box</button>','Preview Markup','Mask a line, undo it, redraw and check the pixels in the exported PNG.'],
+['diff','Text changes','Compare two versions line by line. A minus marks removed lines and a plus marks additions. Up to 1,500 lines per side.','Compare',pair(text('a','Before'),text('b','After')),'WinMerge','Insert a line in the middle and verify the rest stays unchanged.'],
+['srt','Subtitle shift','Move every SubRip cue by a fixed offset. Negative shifts move captions earlier. Reject any cue that would start before zero.','Shift captions',file('import','Optional · load UTF-8 subtitles','.srt')+text('a','SRT captions')+num('offset','Offset · milliseconds',500),'Subtitle Edit','Shift across a minute boundary and try an invalid negative start.'],
+['contrast','Contrast check','Check two opaque sRGB colors against WCAG 2.2 AA text contrast thresholds.','Check colors',pair('<label>Text<input id="fg" type="color" value="#14532d"></label>','<label>Paper<input id="bg" type="color" value="#faf7f0"></label>'),'Colour Contrast Checker','Check black on white and identical colors.'],
+['pixels','Screen diff','Compare two equal-size screenshots over white. Pink marks pixels where any RGB channel changes by more than the threshold.','Compare pixels',pair(file('left','Reference',img),file('right','Candidate',img))+num('threshold','Threshold · 0–255',12),'Pixelmatch','Compare identical captures, then change a single pixel and repeat at threshold zero.']
+]
+const demos={
+ tabs:['https://example.org/ | Research\nhttps://example.org\nhttps://example.com/docs | Guide\ninvalid'],
+ json:['{"items":[{"name":"Cedar","count":3}]}'],
+ csv:['ID,Name\n1,"Lee, Jo"\n1,Duplicate\n2,Ana\n,Unknown'],
+ diff:['Study\nBuild\nTest','Study\nSpecify\nBuild\nTest'],
+ srt:['1\n00:00:59,800 --> 00:01:01,000\nWelcome.']
+}
+function el(tag,content){const e=document.createElement(tag);e.textContent=content;return e}
+function ensure(ok,msg){if(!ok)throw Error(msg)}
+function save(data,name,type='text/plain'){
+ const link=el('a','Download '+name)
+ link.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type}))
+ link.download=name;$('out').append(link)
+}
+function clear(){
+ document.querySelectorAll('#out a[download]').forEach(a=>URL.revokeObjectURL(a.href))
+ $('out').replaceChildren();$('status').textContent=''
+}
+function output(s,name){$('out').append(el('pre',s));if(name)save(s,name)}
+function number(id,min,max){let n=$(id).valueAsNumber;ensure(Number.isInteger(n)&&n>=min&&n<=max,'Enter a whole number from '+min+' to '+max+'.');return n}
+function archive(s){
+ const seen=new Map();let invalid=0,dupes=0
+ for(const row of s.split(/\r?\n/)){
+  if(!row.trim())continue
+  const [url,...title]=row.split(' | ')
+  try{
+   const u=new URL(url.trim())
+   if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw Error()
+   if(seen.has(u.href)){dupes++;continue}
+   seen.set(u.href,title.join(' | ').trim()||u.hostname)
+  }catch{invalid++}
+ }
+ ensure(seen.size,'No valid HTTP or HTTPS links found.')
+ $('status').textContent=seen.size+' links · '+dupes+' duplicates · '+invalid+' invalid'
+ save([...seen].map(([u,t])=>u+' | '+t).join('\n'),'tabs.txt')
+ for(const [u,t] of seen){
+  const a=el('a',t+' — '+u);a.href=u;a.target='_blank';a.rel='noopener noreferrer';$('out').append(a)
+ }
+}
+function inspect(s,p){
+ ensure(!p||p.startsWith('/'),'Start a pointer with /.')
+ let v=JSON.parse(s,(_,x)=>{ensure(typeof x!=='number'||Number.isFinite(x)&&(!Number.isInteger(x)||Number.isSafeInteger(x)),'Number outside supported range.');return x})
+ for(const segment of p.split('/').slice(1)){
+  ensure(!/~(?![01])/.test(segment),'Invalid pointer escape.')
+  const key=segment.replaceAll('~1','/').replaceAll('~0','~')
+  ensure(v!==null&&typeof v==='object'&&Object.hasOwn(v,key)&&(!Array.isArray(v)||/^(0|[1-9]\d*)$/.test(key)),'Missing field '+key)
+  v=v[key]
+ }
+ return JSON.stringify(v,null,2)
+}
+function cleanCSV(s,k){
+ let quoted=false,row=[],field='',rows=[],closed=false
+ s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+ if(!s.endsWith('\n'))s+='\n'
+ for(let i=0;i<s.length;i++){
+  const ch=s[i]
+  if(quoted){
+   if(ch!=='"')field+=ch
+   else if(s[i+1]==='"'){field+='"';i++}
+   else{quoted=false;closed=true}
+  }else if(ch===','||ch==='\n'){
+   row.push(field);field='';closed=false
+   if(ch==='\n'){rows.push(row);row=[]}
+  }else if(ch==='"'&&!field&&!closed)quoted=true
+  else{ensure(!closed&&ch!=='"','Invalid CSV quoting.');field+=ch}
+ }
+ ensure(!quoted&&rows.length>1&&rows[0].length>=k,'Check quotes, header and key column.')
+ const seen=new Set()
+ const keep=rows.filter((r,i)=>{
+  ensure(r.length===rows[0].length,'Uneven column count at record '+(i+1))
+  const id=r[k-1].trim()
+  if(!i||!id)return true
+  if(seen.has(id))return false
+  seen.add(id);return true
+ })
+ $('status').textContent=(rows.length-keep.length)+' removed · '+(keep.length-1)+' retained'
+ return keep.map(r=>r.map(v=>'"'+v.replaceAll('"','""')+'"').join(',')).join('\r\n')
+}
+function changes(a,b){
+ const x=a.split('\n'),y=b.split('\n'),m=x.length,n=y.length
+ ensure(Math.max(m,n)<=1500,'Too many lines.')
+ const d=Array.from({length:m+1},()=>new Uint16Array(n+1))
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
+  d[i][j]=x[i]===y[j]?1+d[i+1][j+1]:Math.max(d[i+1][j],d[i][j+1])
+ let i=0,j=0,lines=[]
+ while(i<m||j<n){
+  if(i<m&&j<n&&x[i]===y[j]){lines.push('  '+x[i++]);j++}
+  else if(j===n||i<m&&d[i+1][j]>=d[i][j+1])lines.push('- '+x[i++])
+  else lines.push('+ '+y[j++])
+ }
+ return lines.join('\n')
+}
+function shift(s,delta){
+ const ms=t=>t.split(/[:,]/).reduce((v,x,i)=>v*(i===3?1000:60)+Number(x),0)+delta
+ const pad=(n,w=2)=>String(Math.floor(n)).padStart(w,'0')
+ const fmt=t=>pad(t/3600000)+':'+pad(t/60000%60)+':'+pad(t/1000%60)+','+pad(t%1000,3)
+ return s.trim().split(/\r?\n[ \t]*\r?\n/).map((block,i)=>{
+  const lines=block.split(/\r?\n/)
+  const match=lines[1]?.match(/^(\d{2,}:[0-5]\d:[0-5]\d,\d{3})\s+-->\s+(\d{2,}:[0-5]\d:[0-5]\d,\d{3})\s*$/)
+  ensure(/^\d+$/.test(lines[0])&&match&&lines.length>=3,'Invalid standard SRT at cue '+(i+1))
+  const a=ms(match[1]),b=ms(match[2]);ensure(a>=0&&b>a&&Number.isSafeInteger(b),'Invalid shifted time at cue '+(i+1))
+  lines[1]=fmt(a)+' --> '+fmt(b);return lines.join('\n')
+ }).join('\n\n')+'\n'
+}
+function contrast(a,b){
+ const luminance=c=>c.slice(1).match(/../g).reduce((v,x,i)=>{
+  let n=parseInt(x,16)/255
+  return v+[.2126,.7152,.0722][i]*(n<=.04045?n/12.92:((n+.055)/1.055)**2.4)
+ },.05)
+ const r=luminance(a)/luminance(b);return Math.max(r,1/r)
+}
+async function bitmap(f){
+ ensure(f&&img.split(',').includes(f.type),'Choose a PNG, JPEG or WebP image.')
+ const b=await createImageBitmap(f)
+ ensure(b.width*b.height<=16000000&&Math.max(b.width,b.height)<=16000,'Use an image up to 16 MP and 16,000 px per side.')
+ return b
+}
+function surface(b,max=b.width){
+ const c=el('canvas','');c.width=Math.min(max,b.width);c.height=Math.max(1,Math.round(b.height*c.width/b.width))
+ const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(b,0,0,c.width,c.height);b.close()
+ return c
+}
+function blob(c,mime='image/png',q){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('Encoding failed')),mime,q))}
+async function resize(){
+ const fs=[...$('pics').files],w=number('width',1,16000),q=number('quality',1,100)
+ ensure(fs.length&&fs.length<=12,'Choose 1–12 images.')
+ for(const [i,f] of fs.entries()){
+  const c=surface(await bitmap(f),w),data=await blob(c,'image/jpeg',q/100)
+  $('out').append(el('p',f.name+' · '+c.width+' × '+c.height+' · '+f.size+' → '+data.size+' bytes'))
+  save(data,'resize-'+(i+1)+'.jpg')
+ }
+}
+async function twins(){
+ const fs=[...$('files').files],counts=new Map(),groups=new Map()
+ ensure(fs.length>1,'Choose two or more files.')
+ for(const f of fs){ensure(f.size<=100000000,'File exceeds 100 MB.');counts.set(f.size,(counts.get(f.size)||0)+1)}
+ for(const f of fs){
+  if(counts.get(f.size)<2)continue
+  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))
+  const key=Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(f.name+' · '+f.size+' bytes')
+ }
+ const duplicates=[...groups].filter(([,v])=>v.length>1)
+ output(duplicates.map(([h,g])=>h+'\n'+g.join('\n')).join('\n\n')||'No matching files.','matches.txt')
+}
+function masking(){
+ const c=$('mask'),ctx=c.getContext('2d');let original,boxes=[],start
+ c.style.display='none'
+ function paint(extra){
+  if(!original)return
+  ctx.drawImage(original,0,0);ctx.fillStyle='#000'
+  for(const [a,b] of extra?[...boxes,extra]:boxes){
+   let x=Math.floor(Math.min(a.x,b.x)),y=Math.floor(Math.min(a.y,b.y))
+   ctx.fillRect(x,y,Math.ceil(Math.max(a.x,b.x))-x,Math.ceil(Math.max(a.y,b.y))-y)
+  }
+ }
+ $('pic').onchange=async()=>{
+  const input=$('pic');clear();original=null;boxes=[];start=null;c.style.display='none'
+  try{
+   const f=input.files[0],source=surface(await bitmap(f))
+   if(input!==$('pic')||input.files[0]!==f)return
+   original=source;c.width=source.width;c.height=source.height;c.style.display='block';paint()
+  }catch(e){if(input===$('pic'))$('status').textContent=e.message}
+ }
+ function pos(e){const r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}
+ c.onpointerdown=e=>{if(e.isPrimary){clear();start=pos(e);c.setPointerCapture(e.pointerId)}}
+ c.onpointermove=e=>{if(start&&e.isPrimary)paint([start,pos(e)])}
+ c.onpointerup=e=>{
+  if(!start||!e.isPrimary)return
+  const end=pos(e);if(Math.abs(end.x-start.x)>=1&&Math.abs(end.y-start.y)>=1)boxes.push([start,end])
+  start=null;paint()
+ }
+ c.onpointercancel=()=>{start=null;paint()}
+ $('undo').onclick=()=>{clear();boxes.pop();paint()}
+ return async()=>{ensure(original&&boxes.length&&!start,'Draw at least one rectangle first.');paint();save(await blob(c),'covered.png')}
+}
+async function pixels(){
+ const t=number('threshold',0,255),a=surface(await bitmap($('left').files[0])),b=surface(await bitmap($('right').files[0]))
+ const {width:w,height:h}=a
+ ensure(w===b.width&&h===b.height,'Image dimensions must match.')
+ const ctx=a.getContext('2d'),result=ctx.getImageData(0,0,w,h),x=result.data,y=b.getContext('2d').getImageData(0,0,w,h).data
+ let count=0
+ for(let i=0;i<x.length;i+=4){
+  const changed=Math.max(Math.abs(x[i]-y[i]),Math.abs(x[i+1]-y[i+1]),Math.abs(x[i+2]-y[i+2]))>t
+  if(changed){count++;x[i]=240;x[i+1]=0;x[i+2]=96}
+  else x[i]=x[i+1]=x[i+2]=190+Math.round(x[i+1]/4)
+ }
+ ctx.putImageData(result,0,0)
+ $('status').textContent=count+' of '+w*h+' pixels changed · '+(100*count/w/h).toFixed(3)+'%'
+ save(await blob(a),'changes.png');$('out').append(a)
+}
+let busy=false
+function render(){
+ if(busy)return
+ if($('out'))clear()
+ const idx=Math.max(0,tools.findIndex(t=>t[0]===location.hash.slice(1)))
+ const [id,title,desc,action,form,ref,check]=tools[idx]
+ nav.replaceChildren()
+ tools.forEach(([key,name],i)=>{
+  const a=el('a',name);a.href='#'+key;a.prepend(el('span',String(i+1).padStart(2,'0')))
+  if(i===idx)a.setAttribute('aria-current','page')
+  nav.append(a)
+ })
+ document.title=title+' · Desk Ten'
+ $('work').innerHTML='<small>WORKSHOP / '+String(idx+1).padStart(2,'0')+'</small><h1>'+title+'</h1><p>'+desc+'</p><div id="fields">'+form+'</div><button id="run">'+action+'</button>'+(demos[id]?'<button id="sample" class="alt">Try example</button>':'')+'<div id="status" role="status"></div><div id="out"></div><details><summary>Skydive practice prompt</summary><p>Study the public '+ref+' workflow with sample data. Write the expected behavior first. Open this tool and test it. '+check+' Record expected and actual results. Ask Codex to fix any discrepancy in a separate copy and repeat the test. Stop before publishing.</p></details>'
+ const fields=$('fields')
+ fields.oninput=clear
+ if($('sample'))$('sample').onclick=()=>{clear();$('a').value=demos[id][0];if($('b'))$('b').value=demos[id][1]}
+ if($('import'))$('import').onchange=async e=>{
+  const f=e.target.files[0],area=$('a')
+  if(!f)return
+  try{ensure(f.size<=5000000,'Use a file under 5 MB.');area.value=await f.text();if(area===$('a'))clear()}
+  catch(err){if(area===$('a')){area.value='';$('status').textContent=err.message}}
+ }
+ const runMask=id==='mask'?masking():null
+ $('run').onclick=async()=>{
+  busy=true;const route=location.hash;clear();$('run').disabled=true;fields.inert=true
+  if($('sample'))$('sample').disabled=true
+  try{
+   const s=$('a')?.value||''
+   if(id==='tabs')archive(s)
+   if(id==='json')output(inspect(s,$('pointer').value),'value.json')
+   if(id==='csv')output(cleanCSV(s,number('key',1,100000)),'clean.csv')
+   if(id==='diff')output(changes(s,$('b').value),'changes.txt')
+   if(id==='srt')output(shift(s,number('offset',-86400000,86400000)),'shifted.srt')
+   if(id==='resize')await resize()
+   if(id==='twins')await twins()
+   if(id==='mask')await runMask()
+   if(id==='pixels')await pixels()
+   if(id==='contrast'){
+    const a=$('fg').value,b=$('bg').value,r=contrast(a,b)
+    const example=el('p',a+' on '+b+' · Sample text');example.style.cssText='padding:24px;color:'+a+';background:'+b
+    $('out').append(example)
+    output(r.toFixed(3)+':1 · AA normal '+(r>=4.5?'pass':'fail')+' · AA large '+(r>=3?'pass':'fail'))
+   }
+  }catch(e){clear();$('status').textContent=e.message}
+  finally{busy=false;fields.inert=false;$('run').disabled=false;if($('sample'))$('sample').disabled=false;if(route!==location.hash)render()}
+ }
+}
+window.addEventListener('hashchange',render);render()
+</script></html>
