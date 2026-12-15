@@ -1,5 +1,9 @@
 # Desk Ten
 
+**[Open Desk Ten](https://cherenzac.github.io/Think-maxx/sandbox/desk-ten)**
+
+Choose **Watch demo** on any card to see a sample input and its result. Choose **Use tool** to work with your own files.
+
 Ten browser tools for everyday work, built as one offline HTML file. Each project includes a Skydive practice prompt and a test you can repeat with sample data.
 
 **[Download index.html](https://raw.githubusercontent.com/cherenzac/Think-maxx/main/sandbox/desk-ten/index.html)** using Save Link As, then open it in a current desktop Chromium browser. No build, account, telemetry or API key. Try **Tab archive → Try example → Build archive → Download tabs.txt**. Close the browser, reopen the HTML and restore the backup. Opening a saved link will visit that website.
