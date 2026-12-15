@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>AI Leadership Story Archive — Every Story by Date | ThinkMax</title>
+<meta name="description" content="The archive of ThinkMax AI leadership stories: one AI leadership story a day about Bay Area AI transformation leaders, listed by date with search.">
+<meta name="keywords" content="AI leadership stories, story archive, Bay Area AI transformation leaders, ThinkMax">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/ai-leadership/archive.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="AI Leadership Story Archive — ThinkMax">
+<meta property="og:description" content="Every ThinkMax AI leadership story, by date. One story a day.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/ai-leadership/archive.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="name"><a href="../index.html">ThinkMax</a></div>
+    <p class="strap">Daily AI experiments, built in the open</p>
+    <nav aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="./" aria-current="page">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">AI Leadership · Archive</p>
+    <h1>Every story, by date</h1>
+    <p class="lede">One AI leadership story a day. This page lists them all,
+    newest first. Search by person, company, or theme.</p>
+    <div class="controls"><label>Search the archive
+      <input id="q" type="search" placeholder="Name, company, theme" autocomplete="off">
+    </label></div>
+    <ol class="index" id="stories"></ol>
+    <p id="empty" hidden>No story matches that search yet.</p>
+    <noscript><p>Stories: <a href="stories/2026-12-14-jensen-huang.html">Dec 14, 2026 — Jensen Huang, NVIDIA</a>; <a href="stories/2026-12-13-dario-amodei.html">Dec 13, 2026 — Dario Amodei, Anthropic</a>.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="./">AI Leadership</a>
+      <a href="../ai-feed/">AI Feed</a>
+      <a href="../projects/">Projects</a>
+    </nav>
+    <p>ThinkMax is a public workshop: one small working thing a day, one AI
+    leadership story a day, and a feed of top AI activity.</p>
+  </footer>
+</div>
+<script>
+const STORIES = [
+  { date: "2026-12-14", person: "Jensen Huang", company: "NVIDIA",
+    theme: "One-year platform cadence",
+    title: "Jensen Huang put NVIDIA on a one-year clock",
+    path: "stories/2026-12-14-jensen-huang.html" },
+  { date: "2026-12-13", person: "Dario Amodei", company: "Anthropic",
+    theme: "Safety limits and scaling policy",
+    title: "Dario Amodei put a speed limit on his own race",
+    path: "stories/2026-12-13-dario-amodei.html" }
+];
+const list = document.getElementById("stories");
+const empty = document.getElementById("empty");
+function render(query) {
+  const q = query.trim().toLowerCase();
+  const hits = STORIES.filter(s => !q ||
+    (s.person + " " + s.company + " " + s.theme + " " + s.title).toLowerCase().includes(q));
+  list.textContent = "";
+  hits.forEach((s, i) => {
+    const li = document.createElement("li");
+    const num = document.createElement("span"); num.className = "num";
+    num.textContent = String(STORIES.length - STORIES.indexOf(s)).padStart(2, "0");
+    const h = document.createElement("h3"); const a = document.createElement("a"); a.href = s.path; a.textContent = s.title; h.appendChild(a);
+    const meta = document.createElement("span"); meta.className = "meta";
+    meta.textContent = s.date + " · " + s.person + " · " + s.company + " · " + s.theme;
+    li.append(num, h, meta); list.appendChild(li);
+  });
+  empty.hidden = hits.length > 0;
+}
+document.getElementById("q").addEventListener("input", e => render(e.target.value));
+render("");
+</script>
+</body>
+</html>
