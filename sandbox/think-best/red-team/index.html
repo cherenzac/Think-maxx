@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<title>Red Team — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/red-team/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Red Team — Think Best">
+<meta property="og:description" content="Describe a plan and run a structured pre-mortem: failure modes by category, severity and likelihood dials, mitigations checklist, copyable receipt. Generic prompts, not expert review.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/red-team/">
+<meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Red Team — Think Best">
+<meta name="twitter:description" content="Describe a plan and run a structured pre-mortem: failure modes by category, severity and likelihood dials, mitigations checklist, copyable receipt. Generic prompts, not expert review.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="Describe a plan and run a structured pre-mortem: failure modes by category, severity and likelihood dials, mitigations checklist, copyable receipt. Generic prompts, not expert review.">
+<style>
+:root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:24px 18px 56px}.kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}h2{font-size:1.3rem;margin:0 0 10px}h3{font-size:1.1rem;margin:0 0 8px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+button{font:inherit;min-height:48px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700;touch-action:manipulation}
+button:hover{background:var(--rust-soft)}button.primary{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="dark"] button.primary{color:#052e16}@media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+button[disabled]{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+label{display:block;font-weight:700;margin:12px 0 4px}input,select,textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink);min-height:48px}
+textarea{min-height:150px;resize:vertical}.small{color:var(--muted);font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}.stat{border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:1.5rem;line-height:1.15}.stat span{color:var(--muted);font-size:.92rem}
+.alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+.alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.cat{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;overflow-wrap:anywhere}.risk{font-weight:700;color:var(--rust)}.risk.low{color:var(--green)}
+.check{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer;font-weight:400;margin:0}
+.check input{width:24px;height:24px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--green)}
+.miss{color:var(--rust);font-weight:700}.ok{color:var(--green);font-weight:700}
+ul{padding-left:1.3em}footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}.row button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+
+<!-- tm-upgrade:v1:style -->
+<style>
+/* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
+.tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+.tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
+ margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
+ box-shadow:0 18px 44px rgba(20,40,38,.28)}
+.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+.tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
+.tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
+ letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
+.tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
+ color:#fffaf0;max-width:34rem}
+.tm-hero-art{flex:0 1 10.5rem;width:min(10.5rem,42vw);height:auto;margin-inline:auto}
+.tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
+.tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
+ padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
+ font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
+ transition:transform .18s ease,background .18s ease}
+.tm-share:hover{transform:translateY(-2px);background:rgba(0,0,0,.45)}
+.tm-share-status{font-size:.9rem;color:#fffaf0;min-height:1.2em}
+.tm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0 0;padding:0;list-style:none}
+.tm-chips li{background:rgba(0,0,0,.32);border:1px solid rgba(255,250,240,.45);
+ color:#fffaf0;border-radius:999px;padding:.34rem .8rem;font-size:.86rem;font-weight:650}
+.tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
+ padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
+ background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+.tm-pills::-webkit-scrollbar{display:none}
+.tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
+ padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
+.tm-pills a:hover{background:#0e5a63;color:#fffaf0}
+.tm-pills a.tm-pill-try{background:#0e5a63;color:#fffaf0}
+.tm-orig-title{font-size:1.3rem;font-weight:750;line-height:1.25;margin:.4rem 0}
+.tm-anchor{display:block;height:0}
+#main,#tm-try,#tm-example,#tm-limits,#tm-next{scroll-margin-top:5.2rem}
+.tm-next{margin:2.6rem 0 1.6rem}
+.tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
+.tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
+.tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
+main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
+main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(30,45,40,.18)}
+.tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
+.tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
+ transition:opacity .55s ease,transform .55s ease}
+html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){
+ .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+ .tm-pills a{color:#fffaf0}}
+[data-theme="dark"] .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+[data-theme="dark"] .tm-pills a{color:#fffaf0}
+[data-theme="light"] .tm-pills{background:rgba(255,250,240,.88)}
+[data-theme="light"] .tm-pills a{color:#17302b}
+@media (max-width:380px){.tm-hero{border-radius:20px;padding:1.25rem 1.1rem}
+ .tm-hero-art{width:7.5rem}.tm-cta,.tm-share{padding:.7rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){
+ .tm-cta,.tm-share,.tm-next-card,main :is(.card,[class*="card"]){transition:none}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,
+ main :is(.card,[class*="card"]):hover{transform:none}
+ html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- /tm-upgrade:v1:style -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Red Team</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+<p class="kicker">Think Best · Local tool</p>
+
+<!-- tm-upgrade:v1:hero -->
+<div class="tm-progress" aria-hidden="true"></div>
+<section class="tm-hero" style="background:linear-gradient(135deg,#3d0f2b 0%,#701c44 55%,#93305c 100%)" aria-label="Introduction">
+<div class="tm-hero-grid">
+<div class="tm-hero-copy">
+<p class="tm-kicker">Think Best · Safety &amp; defense</p>
+<h1 class="tm-hero-title">Red Team</h1>
+<p class="tm-promise">Describe a plan and run a structured pre-mortem: failure modes by category, severity and likelihood dials…</p>
+<div class="tm-cta-row">
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
+<span class="tm-share-status" role="status" aria-live="polite"></span>
+</div>
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+</div>
+<svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#f2a7bb" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#f2a7bb" opacity=".14"/><g fill="none" stroke="#f2a7bb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 18l34 12v26c0 24-15 38-34 46C41 94 26 80 26 56V30z"/><path d="M45 58l11 11 20-23"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
+</div>
+</section>
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+<!-- /tm-upgrade:v1:hero -->
+<p class="tm-orig-title">Red Team</p>
+<p class="lede">Describe a plan as if it has already failed. This structured pre-mortem walks <strong>failure modes by category</strong>, lets you dial severity and likelihood, and builds a mitigations checklist and a copyable red-team receipt.</p>
+<div class="row"><button type="button" id="themeBtn" aria-pressed="false">Dark mode</button><span class="spacer"></span><span class="small">Runs locally. Nothing is uploaded or stored.</span></div>
+
+<section class="card" aria-labelledby="warn-h">
+<span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="warn-h">Honest limits — read first</h2>
+<p><strong>These are generic prompts, not expert review.</strong> The categories and questions are fixed templates, lightly nudged by keywords in your plan. This tool knows nothing about your field, your constraints, or your actual risks, and its risk numbers are just your two dials multiplied. It cannot approve a plan, certify safety, or replace a knowledgeable reviewer — especially for medical, legal, financial, or safety-critical decisions. A quiet receipt means you rated things low, not that the plan is sound.</p>
+</section>
+
+<section class="card" aria-labelledby="input-h">
+<h2 id="input-h">1 · Describe the plan</h2>
+<label for="title">Plan name</label>
+<input type="text" id="title" maxlength="120" placeholder="e.g. Launch the tool library (fictional)">
+<label for="plan">The plan, in a few sentences</label>
+<p class="small" id="planHint">Goal, who it is for, timeline, budget, and dependencies help the prompts bite. Up to 5,000 characters. Nothing leaves this page. Press Ctrl+Enter (or Cmd+Enter) to run.</p>
+<textarea id="plan" maxlength="5000" aria-describedby="planHint" placeholder="We will … for … by …, with … budget, depending on …"></textarea>
+<label for="assumption">Riskiest assumption (optional)</label>
+<input type="text" id="assumption" maxlength="240" placeholder="The thing that, if wrong, sinks it">
+<div class="row" style="margin-top:14px">
+<button type="button" class="primary" id="runBtn">Run the pre-mortem</button>
+<button type="button" id="sampleBtn">Load fictional sample</button>
+<button type="button" id="clearBtn">Clear</button>
+<span class="small" id="count" aria-hidden="true">0 / 5,000</span>
+</div>
+</section>
+
+<section class="card" aria-labelledby="receipt-h">
+<h2 id="receipt-h" tabindex="-1">2 · Failure modes, dials, mitigations</h2>
+<p id="liveSummary" aria-live="polite">No pre-mortem run yet.</p>
+<div class="stats">
+<div class="stat"><b id="statCats">—</b><span>categories reviewed</span></div>
+<div class="stat"><b id="statTop">—</b><span>highest risk (of 25)</span></div>
+<div class="stat"><b id="statMit">—</b><span>mitigations ticked</span></div>
+</div>
+<div id="status" class="alert" role="status" aria-live="polite">Run the pre-mortem, set honest dials, and tick only mitigations you will actually do.</div>
+<div id="results"></div>
+<label for="markdown">Red-team receipt (copyable markdown)</label>
+<textarea id="markdown" rows="12" readonly spellcheck="false" style="min-height:160px"></textarea>
+<div class="row" style="margin-top:12px">
+<button type="button" class="primary" id="copyBtn" disabled>Copy receipt</button>
+<button type="button" id="refreshBtn" disabled>Refresh receipt from dials</button>
+<span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+</div>
+</section>
+
+<section class="card" aria-labelledby="example-h">
+<span id="tm-example" class="tm-anchor" aria-hidden="true"></span><h2 id="example-h">Worked example (fictional)</h2>
+<p>A fictional neighbourhood tool library plans to launch in eight weeks on a small grant, depending on volunteers and a borrowed hall. Load the sample: keyword nudges surface the volunteer-dependence and budget prompts first. Set People &amp; adoption to severity 4, likelihood 4 (risk 16) and Money &amp; resources to 3 × 4 (risk 12), tick “Name a backup owner” and “Set a kill / pause trigger”, then refresh the receipt — it ranks People first, lists the ticked mitigations, and leaves the rest as open exposure. The exercise is the ranking conversation, not the number.</p>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<h2 id="limits-h">What this cannot do</h2>
+<ul>
+<li>Generic prompts only — no domain expertise, no data, no check of your facts, budget, or timeline.</li>
+<li>Severity × likelihood is a sorting aid you set yourself. Two honest people will dial differently; argue about the dials, that is the value.</li>
+<li>Keyword nudges are shallow: a plan that avoids the trigger words gets the plain template, and a triggered prompt may still be irrelevant.</li>
+<li>Nothing is stored. Copy the receipt if you want to keep it, and revisit it when facts change.</li>
+<li>The sample is fictional. Keep confidential plan details out of shared receipts.</li>
+</ul>
+<div class="row"><button type="button" id="selfTestBtn">Run self-tests</button><span id="selfTestStatus" role="status" aria-live="polite" class="small"></span></div>
+<ul id="selfTestList" class="small"></ul>
+</section>
+
+
+<!-- tm-upgrade:v1:next -->
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#052a3d 0%,#0a4a66 55%,#0f6584 100%)" href="../review-strictness-dial/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">Review Strictness Dial</span><span class="tm-next-promise">Calibration game: turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#4a1c07 0%,#7c340c 55%,#9c4a12 100%)" href="../rome-in-a-day/"><span class="tm-next-cat">Play &amp; games</span><span class="tm-next-name">Rome in a Day</span><span class="tm-next-promise">Govern an invented Roman province for 20 years, one petition at a time.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<!-- /tm-upgrade:v1:next -->
+<footer>Think Best · Red Team · 2026-12-26. Single file, no external assets, no accounts, no tracking.
+<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+<script>
+"use strict";
+var RedTeam=(function(){
+var SAMPLE_TITLE="Launch the tool library (fictional)";
+var SAMPLE_PLAN="We will launch a neighbourhood tool library in eight weeks for local residents, on a small grant budget, depending on volunteers to staff opening hours and a borrowed hall for storage. Members borrow tools with a refundable deposit.";
+var SAMPLE_ASSUMPTION="Volunteers reliably cover every opening shift.";
+var CATEGORIES=[
+{id:"people",name:"People & adoption",triggers:/\b(volunteer|users?|customers?|members?|team|hire|hiring|staff|adoption|community)\b/i,
+ failures:["The people it depends on do not show up, churn, or never adopt it.","One key person becomes a bottleneck or single point of failure.","The intended audience wants something adjacent, not this."],
+ mitigations:["Name a backup owner for every critical role","Talk to five intended users before building more","Define the smallest audience that still counts as success"]},
+{id:"time",name:"Time & scope",triggers:/\b(weeks?|months?|deadline|launch|by \w+|schedule|timeline|ship)\b/i,
+ failures:["Scope quietly doubles while the date stays fixed.","A late dependency eats all the slack at the end.","Quality or testing is cut to hit the date, and the debt lands immediately."],
+ mitigations:["Write the cut list now, in order","Set a kill / pause trigger with a date","Protect one buffer week nobody can book"]},
+{id:"money",name:"Money & resources",triggers:/\b(budget|grant|cost|price|revenue|funding|deposit|pay|credits?|\$)\b/i,
+ failures:["Costs arrive earlier or larger than the money does.","A single funder, supplier, or revenue line disappears.","Hidden recurring costs outlive the one-off budget."],
+ mitigations:["List recurring costs separately from one-off costs","Identify the first thing cut if money halves","Confirm who can approve spend, and up to what"]},
+{id:"operations",name:"Technical & operational",triggers:/\b(system|software|app|data|migrat\w+|storage|borrow\w*|inventory|process|hall|venue)\b/i,
+ failures:["The core process breaks under real volume or real mess.","Records, inventory, or data drift from reality and nobody notices.","Recovery from the obvious failure has never been rehearsed."],
+ mitigations:["Rehearse the top failure end to end once","Decide what is checked daily, weekly, never","Write the manual fallback on one page"]},
+{id:"external",name:"External & dependencies",triggers:/\b(depend\w*|partner|supplier|permit|approval|borrowed|vendor|platform)\b/i,
+ failures:["A partner, venue, supplier, or platform changes terms or vanishes.","An approval or permit takes three times longer than assumed.","A competitor or substitute makes the plan moot mid-flight."],
+ mitigations:["Get the critical dependency in writing","Name a substitute for each external dependency","Ask what the dependency provider risks, not just you"]},
+{id:"trust",name:"Communication & trust",triggers:/\b(announce|launch|public|members?|deposit|promise|brand)\b/i,
+ failures:["Expectations are set higher than the first version can meet.","Bad news travels slower inside the team than outside it.","A small incident becomes the story because no one owned the response."],
+ mitigations:["Under-promise the first version in writing","Name who communicates when something breaks","Agree what gets reported, to whom, how often"]},
+{id:"safety",name:"Safety, legal & ethics",triggers:/\b(safety|legal|permit|deposit|data|privacy|children|health|tools?)\b/i,
+ failures:["Someone is harmed, or nearly harmed, by a foreseeable misuse.","A rule, licence, or consent requirement was assumed away.","Private data is collected or shared beyond what people agreed to."],
+ mitigations:["List foreseeable misuse and design against it","Check the actual rule or licence, not memory of it","Collect the minimum private data, and say why"]},
+{id:"unknowns",name:"Unknowns & assumptions",triggers:/\b(assume|assumption|hope|probably|should|expect)\b/i,
+ failures:["The riskiest assumption is wrong and discovered last.","Nobody can state what evidence would change the decision.","Success is undefined, so every outcome argues with every other."],
+ mitigations:["Test the riskiest assumption cheapest-first","Write what would make you stop, before starting","Define success in one measurable sentence"]}
+];
+function clampDial(v){v=parseInt(v,10);if(!(v>=1))return 1;if(v>5)return 5;return v;}
+function risk(severity,likelihood){return clampDial(severity)*clampDial(likelihood);}
+function riskBand(r){if(r>=15)return "high";if(r>=8)return "medium";return "low";}
+function analyze(plan){
+ var text=String(plan||"");
+ return CATEGORIES.map(function(c){
+  return {id:c.id,name:c.name,triggered:c.triggers.test(text),failures:c.failures.slice(),
+   mitigations:c.mitigations.map(function(m){return {text:m,done:false};}),
+   severity:3,likelihood:3};
+ });
+}
+function ranked(cats){
+ return cats.slice().sort(function(a,b){
+  var d=risk(b.severity,b.likelihood)-risk(a.severity,a.likelihood);
+  if(d)return d; return (b.triggered?1:0)-(a.triggered?1:0);
+ });
+}
+function mdText(s){return String(s||"").replace(/\s*\r?\n\s*/g," ").trim();}
+function toMarkdown(title,plan,assumption,cats){
+ var order=ranked(cats);
+ var ticked=0,total=0;
+ cats.forEach(function(c){c.mitigations.forEach(function(m){total++;if(m.done)ticked++;});});
+ var lines=["# Red-team receipt"+(title?" — "+mdText(title):""),"",
+ "Generic pre-mortem prompts, not expert review. Risk = your severity dial x your likelihood dial (each 1-5).",""];
+ if(plan)lines.push("Plan: "+mdText(plan),"");
+ if(assumption)lines.push("Riskiest assumption: "+mdText(assumption),"");
+ lines.push("## Ranked exposure","");
+ order.forEach(function(c,i){
+  var r=risk(c.severity,c.likelihood);
+  lines.push((i+1)+". **"+c.name+"** — risk "+r+"/25 ("+riskBand(r)+"; severity "+clampDial(c.severity)+", likelihood "+clampDial(c.likelihood)+")"+(c.triggered?" — keyword-nudged":""));
+  c.failures.forEach(function(f){lines.push("   - Failure mode: "+f);});
+  c.mitigations.forEach(function(m){lines.push("   - ["+(m.done?"x":" ")+"] "+m.text);});
+ });
+ lines.push("","Mitigations ticked: "+ticked+" of "+total+". Unticked items are open exposure, not completed work.",
+ "Revisit when facts change. A low receipt means low dials, not a sound plan.");
+ return lines.join("\n")+"\n";
+}
+function selfTests(){
+ var t=[];function check(n,c){t.push({name:n,ok:!!c});}
+ var cats=analyze(SAMPLE_PLAN);
+ check("eight categories",cats.length===8);
+ check("sample triggers people category",cats[0].triggered===true);
+ check("sample triggers money category",cats[2].triggered===true);
+ check("empty plan triggers nothing",analyze("").every(function(c){return !c.triggered;}));
+ check("risk multiplies dials",risk(4,4)===16&&risk(3,4)===12);
+ check("dials clamp to 1-5",risk(9,0)===5);
+ check("risk bands",riskBand(16)==="high"&&riskBand(12)==="medium"&&riskBand(4)==="low");
+ cats[0].severity=4;cats[0].likelihood=4;cats[2].severity=3;cats[2].likelihood=4;
+ check("ranking puts highest risk first",ranked(cats)[0].id==="people");
+ cats[0].mitigations[0].done=true;
+ var md=toMarkdown(SAMPLE_TITLE,SAMPLE_PLAN,SAMPLE_ASSUMPTION,cats);
+ check("receipt ranks people first",md.indexOf("1. **People & adoption**")!==-1);
+ check("receipt counts ticked mitigations",md.indexOf("Mitigations ticked: 1 of 24")!==-1);
+ check("receipt states generic-prompt limit",md.indexOf("not expert review")!==-1);
+ return t;
+}
+return {analyze:analyze,ranked:ranked,risk:risk,riskBand:riskBand,toMarkdown:toMarkdown,selfTests:selfTests,
+ SAMPLE_TITLE:SAMPLE_TITLE,SAMPLE_PLAN:SAMPLE_PLAN,SAMPLE_ASSUMPTION:SAMPLE_ASSUMPTION,CATEGORIES:CATEGORIES};
+})();
+if(typeof module!=="undefined"&&module.exports){module.exports=RedTeam;}
+if(typeof document!=="undefined"){
+(function(){
+function el(id){return document.getElementById(id);}
+var cats=null;
+function updateCount(){el("count").textContent=el("plan").value.length.toLocaleString("en-US")+" / 5,000";}
+function dial(labelText,value,onChange){
+ var wrap=document.createElement("div");
+ var id="d"+Math.random().toString(36).slice(2,9);
+ var label=document.createElement("label");label.setAttribute("for",id);label.textContent=labelText;
+ var sel=document.createElement("select");sel.id=id;
+ ["1 — minimal","2 — low","3 — moderate","4 — high","5 — extreme"].forEach(function(txt,i){
+  var o=document.createElement("option");o.value=String(i+1);o.textContent=txt;sel.appendChild(o);});
+ sel.value=String(value);
+ sel.addEventListener("change",function(){onChange(parseInt(sel.value,10));refresh(false);});
+ wrap.appendChild(label);wrap.appendChild(sel);return wrap;
+}
+function render(){
+ var host=el("results");host.textContent="";
+ cats.forEach(function(c){
+  var box=document.createElement("div");box.className="cat";
+  var h=document.createElement("h3");h.textContent=c.name+(c.triggered?" · keyword-nudged":"");box.appendChild(h);
+  var ul=document.createElement("ul");
+  c.failures.forEach(function(f){var li=document.createElement("li");li.textContent="It failed because: "+f;ul.appendChild(li);});
+  box.appendChild(ul);
+  var grid=document.createElement("div");grid.className="grid";
+  grid.appendChild(dial("Severity if it happens — "+c.name,c.severity,function(v){c.severity=v;}));
+  grid.appendChild(dial("Likelihood — "+c.name,c.likelihood,function(v){c.likelihood=v;}));
+  box.appendChild(grid);
+  var p=document.createElement("p");var r=RedTeam.risk(c.severity,c.likelihood);
+  p.className="risk"+(r<8?" low":"");p.textContent="Risk "+r+" / 25 ("+RedTeam.riskBand(r)+") — your dials, multiplied.";
+  p.setAttribute("data-risk-for",c.id);box.appendChild(p);
+  var mh=document.createElement("h3");mh.textContent="Mitigations — tick only what you will actually do";box.appendChild(mh);
+  c.mitigations.forEach(function(m){
+   var label=document.createElement("label");label.className="check";
+   var boxInput=document.createElement("input");boxInput.type="checkbox";boxInput.checked=m.done;
+   boxInput.addEventListener("change",function(){m.done=boxInput.checked;refresh(false);});
+   var span=document.createElement("span");span.textContent=m.text;
+   label.appendChild(boxInput);label.appendChild(span);box.appendChild(label);
+  });
+  host.appendChild(box);
+ });
+}
+function refresh(announce){
+ if(!cats)return;
+ cats.forEach(function(c){
+  var p=document.querySelector('[data-risk-for="'+c.id+'"]');
+  if(p){var r=RedTeam.risk(c.severity,c.likelihood);p.className="risk"+(r<8?" low":"");
+   p.textContent="Risk "+r+" / 25 ("+RedTeam.riskBand(r)+") — your dials, multiplied.";}
+ });
+ var top=RedTeam.ranked(cats)[0],topRisk=RedTeam.risk(top.severity,top.likelihood);
+ var ticked=0,total=0;cats.forEach(function(c){c.mitigations.forEach(function(m){total++;if(m.done)ticked++;});});
+ el("statCats").textContent=String(cats.length);
+ el("statTop").textContent=String(topRisk);
+ el("statMit").textContent=ticked+" / "+total;
+ var st=el("status");
+ if(topRisk>=15&&ticked===0){st.className="alert";st.textContent="Highest exposure: "+top.name+" at "+topRisk+"/25, with no mitigations ticked yet. Start there.";}
+ else{st.className="alert good";st.textContent="Highest exposure: "+top.name+" at "+topRisk+"/25. "+ticked+" of "+total+" mitigations ticked; the rest stays open exposure on the receipt.";}
+ el("liveSummary").textContent="Pre-mortem across "+cats.length+" categories. Highest risk "+topRisk+" of 25 ("+top.name+"). "+ticked+" mitigations ticked.";
+ el("markdown").value=RedTeam.toMarkdown(el("title").value.trim(),el("plan").value.trim(),el("assumption").value.trim(),cats);
+ el("copyBtn").disabled=false;el("refreshBtn").disabled=false;
+ if(announce)el("copyStatus").textContent="Receipt refreshed from dials.";
+}
+function run(focus){
+ cats=RedTeam.analyze(el("plan").value);
+ render();refresh(false);el("copyStatus").textContent="";
+ if(focus)el("receipt-h").focus();
+}
+el("runBtn").addEventListener("click",function(){run(true);});
+el("sampleBtn").addEventListener("click",function(){el("title").value=RedTeam.SAMPLE_TITLE;el("plan").value=RedTeam.SAMPLE_PLAN;el("assumption").value=RedTeam.SAMPLE_ASSUMPTION;updateCount();run(false);});
+el("clearBtn").addEventListener("click",function(){el("title").value="";el("plan").value="";el("assumption").value="";updateCount();cats=null;
+ el("results").textContent="";el("markdown").value="";el("copyBtn").disabled=true;el("refreshBtn").disabled=true;
+ ["statCats","statTop","statMit"].forEach(function(id){el(id).textContent="—";});
+ el("status").className="alert";el("status").textContent="Cleared. Nothing is stored.";el("liveSummary").textContent="Cleared.";el("plan").focus();});
+el("refreshBtn").addEventListener("click",function(){refresh(true);});
+el("plan").addEventListener("input",updateCount);
+el("plan").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();run(true);}});
+el("copyBtn").addEventListener("click",function(){
+ var box=el("markdown");if(!box.value)return;
+ function done(m){el("copyStatus").textContent=m;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(box.value).then(function(){done("Receipt copied.");},function(){box.select();done("Copy blocked — text selected, press Ctrl/Cmd+C.");});}
+ else{box.select();done("Text selected — press Ctrl/Cmd+C to copy.");}
+});
+el("selfTestBtn").addEventListener("click",function(){
+ var tests=RedTeam.selfTests(),passed=tests.filter(function(t){return t.ok;}).length;
+ el("selfTestStatus").textContent="Self-tests: "+passed+" of "+tests.length+" passed.";
+ var list=el("selfTestList");list.textContent="";
+ tests.forEach(function(t){var li=document.createElement("li");li.className=t.ok?"ok":"miss";li.textContent=(t.ok?"✓ ":"✗ ")+t.name;list.appendChild(li);});
+});
+el("themeBtn").addEventListener("click",function(e){
+ var osDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+ var cur=document.documentElement.getAttribute("data-theme")||(osDark?"dark":"light");
+ var next=cur==="dark"?"light":"dark";
+ document.documentElement.setAttribute("data-theme",next);
+ e.currentTarget.setAttribute("aria-pressed",String(next==="dark"));
+ e.currentTarget.textContent=next==="dark"?"Light mode":"Dark mode";
+});
+updateCount();
+})();
+}
+</script>
+
+<!-- tm-upgrade:v1:script -->
+<script>
+(function(){
+"use strict";
+var bar=document.querySelector(".tm-progress");
+function progress(){
+ if(!bar)return;
+ var h=document.documentElement;
+ var max=h.scrollHeight-h.clientHeight;
+ bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%";
+}
+if(bar){addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);progress();}
+var btn=document.querySelector(".tm-share");
+var status=document.querySelector(".tm-share-status");
+function done(msg){if(status)status.textContent=msg;}
+if(btn){btn.addEventListener("click",function(){
+ var url=location.href;
+ function fallback(){
+  var ta=document.createElement("textarea");
+  ta.value=url;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  done(ok?"Link copied.":"Copy this link: "+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done("Link copied.");},fallback);
+ }else{fallback();}
+});}
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var targets=document.querySelectorAll("main section, main article, .tm-next");
+if(reduced||!("IntersectionObserver" in window)){return;}
+document.documentElement.classList.add("tm-js");
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("tm-in");io.unobserve(en.target);}
+ });
+},{threshold:0,rootMargin:"0px 0px -36px 0px"});
+targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
+})();
+</script>
+<!-- /tm-upgrade:v1:script -->
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<title>Tone Lock — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/tone-lock/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Tone Lock — Think Best">
+<meta property="og:description" content="Paste a writing sample, set target tone sliders, and see crude tone metrics, a drift score, and rewrite hints. Subjective and local only.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/tone-lock/">
+<meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tone Lock — Think Best">
+<meta name="twitter:description" content="Paste a writing sample, set target tone sliders, and see crude tone metrics, a drift score, and rewrite hints. Subjective and local only.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="Paste a writing sample, set target tone sliders, and see crude tone metrics, a drift score, and rewrite hints. Subjective and local only.">
+<style>
+:root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;font-size:17px}
+main{max-width:920px;margin:0 auto;padding:24px 18px 56px}
+.kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px;font-weight:normal}
+h2{font-size:1.35rem;margin:0 0 10px}h3{font-size:1.08rem;margin:18px 0 6px;color:var(--rust)}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+button{font:inherit;min-height:48px;min-width:44px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700;touch-action:manipulation}
+button:hover{background:var(--rust-soft)}button.primary{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="dark"] button.primary{color:#052e16}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+button[disabled]{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+label{display:block;font-weight:700;margin:12px 0 4px}.small{color:var(--muted);font-size:.95rem}
+textarea{width:100%;font:inherit;padding:14px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink);min-height:170px;resize:vertical}
+textarea::placeholder{color:var(--muted);opacity:1}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:1.5rem;line-height:1.15}.stat span{color:var(--muted);font-size:.92rem}
+.bar-row{margin:14px 0}.bar-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.meter{position:relative;height:18px;border:1.5px solid var(--muted);border-radius:999px;background:var(--paper);margin:6px 0}
+.meter-fill{height:100%;width:0;background:var(--green);border-radius:999px}
+.target-mark{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--rust);border-radius:2px}
+.alert{border-radius:11px;padding:14px 16px;margin:16px 0;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+.alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px;border-top:3px double var(--line);padding-top:16px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}.row button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<!-- tm-upgrade:v1:style -->
+<style>
+/* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
+.tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+.tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
+ margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
+ box-shadow:0 18px 44px rgba(20,40,38,.28)}
+.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+.tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
+.tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
+ letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
+.tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
+ color:#fffaf0;max-width:34rem}
+.tm-hero-art{flex:0 1 10.5rem;width:min(10.5rem,42vw);height:auto;margin-inline:auto}
+.tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
+.tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
+ padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
+ font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
+ transition:transform .18s ease,background .18s ease}
+.tm-share:hover{transform:translateY(-2px);background:rgba(0,0,0,.45)}
+.tm-share-status{font-size:.9rem;color:#fffaf0;min-height:1.2em}
+.tm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0 0;padding:0;list-style:none}
+.tm-chips li{background:rgba(0,0,0,.32);border:1px solid rgba(255,250,240,.45);
+ color:#fffaf0;border-radius:999px;padding:.34rem .8rem;font-size:.86rem;font-weight:650}
+.tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
+ padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
+ background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+.tm-pills::-webkit-scrollbar{display:none}
+.tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
+ padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
+.tm-pills a:hover{background:#0e5a63;color:#fffaf0}
+.tm-pills a.tm-pill-try{background:#0e5a63;color:#fffaf0}
+.tm-orig-title{font-size:1.3rem;font-weight:750;line-height:1.25;margin:.4rem 0}
+.tm-anchor{display:block;height:0}
+#main,#tm-try,#tm-example,#tm-limits,#tm-next{scroll-margin-top:5.2rem}
+.tm-next{margin:2.6rem 0 1.6rem}
+.tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
+.tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
+.tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
+main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
+main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(30,45,40,.18)}
+.tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
+.tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
+ transition:opacity .55s ease,transform .55s ease}
+html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){
+ .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+ .tm-pills a{color:#fffaf0}}
+[data-theme="dark"] .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+[data-theme="dark"] .tm-pills a{color:#fffaf0}
+[data-theme="light"] .tm-pills{background:rgba(255,250,240,.88)}
+[data-theme="light"] .tm-pills a{color:#17302b}
+@media (max-width:380px){.tm-hero{border-radius:20px;padding:1.25rem 1.1rem}
+ .tm-hero-art{width:7.5rem}.tm-cta,.tm-share{padding:.7rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){
+ .tm-cta,.tm-share,.tm-next-card,main :is(.card,[class*="card"]){transition:none}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,
+ main :is(.card,[class*="card"]):hover{transform:none}
+ html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- /tm-upgrade:v1:style -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Tone Lock</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+<p class="kicker">Think Best · Local tool</p>
+
+<!-- tm-upgrade:v1:hero -->
+<div class="tm-progress" aria-hidden="true"></div>
+<section class="tm-hero" style="background:linear-gradient(135deg,#33240a 0%,#5c4212 55%,#7a5718 100%)" aria-label="Introduction">
+<div class="tm-hero-grid">
+<div class="tm-hero-copy">
+<p class="tm-kicker">Think Best · Learn &amp; explore</p>
+<h1 class="tm-hero-title">Tone Lock</h1>
+<p class="tm-promise">Paste a writing sample, set target tone sliders, and see crude tone metrics, a drift score, and rewrite hints.</p>
+<div class="tm-cta-row">
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
+<span class="tm-share-status" role="status" aria-live="polite"></span>
+</div>
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+</div>
+<svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#f3d9a4" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#f3d9a4" opacity=".14"/><g fill="none" stroke="#f3d9a4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 26c12-6 24-6 32 2 8-8 20-8 32-2v62c-12-6-24-6-32 2-8-8-20-8-32-2z"/><path d="M60 28v62"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
+</div>
+</section>
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+<!-- /tm-upgrade:v1:hero -->
+<p class="tm-orig-title">Tone Lock</p>
+<p class="lede">Paste a writing sample, set the tone you are aiming for, and see how far the sample drifts from that target — with concrete rewrite hints.</p>
+<div class="row"><button type="button" id="themeBtn" aria-pressed="false">Dark mode</button><span class="spacer"></span><span class="small">Runs locally. Nothing is uploaded or stored.</span></div>
+
+<div class="alert" role="note"><strong>Honest limits — read first.</strong> Tone is <strong>subjective</strong>, and these metrics are <strong>crude</strong>. This counts surface signals — sentence length, hedge words, exclamation marks, passive-ish constructions, contractions, “you” words — and maps them to four sliders with made-up weights. It cannot hear irony, warmth that lives in word choice, or formality that lives in structure. A low drift score means the surface signals match your sliders, not that a reader will feel the tone you intended. Short samples swing wildly. Use it to notice habits, then trust your ear.</div>
+
+<section class="card" aria-labelledby="sample-h">
+<h2 id="sample-h">1 · Paste a writing sample</h2>
+<label for="input">Writing sample</label>
+<p class="small" id="inputHint">Up to 20,000 characters. A paragraph or more works best; under about 40 words the fingerprint is mostly noise, and the tool will say so. Nothing leaves this page.</p>
+<textarea id="input" maxlength="20000" aria-describedby="inputHint" placeholder="Paste a draft email, post, or page here…"></textarea>
+<div class="row">
+<button type="button" class="primary" id="analyzeBtn">Measure tone</button>
+<button type="button" id="stiffBtn">Load stiff sample (fictional)</button>
+<button type="button" id="warmBtn">Load warm sample (fictional)</button>
+<button type="button" id="clearBtn">Clear</button>
+<span class="small" id="count" aria-hidden="true">0 / 20,000</span>
+</div>
+</section>
+
+<section class="card" aria-labelledby="target-h">
+<h2 id="target-h">2 · Set your target tone</h2>
+<p class="small">0 is “none of this”, 100 is “as much as possible”. There is no correct setting — the target is your call for this piece and this reader. Moving a slider re-scores drift instantly once a sample is measured.</p>
+<div class="grid" id="sliders"></div>
+</section>
+
+<section class="card" aria-labelledby="result-h">
+<h2 id="result-h" tabindex="-1">3 · Fingerprint, drift, and hints</h2>
+<p id="live" aria-live="polite">No sample measured yet.</p>
+<div id="results" hidden>
+<div class="stats">
+<div class="stat"><b id="statDrift">—</b><span>drift from target (0 = surface match)</span></div>
+<div class="stat"><b id="statWords">—</b><span>words · <span id="statSentences">—</span> sentences</span></div>
+<div class="stat"><b id="statAvg">—</b><span>average sentence length (words)</span></div>
+<div class="stat"><b id="statHedge">—</b><span>hedge words per 100 words</span></div>
+<div class="stat"><b id="statExcl">—</b><span>exclamation marks per 100 words</span></div>
+<div class="stat"><b id="statPassive">—</b><span>passive-ish sentences</span></div>
+</div>
+<h3>Tone fingerprint vs target</h3>
+<p class="small">Green bar is the measured sample. The rust tick is your target slider.</p>
+<div id="bars"></div>
+<h3>Rewrite hints</h3>
+<ul id="hints"></ul>
+<div class="row"><button type="button" class="primary" id="copyBtn">Copy report</button><span class="small" id="copyStatus" aria-live="polite"></span></div>
+<label for="report">Report (copyable)</label>
+<textarea id="report" rows="9" readonly spellcheck="false"></textarea>
+<details>
+<summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">How the crude fingerprint works</summary>
+<p class="small">Direct rises with shorter sentences and falls with hedge words (“maybe”, “perhaps”, “just”, “somewhat”…) and passive-ish phrasing. Warm rises with “you” words, contractions, thanks/please/welcome words, and some exclamation. Formal rises with long words, long sentences, and passive-ish phrasing, and falls with contractions and exclamation. Playful rises with exclamation, questions, contractions, and playful words (“hey”, “wow”, “grab”…). Passive-ish means a form of “be” followed soon after by a word ending in -ed or -en — it flags “was prepared” and also innocent phrases like “is tired”. Drift is the average gap across the four sliders. Every weight is a judgement call, printed here so you can disagree with it.</p>
+</details>
+</div>
+</section>
+
+<section class="card" aria-labelledby="example-h">
+<span id="tm-example" class="tm-anchor" aria-hidden="true"></span><h2 id="example-h">Worked example (fictional)</h2>
+<p id="exampleText">Load the stiff sample, then the warm sample, with the default target (Direct 70, Warm 70, Formal 30, Playful 50). Both samples are fictional; the numbers below are what this page computes.</p>
+<ul id="exampleList"></ul>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="limits-h">Honest limits, again plainly</h2>
+<ul>
+<li>Subjective target, crude metrics, invented weights. Drift is a prompt to re-read, not a grade.</li>
+<li>English-only word lists. Other languages, dialects, and deliberate style breaks will be misread.</li>
+<li>Hedge words are sometimes the honest choice. Cutting every “maybe” to raise Direct can make writing less true, not better.</li>
+<li>Passive-ish detection is a regex, not grammar. It over- and under-counts; check the sentences yourself.</li>
+<li>Nothing is stored. Close the tab and the sample is gone. All example data is fictional; keep private drafts out of copied reports you share.</li>
+</ul>
+<div class="row"><button type="button" id="selfTestBtn">Run self-tests</button><span class="small" id="selfTestStatus" role="status" aria-live="polite"></span></div>
+<ul id="selfTestList" class="small"></ul>
+</section>
+
+
+<!-- tm-upgrade:v1:next -->
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#33240a 0%,#5c4212 55%,#7a5718 100%)" href="../trending-teardown/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">Trending Teardown</span><span class="tm-next-promise">Monthly trending-teardown template and demo: pick fictional repo entries, extract recurring…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#33240a 0%,#5c4212 55%,#7a5718 100%)" href="../ai-evals-atlas/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">AI Evals Atlas</span><span class="tm-next-promise">Click-to-navigate explainer of capability and safety evaluation methods for frontier AI models.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<!-- /tm-upgrade:v1:next -->
+<footer>Think Best · Tone Lock · 2026-12-26. Single file, no external assets, no accounts, no tracking.
+<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+<script>
+"use strict";
+/* Pure logic: crude surface metrics mapped to four tone dimensions. */
+var DIMS=[
+ {key:"direct",label:"Direct",def:70},
+ {key:"warm",label:"Warm",def:70},
+ {key:"formal",label:"Formal",def:30},
+ {key:"playful",label:"Playful",def:50}];
+var HEDGES={maybe:1,perhaps:1,possibly:1,probably:1,might:1,could:1,somewhat:1,rather:1,quite:1,just:1,actually:1,basically:1,generally:1,often:1,sometimes:1,likely:1,seems:1,seem:1,appears:1,roughly:1,approximately:1,arguably:1,presumably:1,fairly:1,relatively:1};
+var WARM={thanks:1,thank:1,please:1,welcome:1,glad:1,happy:1,love:1,great:1,wonderful:1,appreciate:1,grateful:1,hello:1,hi:1};
+var PLAYFUL={hey:1,wow:1,grab:1,fun:1,play:1,party:1,coffee:1,awesome:1,cool:1,yay:1,psst:1,spoiler:1};
+var STIFF_SAMPLE="It is requested that all submissions be reviewed prior to the aforementioned deadline. The documentation was prepared by the committee and will be distributed to participants in due course. Questions regarding the procedure should be directed to the office in writing. It is anticipated that a determination will be made following a comprehensive evaluation of the materials provided.";
+var WARM_SAMPLE="Hey! Thanks so much for jumping in. You are going to love this, and honestly it just works. Want a quick tour? Grab a coffee, click around, and tell us what you think. We cannot wait to hear from you, so please write back soon!";
+function clamp(n){return Math.max(0,Math.min(100,Math.round(n)));}
+function wordsOf(text){return String(text||"").toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[];}
+function sentencesOf(text){
+  var parts=String(text||"").split(/[.!?]+/).map(function(s){return s.trim();})
+    .filter(function(s){return /[a-z0-9]/i.test(s);});
+  return parts;
+}
+function analyze(text){
+  var words=wordsOf(text),sentences=sentencesOf(text);
+  var n=words.length;
+  if(!n||!sentences.length)return null;
+  function per100(count){return Math.round(1000*count/n)/10;}
+  var hedges=0,warmWords=0,playfulWords=0,contractions=0,youWords=0,longWords=0;
+  words.forEach(function(w){
+    var bare=w.replace(/'.*/,"");
+    if(HEDGES[bare])hedges++;
+    if(WARM[bare])warmWords++;
+    if(PLAYFUL[bare])playfulWords++;
+    if(w.indexOf("'")!==-1)contractions++;
+    if(bare==="you"||bare==="your"||bare==="yours")youWords++;
+    if(bare.length>=8)longWords++;
+  });
+  var excl=(String(text).match(/!/g)||[]).length;
+  var ques=(String(text).match(/\?/g)||[]).length;
+  var passiveSentences=sentences.filter(function(s){
+    return /\b(am|is|are|was|were|be|been|being)\b(\s+\w+ly)?\s+\w+(ed|en)\b/i.test(s);
+  }).length;
+  var m={
+    words:n,sentences:sentences.length,
+    avgSentence:Math.round(10*n/sentences.length)/10,
+    hedgePer100:per100(hedges),exclPer100:per100(excl),quesPer100:per100(ques),
+    contractionPer100:per100(contractions),youPer100:per100(youWords),
+    warmPer100:per100(warmWords),playfulPer100:per100(playfulWords),
+    longPct:Math.round(100*longWords/n),
+    passivePct:Math.round(100*passiveSentences/sentences.length),
+    passiveSentences:passiveSentences,hedges:hedges,exclamations:excl,questions:ques
+  };
+  m.fingerprint={
+    direct:clamp(88-m.hedgePer100*6-Math.max(0,m.avgSentence-14)*2-m.passivePct*0.3),
+    warm:clamp(22+m.youPer100*4+m.contractionPer100*4+m.warmPer100*5+Math.min(m.exclPer100,3)*3),
+    formal:clamp(28+m.longPct*0.9+m.passivePct*0.3+Math.max(0,m.avgSentence-12)*1.5-m.contractionPer100*4-m.exclPer100*5),
+    playful:clamp(12+m.exclPer100*6+m.quesPer100*4+m.contractionPer100*3+m.playfulPer100*6-Math.max(0,m.avgSentence-16)*1.5)
+  };
+  m.short=n<40;
+  return m;
+}
+function drift(fingerprint,target){
+  var gaps={};var total=0;
+  DIMS.forEach(function(d){
+    var t=Math.max(0,Math.min(100,+target[d.key]||0));
+    gaps[d.key]=fingerprint[d.key]-t;total+=Math.abs(gaps[d.key]);
+  });
+  return {score:Math.round(total/DIMS.length),gaps:gaps};
+}
+function hints(m,target){
+  var d=drift(m.fingerprint,target),out=[];
+  if(m.short)out.push("Short sample ("+m.words+" words): treat every number here as noise until you paste a fuller draft.");
+  DIMS.forEach(function(dim){
+    var gap=d.gaps[dim.key];
+    if(Math.abs(gap)<15)return;
+    var dir=gap>0?"above":"below";
+    if(dim.key==="direct")out.push(gap<0?
+      "Direct is "+Math.abs(gap)+" below target: cut hedge words ("+m.hedges+" found), shorten sentences (average "+m.avgSentence+" words), and name who does what instead of passive-ish phrasing.":
+      "Direct is "+gap+" above target: that bluntness may be intended — if not, add context or soften absolutes rather than adding hedges at random.");
+    if(dim.key==="warm")out.push(gap<0?
+      "Warm is "+Math.abs(gap)+" below target: address the reader as “you”, use contractions, and thank or welcome them where it is true.":
+      "Warm is "+gap+" above target: trim exclamation and gushing words if the reader needs gravity, not cheer.");
+    if(dim.key==="formal")out.push(gap<0?
+      "Formal is "+Math.abs(gap)+" below target: lengthen and complete sentences, drop contractions and exclamation, and prefer precise long words over slang.":
+      "Formal is "+gap+" above target: shorten sentences, use contractions, and replace committee phrasing (“it is requested that…”) with a person doing a verb.");
+    if(dim.key==="playful")out.push(gap<0?
+      "Playful is "+Math.abs(gap)+" below target: a question to the reader, a shorter sentence, or one light aside can lift it — only if the subject allows.":
+      "Playful is "+gap+" above target: cut exclamation marks ("+m.exclamations+" found) and jokes that compete with the point.");
+    void dir;
+  });
+  if(m.passivePct>=50)out.push(m.passiveSentences+" of "+m.sentences+" sentences look passive-ish. Check each: who is acting, and should they be named?");
+  if(m.hedgePer100>=4)out.push("Hedge density is high ("+m.hedgePer100+" per 100 words). Keep the hedges that are honest; cut the ones that are habit.");
+  if(!out.length)out.push("Surface signals sit near your target on all four sliders. That is not proof a reader will feel it — read it aloud once.");
+  return out;
+}
+function report(m,target){
+  var d=drift(m.fingerprint,target);
+  var lines=["Tone Lock report (subjective target, crude metrics — not a grade)","",
+  "Drift from target: "+d.score+" (average gap across four sliders)",
+  "Words: "+m.words+" · Sentences: "+m.sentences+" · Average sentence: "+m.avgSentence+" words",
+  "Hedges: "+m.hedgePer100+" per 100 words · Exclamation: "+m.exclPer100+" per 100 words · Passive-ish sentences: "+m.passiveSentences+" of "+m.sentences,""];
+  DIMS.forEach(function(dim){
+    lines.push(dim.label+": measured "+m.fingerprint[dim.key]+" vs target "+target[dim.key]+" (gap "+(d.gaps[dim.key]>0?"+":"")+d.gaps[dim.key]+")");
+  });
+  lines.push("","Rewrite hints:");
+  hints(m,target).forEach(function(h){lines.push("- "+h);});
+  return lines.join("\n")+"\n";
+}
+function selfTests(){
+  var t=[];function check(n,cond){t.push({name:n,ok:!!cond});}
+  check("empty text returns null",analyze("")===null&&analyze("   ")===null);
+  var stiff=analyze(STIFF_SAMPLE),warm=analyze(WARM_SAMPLE);
+  check("stiff sample measures more formal than warm sample",stiff.fingerprint.formal>warm.fingerprint.formal);
+  check("warm sample measures warmer than stiff sample",warm.fingerprint.warm>stiff.fingerprint.warm);
+  check("warm sample measures more playful than stiff sample",warm.fingerprint.playful>stiff.fingerprint.playful);
+  check("stiff sentences are longer on average",stiff.avgSentence>warm.avgSentence);
+  check("exclamation counted in warm sample",warm.exclamations===2);
+  check("passive-ish flagged in stiff sample",stiff.passiveSentences>=1);
+  var target={direct:70,warm:70,formal:30,playful:50};
+  check("warm sample drifts less than stiff at default target",
+    drift(warm.fingerprint,target).score<drift(stiff.fingerprint,target).score);
+  check("drift is zero when target equals fingerprint",
+    drift(warm.fingerprint,warm.fingerprint).score===0);
+  check("fingerprint stays within 0-100",
+    DIMS.every(function(d){return stiff.fingerprint[d.key]>=0&&stiff.fingerprint[d.key]<=100&&warm.fingerprint[d.key]>=0&&warm.fingerprint[d.key]<=100;}));
+  check("short samples are flagged short",analyze("Hello there friend.").short===true);
+  check("hedges counted",analyze("Maybe this could perhaps work somewhat.").hedges>=4);
+  check("report carries the crude-metrics warning",report(warm,target).indexOf("crude metrics")!==-1);
+  return t;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={DIMS:DIMS,analyze:analyze,drift:drift,hints:hints,report:report,selfTests:selfTests,STIFF_SAMPLE:STIFF_SAMPLE,WARM_SAMPLE:WARM_SAMPLE};}
+
+if(typeof document!=="undefined"){
+(function(){
+function el(id){return document.getElementById(id);}
+var slidersHost=el("sliders"),inputs={},outputs={};
+DIMS.forEach(function(dim){
+  var wrap=document.createElement("div");
+  var lab=document.createElement("label");lab.setAttribute("for","t-"+dim.key);
+  lab.textContent="Target "+dim.label+": ";
+  var out=document.createElement("output");out.setAttribute("for","t-"+dim.key);out.textContent=String(dim.def);
+  lab.appendChild(out);
+  var input=document.createElement("input");
+  input.type="range";input.id="t-"+dim.key;input.min="0";input.max="100";input.step="5";input.value=String(dim.def);
+  input.addEventListener("input",function(){out.textContent=input.value;if(current)render();});
+  wrap.appendChild(lab);wrap.appendChild(input);slidersHost.appendChild(wrap);
+  inputs[dim.key]=input;outputs[dim.key]=out;
+});
+function target(){var t={};DIMS.forEach(function(d){t[d.key]=+inputs[d.key].value;});return t;}
+var current=null;
+function render(){
+  if(!current)return;
+  var t=target(),d=drift(current.fingerprint,t);
+  el("results").hidden=false;
+  el("statDrift").textContent=String(d.score);
+  el("statWords").textContent=String(current.words);
+  el("statSentences").textContent=String(current.sentences);
+  el("statAvg").textContent=String(current.avgSentence);
+  el("statHedge").textContent=String(current.hedgePer100);
+  el("statExcl").textContent=String(current.exclPer100);
+  el("statPassive").textContent=current.passiveSentences+" of "+current.sentences;
+  el("live").textContent="Measured "+current.words+" words. Drift from your target is "+d.score+" (average gap across four sliders). Subjective target, crude metrics — a prompt to re-read, not a grade."+(current.short?" Short sample: numbers are mostly noise.":"");
+  var bars=el("bars");bars.textContent="";
+  DIMS.forEach(function(dim){
+    var row=document.createElement("div");row.className="bar-row";
+    var head=document.createElement("div");head.className="bar-head";
+    var name=document.createElement("strong");name.textContent=dim.label;
+    var vals=document.createElement("span");vals.className="small";
+    var gap=d.gaps[dim.key];
+    vals.textContent="measured "+current.fingerprint[dim.key]+" · target "+t[dim.key]+" · gap "+(gap>0?"+":"")+gap;
+    head.appendChild(name);head.appendChild(vals);row.appendChild(head);
+    var meter=document.createElement("div");meter.className="meter";meter.setAttribute("role","img");
+    meter.setAttribute("aria-label",dim.label+" measured "+current.fingerprint[dim.key]+" out of 100, target "+t[dim.key]);
+    var fill=document.createElement("div");fill.className="meter-fill";fill.style.width=current.fingerprint[dim.key]+"%";
+    var mark=document.createElement("div");mark.className="target-mark";mark.style.left="calc("+t[dim.key]+"% - 2px)";
+    meter.appendChild(fill);meter.appendChild(mark);row.appendChild(meter);
+    bars.appendChild(row);
+  });
+  var list=el("hints");list.textContent="";
+  hints(current,t).forEach(function(h){
+    var li=document.createElement("li");li.textContent=h;list.appendChild(li);
+  });
+  el("report").value=report(current,t);
+}
+function measure(focus){
+  current=analyze(el("input").value);
+  el("copyStatus").textContent="";
+  if(!current){
+    el("results").hidden=true;
+    el("live").textContent="Nothing to measure yet. Paste a sample or load a fictional one.";
+    return;
+  }
+  render();
+  if(focus)el("result-h").focus();
+}
+function loadSample(text){
+  el("input").value=text;updateCount();measure(false);
+}
+function updateCount(){el("count").textContent=el("input").value.length.toLocaleString("en-US")+" / 20,000";}
+el("analyzeBtn").addEventListener("click",function(){measure(true);});
+el("stiffBtn").addEventListener("click",function(){loadSample(STIFF_SAMPLE);});
+el("warmBtn").addEventListener("click",function(){loadSample(WARM_SAMPLE);});
+el("clearBtn").addEventListener("click",function(){
+  el("input").value="";current=null;updateCount();
+  el("results").hidden=true;el("live").textContent="Cleared. No sample measured yet.";
+  el("input").focus();
+});
+el("input").addEventListener("input",updateCount);
+el("input").addEventListener("keydown",function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();measure(true);}
+});
+el("copyBtn").addEventListener("click",function(){
+  var box=el("report");if(!box.value)return;
+  function done(m){el("copyStatus").textContent=m;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(function(){done("Copied.");},
+      function(){box.select();done("Copy blocked — text selected, press Ctrl/Cmd+C.");});
+  }else{box.select();done("Text selected — press Ctrl/Cmd+C to copy.");}
+});
+el("selfTestBtn").addEventListener("click",function(){
+  var tests=selfTests(),passed=tests.filter(function(t){return t.ok;}).length;
+  el("selfTestStatus").textContent="Self-tests: "+passed+" of "+tests.length+" passed.";
+  var list=el("selfTestList");list.textContent="";
+  tests.forEach(function(t){var li=document.createElement("li");li.textContent=(t.ok?"✓ ":"✗ ")+t.name;list.appendChild(li);});
+});
+el("themeBtn").addEventListener("click",function(e){
+  var osDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var currentTheme=document.documentElement.getAttribute("data-theme")||(osDark?"dark":"light");
+  var next=currentTheme==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  e.currentTarget.setAttribute("aria-pressed",String(next==="dark"));
+  e.currentTarget.textContent=next==="dark"?"Light mode":"Dark mode";
+});
+/* Worked-example numbers computed live so the text cannot drift from the code. */
+(function(){
+  var t={direct:70,warm:70,formal:30,playful:50};
+  var stiff=analyze(STIFF_SAMPLE),warm=analyze(WARM_SAMPLE);
+  var items=[
+    "Stiff sample: drift "+drift(stiff.fingerprint,t).score+" — Formal "+stiff.fingerprint.formal+" against a target of 30, Warm "+stiff.fingerprint.warm+" against 70, average sentence "+stiff.avgSentence+" words, "+stiff.passiveSentences+" of "+stiff.sentences+" sentences passive-ish. The hints point at committee phrasing, not at the writer.",
+    "Warm sample: drift "+drift(warm.fingerprint,t).score+" — Warm "+warm.fingerprint.warm+", Playful "+warm.fingerprint.playful+", "+warm.exclamations+" exclamation marks in "+warm.words+" words. Closer to this target, which says nothing about whether cheer is right for the reader.",
+    "Move Formal to 90 and re-read the stiff sample: drift collapses without a word changing. The target is a choice; the tool only measures distance from it."
+  ];
+  var list=el("exampleList");
+  items.forEach(function(text){var li=document.createElement("li");li.textContent=text;list.appendChild(li);});
+})();
+updateCount();
+})();
+}
+</script>
+
+<!-- tm-upgrade:v1:script -->
+<script>
+(function(){
+"use strict";
+var bar=document.querySelector(".tm-progress");
+function progress(){
+ if(!bar)return;
+ var h=document.documentElement;
+ var max=h.scrollHeight-h.clientHeight;
+ bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%";
+}
+if(bar){addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);progress();}
+var btn=document.querySelector(".tm-share");
+var status=document.querySelector(".tm-share-status");
+function done(msg){if(status)status.textContent=msg;}
+if(btn){btn.addEventListener("click",function(){
+ var url=location.href;
+ function fallback(){
+  var ta=document.createElement("textarea");
+  ta.value=url;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  done(ok?"Link copied.":"Copy this link: "+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done("Link copied.");},fallback);
+ }else{fallback();}
+});}
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var targets=document.querySelectorAll("main section, main article, .tm-next");
+if(reduced||!("IntersectionObserver" in window)){return;}
+document.documentElement.classList.add("tm-js");
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("tm-in");io.unobserve(en.target);}
+ });
+},{threshold:0,rootMargin:"0px 0px -36px 0px"});
+targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
+})();
+</script>
+<!-- /tm-upgrade:v1:script -->
+</body>
+</html>

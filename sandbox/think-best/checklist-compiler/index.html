@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<title>Checklist Compiler — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/checklist-compiler/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Checklist Compiler — Think Best">
+<meta property="og:description" content="Pick a domain and a risk level; get a generic starting checklist with owners and timing. Local only, nothing stored.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/checklist-compiler/">
+<meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Checklist Compiler — Think Best">
+<meta name="twitter:description" content="Pick a domain and a risk level; get a generic starting checklist with owners and timing. Local only, nothing stored.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="Pick a domain and a risk level; get a generic starting checklist with owners and timing. Local only, nothing stored.">
+<style>
+:root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55;font-size:17px}
+main{max-width:920px;margin:0 auto;padding:24px 18px 56px}
+.kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px;font-weight:normal}
+h2{font-size:1.35rem;margin:0 0 10px}h3{font-size:1.08rem;margin:18px 0 6px;color:var(--rust)}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+button{font:inherit;min-height:48px;min-width:44px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700;touch-action:manipulation}
+button:hover{background:var(--rust-soft)}button.primary{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="dark"] button.primary{color:#052e16}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+button[disabled]{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+label{display:block;font-weight:700;margin:12px 0 4px}.small{color:var(--muted);font-size:.95rem}
+input[type=text],select{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink);min-height:48px}
+input[type=range]{width:100%;min-height:48px;accent-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:1.6rem;line-height:1.15}.stat span{color:var(--muted);font-size:.92rem}
+.meter{height:16px;border:1.5px solid var(--muted);border-radius:999px;overflow:hidden;background:var(--paper);margin:8px 0}
+.meter-fill{height:100%;width:0;background:var(--green)}
+.alert{border-radius:11px;padding:14px 16px;margin:16px 0;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+.alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+ul.checks{list-style:none;margin:0;padding:0}
+li.check{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-top:1px solid var(--line);min-height:52px}
+li.check input{width:26px;height:26px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--green)}
+li.check label{margin:0;font-weight:normal;cursor:pointer;overflow-wrap:anywhere;flex:1}
+.meta{display:block;color:var(--muted);font-size:.92rem}
+.done label>span:first-child{text-decoration:line-through}
+textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink);min-height:120px}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px;border-top:3px double var(--line);padding-top:16px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}.row button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<!-- tm-upgrade:v1:style -->
+<style>
+/* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
+.tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+.tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
+ margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
+ box-shadow:0 18px 44px rgba(20,40,38,.28)}
+.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+.tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
+.tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
+ letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
+.tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
+ color:#fffaf0;max-width:34rem}
+.tm-hero-art{flex:0 1 10.5rem;width:min(10.5rem,42vw);height:auto;margin-inline:auto}
+.tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
+.tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
+ padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
+ font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
+ transition:transform .18s ease,background .18s ease}
+.tm-share:hover{transform:translateY(-2px);background:rgba(0,0,0,.45)}
+.tm-share-status{font-size:.9rem;color:#fffaf0;min-height:1.2em}
+.tm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0 0;padding:0;list-style:none}
+.tm-chips li{background:rgba(0,0,0,.32);border:1px solid rgba(255,250,240,.45);
+ color:#fffaf0;border-radius:999px;padding:.34rem .8rem;font-size:.86rem;font-weight:650}
+.tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
+ padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
+ background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+.tm-pills::-webkit-scrollbar{display:none}
+.tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
+ padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
+.tm-pills a:hover{background:#0e5a63;color:#fffaf0}
+.tm-pills a.tm-pill-try{background:#0e5a63;color:#fffaf0}
+.tm-orig-title{font-size:1.3rem;font-weight:750;line-height:1.25;margin:.4rem 0}
+.tm-anchor{display:block;height:0}
+#main,#tm-try,#tm-example,#tm-limits,#tm-next{scroll-margin-top:5.2rem}
+.tm-next{margin:2.6rem 0 1.6rem}
+.tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
+.tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
+.tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
+main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
+main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(30,45,40,.18)}
+.tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
+.tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
+ transition:opacity .55s ease,transform .55s ease}
+html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){
+ .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+ .tm-pills a{color:#fffaf0}}
+[data-theme="dark"] .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+[data-theme="dark"] .tm-pills a{color:#fffaf0}
+[data-theme="light"] .tm-pills{background:rgba(255,250,240,.88)}
+[data-theme="light"] .tm-pills a{color:#17302b}
+@media (max-width:380px){.tm-hero{border-radius:20px;padding:1.25rem 1.1rem}
+ .tm-hero-art{width:7.5rem}.tm-cta,.tm-share{padding:.7rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){
+ .tm-cta,.tm-share,.tm-next-card,main :is(.card,[class*="card"]){transition:none}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,
+ main :is(.card,[class*="card"]):hover{transform:none}
+ html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- /tm-upgrade:v1:style -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Checklist Compiler</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+<p class="kicker">Think Best · Local tool</p>
+
+<!-- tm-upgrade:v1:hero -->
+<div class="tm-progress" aria-hidden="true"></div>
+<section class="tm-hero" style="background:linear-gradient(135deg,#0f2f1e 0%,#1a5233 55%,#226b42 100%)" aria-label="Introduction">
+<div class="tm-hero-grid">
+<div class="tm-hero-copy">
+<p class="tm-kicker">Think Best · Plan &amp; decide</p>
+<h1 class="tm-hero-title">Checklist Compiler</h1>
+<p class="tm-promise">Pick a domain and a risk level; get a generic starting checklist with owners and timing.</p>
+<div class="tm-cta-row">
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
+<span class="tm-share-status" role="status" aria-live="polite"></span>
+</div>
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+</div>
+<svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#a8d8b9" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#a8d8b9" opacity=".14"/><g fill="none" stroke="#a8d8b9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="42"/><path d="M78 42l-10 26-26 10 10-26z"/><circle cx="60" cy="60" r="4"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
+</div>
+</section>
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+<!-- /tm-upgrade:v1:hero -->
+<p class="tm-orig-title">Checklist Compiler</p>
+<p class="lede">Pick a domain, turn the risk dial, and compile a checklist with a suggested owner and timing for every item. Tick items off, add your own, and copy it as markdown.</p>
+<div class="row"><button type="button" id="themeBtn" aria-pressed="false">Dark mode</button><span class="spacer"></span><span class="small">Runs locally. Nothing is uploaded or stored.</span></div>
+
+<div class="alert" role="note"><strong>Honest limits — read first.</strong> This is a <strong>generic starting point</strong>, not a plan for your situation. It knows nothing about your team, rules, deadlines, or what can actually go wrong. Owners are role suggestions, timing is relative, and a 100% completeness score only means every box here is ticked — not that the work is done well, or that the right boxes were on the list. Delete what does not apply. Add what is missing. For safety, legal, medical, or regulated work, use the authoritative checklist for that field, not this one.</div>
+
+<section class="card" aria-labelledby="pick-h">
+<h2 id="pick-h">1 · Pick domain and risk</h2>
+<div class="grid">
+<div>
+<label for="domain">Domain</label>
+<select id="domain">
+<option value="launch">Product launch</option>
+<option value="incident">Incident response</option>
+<option value="hiring">Hiring loop</option>
+<option value="travel">Trip / travel</option>
+<option value="release">Software release</option>
+</select>
+</div>
+<div>
+<label for="risk">Risk dial: <output id="riskOut" for="risk">Standard</output></label>
+<input type="range" id="risk" min="1" max="3" step="1" value="2" aria-describedby="riskHint">
+<p class="small" id="riskHint">Low = core items only. Standard adds coordination and comms. High adds rehearsals, fallbacks, and independent checks. Higher risk compiles a longer list; it does not make the list complete.</p>
+</div>
+</div>
+<label for="title">Checklist title (optional, yours to name)</label>
+<input type="text" id="title" maxlength="120" placeholder="e.g. Fictional Lantern Notes launch" autocomplete="off">
+<div class="row" style="margin-top:14px">
+<button type="button" class="primary" id="compileBtn">Compile checklist</button>
+<button type="button" id="exampleBtn">Load worked example (fictional)</button>
+<button type="button" id="clearBtn">Clear ticks</button>
+</div>
+</section>
+
+<section class="card" aria-labelledby="list-h">
+<h2 id="list-h" tabindex="-1">2 · Your compiled checklist</h2>
+<p id="live" aria-live="polite">Not compiled yet. Pick a domain and press Compile checklist.</p>
+<div class="stats">
+<div class="stat"><b id="statTotal">—</b><span>items compiled</span></div>
+<div class="stat"><b id="statDone">—</b><span>items ticked</span></div>
+<div class="stat"><b id="statScore">—</b><span>completeness (ticks only)</span></div>
+</div>
+<div class="meter" role="img" id="meter" aria-label="Completeness meter"><div class="meter-fill" id="meterFill"></div></div>
+<p class="small" id="scoreNote">Completeness counts ticked boxes on this list. It does not measure quality, correctness, or whether the list itself was the right list.</p>
+<div id="listHost"></div>
+<h3>Add your own item</h3>
+<div class="grid">
+<div><label for="customText">Item</label><input type="text" id="customText" maxlength="200" placeholder="The thing this generic list missed" autocomplete="off"></div>
+<div><label for="customOwner">Owner (role or name you choose)</label><input type="text" id="customOwner" maxlength="80" placeholder="Owner" autocomplete="off"></div>
+</div>
+<div class="row" style="margin-top:12px"><button type="button" id="addBtn">Add item</button><span class="small" id="addStatus" aria-live="polite"></span></div>
+</section>
+
+<section class="card" aria-labelledby="copy-h">
+<h2 id="copy-h">3 · Copy markdown</h2>
+<div class="row"><button type="button" class="primary" id="copyBtn" disabled>Copy markdown</button><span class="small" id="copyStatus" aria-live="polite"></span></div>
+<label for="markdown">Markdown export (copyable)</label>
+<textarea id="markdown" rows="10" readonly spellcheck="false" placeholder="Compile a checklist and the markdown will appear here."></textarea>
+</section>
+
+<section class="card" aria-labelledby="example-h">
+<span id="tm-example" class="tm-anchor" aria-hidden="true"></span><h2 id="example-h">Worked example (fictional)</h2>
+<p>A fictional team is launching “Lantern Notes”, a note-taking app that does not exist. They pick <strong>Product launch</strong> at <strong>High</strong> risk, because the launch date was announced publicly and there is no quiet way to slip it.</p>
+<ul>
+<li>High risk compiles <strong>14 items</strong>: 6 core, 4 standard, and 4 high-risk extras (rehearse the rollback, pre-write the delay note, independent check of pricing and claims, named decision-maker on call).</li>
+<li>At Low risk the same domain compiles only the 6 core items — fine for a quiet beta, thin for a public date.</li>
+<li>Press “Load worked example”: it compiles the 14-item list and pre-ticks the first 5 items, so completeness reads <strong>36%</strong> (5 of 14). The remaining 9 are the actual work; the score says nothing about whether those first 5 were done well.</li>
+<li>The team then adds one custom item the generic list could not know about, and deletes nothing until they have argued about it. That editing step is the point.</li>
+</ul>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="limits-h">Honest limits, again plainly</h2>
+<ul>
+<li>Generic starting point only. No domain here covers regulated, safety-critical, or legal requirements.</li>
+<li>Risk is a dial you set by feel. The tool cannot assess your actual risk, and “High” adds generic extras, not the specific fallback your situation needs.</li>
+<li>Owners are suggested roles. An unassigned real owner is the most common way a checklist fails; replace every role with a person or delete the item.</li>
+<li>Completeness is ticks divided by items. Ticking is not doing, and doing is not verifying.</li>
+<li>Nothing is stored. Close the tab and the list is gone — copy the markdown to keep it. All example data is fictional.</li>
+</ul>
+<div class="row"><button type="button" id="selfTestBtn">Run self-tests</button><span class="small" id="selfTestStatus" role="status" aria-live="polite"></span></div>
+<ul id="selfTestList" class="small"></ul>
+</section>
+
+
+<!-- tm-upgrade:v1:next -->
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" href="../citation-auditor/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Citation Auditor</span><span class="tm-next-promise">Format check for citations: consistency, missing year or author, uncited claims, and orphan…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" href="../claim-checker/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Claim Checker</span><span class="tm-next-promise">Flags claim-like sentences and builds an evidence checklist.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<!-- /tm-upgrade:v1:next -->
+<footer>Think Best · Checklist Compiler · 2026-12-26. Single file, no external assets, no accounts, no tracking.
+<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+<script>
+"use strict";
+/* Pure logic. Tier: 1 core, 2 standard, 3 high-risk extra. */
+var RISK_LABELS={1:"Low",2:"Standard",3:"High"};
+var DOMAINS={
+launch:{label:"Product launch",items:[
+["Confirm the one-sentence promise and who it is for","Product lead","2 weeks before",1],
+["Freeze scope; list what is explicitly not shipping","Product lead","2 weeks before",1],
+["Check the thing works end to end on a clean account","QA / tester","1 week before",1],
+["Prepare the announcement and help page","Comms","1 week before",1],
+["Decide the go / no-go criteria and who calls it","Decision-maker","3 days before",1],
+["Watch the first hours live and log every surprise","Whole team","Launch day",1],
+["Brief support with known issues and workarounds","Support lead","3 days before",2],
+["Check pricing, limits, and claims match the product","Product lead","3 days before",2],
+["Line up a small first cohort before the wide release","Growth / comms","1 week before",2],
+["Schedule the post-launch review while memories are fresh","Product lead","Launch day",2],
+["Rehearse the rollback or pause switch before you need it","Engineering lead","2 days before",3],
+["Pre-write the delay note so a slip is a send, not a scramble","Comms","2 days before",3],
+["Independent check of public claims by someone off the team","Independent reviewer","3 days before",3],
+["Name an on-call decision-maker for launch weekend","Decision-maker","1 day before",3]]},
+incident:{label:"Incident response",items:[
+["Declare the incident and name one incident lead","Incident lead","Immediately",1],
+["State impact plainly: who is affected, since when","Incident lead","First 15 minutes",1],
+["Stop the bleeding before hunting the root cause","On-call engineer","First hour",1],
+["Post updates on a fixed cadence, even if nothing changed","Comms","Every 30-60 minutes",1],
+["Record a timeline as you go, not from memory later","Scribe","Throughout",1],
+["Confirm recovery with a real user-visible check","On-call engineer","At resolution",1],
+["Open a shared channel and pin the current status","Incident lead","First 15 minutes",2],
+["Check whether data was lost, exposed, or corrupted","Engineering lead","First hours",2],
+["Notify affected customers with what to do next","Support lead","Within hours",2],
+["Schedule the blameless review within a week","Incident lead","At resolution",2],
+["Bring in a second pair of eyes before risky fixes","Engineering lead","Before the fix",3],
+["Prepare the external statement with legal/privacy review","Comms + reviewer","Before publishing",3],
+["Rotate or revoke any credentials that may have leaked","Security owner","Immediately if suspected",3],
+["Run a follow-up check 24 hours after resolution","On-call engineer","Next day",3]]},
+hiring:{label:"Hiring loop",items:[
+["Write the scorecard: must-haves vs nice-to-haves","Hiring manager","Before posting",1],
+["Agree the interview stages and who runs each","Hiring manager","Before posting",1],
+["Use the same core questions for every candidate","Interview panel","Each interview",1],
+["Collect written feedback before the group discussion","Each interviewer","Same day",1],
+["Decide, then tell every candidate the outcome promptly","Recruiter","Within days",1],
+["Check references for the finalist","Hiring manager","Before offer",1],
+["Calibrate the bar with a recent hire or a mock interview","Panel","Before first loop",2],
+["Give candidates the agenda, format, and time needed","Recruiter","Before interviews",2],
+["Audit the posting for requirements that screen out unfairly","Hiring manager","Before posting",2],
+["Plan the first two weeks before the offer goes out","Hiring manager","Before offer",2],
+["Independent review of the decision against the scorecard","Independent reviewer","At decision",3],
+["Prepare a fallback if the finalist declines","Recruiter","Before offer",3],
+["Verify eligibility, conflicts, and required checks properly","People ops","Before start date",3]]},
+travel:{label:"Trip / travel",items:[
+["Confirm dates, bookings, and names match ID exactly","Traveller","At booking",1],
+["Check entry requirements and document expiry dates","Traveller","Weeks before",1],
+["Save offline copies of bookings and addresses","Traveller","Day before",1],
+["Tell someone your itinerary and check-in plan","Traveller","Before departure",1],
+["Pack essentials in hand luggage, not checked bags","Traveller","Day before",1],
+["Confirm how you get from arrival point to lodging","Traveller","Before departure",1],
+["Check weather and pack for the actual forecast","Traveller","2 days before",2],
+["Notify bank / set up payment that works at destination","Traveller","Week before",2],
+["Arrange cover for home, pets, plants, and mail","Traveller","Week before",2],
+["Download offline maps and translation for the area","Traveller","Day before",2],
+["Have a plan B for a missed connection or cancelled leg","Traveller","Before departure",3],
+["Confirm insurance covers the activities you plan","Traveller","Weeks before",3],
+["Carry a backup payment method stored separately","Traveller","Throughout",3],
+["Check in with your contact on arrival and return","Traveller + contact","Arrival and return",3]]},
+release:{label:"Software release",items:[
+["Freeze changes and tag the exact build being released","Release owner","Release day",1],
+["Run the full test suite on the release build","Engineering","Before release",1],
+["Write release notes a user can understand","Release owner","Before release",1],
+["Confirm backups exist and a restore has been tested","Engineering","Before release",1],
+["Release to a small slice first and watch error rates","Release owner","Release window",1],
+["Announce completion only after checks pass","Release owner","After release",1],
+["Review migrations for backward compatibility","Engineering lead","Before release",2],
+["Check dashboards, alerts, and on-call coverage","On-call engineer","Release window",2],
+["Brief support on changes and known issues","Support lead","Before release",2],
+["Verify feature flags default to the safe state","Engineering","Before release",2],
+["Rehearse rollback on a staging copy of production data","Engineering lead","Days before",3],
+["Independent review of security-sensitive changes","Independent reviewer","Before release",3],
+["Pre-write the incident note template for this release","Comms","Before release",3],
+["Hold a named decision-maker through the risky window","Decision-maker","Release window",3]]}
+};
+function compile(domain,risk){
+  var d=DOMAINS[domain]; if(!d) return null;
+  var parsed=parseInt(risk,10);
+  var r=isNaN(parsed)?2:Math.max(1,Math.min(3,parsed));
+  return {domain:domain,label:d.label,risk:r,riskLabel:RISK_LABELS[r],
+    items:d.items.filter(function(it){return it[3]<=r;}).map(function(it,i){
+      return {id:domain+"-"+i,text:it[0],owner:it[1],timing:it[2],tier:it[3],done:false,custom:false};})};
+}
+function completeness(items){
+  if(!items.length) return {done:0,total:0,score:null};
+  var done=items.filter(function(it){return it.done;}).length;
+  return {done:done,total:items.length,score:Math.round(100*done/items.length)};
+}
+function toMarkdown(state,title){
+  var c=completeness(state.items);
+  var lines=["# "+(title||state.label+" checklist"),"",
+  "Domain: "+state.label+" · Risk: "+state.riskLabel+" · Completeness: "+
+  (c.score===null?"—":c.score+"%")+" ("+c.done+" of "+c.total+" ticked)","",
+  "Generic starting point compiled locally. Ticks are not proof of quality; edit before relying on it.",""];
+  state.items.forEach(function(it){
+    lines.push("- ["+(it.done?"x":" ")+"] "+it.text+" — Owner: "+it.owner+"; Timing: "+it.timing+(it.custom?" (added by you)":""));
+  });
+  return lines.join("\n")+"\n";
+}
+function selfTests(){
+  var t=[];function check(n,cond){t.push({name:n,ok:!!cond});}
+  check("launch Low compiles 6 core items",compile("launch",1).items.length===6);
+  check("launch Standard compiles 10 items",compile("launch",2).items.length===10);
+  check("launch High compiles 14 items",compile("launch",3).items.length===14);
+  check("every domain compiles at every risk level",
+    Object.keys(DOMAINS).every(function(k){return [1,2,3].every(function(r){return compile(k,r).items.length>0;});}));
+  check("higher risk never removes items",
+    Object.keys(DOMAINS).every(function(k){return compile(k,1).items.length<=compile(k,2).items.length&&compile(k,2).items.length<=compile(k,3).items.length;}));
+  check("every item has owner and timing",
+    Object.keys(DOMAINS).every(function(k){return compile(k,3).items.every(function(it){return it.owner&&it.timing&&it.text;});}));
+  check("unknown domain returns null",compile("nope",2)===null);
+  check("risk is clamped",compile("travel",99).risk===3&&compile("travel",0).risk===1);
+  var s=compile("launch",3);s.items.slice(0,5).forEach(function(it){it.done=true;});
+  var c=completeness(s.items);
+  check("worked example completeness is 5 of 14 = 36%",c.done===5&&c.total===14&&c.score===36);
+  check("empty completeness has no score",completeness([]).score===null);
+  check("markdown carries ticks, owners, and the generic warning",
+    (function(){var md=toMarkdown(s,"Fictional Lantern Notes launch");
+      return md.indexOf("- [x]")!==-1&&md.indexOf("Owner:")!==-1&&md.indexOf("Generic starting point")!==-1;})());
+  return t;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={DOMAINS:DOMAINS,compile:compile,completeness:completeness,toMarkdown:toMarkdown,selfTests:selfTests};}
+
+if(typeof document!=="undefined"){
+(function(){
+function el(id){return document.getElementById(id);}
+var state=null;
+function render(){
+  var host=el("listHost");host.textContent="";
+  if(!state){el("copyBtn").disabled=true;return;}
+  var phases=[[1,"Core"],["2","Standard additions"],[3,"High-risk extras"]];
+  phases.forEach(function(ph){
+    var items=state.items.filter(function(it){return it.tier===+ph[0]||(ph[0]===1&&it.custom);});
+    if(ph[0]!==1)items=state.items.filter(function(it){return it.tier===+ph[0]&&!it.custom;});
+    if(!items.length)return;
+    var h=document.createElement("h3");h.textContent=ph[1];host.appendChild(h);
+    var ul=document.createElement("ul");ul.className="checks";
+    items.forEach(function(it){
+      var li=document.createElement("li");li.className="check"+(it.done?" done":"");
+      var box=document.createElement("input");box.type="checkbox";box.checked=it.done;
+      box.id="cb-"+it.id;
+      box.addEventListener("change",function(){it.done=box.checked;render();});
+      var lab=document.createElement("label");lab.setAttribute("for",box.id);
+      var main=document.createElement("span");main.textContent=it.text;
+      var meta=document.createElement("span");meta.className="meta";
+      meta.textContent="Owner: "+it.owner+" · Timing: "+it.timing+(it.custom?" · added by you":"");
+      lab.appendChild(main);lab.appendChild(meta);
+      li.appendChild(box);li.appendChild(lab);ul.appendChild(li);
+    });
+    host.appendChild(ul);
+  });
+  var c=completeness(state.items);
+  el("statTotal").textContent=String(c.total);
+  el("statDone").textContent=String(c.done);
+  el("statScore").textContent=c.score===null?"—":c.score+"%";
+  el("meterFill").style.width=(c.score||0)+"%";
+  el("meter").setAttribute("aria-label","Completeness "+(c.score===null?"none":c.score+" percent")+". Ticks only, not quality.");
+  el("live").textContent=state.label+" at "+state.riskLabel+" risk: "+c.done+" of "+c.total+" ticked ("+(c.score===null?"—":c.score+"%")+"). Generic starting point — edit it before relying on it.";
+  el("markdown").value=toMarkdown(state,el("title").value.trim());
+  el("copyBtn").disabled=false;
+}
+function doCompile(focus){
+  state=compile(el("domain").value,el("risk").value);
+  el("copyStatus").textContent="";render();
+  if(focus)el("list-h").focus();
+}
+el("risk").addEventListener("input",function(){el("riskOut").textContent=RISK_LABELS[el("risk").value];});
+el("compileBtn").addEventListener("click",function(){doCompile(true);});
+el("exampleBtn").addEventListener("click",function(){
+  el("domain").value="launch";el("risk").value="3";el("riskOut").textContent="High";
+  el("title").value="Fictional Lantern Notes launch";
+  doCompile(false);
+  state.items.slice(0,5).forEach(function(it){it.done=true;});render();
+});
+el("clearBtn").addEventListener("click",function(){
+  if(!state)return;state.items.forEach(function(it){it.done=false;});render();
+});
+el("title").addEventListener("input",function(){if(state)render();});
+el("addBtn").addEventListener("click",function(){
+  var text=el("customText").value.trim();
+  if(!state){el("addStatus").textContent="Compile a checklist first.";return;}
+  if(!text){el("addStatus").textContent="Type the item first.";el("customText").focus();return;}
+  state.items.push({id:"custom-"+state.items.length+"-"+text.length,text:text,
+    owner:el("customOwner").value.trim()||"Unassigned — name an owner",
+    timing:"You decide",tier:1,done:false,custom:true});
+  el("customText").value="";el("customOwner").value="";
+  el("addStatus").textContent="Added. It counts toward completeness like any other item.";
+  render();
+});
+el("copyBtn").addEventListener("click",function(){
+  if(!state)return;var box=el("markdown");
+  function done(m){el("copyStatus").textContent=m;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(function(){done("Copied.");},
+      function(){box.select();done("Copy blocked — text selected, press Ctrl/Cmd+C.");});
+  }else{box.select();done("Text selected — press Ctrl/Cmd+C to copy.");}
+});
+el("selfTestBtn").addEventListener("click",function(){
+  var tests=selfTests(),passed=tests.filter(function(t){return t.ok;}).length;
+  el("selfTestStatus").textContent="Self-tests: "+passed+" of "+tests.length+" passed.";
+  var list=el("selfTestList");list.textContent="";
+  tests.forEach(function(t){var li=document.createElement("li");li.textContent=(t.ok?"✓ ":"✗ ")+t.name;list.appendChild(li);});
+});
+el("themeBtn").addEventListener("click",function(e){
+  var osDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current=document.documentElement.getAttribute("data-theme")||(osDark?"dark":"light");
+  var next=current==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  e.currentTarget.setAttribute("aria-pressed",String(next==="dark"));
+  e.currentTarget.textContent=next==="dark"?"Light mode":"Dark mode";
+});
+})();
+}
+</script>
+
+<!-- tm-upgrade:v1:script -->
+<script>
+(function(){
+"use strict";
+var bar=document.querySelector(".tm-progress");
+function progress(){
+ if(!bar)return;
+ var h=document.documentElement;
+ var max=h.scrollHeight-h.clientHeight;
+ bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%";
+}
+if(bar){addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);progress();}
+var btn=document.querySelector(".tm-share");
+var status=document.querySelector(".tm-share-status");
+function done(msg){if(status)status.textContent=msg;}
+if(btn){btn.addEventListener("click",function(){
+ var url=location.href;
+ function fallback(){
+  var ta=document.createElement("textarea");
+  ta.value=url;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  done(ok?"Link copied.":"Copy this link: "+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done("Link copied.");},fallback);
+ }else{fallback();}
+});}
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var targets=document.querySelectorAll("main section, main article, .tm-next");
+if(reduced||!("IntersectionObserver" in window)){return;}
+document.documentElement.classList.add("tm-js");
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("tm-in");io.unobserve(en.target);}
+ });
+},{threshold:0,rootMargin:"0px 0px -36px 0px"});
+targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
+})();
+</script>
+<!-- /tm-upgrade:v1:script -->
+</body>
+</html>

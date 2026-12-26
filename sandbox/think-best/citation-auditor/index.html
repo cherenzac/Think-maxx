@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<title>Citation Auditor — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/citation-auditor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Citation Auditor — Think Best">
+<meta property="og:description" content="A bounded local format check for citations: consistency, missing year or author, uncited claims, and orphan references. It does not verify that sources exist.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/citation-auditor/">
+<meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Citation Auditor — Think Best">
+<meta name="twitter:description" content="A bounded local format check for citations: consistency, missing year or author, uncited claims, and orphan references. It does not verify that sources exist.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="A bounded local format check for citations: consistency, missing year or author, uncited claims, and orphan references. It does not verify that sources exist.">
+<style>
+  :root{
+    --bg:#f4e7d0; --paper:#fffaf0; --paper-2:#fbf0dc;
+    --ink:#2d2016; --muted:#59422c; --line:#8a6f52;
+    --rust:#8f2d0c; --rust-ink:#7c2408; --rust-bg:#fbe3d3;
+    --green:#14532d; --green-ink:#14401f; --green-bg:#e2efe0;
+    --btn-bg:#8f2d0c; --btn-ink:#fffaf0;
+    --focus:#14532d; --shadow:0 10px 30px rgba(69,42,18,.16);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+      --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+      --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+      --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+      --btn-bg:#f2a97e; --btn-ink:#2d1608;
+      --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+    --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+    --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+    --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+    --btn-bg:#f2a97e; --btn-ink:#2d1608;
+    --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header{border-bottom:3px double var(--line);padding:14px 0 18px;margin-bottom:20px}
+  .toprow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:bold;color:var(--rust);margin:0}
+  h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:.15em 0 .2em;font-weight:normal}
+  .lede{font-size:1.12rem;margin:0;max-width:42em}
+  a{color:var(--green)}
+  .limits{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--rust);border-radius:6px;padding:14px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  .limits h2{font-size:1.05rem;margin:0 0 6px;color:var(--rust)}
+  .limits p{margin:0}
+  section.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  h2{font-size:1.45rem;line-height:1.2;margin:0 0 10px;font-weight:normal}
+  h3{font-size:1.08rem;margin:16px 0 8px}
+  h3:first-child{margin-top:0}
+  label{font-weight:bold;display:block;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+  textarea{width:100%;min-height:220px;resize:vertical;padding:14px;font:inherit;color:var(--ink);background:var(--paper-2);border:1.5px solid var(--line);border-radius:6px}
+  textarea.report{min-height:180px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem}
+  textarea::placeholder{color:var(--muted);opacity:1}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  button{font:inherit;font-weight:bold;min-height:48px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--rust);cursor:pointer;background:var(--paper);color:var(--rust);touch-action:manipulation}
+  button.primary{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+  button.green{border-color:var(--green);color:var(--green)}
+  button[disabled]{opacity:.55;cursor:not-allowed}
+  button:active{transform:translateY(1px)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .count{color:var(--muted);font-size:.92rem;margin-left:auto}
+  .summary-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:14px 0}
+  .stat{flex:1 1 130px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+  .stat .num{font-size:2rem;line-height:1.1;display:block}
+  .stat .cap{color:var(--muted);font-size:.92rem}
+  .meter{height:14px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper-2);margin:8px 0 6px}
+  .meter-fill{height:100%;width:0;background:var(--green)}
+  .score-note{color:var(--muted);margin:0}
+  .issue-group{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}
+  .issue-group h3{color:var(--rust)}
+  .issue-group.good h3{color:var(--green)}
+  ul.tight{margin:8px 0;padding-left:1.25em}
+  ul.tight li{margin:5px 0;overflow-wrap:anywhere}
+  blockquote{margin:8px 0;padding:10px 14px;border-left:4px solid var(--rust);background:var(--paper);overflow-wrap:anywhere}
+  .empty{color:var(--muted);font-style:italic}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:bold;min-height:44px;display:flex;align-items:center;color:var(--green)}
+  footer{border-top:3px double var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:.94rem}
+  @media (max-width:420px){
+    body{font-size:16px}
+    .wrap{padding:14px 12px 40px}
+    .row button{flex:1 1 100%}
+    .count{margin-left:0}
+    section.panel,.issue-group{padding:14px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    button:active{transform:none}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+
+<!-- tm-upgrade:v1:style -->
+<style>
+/* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
+.tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+.tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
+ margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
+ box-shadow:0 18px 44px rgba(20,40,38,.28)}
+.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+.tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
+.tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
+ letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
+.tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
+ color:#fffaf0;max-width:34rem}
+.tm-hero-art{flex:0 1 10.5rem;width:min(10.5rem,42vw);height:auto;margin-inline:auto}
+.tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
+.tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
+ padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
+ font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
+ transition:transform .18s ease,background .18s ease}
+.tm-share:hover{transform:translateY(-2px);background:rgba(0,0,0,.45)}
+.tm-share-status{font-size:.9rem;color:#fffaf0;min-height:1.2em}
+.tm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0 0;padding:0;list-style:none}
+.tm-chips li{background:rgba(0,0,0,.32);border:1px solid rgba(255,250,240,.45);
+ color:#fffaf0;border-radius:999px;padding:.34rem .8rem;font-size:.86rem;font-weight:650}
+.tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
+ padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
+ background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+.tm-pills::-webkit-scrollbar{display:none}
+.tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
+ padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
+.tm-pills a:hover{background:#0e5a63;color:#fffaf0}
+.tm-pills a.tm-pill-try{background:#0e5a63;color:#fffaf0}
+.tm-orig-title{font-size:1.3rem;font-weight:750;line-height:1.25;margin:.4rem 0}
+.tm-anchor{display:block;height:0}
+#main,#tm-try,#tm-example,#tm-limits,#tm-next{scroll-margin-top:5.2rem}
+.tm-next{margin:2.6rem 0 1.6rem}
+.tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
+.tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
+.tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
+main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
+main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(30,45,40,.18)}
+.tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
+.tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
+ transition:opacity .55s ease,transform .55s ease}
+html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){
+ .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+ .tm-pills a{color:#fffaf0}}
+[data-theme="dark"] .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+[data-theme="dark"] .tm-pills a{color:#fffaf0}
+[data-theme="light"] .tm-pills{background:rgba(255,250,240,.88)}
+[data-theme="light"] .tm-pills a{color:#17302b}
+@media (max-width:380px){.tm-hero{border-radius:20px;padding:1.25rem 1.1rem}
+ .tm-hero-art{width:7.5rem}.tm-cta,.tm-share{padding:.7rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){
+ .tm-cta,.tm-share,.tm-next-card,main :is(.card,[class*="card"]){transition:none}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,
+ main :is(.card,[class*="card"]):hover{transform:none}
+ html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- /tm-upgrade:v1:style -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Citation Auditor</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+
+<!-- tm-upgrade:v1:hero -->
+<div class="tm-progress" aria-hidden="true"></div>
+<section class="tm-hero" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" aria-label="Introduction">
+<div class="tm-hero-grid">
+<div class="tm-hero-copy">
+<p class="tm-kicker">Think Best · Verify &amp; receipts</p>
+<h1 class="tm-hero-title">Citation Auditor</h1>
+<p class="tm-promise">Format check for citations: consistency, missing year or author, uncited claims, and orphan references.</p>
+<div class="tm-cta-row">
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
+<span class="tm-share-status" role="status" aria-live="polite"></span>
+</div>
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+</div>
+<svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#8fd0dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="34"/><path d="M45 61l11 11 20-23"/><path d="M38 88l-6 22 20-9M82 88l6 22-20-9"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
+</div>
+</section>
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+<!-- /tm-upgrade:v1:hero -->
+<header>
+    <div class="toprow">
+      <p class="kicker">Think Best · Local tool</p>
+      <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    </div>
+    <p class="tm-orig-title">Citation Auditor</p>
+    <p class="lede">Paste text with its citations and reference list. This checks the
+    <em>format</em>: consistent style, missing years or authors, claim sentences with
+    no citation, and references nobody cited.</p>
+  </header>
+
+  <div class="limits" role="note" aria-labelledby="limitsTitle">
+    <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="limitsTitle">Honest limits — read first</h2>
+    <p><strong>This is a format check only. It does not verify that any source exists,</strong>
+    that a citation supports the sentence it sits in, or that a reference is real,
+    relevant, or correctly quoted. It has no web access and no database. A perfectly
+    formatted citation can point to a source that is wrong, weak, or invented.
+    Style guides differ, so “inconsistent” here means mixed within your text,
+    never “wrong for your journal”. Check every source yourself.</p>
+  </div>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">1. Paste text and references</h2>
+      <label for="input">Text to audit</label>
+      <p class="hint" id="inputHint">Up to 30,000 characters. Put the reference list after a
+      line that says References, Bibliography, Works Cited, or Sources — one reference per
+      line. Numbered entries like [1] are also recognised without a heading. Nothing leaves
+      this page. Press Ctrl+Enter (or Cmd+Enter) to audit.</p>
+      <textarea id="input" maxlength="30000" aria-describedby="inputHint" placeholder="Paste a draft paragraph, then a References heading, then one reference per line…"></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="auditBtn">Audit citations</button>
+        <button type="button" class="green" id="cleanBtn">Load clean sample (fictional)</button>
+        <button type="button" id="messyBtn">Load messy sample (fictional)</button>
+        <button type="button" id="clearBtn">Clear</button>
+        <span class="count" id="count" aria-hidden="true">0 / 30,000</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle" tabindex="-1">2. Audit score</h2>
+      <p id="liveSummary" aria-live="polite">No text audited yet.</p>
+      <div id="summary" hidden>
+        <div class="summary-grid">
+          <div class="stat"><span class="num" id="statCitations">0</span><span class="cap">citations in text</span></div>
+          <div class="stat"><span class="num" id="statRefs">0</span><span class="cap">reference entries</span></div>
+          <div class="stat"><span class="num" id="statIssues">0</span><span class="cap">issue items</span></div>
+          <div class="stat"><span class="num" id="statScore">—</span><span class="cap">audit score (format only)</span></div>
+        </div>
+        <div class="meter" role="img" id="meter" aria-label="Audit score meter">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <p class="score-note" id="scoreNote"></p>
+      </div>
+      <details>
+        <summary>How the audit score works</summary>
+        <p>Start at 100 and subtract, with a cap per category: mixing numeric and
+        author–year styles −15; each format variant (comma before year, &amp; vs and,
+        et al. punctuation, reference-entry style) −5 up to −15; each citation missing
+        a year or author −8 up to −24; each uncited claim sentence −6 up to −24;
+        each orphan reference −6 up to −18; each cited source missing from the list
+        −8 up to −24; each reference missing a year or author −6 up to −18;
+        numbering gaps or duplicates −5 up to −10. No citations at all in claim-like
+        text −40; citations with no reference list −15 instead of per-citation
+        penalties. Floor 0. The score rewards tidy, matched citations. It says
+        nothing about whether the sources exist or support the claims.</p>
+      </details>
+      <label for="report" style="margin-top:16px">Audit report (copyable)</label>
+      <textarea id="report" class="report" readonly spellcheck="false" placeholder="Run an audit and the plain-text report will appear here."></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="copyBtn" disabled>Copy audit report</button>
+        <span id="copyStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="issuesTitle">
+      <h2 id="issuesTitle">3. Issues, group by group</h2>
+      <p class="empty" id="emptyNote">Audit results will appear here, grouped so each fix is one pass.</p>
+      <div id="issueList"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="exampleTitle">
+      <span id="tm-example" class="tm-anchor" aria-hidden="true"></span><h2 id="exampleTitle">Worked example (fictional)</h2>
+      <p>Load the clean sample, then the messy sample, and compare. Both are fictional;
+      the numbers below are what this page computes.</p>
+      <ol>
+        <li><strong>Clean sample: audit score 100/100.</strong> Three author–year citations,
+        two reference entries, every citation matched, every reference cited, no uncited
+        claim sentences, one consistent format. That still proves nothing about the
+        fictional sources — it only means the format is tidy.</li>
+        <li><strong>Messy sample: audit score 16/100.</strong> Five citations and five
+        reference entries, but 12 issue items: numeric [2] mixed with author–year,
+        comma-before-year used only sometimes, reference entries in mixed styles,
+        two incomplete citations — (Marin) with no year and (2024) with no author —
+        one uncited claim sentence (“best … always … 40%”), two orphan references
+        nobody cited, one cited source (Quinn, 2023) missing from the list, a reference
+        with no year, a reference with no author, and numbering that starts at [2].</li>
+        <li>Fixing the messy sample is mechanical: pick one style, complete each
+        citation, cite or soften the bare claim, delete or cite the orphans, and add
+        the missing entry. Then the real work starts: opening each source and checking
+        it exists and says what the sentence claims.</li>
+      </ol>
+    </section>
+
+    <section class="panel" aria-labelledby="limits2Title">
+      <h2 id="limits2Title">What this cannot see</h2>
+      <ul class="tight">
+        <li>Whether a source exists, is real, or supports the claim. Format only.</li>
+        <li>Footnotes, endnotes, and citation styles without brackets or years in the
+        text. Narrative and parenthetical author–year are treated as one style, as
+        most guides allow both.</li>
+        <li>“n.d.”, “forthcoming”, and anonymous works are flagged as missing a year
+        or author so you can confirm they are deliberate.</li>
+        <li>Uncited-claim detection is keyword heuristics (numbers, study words,
+        superlatives, absolutes, change verbs). Claims without those words are
+        missed; cited sentences can still be wrong.</li>
+        <li>One reference per line. Wrapped entries joined by indentation are merged;
+        other wraps may be read as separate entries.</li>
+        <li>Nothing is stored. Close the tab and the audit is gone — copy the report
+        if you want to keep it. All samples are fictional.</li>
+      </ul>
+      <div class="row">
+        <button type="button" id="selfTestBtn">Run self-tests</button>
+        <span id="selfTestStatus" role="status" aria-live="polite"></span>
+      </div>
+      <ul class="tight" id="selfTestList"></ul>
+    </section>
+  </main>
+
+  
+<!-- tm-upgrade:v1:next -->
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" href="../claim-checker/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Claim Checker</span><span class="tm-next-promise">Flags claim-like sentences and builds an evidence checklist.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#0f2f1e 0%,#1a5233 55%,#226b42 100%)" href="../cost-guard/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Cost Guard</span><span class="tm-next-promise">Estimator for agent run costs with budget guardrails and stop thresholds.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<!-- /tm-upgrade:v1:next -->
+<footer>
+    <p>Bounded by design: format check only, no source lookup, no existence verdicts.
+    A clean audit means the citations match each other — never that they are true.</p>
+  <!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</div>
+
+<script>
+"use strict";
+var CitationAuditor = (function () {
+  var MAX_SENTENCES = 300;
+  var REF_HEADING = /^(references|bibliography|works cited|sources|citation list)\s*:?$/i;
+  var CLAIM_CUES = /\d|%|\b(study|studies|research|survey|poll|report|data|evidence|findings|found|shows?|showed|best|worst|fastest|slowest|largest|smallest|most|majority|always|never|everyone|nobody|guaranteed|proven|increase[ds]?|decrease[ds]?|rose|rise[sn]?|fell|fall[sn]?|improve[ds]?|reduce[ds]?|higher|lower|more than|less than|causes?|caused|leads? to|results? in)\b/i;
+  var CITATION_IN_SENTENCE = /\[\d+(?:\s*[-,]\s*\d+)*\]|\(\s*(?:see\s+)?(?:[A-Z][^()]{0,60}\d{4}[a-z]?|\d{4}[a-z]?|[A-Z][A-Za-z'’-]+|n\.d\.)\s*\)|\b[A-Z][A-Za-z'’-]+(?:\s+(?:&|and)\s+[A-Z][A-Za-z'’-]+|\s+et al\.?)?\s*\(\d{4}[a-z]?\)|10\.\d{4,}\/\S+/;
+
+  var CLEAN_SAMPLE = [
+    "Library visits rose 12% in 2025 compared with 2024 (Marin, 2026). Evening hours helped students study after work (Marin, 2026; Okafor, 2025).",
+    "",
+    "References",
+    "Marin, L. (2026). Fictional library use in River Town. River Town Press.",
+    "Okafor, P. (2025). Evening study spaces: A fictional survey. North Journal."
+  ].join("\n");
+
+  var MESSY_SAMPLE = [
+    "Reading rooms are the best place to study and always improve grades by 40%. Visits rose sharply last year [2]. Students prefer evening hours (Okafor 2025). A fictional survey found 58% wanted later closing (Marin). Quiet rooms cut distractions (2024). Later closing helped part-time students (Quinn, 2023).",
+    "",
+    "References",
+    "[2] Patel, R. (2024). Fictional visit counts. River Town Press.",
+    "Okafor, P. (2025). Evening study spaces. North Journal.",
+    "Marin, L. Fictional library use in River Town. River Town Press.",
+    "Lind, S. (2022). A fictional history of lamps. North Journal.",
+    "(2021). Unnamed notes on reading rooms."
+  ].join("\n");
+
+  function splitSentences(text) {
+    var placeholder = "\u0001";
+    var prepared = String(text == null ? "" : text)
+      .replace(/(\d)\.(\d)/g, "$1" + placeholder + "$2")
+      .replace(/\bet al\./gi, "et al" + placeholder)
+      .replace(/\bn\.d\./gi, "n" + placeholder + "d" + placeholder)
+      .replace(/\b(Dr|Mr|Mrs|Ms|Prof|Sr|Jr|vs)\./g, "$1" + placeholder)
+      .replace(/\be\.g\./gi, "e" + placeholder + "g" + placeholder)
+      .replace(/\bi\.e\./gi, "i" + placeholder + "e" + placeholder);
+    var sentences = [];
+    prepared.split(/\n+/).forEach(function (line) {
+      if (REF_HEADING.test(line.trim())) return;
+      var parts = line.match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g) || [];
+      parts.forEach(function (part) {
+        var clean = part.split(placeholder).join(".").replace(/\s+/g, " ").trim();
+        if (clean.length >= 3) sentences.push(clean);
+      });
+    });
+    return sentences.slice(0, MAX_SENTENCES);
+  }
+
+  function parseDocument(text) {
+    var lines = String(text == null ? "" : text).split(/\r?\n/);
+    var headingIdx = -1;
+    for (var i = 0; i < lines.length; i++) {
+      if (REF_HEADING.test(lines[i].trim())) { headingIdx = i; break; }
+    }
+    var bodyLines, refLines;
+    if (headingIdx >= 0) {
+      bodyLines = lines.slice(0, headingIdx);
+      refLines = lines.slice(headingIdx + 1);
+    } else {
+      bodyLines = [];
+      refLines = [];
+      lines.forEach(function (line) {
+        if (/^\s*\[\d+\]\s+\S/.test(line)) refLines.push(line);
+        else bodyLines.push(line);
+      });
+    }
+    var references = [];
+    refLines.forEach(function (line) {
+      if (!line.trim()) return;
+      if (/^(\t| {2,})/.test(line) && references.length) {
+        references[references.length - 1] += " " + line.trim();
+      } else {
+        references.push(line.trim());
+      }
+    });
+    return { body: bodyLines.join("\n"), referenceLines: references, hasHeading: headingIdx >= 0 };
+  }
+
+  function parseAuthorYearPart(part) {
+    var raw = part.trim().replace(/^(see|e\.g\.?,?)\s+/i, "");
+    if (!raw) return null;
+    var yearMatch = raw.match(/\b((?:19|20)\d{2}[a-z]?)\b/);
+    var noDate = /\bn\.d\.?\b|\bforthcoming\b|\bin press\b/i.test(raw);
+    var year = yearMatch ? yearMatch[1] : null;
+    var beforeYear = yearMatch ? raw.slice(0, yearMatch.index) : raw;
+    var commaBeforeYear = yearMatch ? /,\s*$/.test(beforeYear) : null;
+    var authorText = beforeYear.replace(/,\s*$/, "").trim();
+    var surnames = authorText.match(/[A-Z][A-Za-z'’-]+/g) || [];
+    var hasConnector = /&|\band\b|\bet al\b/i.test(authorText);
+    var etAl = /\bet al(\.)?/i.exec(authorText);
+    /* Validity: a year, a lone surname, or surnames joined by & / and / et al.
+       Plain parentheticals like (River Town) or (extended hours) are not citations. */
+    var valid = Boolean(year || noDate ||
+      (surnames.length === 1 && authorText.replace(/[A-Z][A-Za-z'’-]+/, "").replace(/[\s,]/g, "") === "") ||
+      (surnames.length >= 1 && hasConnector));
+    if (!valid) return null;
+    return {
+      author: surnames.length ? surnames[0] : null,
+      authors: surnames,
+      year: year,
+      missingYear: !year,
+      missingAuthor: surnames.length === 0,
+      commaBeforeYear: commaBeforeYear,
+      connector: /&/.test(authorText) ? "&" : (/\band\b/i.test(authorText) ? "and" : null),
+      etAlPeriod: etAl ? Boolean(etAl[1]) : null
+    };
+  }
+
+  function extractCitations(body) {
+    var found = [];
+    var m;
+    var numericRe = /\[(\d+(?:\s*[-,]\s*\d+)*)\]/g;
+    while ((m = numericRe.exec(body)) !== null) {
+      var nums = [];
+      m[1].split(",").forEach(function (piece) {
+        var range = piece.trim().match(/^(\d+)\s*-\s*(\d+)$/);
+        if (range) {
+          var a = parseInt(range[1], 10), b = parseInt(range[2], 10);
+          if (b >= a && b - a <= 50) { for (var n = a; n <= b; n++) nums.push(n); }
+          else { nums.push(a, b); }
+        } else if (piece.trim()) nums.push(parseInt(piece.trim(), 10));
+      });
+      nums.forEach(function (num) {
+        found.push({ raw: m[0], style: "numeric", number: num, author: null, year: null,
+          missingYear: false, missingAuthor: false, index: m.index, end: m.index + m[0].length, matched: false });
+      });
+    }
+    var narrativeRe = /\b([A-Z][A-Za-z'’-]+)(?:\s+(&|and)\s+([A-Z][A-Za-z'’-]+)|\s+et al(\.)?)?\s*\(((?:19|20)\d{2}[a-z]?|n\.d\.)\)/g;
+    while ((m = narrativeRe.exec(body)) !== null) {
+      found.push({ raw: m[0], style: "narrative", number: null, author: m[1],
+        authors: m[3] ? [m[1], m[3]] : [m[1]],
+        year: /^\d{4}/.test(m[5]) ? m[5] : null,
+        missingYear: !/^\d{4}/.test(m[5]), missingAuthor: false,
+        commaBeforeYear: null, connector: m[2] || null,
+        etAlPeriod: /et al/.test(m[0]) ? Boolean(m[4]) : null,
+        index: m.index, end: m.index + m[0].length, matched: false });
+    }
+    var bracketRe = /\[([A-Z][^\]]{0,70})\]/g;
+    while ((m = bracketRe.exec(body)) !== null) {
+      var parsedBracket = parseAuthorYearPart(m[1]);
+      if (parsedBracket && (parsedBracket.year || parsedBracket.missingYear)) {
+        found.push({ raw: m[0], style: "bracket-author-year", number: null,
+          author: parsedBracket.author, authors: parsedBracket.authors, year: parsedBracket.year,
+          missingYear: parsedBracket.missingYear, missingAuthor: parsedBracket.missingAuthor,
+          commaBeforeYear: parsedBracket.commaBeforeYear, connector: parsedBracket.connector,
+          etAlPeriod: parsedBracket.etAlPeriod,
+          index: m.index, end: m.index + m[0].length, matched: false });
+      }
+    }
+    var parenRe = /\(([^()]{1,90})\)/g;
+    while ((m = parenRe.exec(body)) !== null) {
+      m[1].split(";").forEach(function (part) {
+        var parsed = parseAuthorYearPart(part);
+        if (!parsed) return;
+        found.push({ raw: "(" + part.trim() + ")", style: "parenthetical", number: null,
+          author: parsed.author, authors: parsed.authors, year: parsed.year,
+          missingYear: parsed.missingYear, missingAuthor: parsed.missingAuthor,
+          commaBeforeYear: parsed.commaBeforeYear, connector: parsed.connector,
+          etAlPeriod: parsed.etAlPeriod,
+          index: m.index, end: m.index + m[0].length, matched: false });
+      });
+    }
+    var doiRe = /\b10\.\d{4,}\/[^\s)\]]+/g;
+    while ((m = doiRe.exec(body)) !== null) {
+      found.push({ raw: m[0], style: "doi", number: null, author: null, year: null,
+        doi: m[0].replace(/[.,;]+$/, ""), missingYear: false, missingAuthor: false,
+        index: m.index, end: m.index + m[0].length, matched: false });
+    }
+    found.sort(function (a, b) { return a.index - b.index || (b.end - b.index) - (a.end - a.index); });
+    var kept = [];
+    found.forEach(function (cite) {
+      var overlaps = kept.some(function (k) { return cite.index < k.end && k.index < cite.end; });
+      /* Multiple citations inside one parenthesis share a span; keep those. */
+      var sameParen = kept.some(function (k) {
+        return k.index === cite.index && k.end === cite.end && k.style === "parenthetical" && cite.style === "parenthetical";
+      });
+      if (!overlaps || sameParen) kept.push(cite);
+    });
+    return kept;
+  }
+
+  function parseReference(raw) {
+    var numberMatch = raw.match(/^\[(\d+)\]\s*/) || raw.match(/^(\d+)[.)]\s+/);
+    var number = numberMatch ? parseInt(numberMatch[1], 10) : null;
+    var rest = numberMatch ? raw.slice(numberMatch[0].length) : raw;
+    var yearMatch = rest.match(/\b((?:19|20)\d{2}[a-z]?)\b/);
+    var year = yearMatch ? yearMatch[1] : null;
+    var missingYear = !year;
+    var surname = null;
+    var missingAuthor = true;
+    var firstWord = rest.match(/^([A-Z][A-Za-z'’-]+)\b/);
+    if (firstWord && !/^anonymous$/i.test(firstWord[1])) {
+      var after = rest.slice(firstWord[0].length);
+      /* Author-like start: Surname, / Surname I. / Surname (year) / Surname. Year */
+      if (/^\s*,/.test(after) || /^\s+[A-Z]\./.test(after) || /^\s+[A-Z]\s*\((?:19|20)\d{2}/.test(after) ||
+          /^\s*\((?:19|20)\d{2}/.test(after) || /^\.\s+(?:19|20)\d{2}/.test(after) ||
+          /^\s+(?:&|and)\s+[A-Z]/.test(after) || /^\s+et al\b/.test(after)) {
+        surname = firstWord[1];
+        missingAuthor = false;
+      }
+    }
+    var style = "other";
+    if (number !== null) style = "numeric";
+    else if (surname && /\(\s*(?:19|20)\d{2}/.test(rest)) style = "author-year-parenthetical";
+    else if (surname && year) style = "author-year-plain";
+    var doiMatch = rest.match(/\b10\.\d{4,}\/[^\s)\]]+/);
+    return { raw: raw, number: number, surname: surname, year: year,
+      missingYear: missingYear, missingAuthor: missingAuthor, style: style,
+      doi: doiMatch ? doiMatch[0].replace(/[.,;]+$/, "") : null, cited: false };
+  }
+
+  function audit(text) {
+    var doc = parseDocument(text);
+    var citations = extractCitations(doc.body);
+    var references = doc.referenceLines.map(parseReference);
+    var sentences = splitSentences(doc.body);
+
+    citations.forEach(function (cite) {
+      references.forEach(function (ref) {
+        if (cite.style === "numeric" && ref.number === cite.number) {
+          cite.matched = true; ref.cited = true;
+        } else if (cite.style === "doi" && ref.doi && ref.doi === cite.doi) {
+          cite.matched = true; ref.cited = true;
+        } else if (cite.author && ref.surname &&
+            cite.author.toLowerCase() === ref.surname.toLowerCase() &&
+            (!cite.year || !ref.year || cite.year === ref.year)) {
+          cite.matched = true; ref.cited = true;
+        }
+      });
+    });
+
+    var uncitedClaims = sentences.filter(function (sentence) {
+      if (/\?\s*$/.test(sentence)) return false;
+      if (sentence.split(/\s+/).length < 5) return false;
+      return CLAIM_CUES.test(sentence) && !CITATION_IN_SENTENCE.test(sentence);
+    });
+
+    var groups = [];
+    var deductions = [];
+    function addGroup(key, title, items) {
+      if (items.length) groups.push({ key: key, title: title, items: items });
+    }
+    function deduct(label, points) {
+      if (points > 0) deductions.push({ label: label, points: points });
+      return points;
+    }
+    var totalDeduction = 0;
+
+    var hasNumeric = citations.some(function (c) { return c.style === "numeric"; });
+    var hasAuthorYear = citations.some(function (c) {
+      return c.style === "parenthetical" || c.style === "narrative" || c.style === "bracket-author-year";
+    });
+    var hasBracketAuthor = citations.some(function (c) { return c.style === "bracket-author-year"; });
+    var hasParenAuthor = citations.some(function (c) { return c.style === "parenthetical" || c.style === "narrative"; });
+
+    if (hasNumeric && hasAuthorYear) {
+      addGroup("mixed-styles", "Mixed citation styles", [
+        "Numeric citations like [1] and author–year citations are both used. Pick one style and convert the other."
+      ]);
+      totalDeduction += deduct("Mixing numeric and author–year styles", 15);
+    }
+
+    var variants = [];
+    var commaValues = {};
+    citations.forEach(function (c) {
+      if (c.commaBeforeYear === true) commaValues.comma = true;
+      if (c.commaBeforeYear === false) commaValues.noComma = true;
+    });
+    if (commaValues.comma && commaValues.noComma) {
+      variants.push("Comma before the year is used only sometimes — compare (Marin, 2026) with (Marin 2026) in your text and make them match.");
+    }
+    var connectors = {};
+    citations.forEach(function (c) { if (c.connector) connectors[c.connector] = true; });
+    if (connectors["&"] && connectors["and"]) {
+      variants.push("Both “&” and “and” join author names in citations. Many guides use one in parentheses and the other in narrative text — check yours is deliberate, not drift.");
+    }
+    var etAlValues = {};
+    citations.forEach(function (c) {
+      if (c.etAlPeriod === true) etAlValues.period = true;
+      if (c.etAlPeriod === false) etAlValues.noPeriod = true;
+    });
+    if (etAlValues.period && etAlValues.noPeriod) {
+      variants.push("“et al.” and “et al” (no full stop) both appear. Pick one punctuation.");
+    }
+    if (hasBracketAuthor && hasParenAuthor) {
+      variants.push("Author–year citations appear in both [brackets] and (parentheses). Pick one.");
+    }
+    var refStyles = {};
+    references.forEach(function (r) { refStyles[r.style] = true; });
+    if (Object.keys(refStyles).length > 1) {
+      variants.push("Reference entries use mixed styles (" +
+        Object.keys(refStyles).join(", ") + "). Format every entry the same way.");
+    }
+    addGroup("format-variants", "Format consistency", variants);
+    totalDeduction += deduct("Format variants", Math.min(15, variants.length * 5));
+
+    var incomplete = citations.filter(function (c) { return c.missingYear || c.missingAuthor; });
+    addGroup("incomplete-citations", "Citations missing a year or author",
+      incomplete.map(function (c) {
+        return c.raw + " — " + (c.missingYear && c.missingAuthor
+          ? "no author and no year shown"
+          : c.missingYear ? "no year shown (confirm “n.d.” is deliberate)" : "no author shown") + ".";
+      }));
+    totalDeduction += deduct("Incomplete citations", Math.min(24, incomplete.length * 8));
+
+    addGroup("uncited-claims", "Claim sentences with no citation",
+      uncitedClaims.map(function (s) { return "“" + s + "”"; }));
+    totalDeduction += deduct("Uncited claim sentences", Math.min(24, uncitedClaims.length * 6));
+
+    var orphans = references.filter(function (r) { return !r.cited; });
+    if (references.length) {
+      addGroup("orphan-references", "Orphan references (listed, never cited)",
+        orphans.map(function (r) { return r.raw; }));
+      totalDeduction += deduct("Orphan references", Math.min(18, orphans.length * 6));
+    }
+
+    var dangling = citations.filter(function (c) {
+      return !c.matched && !c.missingAuthor && !(c.missingYear && !c.author);
+    });
+    if (citations.length && !references.length) {
+      addGroup("no-reference-list", "No reference list found", [
+        citations.length + " citation(s) in the text but no reference entries were found. Add a References heading with one entry per line so citations can be matched."
+      ]);
+      totalDeduction += deduct("Citations with no reference list", 15);
+    } else {
+      addGroup("dangling-citations", "Cited but missing from the reference list",
+        dangling.map(function (c) { return c.raw + " — no matching reference entry."; }));
+      totalDeduction += deduct("Cited sources missing from the list", Math.min(24, dangling.length * 8));
+    }
+
+    var refGaps = [];
+    references.forEach(function (r) {
+      if (r.missingAuthor) refGaps.push(r.raw + " — no author shown at the start of the entry.");
+      if (r.missingYear) refGaps.push(r.raw + " — no year shown in the entry.");
+    });
+    addGroup("reference-gaps", "Reference entries missing a year or author", refGaps);
+    totalDeduction += deduct("Reference entries missing year/author", Math.min(18, refGaps.length * 6));
+
+    var numberingIssues = [];
+    var citedNumbers = [];
+    citations.forEach(function (c) {
+      if (c.style === "numeric" && citedNumbers.indexOf(c.number) === -1) citedNumbers.push(c.number);
+    });
+    if (citedNumbers.length) {
+      var sorted = citedNumbers.slice().sort(function (a, b) { return a - b; });
+      var inOrder = citedNumbers.every(function (n, i) { return n === sorted[i]; });
+      if (sorted[0] !== 1) numberingIssues.push("Numeric citations start at [" + sorted[0] + "], not [1].");
+      var gaps = [];
+      for (var n = sorted[0]; n <= sorted[sorted.length - 1]; n++) {
+        if (sorted.indexOf(n) === -1) gaps.push("[" + n + "]");
+      }
+      if (gaps.length) numberingIssues.push("Numeric citations skip " + gaps.join(", ") + ".");
+      if (!inOrder) numberingIssues.push("Numeric citations first appear out of order: " +
+        citedNumbers.map(function (x) { return "[" + x + "]"; }).join(", ") + ".");
+    }
+    var seenRefKeys = {};
+    var duplicates = [];
+    references.forEach(function (r) {
+      var key = r.number !== null ? "num:" + r.number
+        : (r.surname && r.year ? "ay:" + r.surname.toLowerCase() + ":" + r.year : null);
+      if (key && seenRefKeys[key]) duplicates.push(r.raw);
+      if (key) seenRefKeys[key] = true;
+    });
+    if (duplicates.length) {
+      numberingIssues.push("Duplicate reference entries: " + duplicates.join(" | "));
+    }
+    addGroup("numbering", "Numbering and duplicates", numberingIssues);
+    totalDeduction += deduct("Numbering gaps / duplicates",
+      Math.min(10, numberingIssues.length * 5));
+
+    if (!citations.length && uncitedClaims.length) {
+      addGroup("no-citations", "No citations at all", [
+        "Claim-like sentences were found but no citations. Add citations or soften the claims."
+      ]);
+      totalDeduction += deduct("No citations in claim-like text", 40);
+    }
+
+    var issueCount = groups.reduce(function (sum, g) { return sum + g.items.length; }, 0);
+    var nothingToAudit = !citations.length && !references.length && !uncitedClaims.length;
+    var score = nothingToAudit ? null : Math.max(0, 100 - totalDeduction);
+
+    return {
+      citations: citations, references: references, sentencesScanned: sentences.length,
+      uncitedClaims: uncitedClaims, orphans: orphans, dangling: references.length ? dangling : [],
+      groups: groups, deductions: deductions, issueCount: issueCount, score: score
+    };
+  }
+
+  function scoreLabel(score) {
+    if (score === null) return "Nothing to audit — no citations, references, or claim-like sentences found. That is not a pass.";
+    if (score >= 90) return "Format is tidy and citations match the list. This does not verify that any source exists or supports its claim.";
+    if (score >= 70) return "Mostly consistent. Fix the flagged items, then check each source itself.";
+    if (score >= 40) return "Several format and matching problems. Work group by group before sharing.";
+    return "Citations need a full pass: one style, complete entries, every claim cited, every reference used.";
+  }
+
+  function buildReport(result) {
+    var lines = [];
+    lines.push("Citation Auditor — format check only");
+    lines.push("This does not verify that any source exists or supports its claim.");
+    lines.push("Citations in text: " + result.citations.length);
+    lines.push("Reference entries: " + result.references.length);
+    lines.push("Issue items: " + result.issueCount);
+    lines.push("Audit score: " + (result.score === null ? "— (nothing to audit)" : result.score + " / 100") + " (format only, not truth)");
+    if (result.deductions.length) {
+      lines.push("");
+      lines.push("Deductions:");
+      result.deductions.forEach(function (d) { lines.push("  -" + d.points + "  " + d.label); });
+    }
+    result.groups.forEach(function (group) {
+      lines.push("");
+      lines.push(group.title + ":");
+      group.items.forEach(function (item) { lines.push("  - " + item); });
+    });
+    if (!result.groups.length && result.score !== null) {
+      lines.push("");
+      lines.push("No format issues found. Still open every source and check it exists and says what the sentence claims.");
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  function selfTests() {
+    var t = [];
+    function check(name, cond) { t.push({ name: name, ok: Boolean(cond) }); }
+    var clean = audit(CLEAN_SAMPLE);
+    check("clean sample scores 100", clean.score === 100);
+    check("clean sample: 3 citations, 2 references, 0 issues",
+      clean.citations.length === 3 && clean.references.length === 2 && clean.issueCount === 0);
+    var messy = audit(MESSY_SAMPLE);
+    check("messy sample scores 16", messy.score === 16);
+    check("messy sample: 5 citations, 5 references, 12 issue items",
+      messy.citations.length === 5 && messy.references.length === 5 && messy.issueCount === 12);
+    check("messy sample: 1 uncited claim, 2 orphans, 1 dangling",
+      messy.uncitedClaims.length === 1 && messy.orphans.length === 2 && messy.dangling.length === 1);
+    check("empty text has no score", audit("").score === null);
+    check("plain opinion has no score", audit("I like quiet rooms and long walks.").score === null);
+    var narrative = audit("Marin (2026) counted visits, and evening hours helped (Okafor, 2025).\n\nReferences\nMarin, L. (2026). Fictional counts.\nOkafor, P. (2025). Fictional hours.");
+    check("narrative + parenthetical is one style (score 100)", narrative.score === 100);
+    var numeric = audit("Visits rose 12% last year [1]. Hours helped students [2].\n\nReferences\n[1] Marin, L. (2026). Fictional counts.\n[2] Okafor, P. (2025). Fictional hours.");
+    check("consistent numeric style scores 100", numeric.score === 100);
+    var noRefs = audit("Visits rose 12% last year (Marin, 2026).");
+    check("citations without a reference list are flagged",
+      noRefs.groups.some(function (g) { return g.key === "no-reference-list"; }));
+    var yearMismatch = audit("Visits rose 12% last year (Marin, 2024).\n\nReferences\nMarin, L. (2026). Fictional counts.");
+    check("year mismatch counts as dangling + orphan",
+      yearMismatch.dangling.length === 1 && yearMismatch.orphans.length === 1);
+    var paren = audit("The library (River Town) opened its reading room (extended hours) in spring.");
+    check("plain parentheticals are not citations", paren.citations.length === 0);
+    var dup = audit("Visits rose 12% (Marin, 2026).\n\nReferences\nMarin, L. (2026). Fictional counts.\nMarin, L. (2026). Fictional counts again.");
+    check("duplicate references flagged",
+      dup.groups.some(function (g) { return g.key === "numbering"; }));
+    var markup = audit("Visits rose 12% <script>alert(1)<\/script> (Marin, 2026).\n\nReferences\nMarin, L. (2026). Fictional counts.");
+    check("markup in text stays inert data", markup.citations.length === 1);
+    return t;
+  }
+
+  return {
+    audit: audit, scoreLabel: scoreLabel, buildReport: buildReport,
+    selfTests: selfTests, CLEAN_SAMPLE: CLEAN_SAMPLE, MESSY_SAMPLE: MESSY_SAMPLE
+  };
+})();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = CitationAuditor;
+}
+
+if (typeof document !== "undefined") {
+  (function () {
+    var input = document.getElementById("input");
+    var count = document.getElementById("count");
+    var summary = document.getElementById("summary");
+    var liveSummary = document.getElementById("liveSummary");
+    var issueList = document.getElementById("issueList");
+    var emptyNote = document.getElementById("emptyNote");
+    var report = document.getElementById("report");
+    var copyBtn = document.getElementById("copyBtn");
+    var copyStatus = document.getElementById("copyStatus");
+    var lastResult = null;
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (typeof text === "string") node.textContent = text;
+      return node;
+    }
+    function updateCount() {
+      count.textContent = input.value.length.toLocaleString("en-US") + " / 30,000";
+    }
+    function render(result) {
+      lastResult = result;
+      issueList.replaceChildren();
+      summary.hidden = false;
+      document.getElementById("statCitations").textContent = String(result.citations.length);
+      document.getElementById("statRefs").textContent = String(result.references.length);
+      document.getElementById("statIssues").textContent = String(result.issueCount);
+      document.getElementById("statScore").textContent = result.score === null ? "—" : String(result.score);
+      document.getElementById("meterFill").style.width = (result.score === null ? 0 : result.score) + "%";
+      document.getElementById("meter").setAttribute("aria-label",
+        result.score === null
+          ? "Audit score: none, nothing to audit"
+          : "Audit score " + result.score + " out of 100. Format only; sources are not verified.");
+      document.getElementById("scoreNote").textContent = CitationAuditor.scoreLabel(result.score);
+      liveSummary.textContent =
+        "Found " + result.citations.length + " citation" + (result.citations.length === 1 ? "" : "s") +
+        " and " + result.references.length + " reference entr" + (result.references.length === 1 ? "y" : "ies") +
+        ". " + result.issueCount + " issue item" + (result.issueCount === 1 ? "" : "s") +
+        (result.score === null ? ". Nothing to audit." : ". Audit score " + result.score + " out of 100, format only.");
+      report.value = CitationAuditor.buildReport(result);
+      copyBtn.disabled = false;
+      copyStatus.textContent = "";
+      emptyNote.hidden = true;
+      if (!result.groups.length) {
+        var good = el("div", "issue-group good");
+        good.appendChild(el("h3", null, result.score === null ? "Nothing to audit" : "No format issues found"));
+        good.appendChild(el("p", null, result.score === null
+          ? "No citations, references, or claim-like sentences were found. Paste text with citations and a reference list."
+          : "Citations are consistent and matched. Still open every source: this check cannot tell whether a source exists or supports its claim."));
+        issueList.appendChild(good);
+      }
+      result.groups.forEach(function (group) {
+        var box = el("div", "issue-group");
+        box.appendChild(el("h3", null, group.title + " (" + group.items.length + ")"));
+        var list = el("ul", "tight");
+        group.items.forEach(function (item) { list.appendChild(el("li", null, item)); });
+        box.appendChild(list);
+        issueList.appendChild(box);
+      });
+    }
+    function runAudit(focusSummary) {
+      render(CitationAuditor.audit(input.value));
+      if (focusSummary) document.getElementById("resultsTitle").focus();
+    }
+    document.getElementById("auditBtn").addEventListener("click", function () { runAudit(true); });
+    document.getElementById("cleanBtn").addEventListener("click", function () {
+      input.value = CitationAuditor.CLEAN_SAMPLE; updateCount(); runAudit(false);
+    });
+    document.getElementById("messyBtn").addEventListener("click", function () {
+      input.value = CitationAuditor.MESSY_SAMPLE; updateCount(); runAudit(false);
+    });
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      input.value = ""; updateCount(); lastResult = null;
+      issueList.replaceChildren(); summary.hidden = true;
+      report.value = ""; copyBtn.disabled = true; copyStatus.textContent = "";
+      emptyNote.hidden = false;
+      emptyNote.textContent = "Audit results will appear here, grouped so each fix is one pass.";
+      liveSummary.textContent = "Cleared. No text audited yet.";
+      input.focus();
+    });
+    input.addEventListener("input", updateCount);
+    input.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault(); runAudit(true);
+      }
+    });
+    copyBtn.addEventListener("click", function () {
+      if (!lastResult) return;
+      function done() { copyStatus.textContent = "Audit report copied."; }
+      function fallback() {
+        report.focus(); report.select();
+        copyStatus.textContent = "Copy blocked in this browser — report selected, press Ctrl/Cmd+C.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(report.value).then(done, fallback);
+      } else fallback();
+    });
+    document.getElementById("selfTestBtn").addEventListener("click", function () {
+      var tests = CitationAuditor.selfTests();
+      var passed = tests.filter(function (t) { return t.ok; }).length;
+      document.getElementById("selfTestStatus").textContent =
+        "Self-tests: " + passed + " of " + tests.length + " passed.";
+      var list = document.getElementById("selfTestList");
+      list.replaceChildren();
+      tests.forEach(function (t) {
+        list.appendChild(el("li", null, (t.ok ? "✓ " : "✗ ") + t.name));
+      });
+    });
+    var themeBtn = document.getElementById("themeBtn");
+    function syncThemeButton() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+        (!document.documentElement.hasAttribute("data-theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    }
+    themeBtn.addEventListener("click", function () {
+      var dark = themeBtn.getAttribute("aria-pressed") === "true";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      syncThemeButton();
+    });
+    syncThemeButton();
+    updateCount();
+  })();
+}
+</script>
+
+<!-- tm-upgrade:v1:script -->
+<script>
+(function(){
+"use strict";
+var bar=document.querySelector(".tm-progress");
+function progress(){
+ if(!bar)return;
+ var h=document.documentElement;
+ var max=h.scrollHeight-h.clientHeight;
+ bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%";
+}
+if(bar){addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);progress();}
+var btn=document.querySelector(".tm-share");
+var status=document.querySelector(".tm-share-status");
+function done(msg){if(status)status.textContent=msg;}
+if(btn){btn.addEventListener("click",function(){
+ var url=location.href;
+ function fallback(){
+  var ta=document.createElement("textarea");
+  ta.value=url;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  done(ok?"Link copied.":"Copy this link: "+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done("Link copied.");},fallback);
+ }else{fallback();}
+});}
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var targets=document.querySelectorAll("main section, main article, .tm-next");
+if(reduced||!("IntersectionObserver" in window)){return;}
+document.documentElement.classList.add("tm-js");
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("tm-in");io.unobserve(en.target);}
+ });
+},{threshold:0,rootMargin:"0px 0px -36px 0px"});
+targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
+})();
+</script>
+<!-- /tm-upgrade:v1:script -->
+</body>
+</html>

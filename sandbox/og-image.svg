@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ThinkMax. Ideas, work and wonder. 40 tiny tools for working with AI.">
+  <title>ThinkMax — Ideas, work &amp; wonder</title>
+  <desc>40 tiny tools for working with AI. Runs in your browser. No account, no tracking.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd0dd"/>
+      <stop offset="0.55" stop-color="#cdeef2"/>
+      <stop offset="1" stop-color="#fbf6ec"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#227b9c"/>
+      <stop offset="1" stop-color="#0e5a63"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <circle cx="1010" cy="118" r="64" fill="#ffd66e"/>
+  <circle cx="1010" cy="118" r="92" fill="#ffd66e" opacity="0.25"/>
+  <path d="M0 392 Q180 356 360 388 T720 384 T1200 380 L1200 630 L0 630 Z" fill="url(#sea)"/>
+  <g fill="none" stroke="#bfeef5" stroke-width="7" stroke-linecap="round" opacity="0.8">
+    <path d="M60 448h190M330 492h240M700 450h180M150 548h260M820 540h230M520 584h170"/>
+  </g>
+  <path d="M0 590 Q300 548 620 584 T1200 578 L1200 630 L0 630 Z" fill="#efe3cb"/>
+  <g stroke="#1d6b3c" stroke-width="13" fill="none" stroke-linecap="round">
+    <path d="M96 300 Q40 226 6 244M96 300 Q92 214 44 196M96 300 Q140 216 196 224M96 300 Q166 252 214 286"/>
+  </g>
+  <path d="M96 300 Q84 430 66 560" stroke="#8a5a33" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <g fill="#e4577a">
+    <circle cx="1086" cy="512" r="24"/><circle cx="1046" cy="536" r="20"/>
+    <circle cx="1126" cy="540" r="20"/><circle cx="1086" cy="556" r="18"/>
+  </g>
+  <circle cx="1086" cy="534" r="11" fill="#ffd66e"/>
+  <!-- book spines: the cupboard, in miniature -->
+  <g>
+    <rect x="742" y="250" width="34" height="118" rx="6" fill="#0e5a63"/>
+    <rect x="782" y="236" width="34" height="132" rx="6" fill="#c22f4e"/>
+    <rect x="822" y="256" width="34" height="112" rx="6" fill="#2e7d4f"/>
+    <rect x="862" y="242" width="34" height="126" rx="6" fill="#9a5a24"/>
+    <rect x="902" y="252" width="34" height="116" rx="6" fill="#227b9c"/>
+    <rect x="942" y="238" width="34" height="130" rx="6" fill="#6d5570"/>
+    <rect x="982" y="258" width="34" height="110" rx="6" fill="#a85b36"/>
+    <rect x="1022" y="246" width="34" height="122" rx="6" fill="#e4577a"/>
+    <rect x="730" y="368" width="340" height="14" rx="6" fill="#7a4a26"/>
+  </g>
+  <text x="84" y="150" font-family="system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="6" fill="#0a454d">THINKMAX</text>
+  <text x="80" y="238" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#17302b">Ideas, work</text>
+  <text x="80" y="322" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#17302b">&amp; wonder.</text>
+  <text x="84" y="392" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#8f1f3a">40 tiny tools for working with AI</text>
+  <text x="84" y="440" font-family="system-ui, sans-serif" font-size="25" fill="#22302c">Runs in your browser · No account · No tracking · Free</text>
+</svg>

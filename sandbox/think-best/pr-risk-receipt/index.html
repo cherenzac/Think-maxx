@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<title>PR Risk Receipt — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/pr-risk-receipt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="PR Risk Receipt — Think Best">
+<meta property="og:description" content="A bounded local heuristic: paste a PR description and diff stats for a blast-radius estimate, risk score, missing-safeguards checklist, and a copyable merge receipt. It cannot see your code.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/pr-risk-receipt/">
+<meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PR Risk Receipt — Think Best">
+<meta name="twitter:description" content="A bounded local heuristic: paste a PR description and diff stats for a blast-radius estimate, risk score, missing-safeguards checklist, and a copyable merge receipt. It cannot see your code.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="A bounded local heuristic: paste a PR description and diff stats for a blast-radius estimate, risk score, missing-safeguards checklist, and a copyable merge receipt. It cannot see your code.">
+<style>
+  :root{
+    --bg:#f4e7d0; --paper:#fffaf0; --paper-2:#fbf0dc;
+    --ink:#2d2016; --muted:#59422c; --line:#8a6f52;
+    --rust:#8f2d0c; --rust-ink:#7c2408; --rust-bg:#fbe3d3;
+    --green:#14532d; --green-ink:#14401f; --green-bg:#e2efe0;
+    --btn-bg:#8f2d0c; --btn-ink:#fffaf0;
+    --focus:#14532d; --shadow:0 10px 30px rgba(69,42,18,.16);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+      --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+      --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+      --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+      --btn-bg:#f2a97e; --btn-ink:#2d1608;
+      --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+    --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+    --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+    --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+    --btn-bg:#f2a97e; --btn-ink:#2d1608;
+    --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header{border-bottom:3px double var(--line);padding:14px 0 18px;margin-bottom:20px}
+  .toprow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:bold;color:var(--rust);margin:0}
+  h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:.15em 0 .2em;font-weight:normal}
+  .lede{font-size:1.12rem;margin:0;max-width:42em}
+  .limits{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--rust);
+    border-radius:6px;padding:14px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  .limits h2{font-size:1.05rem;margin:0 0 6px;color:var(--rust)}
+  .limits p{margin:0}
+  section.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;
+    padding:18px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  h2{font-size:1.45rem;line-height:1.2;margin:0 0 10px;font-weight:normal}
+  h3{font-size:1.08rem;margin:18px 0 8px}
+  label{font-weight:bold;display:block;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+  textarea{width:100%;min-height:180px;resize:vertical;padding:14px;font:inherit;
+    color:var(--ink);background:var(--paper-2);border:1.5px solid var(--line);border-radius:6px}
+  textarea::placeholder{color:var(--muted);opacity:1}
+  textarea.receipt{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  button{font:inherit;font-weight:bold;min-height:48px;padding:11px 18px;border-radius:999px;
+    border:1.5px solid var(--rust);cursor:pointer;background:var(--paper);color:var(--rust);
+    touch-action:manipulation}
+  button.primary{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+  button.green{border-color:var(--green);color:var(--green)}
+  button[disabled]{opacity:.55;cursor:not-allowed}
+  button:active{transform:translateY(1px)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .count{color:var(--muted);font-size:.92rem;margin-left:auto}
+  .summary-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:14px 0}
+  .stat{flex:1 1 150px;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:6px;padding:12px 14px}
+  .stat .num{font-size:1.7rem;line-height:1.15;display:block;overflow-wrap:anywhere}
+  .stat .cap{color:var(--muted);font-size:.92rem}
+  .meter{height:14px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;
+    background:var(--paper-2);margin:8px 0 6px}
+  .meter-fill{height:100%;width:0;background:var(--rust)}
+  .score-note{color:var(--muted);margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+  .chip{font-size:.86rem;font-weight:bold;padding:4px 10px;border-radius:999px;
+    background:var(--rust-bg);color:var(--rust-ink);border:1px solid var(--rust)}
+  .chip.good{background:var(--green-bg);color:var(--green-ink);border-color:var(--green)}
+  ul.breakdown{margin:8px 0;padding-left:1.25em}
+  ul.breakdown li{margin:4px 0}
+  fieldset{border:1px dashed var(--line);border-radius:6px;margin:14px 0 0;padding:12px 14px}
+  legend{font-weight:bold;padding:0 6px}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:8px 0;min-height:44px;cursor:pointer}
+  .check input{width:24px;height:24px;flex:0 0 auto;margin:2px 0 0;accent-color:var(--green)}
+  .check span{overflow-wrap:anywhere}
+  .empty{color:var(--muted);font-style:italic}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:bold;min-height:44px;display:flex;align-items:center;color:var(--green)}
+  footer{border-top:3px double var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:.94rem}
+  .ok{color:var(--green);font-weight:bold}
+  .miss{color:var(--rust);font-weight:bold}
+  @media (max-width:420px){
+    body{font-size:16px}
+    .wrap{padding:14px 12px 40px}
+    .row button{flex:1 1 100%}
+    .count{margin-left:0}
+    section.panel{padding:14px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    button:active{transform:none}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+
+<!-- tm-upgrade:v1:style -->
+<style>
+/* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
+.tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+.tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
+ margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
+ box-shadow:0 18px 44px rgba(20,40,38,.28)}
+.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+.tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
+.tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
+ letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
+.tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
+ color:#fffaf0;max-width:34rem}
+.tm-hero-art{flex:0 1 10.5rem;width:min(10.5rem,42vw);height:auto;margin-inline:auto}
+.tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
+.tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
+ padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
+ font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
+ transition:transform .18s ease,background .18s ease}
+.tm-share:hover{transform:translateY(-2px);background:rgba(0,0,0,.45)}
+.tm-share-status{font-size:.9rem;color:#fffaf0;min-height:1.2em}
+.tm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0 0;padding:0;list-style:none}
+.tm-chips li{background:rgba(0,0,0,.32);border:1px solid rgba(255,250,240,.45);
+ color:#fffaf0;border-radius:999px;padding:.34rem .8rem;font-size:.86rem;font-weight:650}
+.tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
+ padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
+ background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+.tm-pills::-webkit-scrollbar{display:none}
+.tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
+ padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
+.tm-pills a:hover{background:#0e5a63;color:#fffaf0}
+.tm-pills a.tm-pill-try{background:#0e5a63;color:#fffaf0}
+.tm-orig-title{font-size:1.3rem;font-weight:750;line-height:1.25;margin:.4rem 0}
+.tm-anchor{display:block;height:0}
+#main,#tm-try,#tm-example,#tm-limits,#tm-next{scroll-margin-top:5.2rem}
+.tm-next{margin:2.6rem 0 1.6rem}
+.tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
+.tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
+.tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
+main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
+main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(30,45,40,.18)}
+.tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
+.tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
+ transition:opacity .55s ease,transform .55s ease}
+html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){
+ .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+ .tm-pills a{color:#fffaf0}}
+[data-theme="dark"] .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+[data-theme="dark"] .tm-pills a{color:#fffaf0}
+[data-theme="light"] .tm-pills{background:rgba(255,250,240,.88)}
+[data-theme="light"] .tm-pills a{color:#17302b}
+@media (max-width:380px){.tm-hero{border-radius:20px;padding:1.25rem 1.1rem}
+ .tm-hero-art{width:7.5rem}.tm-cta,.tm-share{padding:.7rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){
+ .tm-cta,.tm-share,.tm-next-card,main :is(.card,[class*="card"]){transition:none}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,
+ main :is(.card,[class*="card"]):hover{transform:none}
+ html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- /tm-upgrade:v1:style -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">PR Risk Receipt</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+
+<!-- tm-upgrade:v1:hero -->
+<div class="tm-progress" aria-hidden="true"></div>
+<section class="tm-hero" style="background:linear-gradient(135deg,#052a3d 0%,#0a4a66 55%,#0f6584 100%)" aria-label="Introduction">
+<div class="tm-hero-grid">
+<div class="tm-hero-copy">
+<p class="tm-kicker">Think Best · Code &amp; build</p>
+<h1 class="tm-hero-title">PR Risk Receipt</h1>
+<p class="tm-promise">Heuristic: paste a PR description and diff stats for a blast-radius estimate, risk score, missing-safeguards…</p>
+<div class="tm-cta-row">
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
+<span class="tm-share-status" role="status" aria-live="polite"></span>
+</div>
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+</div>
+<svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#8fd0dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 38L20 60l22 22M78 38l22 22-22 22M68 30L52 90"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
+</div>
+</section>
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+<!-- /tm-upgrade:v1:hero -->
+<header>
+    <div class="toprow">
+      <p class="kicker">Think Best · Local tool</p>
+      <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    </div>
+    <p class="tm-orig-title">PR Risk Receipt</p>
+    <p class="lede">Paste a pull-request description and its diff summary stats.
+    This estimates the blast radius, scores the risk, lists the safeguards the
+    description never mentions — tests, rollback, flags — and writes a merge
+    receipt you can copy into the thread.</p>
+  </header>
+
+  <div class="limits" role="note" aria-labelledby="limitsTitle">
+    <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="limitsTitle">Honest limits — read first</h2>
+    <p><strong>This is a heuristic over words, and it cannot see your real
+    code.</strong> It reads only the text you paste: file and line counts if you
+    include them, area keywords (auth, payments, migration…), and whether tests,
+    rollback, flags, and monitoring are mentioned. It does not read the diff,
+    run anything, or know your system. A keyword can appear in “no auth changes”
+    and still count; a careful PR described tersely will score worse than a
+    risky one described well. The score is a prompt for review questions, never
+    a merge decision.</p>
+  </div>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">1. Paste the PR description</h2>
+      <label for="input">PR description and diff summary stats</label>
+      <p class="hint" id="inputHint">Include stats if you have them, e.g.
+      “12 files changed, 340 insertions, 90 deletions”. Up to 20,000 characters.
+      Nothing leaves this page; there is no upload, account, or tracking. Do not
+      paste secrets or private code you would not put in a screenshot. Press
+      Ctrl+Enter (or Cmd+Enter) to score.</p>
+      <textarea id="input" maxlength="20000" aria-describedby="inputHint" placeholder="Paste the PR title, description, and diff stats here…"></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="scoreBtn">Score the risk</button>
+        <button type="button" class="green" id="carefulBtn">Load careful sample (fictional)</button>
+        <button type="button" id="riskyBtn">Load risky sample (fictional)</button>
+        <button type="button" id="clearBtn">Clear</button>
+        <span class="count" id="count" aria-hidden="true">0 / 20,000</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle" tabindex="-1">2. Risk and blast radius</h2>
+      <p id="liveSummary" aria-live="polite">Nothing scored yet.</p>
+      <div id="summary" hidden>
+        <div class="summary-grid">
+          <div class="stat"><span class="num" id="statScore">—</span><span class="cap">risk score / 100 (higher = riskier, heuristic)</span></div>
+          <div class="stat"><span class="num" id="statBlast">—</span><span class="cap">blast radius estimate</span></div>
+          <div class="stat"><span class="num" id="statSize">—</span><span class="cap">diff size found in the text</span></div>
+        </div>
+        <div class="meter" role="img" id="meter" aria-label="Risk score meter">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <p class="score-note" id="scoreNote"></p>
+        <h3>Areas the text mentions</h3>
+        <ul class="chips" id="areaList" aria-label="Areas mentioned"></ul>
+        <p class="empty" id="noAreas" hidden>No area keywords found. That means
+        <em>unknown</em>, not narrow — say which parts of the system this touches.</p>
+        <h3>How the score was built</h3>
+        <ul class="breakdown" id="breakdown"></ul>
+      </div>
+      <details>
+        <summary>How the risk score works</summary>
+        <p>Start at 10. Add for diff size (lines and files, when stated; a small
+        penalty when size is not stated at all), for sensitive areas mentioned
+        (auth, payments, and migrations weigh most; capped), and for missing
+        safeguards: no tests mentioned, no rollback plan, no feature flag on a
+        user-facing or API change, no monitoring on a wide change. Breaking
+        changes, hotfix/urgent wording, and leftover TODOs add more. Mentioned
+        tests, rollback, flags, and monitoring subtract a little. The result is
+        clamped to 0–100. Every point is listed above so you can argue with it —
+        arguing with it is the point.</p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="checkTitle">
+      <h2 id="checkTitle">3. Safeguards checklist</h2>
+      <p class="empty" id="emptyNote">Score a PR and the checklist appears here:
+      what the description already covers, and what is missing or unproven.</p>
+      <div id="checkHost"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="receiptTitle">
+      <h2 id="receiptTitle">4. Merge receipt (copyable)</h2>
+      <p class="hint">Tick checklist items as you confirm them, then copy the
+      receipt into the PR thread. It carries the heuristic warning with it, so
+      nobody mistakes the score for a verdict.</p>
+      <label for="receipt">Merge receipt</label>
+      <textarea id="receipt" class="receipt" readonly spellcheck="false"
+        placeholder="Your merge receipt will appear here after scoring."></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="copyBtn" disabled>Copy receipt</button>
+        <span id="copyStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="exampleTitle">
+      <span id="tm-example" class="tm-anchor" aria-hidden="true"></span><h2 id="exampleTitle">Worked example (fictional)</h2>
+      <p>Load the risky sample, then the careful sample, and compare. Both are
+      fictional; the numbers below are what this page computes.</p>
+      <ol>
+        <li><strong>Risky sample: risk 100/100, blast radius “very wide”.</strong>
+        A fictional hotfix rewrites checkout payments and auth, drops a database
+        column in a migration, and breaks an API — 42 files, 2,460 lines — with
+        “no tests yet”, a leftover TODO, and no rollback, flag, or monitoring
+        mentioned. Every safeguard on the checklist is missing.</li>
+        <li><strong>Careful sample: risk 0/100, blast radius “narrow”.</strong>
+        A fictional library search tweak: 4 files, 138 lines, UI only, behind a
+        feature flag with a canary, unit and integration tests passing, rollback
+        is “turn the flag off”, and a dashboard alert watches errors. Every safeguard
+        except the standing migration check is covered <em>as described</em>.</li>
+        <li>The gap is mostly description quality plus stated size and areas.
+        That is the honest use: before requesting review, make the description
+        answer the checklist. A 0 does not mean safe — it means the text
+        <em>claims</em> the safeguards. Review still reads the code.</li>
+      </ol>
+    </section>
+
+    <section class="panel" aria-labelledby="limits2Title">
+      <h2 id="limits2Title">Honest limits</h2>
+      <ul>
+        <li>Heuristic only: keyword and count matching over pasted text. It
+        cannot see real code, tests, CI, or production.</li>
+        <li>Negation is only partly handled (“no tests” counts as missing;
+        “no auth changes” still registers the auth area). Read the breakdown
+        and discount false hits.</li>
+        <li>Mentioning a safeguard is not having one. “Tests pass” in the
+        description earns points whether or not it is true.</li>
+        <li>Unknown size and unknown areas are scored as unknown, not as safe —
+        but a one-line description of a huge change can still slip through.</li>
+        <li>Nothing is stored. Close the tab and it is gone; copy the receipt
+        to keep it. Samples are fictional.</li>
+      </ul>
+      <div class="row">
+        <button type="button" id="selfTestBtn">Run self-tests</button>
+        <span id="selfTestStatus" aria-live="polite"></span>
+      </div>
+      <ul id="selfTestList"></ul>
+    </section>
+  </main>
+
+  
+<!-- tm-upgrade:v1:next -->
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#4a1c07 0%,#7c340c 55%,#9c4a12 100%)" href="../prompt-golf/"><span class="tm-next-cat">Play &amp; games</span><span class="tm-next-name">Prompt Golf</span><span class="tm-next-promise">Rewrite bloated fictional prompts under par while keeping the required elements.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#052a3d 0%,#0a4a66 55%,#0f6584 100%)" href="../prompt-regression/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">Prompt Regression</span><span class="tm-next-promise">Keep prompt test cases and check pasted outputs for expected and forbidden text.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<!-- /tm-upgrade:v1:next -->
+<footer>
+    <p>Bounded by design: a heuristic over a description, not a review. Treat
+    every missing safeguard as a question for the author — and a clean receipt
+    as a claim to verify in the code, not as permission to merge.</p>
+  <!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</div>
+
+<script>
+"use strict";
+var PrRiskReceipt = (function () {
+  var AREAS = [
+    { key: "auth", label: "auth / security", weight: 18,
+      pattern: /\b(auth|authentication|authorization|login|session|password|permission|security|token|oauth|sso)\b/i },
+    { key: "payments", label: "payments / billing", weight: 18,
+      pattern: /\b(payment|payments|checkout|billing|invoice|charge|refund|stripe|pricing)\b/i },
+    { key: "data", label: "database / migration", weight: 16,
+      pattern: /\b(database|migration|migrations|schema|sql|table|column|backfill|data model)\b/i },
+    { key: "infra", label: "infra / config / deploy", weight: 12,
+      pattern: /\b(infra|infrastructure|config|configuration|deploy|deployment|terraform|kubernetes|ci\/cd|pipeline|environment variable)\b/i },
+    { key: "api", label: "public API / interface", weight: 12,
+      pattern: /\b(api|endpoint|webhook|public interface|sdk|graphql|rest)\b/i },
+    { key: "deps", label: "dependencies", weight: 10,
+      pattern: /\b(dependenc\w*|upgrade|upgrades|library version|package\.json|lockfile)\b/i },
+    { key: "async", label: "cache / queue / async", weight: 10,
+      pattern: /\b(cache|caching|queue|worker|job|async|event bus|pubsub|kafka)\b/i },
+    { key: "ui", label: "user-facing UI", weight: 8,
+      pattern: /\b(ui|frontend|front-end|page|screen|button|form|css|layout|user-facing)\b/i },
+    { key: "docs", label: "docs only", weight: 0,
+      pattern: /\b(docs|documentation|readme|comment|typo)\b/i }
+  ];
+
+  var RISKY_SAMPLE = "Hotfix: rewrite checkout payment flow and auth session handling. " +
+    "42 files changed, 1840 insertions, 620 deletions. " +
+    "Database migration drops the old column. Breaking API change for the webhook payload. " +
+    "Urgent, needed today. No tests yet. TODO: clean up the old code later.";
+  var CAREFUL_SAMPLE = "Add a feature flag for the new library search box, because readers asked for it. " +
+    "4 files changed, 120 insertions, 18 deletions. UI only, behind the flag with a canary rollout. " +
+    "Unit and integration tests pass and CI is green. " +
+    "Rollback: turn the flag off, or revert this PR. " +
+    "A dashboard alert watches search errors. Reviewer: the search owner approved.";
+
+  function num(text, pattern) {
+    var m = pattern.exec(text);
+    if (!m) return null;
+    var n = parseInt(m[1].replace(/,/g, ""), 10);
+    return isNaN(n) ? null : n;
+  }
+
+  function parseStats(text) {
+    var files = num(text, /(\d[\d,]*)\s+files?\s+changed/i);
+    if (files === null) files = num(text, /\bfiles?\s*(?:changed)?\s*[:=]\s*(\d[\d,]*)/i);
+    var insertions = num(text, /(\d[\d,]*)\s+insertions?/i);
+    var deletions = num(text, /(\d[\d,]*)\s+deletions?/i);
+    if (insertions === null && deletions === null) {
+      var plusMinus = /\+(\d[\d,]*)\s*\/\s*-(\d[\d,]*)/.exec(text) ||
+        /\+(\d[\d,]*)\s+[-−](\d[\d,]*)/.exec(text);
+      if (plusMinus) {
+        insertions = parseInt(plusMinus[1].replace(/,/g, ""), 10);
+        deletions = parseInt(plusMinus[2].replace(/,/g, ""), 10);
+      }
+    }
+    var lines = null;
+    if (insertions !== null || deletions !== null) {
+      lines = (insertions || 0) + (deletions || 0);
+    } else {
+      lines = num(text, /(\d[\d,]*)\s+lines?\s+(?:changed|added|removed)/i);
+    }
+    return { files: files, insertions: insertions, deletions: deletions, lines: lines };
+  }
+
+  function signal(text, presentPattern, missingPattern) {
+    if (missingPattern && missingPattern.test(text)) return "missing";
+    if (presentPattern.test(text)) return "present";
+    return "unmentioned";
+  }
+
+  function analyze(rawText) {
+    var text = String(rawText == null ? "" : rawText);
+    var stats = parseStats(text);
+    var areas = AREAS.filter(function (a) { return a.pattern.test(text); });
+    var areaKeys = areas.map(function (a) { return a.key; });
+    function hasArea(key) { return areaKeys.indexOf(key) !== -1; }
+
+    var tests = signal(text,
+      /\b(tests?|specs?|coverage|unit test|integration test|e2e|ci is green|ci passed|tests pass)\b/i,
+      /\b(no tests?|tests?\s+(?:not|none|missing|todo|pending|skipped)|untested|without tests?)\b/i);
+    var rollback = signal(text,
+      /\b(rollback|roll back|revert|backout|back out|undo plan)\b/i,
+      /\b(no rollback|rollback\s+(?:none|not|missing)|cannot revert|irreversible)\b/i);
+    var flag = signal(text,
+      /\b(feature flag|flagged|behind (?:a |the )?flag|canary|gradual rollout|dark launch|kill switch)\b/i,
+      /\b(no flag|without a flag|not flagged)\b/i);
+    var monitoring = signal(text,
+      /\b(monitor\w*|alert\w*|dashboard|metrics?|observability|error rate)\b/i,
+      /\b(no monitoring|no alerts?)\b/i);
+    var review = signal(text,
+      /\b(reviewer|reviewed|approved|codeowners?|owner approved)\b/i, null);
+    var why = signal(text,
+      /\b(because|motivation|why|fixes|ticket|issue|requested|asked for)\b/i, null);
+    var breaking = /\b(breaking change|breaking|backwards?[- ]incompatible|drops? the|removes? the old)\b/i.test(text);
+    var urgent = /\b(hotfix|urgent|asap|emergency|needed today)\b/i.test(text);
+    var todo = /\b(TODO|FIXME|XXX)\b/.test(text);
+    var userFacing = hasArea("ui") || hasArea("api") || hasArea("payments");
+
+    var breakdown = [];
+    function add(points, label) {
+      if (points !== 0) breakdown.push({ points: points, label: label });
+      return points;
+    }
+    var score = 10;
+    breakdown.push({ points: 10, label: "base: any change carries some risk" });
+
+    if (stats.lines === null) {
+      score += add(6, "diff size not stated — cannot tell how big this is");
+    } else if (stats.lines > 1000) score += add(25, "very large diff (" + stats.lines + " lines)");
+    else if (stats.lines > 400) score += add(18, "large diff (" + stats.lines + " lines)");
+    else if (stats.lines > 150) score += add(10, "medium diff (" + stats.lines + " lines)");
+    else if (stats.lines > 50) score += add(5, "small-to-medium diff (" + stats.lines + " lines)");
+    else score += add(0, "");
+
+    if (stats.files === null) {
+      score += add(3, "file count not stated");
+    } else if (stats.files > 30) score += add(12, "touches many files (" + stats.files + ")");
+    else if (stats.files > 15) score += add(8, "touches " + stats.files + " files");
+    else if (stats.files > 5) score += add(4, "touches " + stats.files + " files");
+
+    var areaPoints = areas.reduce(function (sum, a) { return sum + a.weight; }, 0);
+    if (areaPoints > 0) {
+      score += add(Math.min(areaPoints, 35),
+        "sensitive areas mentioned: " + areas.filter(function (a) { return a.weight > 0; })
+          .map(function (a) { return a.label; }).join(", ") +
+        (areaPoints > 35 ? " (capped at 35)" : ""));
+    }
+
+    var docsOnly = areas.length === 1 && hasArea("docs");
+    if (docsOnly) {
+      breakdown.push({ points: 0, label: "docs-only change: tests/rollback penalties waived" });
+    }
+    if (tests !== "present" && !docsOnly) {
+      score += add(15, tests === "missing"
+        ? "tests explicitly missing" : "no tests mentioned");
+    } else if (tests === "present") score += add(-8, "tests mentioned");
+    if (rollback !== "present" && !docsOnly) {
+      score += add(userFacing || hasArea("data") ? 10 : 5,
+        rollback === "missing" ? "rollback explicitly absent / irreversible"
+          : "no rollback plan mentioned");
+    } else if (rollback === "present") score += add(-6, "rollback mentioned");
+    if (userFacing && flag !== "present") {
+      score += add(8, "user-facing / API change with no feature flag or canary mentioned");
+    } else if (flag === "present") score += add(-6, "feature flag / canary mentioned");
+    var wide = areas.length >= 3 || (stats.files !== null && stats.files > 15);
+    if (wide && monitoring !== "present") {
+      score += add(5, "wide change with no monitoring or alerts mentioned");
+    } else if (monitoring === "present") score += add(-4, "monitoring mentioned");
+    if (breaking) score += add(12, "breaking-change wording");
+    if (urgent) score += add(8, "hotfix / urgent wording — time pressure hides review gaps");
+    if (todo) score += add(5, "leftover TODO / FIXME mentioned");
+
+    score = Math.max(0, Math.min(100, score));
+
+    var blast, blastNote;
+    if (!areas.length) {
+      blast = "unknown";
+      blastNote = "No area keywords found, so the blast radius is unknown — not narrow.";
+    } else {
+      var blastPoints = areas.filter(function (a) { return a.weight > 0; }).length +
+        (stats.files !== null && stats.files > 15 ? 2 : stats.files !== null && stats.files > 5 ? 1 : 0) +
+        (userFacing ? 1 : 0);
+      if (blastPoints >= 6) blast = "very wide";
+      else if (blastPoints >= 4) blast = "wide";
+      else if (blastPoints === 3) blast = "moderate";
+      else blast = "narrow";
+      blastNote = "Based on areas mentioned (" +
+        areas.map(function (a) { return a.label; }).join(", ") + ")" +
+        (stats.files !== null ? " across " + stats.files + " files" : "") + ".";
+    }
+
+    function item(key, label, status, detail) {
+      return { key: key, label: label, status: status, detail: detail, checked: status === "present" };
+    }
+    var checklist = [
+      item("tests", "Tests", tests === "present" ? "present" : "missing",
+        tests === "present" ? "Mentioned in the description — confirm they cover the changed paths and actually ran."
+          : "Not mentioned (or explicitly missing). Ask: what tests cover this, and did CI run them?"),
+      item("rollback", "Rollback plan", rollback === "present" ? "present" : "missing",
+        rollback === "present" ? "Mentioned — confirm it is one step, rehearsed, and safe after any migration."
+          : "No rollback mentioned. Ask: how do we undo this in production, and how fast?"),
+      item("flag", "Feature flag / canary", flag === "present" ? "present" : (userFacing ? "missing" : "check"),
+        flag === "present" ? "Mentioned — confirm the default is off and the rollout steps are named."
+          : userFacing ? "User-facing or API change with no flag or canary mentioned. Ask whether it can ship dark."
+            : "Not clearly user-facing, so a flag may not apply — confirm rather than assume."),
+      item("monitoring", "Monitoring / alerts", monitoring === "present" ? "present" : (wide ? "missing" : "check"),
+        monitoring === "present" ? "Mentioned — confirm someone watches it after merge, and for how long."
+          : wide ? "Wide change with no monitoring mentioned. Ask what dashboard or alert proves it is healthy."
+            : "Not mentioned. For a narrow change that may be fine — name the signal anyway."),
+      item("migration", "Migration safety", hasArea("data") ? "check" : "check",
+        hasArea("data") ? "A database / migration change is mentioned. Confirm it is backwards-compatible, reversible or backed up, and safe to run before the code deploys."
+          : "No database change mentioned. Confirm there is no hidden schema or data change."),
+      item("review", "Reviewer / owner", review === "present" ? "present" : "check",
+        review === "present" ? "A reviewer or owner is mentioned."
+          : "No reviewer or owner mentioned. Name who owns the areas touched."),
+      item("why", "Why this change", why === "present" ? "present" : "check",
+        why === "present" ? "A reason or ticket is mentioned."
+          : "No reason or ticket mentioned. One line of why saves the next reader.")
+    ];
+
+    var band = score >= 75 ? "very high" : score >= 55 ? "high" :
+      score >= 30 ? "moderate" : "lower";
+    return {
+      stats: stats, areas: areas, score: score, band: band,
+      blast: blast, blastNote: blastNote, breakdown: breakdown,
+      checklist: checklist,
+      signals: { tests: tests, rollback: rollback, flag: flag,
+        monitoring: monitoring, review: review, why: why },
+      breaking: breaking, urgent: urgent, todo: todo
+    };
+  }
+
+  function sizeText(stats) {
+    var parts = [];
+    if (stats.files !== null) parts.push(stats.files + " files");
+    if (stats.insertions !== null) parts.push("+" + stats.insertions);
+    if (stats.deletions !== null) parts.push("-" + stats.deletions);
+    if (!parts.length && stats.lines !== null) parts.push(stats.lines + " lines");
+    return parts.length ? parts.join(" · ") : "not stated";
+  }
+
+  function buildReceipt(result) {
+    var lines = [];
+    lines.push("MERGE RECEIPT — PR Risk Receipt (heuristic, cannot see the code)");
+    lines.push("Risk score: " + result.score + "/100 (" + result.band + ") · Blast radius: " + result.blast);
+    lines.push("Diff size in description: " + sizeText(result.stats));
+    lines.push("Areas mentioned: " + (result.areas.length
+      ? result.areas.map(function (a) { return a.label; }).join(", ")
+      : "none found — unknown, not narrow"));
+    lines.push("");
+    lines.push("Why this score:");
+    result.breakdown.forEach(function (b) {
+      lines.push("  " + (b.points > 0 ? "+" : "") + b.points + "  " + b.label);
+    });
+    lines.push("");
+    lines.push("Safeguards checklist:");
+    result.checklist.forEach(function (c) {
+      lines.push("  [" + (c.checked ? "x" : " ") + "] " + c.label +
+        " (" + c.status + ") — " + c.detail);
+    });
+    lines.push("");
+    lines.push("Decision: [ ] merge   [ ] merge after checklist   [ ] hold");
+    lines.push("Reviewer: __________   Watch after merge: __________");
+    lines.push("Note: score is a keyword heuristic over the description only. " +
+      "It did not read the diff, run tests, or verify any claim above.");
+    return lines.join("\n") + "\n";
+  }
+
+  function selfTests() {
+    var t = [];
+    function check(name, cond) { t.push({ name: name, ok: !!cond }); }
+    var risky = analyze(RISKY_SAMPLE);
+    var careful = analyze(CAREFUL_SAMPLE);
+    check("risky sample scores 100, very wide blast",
+      risky.score === 100 && risky.blast === "very wide");
+    check("careful sample scores 0, narrow blast",
+      careful.score === 0 && careful.blast === "narrow");
+    check("stats parsed (42 files, +1840, -620)",
+      risky.stats.files === 42 && risky.stats.insertions === 1840 &&
+      risky.stats.deletions === 620 && risky.stats.lines === 2460);
+    check("plus/minus stats parsed",
+      parseStats("3 files changed +120 / -18").lines === 138);
+    check("missing size is unknown, not safe",
+      analyze("Fix the thing.").stats.lines === null &&
+      analyze("Fix the thing.").blast === "unknown");
+    check("explicit 'no tests' counts as missing",
+      analyze("No tests yet.").signals.tests === "missing");
+    check("empty text still scores above zero",
+      analyze("").score > 0);
+    check("receipt carries heuristic warning and decision line",
+      buildReceipt(risky).indexOf("cannot see the code") !== -1 &&
+      buildReceipt(risky).indexOf("Decision:") !== -1);
+    check("docs-only typo fix scores low (10)",
+      analyze("Fix typo in readme docs. 1 files changed, 2 insertions, 2 deletions.").score === 10);
+    check("markup in input is kept as plain text in receipt areas",
+      analyze("<b>auth</b> change").areas.length >= 1);
+    return t;
+  }
+
+  return { analyze: analyze, parseStats: parseStats, buildReceipt: buildReceipt,
+    sizeText: sizeText, selfTests: selfTests,
+    RISKY_SAMPLE: RISKY_SAMPLE, CAREFUL_SAMPLE: CAREFUL_SAMPLE };
+})();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = PrRiskReceipt;
+}
+
+if (typeof document !== "undefined") {
+  (function () {
+    var input = document.getElementById("input");
+    var count = document.getElementById("count");
+    var summary = document.getElementById("summary");
+    var liveSummary = document.getElementById("liveSummary");
+    var checkHost = document.getElementById("checkHost");
+    var emptyNote = document.getElementById("emptyNote");
+    var receipt = document.getElementById("receipt");
+    var copyBtn = document.getElementById("copyBtn");
+    var copyStatus = document.getElementById("copyStatus");
+    var lastResult = null;
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (typeof text === "string") node.textContent = text;
+      return node;
+    }
+    function updateCount() {
+      count.textContent = input.value.length.toLocaleString("en-US") + " / 20,000";
+    }
+    function refreshReceipt() {
+      if (lastResult) receipt.value = PrRiskReceipt.buildReceipt(lastResult);
+    }
+
+    function render(result) {
+      lastResult = result;
+      summary.hidden = false;
+      document.getElementById("statScore").textContent = String(result.score);
+      document.getElementById("statBlast").textContent = result.blast;
+      document.getElementById("statSize").textContent = PrRiskReceipt.sizeText(result.stats);
+      document.getElementById("meterFill").style.width = result.score + "%";
+      document.getElementById("meter").setAttribute("aria-label",
+        "Risk score " + result.score + " out of 100, " + result.band +
+        ". Heuristic over the description only; it cannot see the code.");
+      document.getElementById("scoreNote").textContent =
+        result.band.charAt(0).toUpperCase() + result.band.slice(1) +
+        " heuristic risk. " + result.blastNote +
+        " Argue with the breakdown below — that is the review.";
+      liveSummary.textContent = "Risk score " + result.score + " out of 100 (" +
+        result.band + "). Blast radius: " + result.blast +
+        ". Heuristic only; this tool cannot see the code.";
+
+      var areaList = document.getElementById("areaList");
+      areaList.replaceChildren();
+      result.areas.forEach(function (a) {
+        areaList.appendChild(el("li", a.weight > 0 ? "chip" : "chip good", a.label));
+      });
+      document.getElementById("noAreas").hidden = result.areas.length > 0;
+
+      var breakdown = document.getElementById("breakdown");
+      breakdown.replaceChildren();
+      result.breakdown.forEach(function (b) {
+        breakdown.appendChild(el("li", null,
+          (b.points > 0 ? "+" : "") + b.points + " — " + b.label));
+      });
+
+      checkHost.replaceChildren();
+      emptyNote.hidden = true;
+      var fieldset = el("fieldset");
+      fieldset.appendChild(el("legend", null,
+        "Confirm each safeguard (tick when verified, not just mentioned)"));
+      result.checklist.forEach(function (c) {
+        var label = el("label", "check");
+        var box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = Boolean(c.checked);
+        box.addEventListener("change", function () {
+          c.checked = box.checked;
+          refreshReceipt();
+        });
+        var span = el("span");
+        var strong = el("strong", null, c.label + " — " + c.status + ". ");
+        span.appendChild(strong);
+        span.appendChild(document.createTextNode(c.detail));
+        label.appendChild(box);
+        label.appendChild(span);
+        fieldset.appendChild(label);
+      });
+      checkHost.appendChild(fieldset);
+      refreshReceipt();
+      copyBtn.disabled = false;
+      copyStatus.textContent = "";
+    }
+
+    function runScore(focusSummary) {
+      render(PrRiskReceipt.analyze(input.value));
+      if (focusSummary) document.getElementById("resultsTitle").focus();
+    }
+    document.getElementById("scoreBtn").addEventListener("click", function () { runScore(true); });
+    document.getElementById("carefulBtn").addEventListener("click", function () {
+      input.value = PrRiskReceipt.CAREFUL_SAMPLE; updateCount(); runScore(false);
+    });
+    document.getElementById("riskyBtn").addEventListener("click", function () {
+      input.value = PrRiskReceipt.RISKY_SAMPLE; updateCount(); runScore(false);
+    });
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      input.value = ""; updateCount(); lastResult = null;
+      summary.hidden = true; checkHost.replaceChildren();
+      emptyNote.hidden = false; receipt.value = "";
+      copyBtn.disabled = true; copyStatus.textContent = "";
+      liveSummary.textContent = "Cleared. Nothing scored yet.";
+      input.focus();
+    });
+    input.addEventListener("input", updateCount);
+    input.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault(); runScore(true);
+      }
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (!lastResult) return;
+      refreshReceipt();
+      function done() { copyStatus.textContent = "Receipt copied."; }
+      function fallback() {
+        receipt.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        copyStatus.textContent = ok ? "Receipt copied."
+          : "Copy blocked — receipt text is selected, press Ctrl/Cmd+C.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(receipt.value).then(done, fallback);
+      } else fallback();
+    });
+
+    document.getElementById("selfTestBtn").addEventListener("click", function () {
+      var tests = PrRiskReceipt.selfTests();
+      var passed = tests.filter(function (t) { return t.ok; }).length;
+      document.getElementById("selfTestStatus").textContent =
+        "Self-tests: " + passed + " of " + tests.length + " passed.";
+      var list = document.getElementById("selfTestList");
+      list.replaceChildren();
+      tests.forEach(function (t) {
+        list.appendChild(el("li", t.ok ? "ok" : "miss", (t.ok ? "✓ " : "✗ ") + t.name));
+      });
+    });
+
+    var themeBtn = document.getElementById("themeBtn");
+    function syncThemeButton() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+        (!document.documentElement.hasAttribute("data-theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    }
+    themeBtn.addEventListener("click", function () {
+      var dark = themeBtn.getAttribute("aria-pressed") === "true";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      syncThemeButton();
+    });
+    syncThemeButton();
+    updateCount();
+  })();
+}
+</script>
+
+<!-- tm-upgrade:v1:script -->
+<script>
+(function(){
+"use strict";
+var bar=document.querySelector(".tm-progress");
+function progress(){
+ if(!bar)return;
+ var h=document.documentElement;
+ var max=h.scrollHeight-h.clientHeight;
+ bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%";
+}
+if(bar){addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);progress();}
+var btn=document.querySelector(".tm-share");
+var status=document.querySelector(".tm-share-status");
+function done(msg){if(status)status.textContent=msg;}
+if(btn){btn.addEventListener("click",function(){
+ var url=location.href;
+ function fallback(){
+  var ta=document.createElement("textarea");
+  ta.value=url;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  done(ok?"Link copied.":"Copy this link: "+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done("Link copied.");},fallback);
+ }else{fallback();}
+});}
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var targets=document.querySelectorAll("main section, main article, .tm-next");
+if(reduced||!("IntersectionObserver" in window)){return;}
+document.documentElement.classList.add("tm-js");
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("tm-in");io.unobserve(en.target);}
+ });
+},{threshold:0,rootMargin:"0px 0px -36px 0px"});
+targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
+})();
+</script>
+<!-- /tm-upgrade:v1:script -->
+</body>
+</html>

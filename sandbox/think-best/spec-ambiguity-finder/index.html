@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<title>Spec Ambiguity Finder — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/spec-ambiguity-finder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Spec Ambiguity Finder — Think Best">
+<meta property="og:description" content="A bounded local keyword check for specs: ambiguous words, missing acceptance criteria, undefined actors, and untestable statements, with a copyable questions list. No model, no upload.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/spec-ambiguity-finder/">
+<meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spec Ambiguity Finder — Think Best">
+<meta name="twitter:description" content="A bounded local keyword check for specs: ambiguous words, missing acceptance criteria, undefined actors, and untestable statements, with a copyable questions list. No model, no upload.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="A bounded local keyword check for specs: ambiguous words, missing acceptance criteria, undefined actors, and untestable statements, with a copyable questions list. No model, no upload.">
+<style>
+  :root{
+    --bg:#f4e7d0; --paper:#fffaf0; --paper-2:#fbf0dc;
+    --ink:#2d2016; --muted:#59422c; --line:#8a6f52;
+    --rust:#8f2d0c; --rust-ink:#7c2408; --rust-bg:#fbe3d3;
+    --green:#14532d; --green-ink:#14401f; --green-bg:#e2efe0;
+    --btn-bg:#8f2d0c; --btn-ink:#fffaf0;
+    --focus:#14532d; --shadow:0 10px 30px rgba(69,42,18,.16);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+      --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+      --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+      --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+      --btn-bg:#f2a97e; --btn-ink:#2d1608;
+      --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+    --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+    --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+    --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+    --btn-bg:#f2a97e; --btn-ink:#2d1608;
+    --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header{border-bottom:3px double var(--line);padding:14px 0 18px;margin-bottom:20px}
+  .toprow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:bold;color:var(--rust);margin:0}
+  h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:.15em 0 .2em;font-weight:normal}
+  .lede{font-size:1.12rem;margin:0;max-width:42em}
+  a{color:var(--green)}
+  .limits{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--rust);border-radius:6px;padding:14px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  .limits h2{font-size:1.05rem;margin:0 0 6px;color:var(--rust)}
+  .limits p{margin:0}
+  section.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  h2{font-size:1.45rem;line-height:1.2;margin:0 0 10px;font-weight:normal}
+  h3{font-size:1.08rem;margin:16px 0 8px}
+  h3:first-child{margin-top:0}
+  label{font-weight:bold;display:block;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+  textarea{width:100%;min-height:220px;resize:vertical;padding:14px;font:inherit;color:var(--ink);background:var(--paper-2);border:1.5px solid var(--line);border-radius:6px}
+  textarea.questions{min-height:200px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem}
+  textarea::placeholder{color:var(--muted);opacity:1}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  button{font:inherit;font-weight:bold;min-height:48px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--rust);cursor:pointer;background:var(--paper);color:var(--rust);touch-action:manipulation}
+  button.primary{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+  button.green{border-color:var(--green);color:var(--green)}
+  button[disabled]{opacity:.55;cursor:not-allowed}
+  button:active{transform:translateY(1px)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .count{color:var(--muted);font-size:.92rem;margin-left:auto}
+  .summary-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;margin:14px 0}
+  .stat{flex:1 1 130px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+  .stat .num{font-size:2rem;line-height:1.1;display:block}
+  .stat .cap{color:var(--muted);font-size:.92rem}
+  .meter{height:14px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper-2);margin:8px 0 6px}
+  .meter-fill{height:100%;width:0;background:var(--rust)}
+  .score-note{color:var(--muted);margin:0}
+  .issue-group{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:14px 0}
+  .issue-group h3{color:var(--rust)}
+  .issue-group.good h3{color:var(--green)}
+  ul.tight{margin:8px 0;padding-left:1.25em}
+  ul.tight li{margin:5px 0;overflow-wrap:anywhere}
+  .empty{color:var(--muted);font-style:italic}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:bold;min-height:44px;display:flex;align-items:center;color:var(--green)}
+  footer{border-top:3px double var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:.94rem}
+  @media (max-width:420px){
+    body{font-size:16px}
+    .wrap{padding:14px 12px 40px}
+    .row button{flex:1 1 100%}
+    .count{margin-left:0}
+    section.panel,.issue-group{padding:14px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    button:active{transform:none}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+
+<!-- tm-upgrade:v1:style -->
+<style>
+/* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
+.tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+.tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
+ margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
+ box-shadow:0 18px 44px rgba(20,40,38,.28)}
+.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+.tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
+.tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
+ letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
+.tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
+ color:#fffaf0;max-width:34rem}
+.tm-hero-art{flex:0 1 10.5rem;width:min(10.5rem,42vw);height:auto;margin-inline:auto}
+.tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
+.tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
+ padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
+ font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
+ transition:transform .18s ease,background .18s ease}
+.tm-share:hover{transform:translateY(-2px);background:rgba(0,0,0,.45)}
+.tm-share-status{font-size:.9rem;color:#fffaf0;min-height:1.2em}
+.tm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0 0;padding:0;list-style:none}
+.tm-chips li{background:rgba(0,0,0,.32);border:1px solid rgba(255,250,240,.45);
+ color:#fffaf0;border-radius:999px;padding:.34rem .8rem;font-size:.86rem;font-weight:650}
+.tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
+ padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
+ background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+.tm-pills::-webkit-scrollbar{display:none}
+.tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
+ padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
+.tm-pills a:hover{background:#0e5a63;color:#fffaf0}
+.tm-pills a.tm-pill-try{background:#0e5a63;color:#fffaf0}
+.tm-orig-title{font-size:1.3rem;font-weight:750;line-height:1.25;margin:.4rem 0}
+.tm-anchor{display:block;height:0}
+#main,#tm-try,#tm-example,#tm-limits,#tm-next{scroll-margin-top:5.2rem}
+.tm-next{margin:2.6rem 0 1.6rem}
+.tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
+.tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
+.tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
+main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
+main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(30,45,40,.18)}
+.tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
+.tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
+ transition:opacity .55s ease,transform .55s ease}
+html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){
+ .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+ .tm-pills a{color:#fffaf0}}
+[data-theme="dark"] .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+[data-theme="dark"] .tm-pills a{color:#fffaf0}
+[data-theme="light"] .tm-pills{background:rgba(255,250,240,.88)}
+[data-theme="light"] .tm-pills a{color:#17302b}
+@media (max-width:380px){.tm-hero{border-radius:20px;padding:1.25rem 1.1rem}
+ .tm-hero-art{width:7.5rem}.tm-cta,.tm-share{padding:.7rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){
+ .tm-cta,.tm-share,.tm-next-card,main :is(.card,[class*="card"]){transition:none}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,
+ main :is(.card,[class*="card"]):hover{transform:none}
+ html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- /tm-upgrade:v1:style -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Spec Ambiguity Finder</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+
+<!-- tm-upgrade:v1:hero -->
+<div class="tm-progress" aria-hidden="true"></div>
+<section class="tm-hero" style="background:linear-gradient(135deg,#052a3d 0%,#0a4a66 55%,#0f6584 100%)" aria-label="Introduction">
+<div class="tm-hero-grid">
+<div class="tm-hero-copy">
+<p class="tm-kicker">Think Best · Code &amp; build</p>
+<h1 class="tm-hero-title">Spec Ambiguity Finder</h1>
+<p class="tm-promise">Keyword check for specs: ambiguous words, missing acceptance criteria, undefined actors, and untestable statements…</p>
+<div class="tm-cta-row">
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
+<span class="tm-share-status" role="status" aria-live="polite"></span>
+</div>
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+</div>
+<svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#8fd0dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 38L20 60l22 22M78 38l22 22-22 22M68 30L52 90"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
+</div>
+</section>
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+<!-- /tm-upgrade:v1:hero -->
+<header>
+    <div class="toprow">
+      <p class="kicker">Think Best · Local tool</p>
+      <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    </div>
+    <p class="tm-orig-title">Spec Ambiguity Finder</p>
+    <p class="lede">Paste a spec. This flags ambiguous words, missing acceptance
+    criteria, undefined actors, and untestable statements — then turns them into
+    questions you can send back.</p>
+  </header>
+
+  <div class="limits" role="note" aria-labelledby="limitsTitle">
+    <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="limitsTitle">Honest limits — read first</h2>
+    <p><strong>Keyword heuristics only. No model, no understanding.</strong> This page
+    pattern-matches word lists and sentence shapes in the text you paste. It cannot
+    tell whether a requirement is right, complete, feasible, or already defined in
+    another document. “Should” may be deliberate in your style guide; “fast” may be
+    defined on the next page. A low score means few flagged words, never that the
+    spec is clear. Treat every flag as a question, not a verdict.</p>
+  </div>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">1. Paste a spec</h2>
+      <label for="input">Spec text</label>
+      <p class="hint" id="inputHint">Up to 30,000 characters. Headings, bullets, and
+      definitions like “Member means …” are recognised. Nothing leaves this page;
+      there is no upload, account, or tracking. Press Ctrl+Enter (or Cmd+Enter) to scan.</p>
+      <textarea id="input" maxlength="30000" aria-describedby="inputHint" placeholder="Paste a product spec, ticket, or requirements list here…"></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="scanBtn">Find ambiguity</button>
+        <button type="button" class="green" id="cleanBtn">Load clear sample (fictional)</button>
+        <button type="button" id="messyBtn">Load vague sample (fictional)</button>
+        <button type="button" id="clearBtn">Clear</button>
+        <span class="count" id="count" aria-hidden="true">0 / 30,000</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle" tabindex="-1">2. Ambiguity score</h2>
+      <p id="liveSummary" aria-live="polite">No spec scanned yet.</p>
+      <div id="summary" hidden>
+        <div class="summary-grid">
+          <div class="stat"><span class="num" id="statAmbiguous">0</span><span class="cap">ambiguous word hits</span></div>
+          <div class="stat"><span class="num" id="statActors">0</span><span class="cap">undefined actors</span></div>
+          <div class="stat"><span class="num" id="statUntestable">0</span><span class="cap">untestable statements</span></div>
+          <div class="stat"><span class="num" id="statScore">—</span><span class="cap">ambiguity score (higher = vaguer)</span></div>
+        </div>
+        <div class="meter" role="img" id="meter" aria-label="Ambiguity score meter">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <p class="score-note" id="scoreNote"></p>
+      </div>
+      <details>
+        <summary>How the ambiguity score works</summary>
+        <p>Points add up, capped per category, maximum 95: each ambiguous word hit
+        +3 up to +24; missing acceptance criteria — no acceptance-criteria section
+        +10, no measurable threshold anywhere +6, each requirement with no measurable
+        criterion +2 up to +10; each distinct undefined actor +4 up to +16 and each
+        actorless passive (“will be notified”, by whom?) +3 up to +9; each untestable
+        statement +5 up to +20. Higher means more flagged vagueness in the pasted
+        text. It is a keyword count with caps, not a clarity measurement.</p>
+      </details>
+      <label for="questions" style="margin-top:16px">Questions to send back (copyable)</label>
+      <textarea id="questions" class="questions" readonly spellcheck="false" placeholder="Run a scan and the questions list will appear here, ready to copy."></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="copyBtn" disabled>Copy questions</button>
+        <span id="copyStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="issuesTitle">
+      <h2 id="issuesTitle">3. Flags, group by group</h2>
+      <p class="empty" id="emptyNote">Scan results will appear here: ambiguous words, acceptance criteria, actors, and untestable statements.</p>
+      <div id="issueList"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="exampleTitle">
+      <span id="tm-example" class="tm-anchor" aria-hidden="true"></span><h2 id="exampleTitle">Worked example (fictional)</h2>
+      <p>Load the clear sample, then the vague sample, and compare. Both are fictional;
+      the numbers below are what this page computes.</p>
+      <ol>
+        <li><strong>Clear sample: ambiguity score 0/95.</strong> A fictional library
+        renewal spec that defines its actors (“Member means …”, “System means …”),
+        has an acceptance-criteria section, and gives observable results with numbers:
+        extend by 14 days, reject with a reason within 2 seconds, record the time and
+        member ID. No flagged words. That still does not prove the spec is complete —
+        only that these heuristics found nothing to ask about.</li>
+        <li><strong>Vague sample: ambiguity score 89/95.</strong> Six statements about a
+        fictional dashboard with 24 ambiguous word hits (fast, intuitive, easy, soon,
+        as needed, robust, scalable, secure, never, quickly, large, useful, etc.,
+        may, later, if necessary, significantly, better, delightful, should…),
+        no acceptance-criteria section and no measurable threshold, five requirements
+        with no measurable criterion, six undefined actors (users, admins, support,
+        system, teams, they) plus one actorless passive (“support will be notified” —
+        by whom?), and all six statements flagged untestable.</li>
+        <li>The questions list is the deliverable: “How fast, measured how?”, “Who is
+        an admin?”, “What observable result passes?” Answering those in the spec —
+        with numbers, named actors, and acceptance criteria — is the fix. Deleting
+        flagged words without adding the missing facts only games the score.</li>
+      </ol>
+    </section>
+
+    <section class="panel" aria-labelledby="limits2Title">
+      <h2 id="limits2Title">What this cannot see</h2>
+      <ul class="tight">
+        <li>Meaning. It is keyword heuristics with no model: synonyms outside the word
+        lists, contradictions between sections, missing requirements, and wrong
+        requirements are invisible to it.</li>
+        <li>Definitions in other documents. An actor defined in a linked glossary is
+        flagged here until the definition is in the pasted text (“Admin means …”).</li>
+        <li>Deliberate style. “Should” and “may” are flagged as weak modals even where
+        a style guide defines them precisely — confirm, then ignore.</li>
+        <li>Numbers are treated as measurable even when they are the wrong numbers.
+        A precise spec can still be a bad spec.</li>
+        <li>Nothing is stored. Close the tab and the scan is gone — copy the questions
+        if you want to keep them. All samples are fictional.</li>
+      </ul>
+      <div class="row">
+        <button type="button" id="selfTestBtn">Run self-tests</button>
+        <span id="selfTestStatus" role="status" aria-live="polite"></span>
+      </div>
+      <ul class="tight" id="selfTestList"></ul>
+    </section>
+  </main>
+
+  
+<!-- tm-upgrade:v1:next -->
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#33240a 0%,#5c4212 55%,#7a5718 100%)" href="../tiny-tools-index/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">Tiny Tools Index</span><span class="tm-next-promise">A curated tiny-tools index capped at 25 entries, with search, filters, and a swap check.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#052a3d 0%,#0a4a66 55%,#0f6584 100%)" href="../token-budget-visualizer/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">Token Budget Visualizer</span><span class="tm-next-promise">See how a context-window budget gets spent, before the bill surprises you.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<!-- /tm-upgrade:v1:next -->
+<footer>
+    <p>Bounded by design: keyword heuristics, no model, no verdicts. A clean scan
+    means few flagged words — never that the spec is clear, complete, or right.</p>
+  <!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</div>
+
+<script>
+"use strict";
+var SpecAmbiguityFinder = (function () {
+  var MAX_UNITS = 400;
+
+  var LEXICON = [
+    { category: "time / speed", words: ["fast", "quickly", "soon", "shortly", "promptly", "timely", "eventually", "later", "real-time", "realtime", "immediate", "immediately", "regularly", "often", "frequently", "sometimes", "periodically"],
+      question: "What is the time bound, measured from when to when, and at what load or percentile?" },
+    { category: "quality", words: ["easy", "easily", "simple", "simply", "intuitive", "user-friendly", "seamless", "robust", "reliable", "secure", "scalable", "efficient", "performant", "high-quality", "delightful", "modern", "clean", "flexible", "powerful", "useful", "helpful", "good", "better", "best", "smooth"],
+      question: "What observable measure or test decides this is good enough, and who judges it?" },
+    { category: "quantity / size", words: ["many", "few", "several", "some", "most", "large", "small", "significant", "significantly", "substantial", "minimal", "adequate", "sufficient", "appropriate", "reasonable", "normal", "typical", "various", "enough", "major", "minor", "more", "less", "etc", "and so on"],
+      question: "How many, how much, or compared with what baseline? Give a number or a range." },
+    { category: "scope / optionality", words: ["as needed", "if necessary", "where possible", "as appropriate", "when possible", "if possible", "ideally", "preferably", "optionally", "try to", "aim to", "in the future", "going forward", "including but not limited to"],
+      question: "Is this required or optional, who decides, and what triggers it?" },
+    { category: "weak modal", words: ["should", "may", "might", "could"],
+      question: "Is this a must, a should, or an option? What happens if it is not done?" },
+    { category: "absolute", words: ["always", "never", "everyone", "nobody", "guaranteed", "zero downtime", "no errors"],
+      question: "Does this hold in every case, including failures and edge cases? What scope and exceptions apply?" }
+  ];
+  var VAGUE_VERBS = ["handle", "support", "manage", "process", "enhance", "improve", "optimize", "optimise", "streamline", "leverage", "utilize", "utilise"];
+  var ACTORS = ["user", "admin", "administrator", "customer", "client", "member", "operator",
+    "manager", "owner", "approver", "reviewer", "stakeholder", "team", "support",
+    "engineering", "product", "system", "app", "application", "platform", "service",
+    "they", "someone", "somebody", "anyone", "everyone", "staff", "agent", "vendor", "partner"];
+  var SUBJECTIVE = /\b(easy|easily|intuitive|delightful|seamless|user-friendly|useful|helpful|smooth|clean|modern|powerful|flexible|robust|scalable|secure|reliable|efficient)\b/i;
+  var ABSOLUTE = /\b(always|never|every|all|guaranteed|guarantee|zero downtime|no errors|100\s?%)\b/i;
+  var COMPARATIVE = /\b(better|faster|slower|significantly|improve[ds]?|enhance[ds]?|more efficient)\b/i;
+  var FUTURE = /\b(later|eventually|in the future|going forward|future phase|phase two)\b/i;
+  var NEGATIVE_VAGUE = /\b(not be slow|avoid|prevent errors|without errors|no downtime)\b/i;
+  var REQUIREMENT_MODAL = /\b(must|shall|will|should|needs? to|is required|are required|required to)\b/i;
+  var IMPERATIVE_START = /^(show|display|record|log|reject|accept|allow|block|send|notify|create|update|delete|return|validate|extend|save|list|warn|require)\b/i;
+  var OBSERVABLE = /\b(shows?|displays?|rejects?|accepts?|blocks?|allows?|records?|logs?|returns?|sends?|notif(?:y|ies)|creates?|updates?|deletes?|extends?|saves?|lists?|warns?)\b/i;
+  var OUTPUT_NOUN = /\b(date|time|reason|error|status|message|log|record|id|name|count|total|confirmation|receipt|code|list|result)\b/i;
+  var CONDITION = /\b(when|if|given|before|after|once|until)\b/i;
+  var THRESHOLD = /\d+(?:\.\d+)?\s*(%|percent|seconds?|minutes?|hours?|days?|weeks?|months?|ms|mb|gb|users?|requests?|items?|characters?|attempts?|times?)\b|\b(within|under|over|at least|at most|no more than|fewer than|more than)\s+\d+/i;
+  var PASSIVE = /\b(will be|is|are|was|were|must be|should be|shall be|needs to be|has to be)\s+([a-z]+ed|sent|done|shown|given)\b/i;
+
+  var CLEAN_SAMPLE = [
+    "Goal: Let library members renew a borrowed book online.",
+    "Definitions: Member means a person with an active library card. System means the fictional River Town library portal.",
+    "",
+    "Acceptance criteria:",
+    "- When a member submits a renewal before the due date, the system extends the due date by 14 days and shows the new date.",
+    "- If another member has reserved the book, the system rejects the renewal and shows the reason within 2 seconds.",
+    "- The system records the renewal time and member ID in the audit log."
+  ].join("\n");
+
+  var MESSY_SAMPLE = [
+    "The new dashboard should be fast, intuitive, and easy for users to use.",
+    "Admins will handle issues soon and support will be notified as needed.",
+    "The system must be robust, scalable, and secure, and it should never fail.",
+    "Reports need to load quickly for large teams and show useful insights etc.",
+    "They may add more features later if necessary.",
+    "Performance should be significantly better and the experience delightful."
+  ].join("\n");
+
+  function normalizeTerm(term) {
+    var t = String(term || "").toLowerCase().trim();
+    if (/ies$/.test(t)) t = t.slice(0, -3) + "y";
+    else if (/ses$/.test(t)) t = t.slice(0, -2);
+    else if (/s$/.test(t) && !/ss$/.test(t)) t = t.slice(0, -1);
+    return t;
+  }
+
+  function definedTerms(text) {
+    var defined = {};
+    var m;
+    var meansRe = /\b([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)?)\s+(?:means|is defined as|refers to)\b/g;
+    while ((m = meansRe.exec(text)) !== null) defined[normalizeTerm(m[1])] = true;
+    text.split(/\r?\n/).forEach(function (line) {
+      var actorLine = line.match(/^\s*(?:[-*]\s*)?(?:actor|role)\s*:\s*([A-Za-z][A-Za-z ]{0,30})/i);
+      if (actorLine) defined[normalizeTerm(actorLine[1])] = true;
+      var termLine = line.match(/^\s*(?:[-*]\s*)?\**([A-Z][A-Za-z]+(?: [A-Z][A-Za-z]+)?)\**\s*(?::|—|--)\s+\S/);
+      if (termLine && /definition|glossary|actor/i.test(text.slice(0, text.indexOf(line)))) {
+        defined[normalizeTerm(termLine[1])] = true;
+      }
+    });
+    ACTORS.forEach(function (actor) {
+      var inline = new RegExp("\\b" + actor + "s?\\s*\\([^)]{10,}\\)", "i");
+      if (inline.test(text)) defined[actor] = true;
+    });
+    return defined;
+  }
+
+  function isHeading(line) {
+    var t = line.trim();
+    if (!t) return false;
+    if (/^#{1,6}\s+\S/.test(t)) return true;
+    if (/^[A-Z][A-Z /&-]{2,60}$/.test(t)) return true;
+    if (/:$/.test(t) && t.split(/\s+/).length <= 6 && !/[.!?]/.test(t)) return true;
+    return false;
+  }
+
+  function parseUnits(text) {
+    var units = [];
+    var headings = [];
+    var section = "";
+    String(text == null ? "" : text).split(/\r?\n/).forEach(function (rawLine) {
+      var line = rawLine.trim();
+      if (!line) return;
+      if (isHeading(line)) {
+        section = line.replace(/^#{1,6}\s+/, "").replace(/:$/, "").trim();
+        headings.push(section);
+        return;
+      }
+      var isBullet = /^([-*•]|\d+[.)])\s+/.test(line);
+      var content = line.replace(/^([-*•]|\d+[.)])\s+/, "");
+      var placeholder = "\u0001";
+      var prepared = content.replace(/(\d)\.(\d)/g, "$1" + placeholder + "$2")
+        .replace(/\betc\./gi, "etc" + placeholder);
+      var parts = prepared.match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g) || [];
+      parts.forEach(function (part) {
+        var clean = part.split(placeholder).join(".").replace(/\s+/g, " ").trim();
+        if (clean.length >= 3) {
+          units.push({ text: clean, section: section, isBullet: isBullet,
+            isDefinition: /\b(means|is defined as|refers to)\b/i.test(clean) });
+        }
+      });
+    });
+    return { units: units.slice(0, MAX_UNITS), headings: headings };
+  }
+
+  function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+  function findAmbiguous(units) {
+    var hits = [];
+    units.forEach(function (unit) {
+      if (unit.isDefinition) return;
+      LEXICON.forEach(function (group) {
+        group.words.forEach(function (word) {
+          var re = new RegExp("\\b" + escapeRegExp(word) + "\\b", "gi");
+          var m;
+          while ((m = re.exec(unit.text)) !== null) {
+            hits.push({ word: word, category: group.category, question: group.question, unit: unit.text });
+          }
+        });
+      });
+      if (!/\d/.test(unit.text)) {
+        VAGUE_VERBS.forEach(function (verb) {
+          var re = new RegExp("\\b(?:will|must|shall|should|can|to)\\s+" + verb + "\\b|^" + verb + "\\b", "i");
+          if (re.test(unit.text)) {
+            hits.push({ word: verb, category: "vague verb", unit: unit.text,
+              question: "What exactly happens, step by step, and what observable result proves it worked?" });
+          }
+        });
+      }
+    });
+    return hits;
+  }
+
+  function isRequirement(unit) {
+    if (unit.isDefinition) return false;
+    return REQUIREMENT_MODAL.test(unit.text) ||
+      (unit.isBullet && IMPERATIVE_START.test(unit.text));
+  }
+  function hasMeasurableCriterion(unit) {
+    var cues = 0;
+    if (THRESHOLD.test(unit.text) || /\d/.test(unit.text)) cues++;
+    if (CONDITION.test(unit.text)) cues++;
+    if (OBSERVABLE.test(unit.text)) cues++;
+    if (OUTPUT_NOUN.test(unit.text)) cues++;
+    return cues >= 2;
+  }
+
+  function findActors(units, defined) {
+    var found = {};
+    units.forEach(function (unit) {
+      if (unit.isDefinition) return;
+      ACTORS.forEach(function (actor) {
+        var re = new RegExp("\\b" + actor + "(?:s|es)?\\b", "gi");
+        var matches = unit.text.match(re);
+        if (matches && !defined[actor]) {
+          if (!found[actor]) found[actor] = { actor: actor, count: 0, example: unit.text };
+          found[actor].count += matches.length;
+        }
+      });
+    });
+    return Object.keys(found).sort().map(function (k) { return found[k]; });
+  }
+
+  function findPassive(units) {
+    return units.filter(function (unit) {
+      return !unit.isDefinition && PASSIVE.test(unit.text) && !/\bby\s+[a-z]/i.test(unit.text);
+    }).map(function (unit) { return unit.text; });
+  }
+
+  function findUntestable(units) {
+    var flagged = [];
+    units.forEach(function (unit) {
+      if (unit.isDefinition) return;
+      var reasons = [];
+      var hasNumber = /\d/.test(unit.text);
+      if (SUBJECTIVE.test(unit.text) && !hasNumber) reasons.push("subjective quality with no measure");
+      if (ABSOLUTE.test(unit.text)) reasons.push("absolute claim — check scope and exceptions");
+      if (COMPARATIVE.test(unit.text) && !hasNumber) reasons.push("improvement with no baseline or target number");
+      if (FUTURE.test(unit.text) && !/\d{4}|\bversion\b|\btrigger\b/i.test(unit.text)) reasons.push("future work with no date or trigger");
+      if (NEGATIVE_VAGUE.test(unit.text) && !hasNumber) reasons.push("negative requirement with no threshold");
+      var modals = unit.text.match(/\b(must|shall|should|will)\b/gi) || [];
+      if (modals.length >= 2) reasons.push("compound statement — split it so each part can pass or fail alone");
+      if (reasons.length) flagged.push({ text: unit.text, reasons: reasons });
+    });
+    return flagged;
+  }
+
+  function analyze(text) {
+    var parsed = parseUnits(text);
+    var units = parsed.units;
+    var defined = definedTerms(String(text == null ? "" : text));
+    var ambiguous = findAmbiguous(units);
+    var requirements = units.filter(isRequirement);
+    var unmeasurable = requirements.filter(function (u) { return !hasMeasurableCriterion(u); });
+    var hasACSection = parsed.headings.some(function (h) {
+      return /acceptance|criteria|definition of done|test cases|verification/i.test(h);
+    }) || /\bacceptance criteria\b/i.test(String(text || ""));
+    var hasThreshold = units.some(function (u) { return THRESHOLD.test(u.text); });
+    var actors = findActors(units, defined);
+    var passive = findPassive(units);
+    var untestable = findUntestable(units);
+
+    var groups = [];
+    var points = [];
+    function addGroup(key, title, items) {
+      if (items.length) groups.push({ key: key, title: title, items: items });
+    }
+    function addPoints(label, value) {
+      if (value > 0) points.push({ label: label, points: value });
+      return value;
+    }
+    var total = 0;
+
+    var byWord = {};
+    ambiguous.forEach(function (hit) {
+      var key = hit.word + " (" + hit.category + ")";
+      if (!byWord[key]) byWord[key] = { hit: hit, count: 0 };
+      byWord[key].count++;
+    });
+    addGroup("ambiguous-words", "Ambiguous words",
+      Object.keys(byWord).sort().map(function (key) {
+        var entry = byWord[key];
+        return "“" + entry.hit.word + "” (" + entry.hit.category + ")" +
+          (entry.count > 1 ? " ×" + entry.count : "") + " — in: “" + entry.hit.unit + "”";
+      }));
+    total += addPoints("Ambiguous word hits", Math.min(24, ambiguous.length * 3));
+
+    var acItems = [];
+    if (units.length && !hasACSection) {
+      acItems.push("No acceptance-criteria section found. Add one: for each requirement, the condition, the action, and the observable result that passes.");
+    }
+    if (units.length && !hasThreshold) {
+      acItems.push("No measurable threshold anywhere (no number with a unit, limit, or time bound). Nothing here can pass or fail.");
+    }
+    unmeasurable.forEach(function (u) {
+      acItems.push("Requirement with no measurable criterion: “" + u.text + "”");
+    });
+    addGroup("acceptance-criteria", "Missing acceptance criteria", acItems);
+    var acPoints = 0;
+    if (units.length && !hasACSection) acPoints += 10;
+    if (units.length && !hasThreshold) acPoints += 6;
+    acPoints += Math.min(10, unmeasurable.length * 2);
+    total += addPoints("Missing acceptance criteria", acPoints);
+
+    var actorItems = actors.map(function (a) {
+      return "“" + a.actor + "” is used " + a.count + " time" + (a.count === 1 ? "" : "s") +
+        " but never defined — first in: “" + a.example + "”";
+    });
+    passive.forEach(function (text) {
+      actorItems.push("Actorless passive — who does this? “" + text + "”");
+    });
+    addGroup("undefined-actors", "Undefined actors", actorItems);
+    total += addPoints("Undefined actors", Math.min(16, actors.length * 4));
+    total += addPoints("Actorless passives", Math.min(9, passive.length * 3));
+
+    addGroup("untestable", "Untestable statements",
+      untestable.map(function (u) { return "“" + u.text + "” — " + u.reasons.join("; ") + "."; }));
+    total += addPoints("Untestable statements", Math.min(20, untestable.length * 5));
+
+    var questions = [];
+    function ask(q) { if (questions.indexOf(q) === -1) questions.push(q); }
+    if (units.length && !hasACSection) {
+      ask("What are the acceptance criteria? For each requirement, what condition, action, and observable result count as passing?");
+    }
+    if (units.length && !hasThreshold) {
+      ask("What measurable thresholds apply (numbers, units, time bounds, limits), and where are they tested?");
+    }
+    actors.forEach(function (a) {
+      ask("Who exactly is “" + a.actor + "” here — a named role, a permission level, or a specific team? (First used in: “" + a.example + "”)");
+    });
+    passive.forEach(function (text) {
+      ask("Who performs this action, and by when? “" + text + "”");
+    });
+    Object.keys(byWord).sort().forEach(function (key) {
+      var entry = byWord[key];
+      ask("What does “" + entry.hit.word + "” mean here? " + entry.hit.question +
+        " (In: “" + entry.hit.unit + "”)");
+    });
+    untestable.forEach(function (u) {
+      ask("How would you test this, and what result would fail? “" + u.text + "” (" + u.reasons.join("; ") + ")");
+    });
+    unmeasurable.forEach(function (u) {
+      ask("What observable result passes for this requirement? “" + u.text + "”");
+    });
+    questions = questions.slice(0, 60);
+
+    var issueCount = groups.reduce(function (sum, g) { return sum + g.items.length; }, 0);
+    var score = units.length ? Math.min(95, total) : null;
+    return {
+      units: units, headings: parsed.headings, ambiguous: ambiguous,
+      requirements: requirements, unmeasurable: unmeasurable,
+      hasACSection: hasACSection, hasThreshold: hasThreshold,
+      actors: actors, passive: passive, untestable: untestable,
+      groups: groups, points: points, questions: questions,
+      issueCount: issueCount, score: score
+    };
+  }
+
+  function scoreLabel(score) {
+    if (score === null) return "Nothing to scan — paste a spec first. That is not a pass.";
+    if (score <= 10) return "Few flagged words. Keyword heuristics only — this does not prove the spec is clear or complete.";
+    if (score <= 35) return "Some vagueness flagged. Answer the questions in the spec, with numbers and named actors.";
+    if (score <= 65) return "High ambiguity. Expect each reader to build a different thing until the questions are answered.";
+    return "Very high ambiguity. Do not estimate or build from this yet — get acceptance criteria, thresholds, and named actors first.";
+  }
+
+  function buildQuestionsText(result) {
+    var lines = [];
+    lines.push("Spec Ambiguity Finder — questions to send back");
+    lines.push("Keyword heuristics only, no model. Ambiguity score: " +
+      (result.score === null ? "— (nothing scanned)" : result.score + " / 95, higher = vaguer") + ".");
+    lines.push("");
+    if (!result.questions.length) {
+      lines.push("No questions generated. Few flagged words does not prove the spec is clear — check completeness and correctness separately.");
+    }
+    result.questions.forEach(function (q, i) { lines.push((i + 1) + ". " + q); });
+    return lines.join("\n") + "\n";
+  }
+
+  function selfTests() {
+    var t = [];
+    function check(name, cond) { t.push({ name: name, ok: Boolean(cond) }); }
+    var clean = analyze(CLEAN_SAMPLE);
+    check("clear sample scores 0", clean.score === 0);
+    check("clear sample: acceptance criteria and threshold found",
+      clean.hasACSection && clean.hasThreshold);
+    check("clear sample: defined actors not flagged", clean.actors.length === 0);
+    check("clear sample: no untestable statements", clean.untestable.length === 0);
+    var messy = analyze(MESSY_SAMPLE);
+    check("vague sample scores 89", messy.score === 89);
+    check("vague sample: 24 ambiguous hits", messy.ambiguous.length === 24);
+    check("vague sample: 6 undefined actors, 1 passive",
+      messy.actors.length === 6 && messy.passive.length === 1);
+    check("vague sample: 5 requirements, none measurable, 6 untestable",
+      messy.requirements.length === 5 && messy.unmeasurable.length === 5 && messy.untestable.length === 6);
+    check("empty text has no score", analyze("").score === null);
+    var defined = analyze("Admin means a staff member with the admin role. The admin must approve refunds within 2 days.\n\nAcceptance criteria:\n- When a refund is requested, the admin approves or rejects it and the system shows the status within 2 days.");
+    check("defined actor stays unflagged",
+      !defined.actors.some(function (a) { return a.actor === "admin"; }));
+    var passive = analyze("The report will be sent soon.");
+    check("actorless passive flagged", passive.passive.length === 1);
+    check("questions are generated for the vague sample",
+      messy.questions.length > 10 && /Who exactly is/.test(buildQuestionsText(messy)));
+    var markup = analyze("The dashboard should be fast <script>alert(1)<\/script>.");
+    check("markup in text stays inert data", markup.ambiguous.length >= 2);
+    return t;
+  }
+
+  return {
+    analyze: analyze, scoreLabel: scoreLabel, buildQuestionsText: buildQuestionsText,
+    selfTests: selfTests, CLEAN_SAMPLE: CLEAN_SAMPLE, MESSY_SAMPLE: MESSY_SAMPLE
+  };
+})();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = SpecAmbiguityFinder;
+}
+
+if (typeof document !== "undefined") {
+  (function () {
+    var input = document.getElementById("input");
+    var count = document.getElementById("count");
+    var summary = document.getElementById("summary");
+    var liveSummary = document.getElementById("liveSummary");
+    var issueList = document.getElementById("issueList");
+    var emptyNote = document.getElementById("emptyNote");
+    var questionsBox = document.getElementById("questions");
+    var copyBtn = document.getElementById("copyBtn");
+    var copyStatus = document.getElementById("copyStatus");
+    var lastResult = null;
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (typeof text === "string") node.textContent = text;
+      return node;
+    }
+    function updateCount() {
+      count.textContent = input.value.length.toLocaleString("en-US") + " / 30,000";
+    }
+    function render(result) {
+      lastResult = result;
+      issueList.replaceChildren();
+      summary.hidden = false;
+      document.getElementById("statAmbiguous").textContent = String(result.ambiguous.length);
+      document.getElementById("statActors").textContent = String(result.actors.length);
+      document.getElementById("statUntestable").textContent = String(result.untestable.length);
+      document.getElementById("statScore").textContent = result.score === null ? "—" : String(result.score);
+      document.getElementById("meterFill").style.width =
+        (result.score === null ? 0 : Math.round(result.score / 95 * 100)) + "%";
+      document.getElementById("meter").setAttribute("aria-label",
+        result.score === null
+          ? "Ambiguity score: none, nothing scanned"
+          : "Ambiguity score " + result.score + " out of 95. Higher means vaguer. Keyword heuristics only.");
+      document.getElementById("scoreNote").textContent = SpecAmbiguityFinder.scoreLabel(result.score);
+      liveSummary.textContent =
+        "Scanned " + result.units.length + " statement" + (result.units.length === 1 ? "" : "s") +
+        ". " + result.ambiguous.length + " ambiguous word hits, " + result.actors.length +
+        " undefined actors, " + result.untestable.length + " untestable statements" +
+        (result.score === null ? ". Nothing to scan." : ". Ambiguity score " + result.score + " out of 95, higher means vaguer.");
+      questionsBox.value = SpecAmbiguityFinder.buildQuestionsText(result);
+      copyBtn.disabled = false;
+      copyStatus.textContent = "";
+      emptyNote.hidden = true;
+      if (!result.groups.length) {
+        var good = el("div", "issue-group good");
+        good.appendChild(el("h3", null, result.score === null ? "Nothing to scan" : "No flags from these heuristics"));
+        good.appendChild(el("p", null, result.score === null
+          ? "Paste a spec, ticket, or requirements list and scan again."
+          : "Few flagged words does not prove the spec is clear, complete, or right. Check missing requirements and contradictions separately."));
+        issueList.appendChild(good);
+      }
+      result.groups.forEach(function (group) {
+        var box = el("div", "issue-group");
+        box.appendChild(el("h3", null, group.title + " (" + group.items.length + ")"));
+        var list = el("ul", "tight");
+        group.items.forEach(function (item) { list.appendChild(el("li", null, item)); });
+        box.appendChild(list);
+        issueList.appendChild(box);
+      });
+    }
+    function runScan(focusSummary) {
+      render(SpecAmbiguityFinder.analyze(input.value));
+      if (focusSummary) document.getElementById("resultsTitle").focus();
+    }
+    document.getElementById("scanBtn").addEventListener("click", function () { runScan(true); });
+    document.getElementById("cleanBtn").addEventListener("click", function () {
+      input.value = SpecAmbiguityFinder.CLEAN_SAMPLE; updateCount(); runScan(false);
+    });
+    document.getElementById("messyBtn").addEventListener("click", function () {
+      input.value = SpecAmbiguityFinder.MESSY_SAMPLE; updateCount(); runScan(false);
+    });
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      input.value = ""; updateCount(); lastResult = null;
+      issueList.replaceChildren(); summary.hidden = true;
+      questionsBox.value = ""; copyBtn.disabled = true; copyStatus.textContent = "";
+      emptyNote.hidden = false;
+      emptyNote.textContent = "Scan results will appear here: ambiguous words, acceptance criteria, actors, and untestable statements.";
+      liveSummary.textContent = "Cleared. No spec scanned yet.";
+      input.focus();
+    });
+    input.addEventListener("input", updateCount);
+    input.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault(); runScan(true);
+      }
+    });
+    copyBtn.addEventListener("click", function () {
+      if (!lastResult) return;
+      function done() { copyStatus.textContent = "Questions copied."; }
+      function fallback() {
+        questionsBox.focus(); questionsBox.select();
+        copyStatus.textContent = "Copy blocked in this browser — questions selected, press Ctrl/Cmd+C.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(questionsBox.value).then(done, fallback);
+      } else fallback();
+    });
+    document.getElementById("selfTestBtn").addEventListener("click", function () {
+      var tests = SpecAmbiguityFinder.selfTests();
+      var passed = tests.filter(function (t) { return t.ok; }).length;
+      document.getElementById("selfTestStatus").textContent =
+        "Self-tests: " + passed + " of " + tests.length + " passed.";
+      var list = document.getElementById("selfTestList");
+      list.replaceChildren();
+      tests.forEach(function (t) {
+        list.appendChild(el("li", null, (t.ok ? "✓ " : "✗ ") + t.name));
+      });
+    });
+    var themeBtn = document.getElementById("themeBtn");
+    function syncThemeButton() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+        (!document.documentElement.hasAttribute("data-theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    }
+    themeBtn.addEventListener("click", function () {
+      var dark = themeBtn.getAttribute("aria-pressed") === "true";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      syncThemeButton();
+    });
+    syncThemeButton();
+    updateCount();
+  })();
+}
+</script>
+
+<!-- tm-upgrade:v1:script -->
+<script>
+(function(){
+"use strict";
+var bar=document.querySelector(".tm-progress");
+function progress(){
+ if(!bar)return;
+ var h=document.documentElement;
+ var max=h.scrollHeight-h.clientHeight;
+ bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%";
+}
+if(bar){addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);progress();}
+var btn=document.querySelector(".tm-share");
+var status=document.querySelector(".tm-share-status");
+function done(msg){if(status)status.textContent=msg;}
+if(btn){btn.addEventListener("click",function(){
+ var url=location.href;
+ function fallback(){
+  var ta=document.createElement("textarea");
+  ta.value=url;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  done(ok?"Link copied.":"Copy this link: "+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done("Link copied.");},fallback);
+ }else{fallback();}
+});}
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var targets=document.querySelectorAll("main section, main article, .tm-next");
+if(reduced||!("IntersectionObserver" in window)){return;}
+document.documentElement.classList.add("tm-js");
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("tm-in");io.unobserve(en.target);}
+ });
+},{threshold:0,rootMargin:"0px 0px -36px 0px"});
+targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
+})();
+</script>
+<!-- /tm-upgrade:v1:script -->
+</body>
+</html>

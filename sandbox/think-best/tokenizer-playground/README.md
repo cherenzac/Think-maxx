@@ -1,6 +1,6 @@
 # Tokenizer Playground
 
-Private staging build, 26 Dec 2026. Local only — not published, not pushed anywhere.
+public Think Best tool build, 26 Dec 2026. Local only — not published, not pushed anywhere.
 
 ## What it is
 

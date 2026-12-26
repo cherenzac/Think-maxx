@@ -4,7 +4,7 @@ Staged draft · 26 Dec 2026 · Private/local only · Not published
 
 ## Status
 
-- Built locally in private staging. No GitHub push, no publication, no public listing.
+- Built locally in public Think Best tool. No GitHub push, no publication, no public listing.
 - Publication is blocked until a separate identity and review gate passes. This file does not authorise publishing.
 - Supersedes: nothing. First staged version.
 

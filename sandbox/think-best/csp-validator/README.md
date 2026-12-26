@@ -1,6 +1,6 @@
 # CSP / Zero-Asset Validator
 
-Private staging build, local only. Not published, not pushed anywhere.
+public Think Best tool build, local only. Not published, not pushed anywhere.
 
 - **Built:** 2026-12-26 13:44 PT (America/Los_Angeles)
 - **Supersedes:** nothing — first version

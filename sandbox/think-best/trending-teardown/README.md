@@ -1,6 +1,6 @@
 # Trending Teardown
 
-Private staging build — 2026-12-26 14:42 America/Los_Angeles (PT).
+public Think Best tool build — 2026-12-26 14:42 America/Los_Angeles (PT).
 Supersedes: nothing (first build, Think Best rank 22). Changed: initial version.
 
 Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and

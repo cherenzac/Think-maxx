@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<title>Changelog Truth Checker — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/changelog-truth-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Changelog Truth Checker — Think Best">
+<meta property="og:description" content="A bounded local tool that text-matches changelog entries against a pasted commit list and flags unbacked claims and missing breaking changes. Text matching only.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/changelog-truth-checker/">
+<meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Changelog Truth Checker — Think Best">
+<meta name="twitter:description" content="A bounded local tool that text-matches changelog entries against a pasted commit list and flags unbacked claims and missing breaking changes. Text matching only.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="A bounded local tool that text-matches changelog entries against a pasted commit list and flags unbacked claims and missing breaking changes. Text matching only.">
+<style>
+  :root{
+    --bg:#f4e7d0; --paper:#fffaf0; --paper-2:#fbf0dc;
+    --ink:#2d2016; --muted:#59422c; --line:#8a6f52;
+    --rust:#8f2d0c; --rust-ink:#7c2408; --rust-bg:#fbe3d3;
+    --green:#14532d; --green-ink:#14401f; --green-bg:#e2efe0;
+    --btn-bg:#8f2d0c; --btn-ink:#fffaf0;
+    --focus:#14532d; --shadow:0 10px 30px rgba(69,42,18,.16);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+      --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+      --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+      --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+      --btn-bg:#f2a97e; --btn-ink:#2d1608;
+      --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+    --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+    --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+    --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+    --btn-bg:#f2a97e; --btn-ink:#2d1608;
+    --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header{border-bottom:3px double var(--line);padding:14px 0 18px;margin-bottom:20px}
+  .toprow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:bold;color:var(--rust);margin:0}
+  h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:.15em 0 .2em;font-weight:normal}
+  .lede{font-size:1.12rem;margin:0;max-width:42em}
+  .limits{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--rust);border-radius:6px;padding:14px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  .limits h2{font-size:1.05rem;margin:0 0 6px;color:var(--rust)}
+  .limits p{margin:0}
+  section.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  h2{font-size:1.45rem;line-height:1.2;margin:0 0 10px;font-weight:normal}
+  h3{font-size:1.08rem;margin:14px 0 8px}
+  label{font-weight:bold;display:block;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+  textarea{width:100%;min-height:150px;resize:vertical;padding:14px;font:inherit;color:var(--ink);background:var(--paper-2);border:1.5px solid var(--line);border-radius:6px}
+  textarea::placeholder{color:var(--muted);opacity:1}
+  textarea[readonly]{min-height:170px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  button{font:inherit;font-weight:bold;min-height:48px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--rust);cursor:pointer;background:var(--paper);color:var(--rust);touch-action:manipulation}
+  button.primary{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+  button.green{border-color:var(--green);color:var(--green)}
+  button[disabled]{opacity:.55;cursor:not-allowed}
+  button:active{transform:translateY(1px)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .count{color:var(--muted);font-size:.92rem;margin-left:auto}
+  .summary-grid{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+  .stat{flex:1 1 140px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+  .stat .num{font-size:2rem;line-height:1.1;display:block}
+  .stat .cap{color:var(--muted);font-size:.92rem}
+  .meter{height:14px;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper-2);margin:8px 0 6px}
+  .meter-fill{height:100%;width:0;background:var(--green)}
+  .score-note{color:var(--muted);margin:0}
+  ol.items{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  li.item{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:16px}
+  .item-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline}
+  .item-no{letter-spacing:.1em;text-transform:uppercase;font-size:.76rem;font-weight:bold;color:var(--rust)}
+  .item-score{font-size:.92rem;color:var(--muted)}
+  blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--green);background:var(--paper);font-size:1.02rem;overflow-wrap:anywhere}
+  blockquote.bad{border-left-color:var(--rust)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+  .chip{font-size:.86rem;font-weight:bold;padding:4px 10px;border-radius:999px;background:var(--rust-bg);color:var(--rust-ink);border:1px solid var(--rust)}
+  .chip.good{background:var(--green-bg);color:var(--green-ink);border-color:var(--green)}
+  .flags{margin:8px 0;padding-left:1.25em}
+  .flags li{margin:4px 0;overflow-wrap:anywhere}
+  .empty{color:var(--muted);font-style:italic}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:bold;min-height:44px;display:flex;align-items:center;color:var(--green)}
+  code{font-family:ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+  footer{border-top:3px double var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:.94rem}
+  @media (max-width:420px){
+    body{font-size:16px}
+    .wrap{padding:14px 12px 40px}
+    .row button{flex:1 1 100%}
+    .count{margin-left:0}
+    section.panel,li.item{padding:14px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    button:active{transform:none}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+
+<!-- tm-upgrade:v1:style -->
+<style>
+/* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
+.tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+.tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
+ margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
+ box-shadow:0 18px 44px rgba(20,40,38,.28)}
+.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+.tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
+.tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
+ letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
+.tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
+ color:#fffaf0;max-width:34rem}
+.tm-hero-art{flex:0 1 10.5rem;width:min(10.5rem,42vw);height:auto;margin-inline:auto}
+.tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
+.tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
+ padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
+ font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
+ transition:transform .18s ease,background .18s ease}
+.tm-share:hover{transform:translateY(-2px);background:rgba(0,0,0,.45)}
+.tm-share-status{font-size:.9rem;color:#fffaf0;min-height:1.2em}
+.tm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0 0;padding:0;list-style:none}
+.tm-chips li{background:rgba(0,0,0,.32);border:1px solid rgba(255,250,240,.45);
+ color:#fffaf0;border-radius:999px;padding:.34rem .8rem;font-size:.86rem;font-weight:650}
+.tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
+ padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
+ background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+.tm-pills::-webkit-scrollbar{display:none}
+.tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
+ padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
+.tm-pills a:hover{background:#0e5a63;color:#fffaf0}
+.tm-pills a.tm-pill-try{background:#0e5a63;color:#fffaf0}
+.tm-orig-title{font-size:1.3rem;font-weight:750;line-height:1.25;margin:.4rem 0}
+.tm-anchor{display:block;height:0}
+#main,#tm-try,#tm-example,#tm-limits,#tm-next{scroll-margin-top:5.2rem}
+.tm-next{margin:2.6rem 0 1.6rem}
+.tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
+.tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
+.tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
+main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
+main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(30,45,40,.18)}
+.tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
+.tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
+ transition:opacity .55s ease,transform .55s ease}
+html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){
+ .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+ .tm-pills a{color:#fffaf0}}
+[data-theme="dark"] .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+[data-theme="dark"] .tm-pills a{color:#fffaf0}
+[data-theme="light"] .tm-pills{background:rgba(255,250,240,.88)}
+[data-theme="light"] .tm-pills a{color:#17302b}
+@media (max-width:380px){.tm-hero{border-radius:20px;padding:1.25rem 1.1rem}
+ .tm-hero-art{width:7.5rem}.tm-cta,.tm-share{padding:.7rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){
+ .tm-cta,.tm-share,.tm-next-card,main :is(.card,[class*="card"]){transition:none}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,
+ main :is(.card,[class*="card"]):hover{transform:none}
+ html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- /tm-upgrade:v1:style -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Changelog Truth Checker</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+
+<!-- tm-upgrade:v1:hero -->
+<div class="tm-progress" aria-hidden="true"></div>
+<section class="tm-hero" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" aria-label="Introduction">
+<div class="tm-hero-grid">
+<div class="tm-hero-copy">
+<p class="tm-kicker">Think Best · Verify &amp; receipts</p>
+<h1 class="tm-hero-title">Changelog Truth Checker</h1>
+<p class="tm-promise">Text-matches changelog entries against a pasted commit list and flags unbacked claims and missing breaking changes.</p>
+<div class="tm-cta-row">
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
+<span class="tm-share-status" role="status" aria-live="polite"></span>
+</div>
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+</div>
+<svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#8fd0dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="34"/><path d="M45 61l11 11 20-23"/><path d="M38 88l-6 22 20-9M82 88l6 22-20-9"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
+</div>
+</section>
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+<!-- /tm-upgrade:v1:hero -->
+<header>
+    <div class="toprow">
+      <p class="kicker">Think Best · Local tool</p>
+      <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    </div>
+    <p class="tm-orig-title">Changelog Truth Checker</p>
+    <p class="lede">Paste a changelog and the commit list behind it. This matches entries to commits by shared words, flags claims with no matching commit, and hunts for breaking changes the changelog forgot to mention.</p>
+  </header>
+
+  <div class="limits" role="note" aria-labelledby="limitsTitle">
+    <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="limitsTitle">Honest limits — read first</h2>
+    <p><strong>Text matching only.</strong> This reads no code, opens no repository, and verifies nothing. A “backed” entry merely shares enough words with a commit subject; the commit could be reverted, trivial, or about something else. An “unbacked” entry may be perfectly true and just worded differently from its commit. The truth score below is a <em>text-match</em> score — how well the two lists line up on paper — never proof the release does what it says.</p>
+  </div>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">1. Paste both lists</h2>
+      <label for="changelog">Changelog entries (one per line)</label>
+      <p class="hint" id="changelogHint">Bullets and markdown headings are fine; headings are skipped. Up to 20,000 characters, 100 entries read. Nothing leaves this page; there is no upload, account, or tracking.</p>
+      <textarea id="changelog" maxlength="20000" aria-describedby="changelogHint" placeholder="- Added CSV export for reports&#10;- Fixed login timeout on slow networks"></textarea>
+      <label for="commits" style="margin-top:16px">Commit list (one subject per line)</label>
+      <p class="hint" id="commitsHint">Paste <code>git log --oneline</code> output or plain subjects. Hashes and <code>feat:</code>-style prefixes are understood. Up to 20,000 characters, 200 commits read. Press Ctrl+Enter (or Cmd+Enter) in either box to check.</p>
+      <textarea id="commits" maxlength="20000" aria-describedby="commitsHint" placeholder="a1b2c3d feat: add CSV export for reports&#10;b2c3d4e fix: fix login timeout on slow networks"></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="checkBtn">Check the match</button>
+        <button type="button" class="green" id="sampleBtn">Load fictional sample</button>
+        <button type="button" id="clearBtn">Clear</button>
+        <span class="count" id="count" aria-hidden="true">0 / 20,000 + 0 / 20,000</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle" tabindex="-1">2. Truth score (text match)</h2>
+      <p id="liveSummary" aria-live="polite">Nothing checked yet.</p>
+      <div id="summary" hidden>
+        <div class="summary-grid">
+          <div class="stat"><span class="num" id="statScore">—</span><span class="cap">truth score / 100 (text match only)</span></div>
+          <div class="stat"><span class="num" id="statBacked">0</span><span class="cap">entries backed by a commit</span></div>
+          <div class="stat"><span class="num" id="statUnbacked">0</span><span class="cap">unbacked claims</span></div>
+          <div class="stat"><span class="num" id="statBreaking">0</span><span class="cap">breaking changes missing or unlabelled</span></div>
+        </div>
+        <div class="meter" role="img" id="meter" aria-label="Truth score meter">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <p class="score-note" id="scoreNote"></p>
+      </div>
+      <details>
+        <summary>How matching and the score work</summary>
+        <p>Each line is reduced to content words (stopwords dropped, simple stemming: <em>fixed/fix</em>, <em>reports/report</em>). An entry matches its best commit when they share at least 2 content words and those shared words cover at least 35% of the shorter line. A commit counts as breaking when it says <code>BREAKING</code>, uses a <code>feat!:</code>-style marker, or removes, drops, renames, or deprecates something. A breaking commit is “covered” only when its matched entry also says breaking, migration, or action required. Score: 60 points for the share of entries backed, 25 for the share of breaking commits covered (full marks, vacuously, when there are none), 15 for the share of commits mentioned by some entry. Synonyms do not match: “faster” will not find “cache”. That blindness is the point of the exercise — reword one side until a stranger could line them up.</p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="entriesTitle">
+      <h2 id="entriesTitle">3. Entry by entry</h2>
+      <p class="empty" id="emptyNote">Checked entries will appear here, each with its best-matching commit or an unbacked flag.</p>
+      <ol class="items" id="entryList"></ol>
+      <div id="extraLists" hidden>
+        <h3>Breaking changes the changelog missed</h3>
+        <ul class="flags" id="breakingList"></ul>
+        <h3>Commits no entry mentions</h3>
+        <p class="hint">Not automatically wrong — chores and refactors often stay out. Read the list and decide, especially anything user-facing.</p>
+        <ul class="flags" id="undocumentedList"></ul>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="reportTitle">
+      <h2 id="reportTitle">4. Copyable report</h2>
+      <label for="report">Report (plain text)</label>
+      <textarea id="report" readonly spellcheck="false" placeholder="Run a check and the report appears here."></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="copyBtn" disabled>Copy report</button>
+        <span id="copyStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="exampleTitle">
+      <span id="tm-example" class="tm-anchor" aria-hidden="true"></span><h2 id="exampleTitle">Worked example (fictional)</h2>
+      <p>Load the fictional sample: five changelog entries for an invented
+      “Harbour Notes” release against six invented commits. The page computes:</p>
+      <ol>
+        <li><strong>Truth score 56/100.</strong> 3 of 5 entries backed (36 of 60),
+        1 of 2 breaking commits covered (12.5 of 25), 3 of 6 commits mentioned
+        (7.5 of 15).</li>
+        <li>“Added CSV export”, “Fixed login timeout”, and the breaking config
+        rename each match a commit by shared words. The rename is labelled
+        breaking in the changelog, so that breaking change is covered.</li>
+        <li><strong>Two unbacked claims:</strong> “Improved dashboard loading
+        speed by 40%” shares only the word <em>dashboard</em> with “cache
+        dashboard queries” — the 40% has no textual backing at all — and
+        “Added dark mode” matches nothing. Either may be true; neither can be
+        lined up with this commit list.</li>
+        <li><strong>One missing breaking change:</strong> “remove legacy XML API
+        endpoint”, marked breaking in the commits, appears nowhere in the
+        changelog. That is the line a user upgrading blind would trip over.</li>
+        <li>The fix is editorial, not magical: add the missing breaking line,
+        cite or soften the 40%, and reword entries or commit subjects until
+        they share vocabulary. Then read the diff anyway — text matching
+        cannot do that for you.</li>
+      </ol>
+      <div class="row">
+        <button type="button" id="selfTestBtn">Run self-tests</button>
+        <span id="selfTestStatus" role="status" aria-live="polite"></span>
+      </div>
+      <ul class="flags" id="selfTestList"></ul>
+    </section>
+  </main>
+
+  
+<!-- tm-upgrade:v1:next -->
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#0f2f1e 0%,#1a5233 55%,#226b42 100%)" href="../checklist-compiler/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Checklist Compiler</span><span class="tm-next-promise">Pick a domain and a risk level; get a generic starting checklist with owners and timing.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" href="../citation-auditor/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Citation Auditor</span><span class="tm-next-promise">Format check for citations: consistency, missing year or author, uncited claims, and orphan…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<!-- /tm-upgrade:v1:next -->
+<footer>
+    <p>Bounded by design: shared-word matching between two pasted lists, no repository access, no code reading, no truth verdicts. Treat every flag as a question to settle against the actual diff — not as proof a claim is false, and never treat a high score as proof a release is honest.</p>
+  <!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</div>
+
+<script>
+"use strict";
+var ChangelogTruthChecker = (function () {
+  var MAX_ENTRIES = 100;
+  var MAX_COMMITS = 200;
+  var MATCH_RATIO = 0.35;
+  var STOP = {};
+  ("the a an and or of to in on for with by from at as is are was were be been " +
+   "it its this that these those you your we our now new").split(" ").forEach(function (w) { STOP[w] = true; });
+
+  var SAMPLE_CHANGELOG = [
+    "## Harbour Notes 2.4.0 (fictional)",
+    "- Added CSV export for reports",
+    "- Fixed login timeout on slow networks",
+    "- Improved dashboard loading speed by 40%",
+    "- Added dark mode for the settings page",
+    "- BREAKING: Renamed config option timeout_ms to timeout_seconds; update your config"
+  ].join("\n");
+  var SAMPLE_COMMITS = [
+    "a1b2c3d feat: add CSV export for reports",
+    "b2c3d4e fix: fix login timeout on slow networks",
+    "c3d4e5f perf: cache dashboard queries",
+    "d4e5f60 feat!: remove legacy XML API endpoint (BREAKING CHANGE)",
+    "e5f6071 feat: rename config option timeout_ms to timeout_seconds",
+    "f607182 chore: update fictional test fixtures"
+  ].join("\n");
+
+  function stem(word) {
+    if (word.length > 5 && /ing$/.test(word)) word = word.slice(0, -3);
+    else if (word.length > 4 && /ed$/.test(word)) word = word.slice(0, -2);
+    else if (word.length > 4 && /es$/.test(word)) word = word.slice(0, -2);
+    else if (word.length > 3 && /s$/.test(word) && !/ss$/.test(word)) word = word.slice(0, -1);
+    return word;
+  }
+
+  function tokens(text) {
+    var seen = {}, out = [];
+    String(text == null ? "" : text).toLowerCase().split(/[^a-z0-9]+/).forEach(function (raw) {
+      if (!raw || STOP[raw]) return;
+      if (raw.length < 3 && !/^\d+$/.test(raw)) return;
+      var t = stem(raw);
+      if (!seen[t]) { seen[t] = true; out.push(t); }
+    });
+    return out;
+  }
+
+  function parseChangelog(text) {
+    var entries = [];
+    String(text == null ? "" : text).split(/\r?\n/).forEach(function (line) {
+      var clean = line.trim();
+      if (!clean || /^#{1,6}\s/.test(clean)) return;
+      clean = clean.replace(/^[-*+]\s+/, "").replace(/^\d+[.)]\s+/, "")
+        .replace(/\*\*([^*]+)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1").trim();
+      if (clean.length >= 3) entries.push(clean);
+    });
+    return entries.slice(0, MAX_ENTRIES);
+  }
+
+  function isBreakingCommit(subject) {
+    return /\bbreaking\b/i.test(subject) ||
+      /^[a-z]+(\([^)]*\))?!:/i.test(subject) ||
+      /\b(remove|drop|rename|deprecat\w*|delete)\b/i.test(subject);
+  }
+
+  function parseCommits(text) {
+    var commits = [];
+    String(text == null ? "" : text).split(/\r?\n/).forEach(function (line) {
+      var clean = line.trim();
+      if (!clean) return;
+      var hash = null;
+      var m = clean.match(/^([0-9a-f]{7,40})\s+(.+)$/i);
+      if (m) { hash = m[1]; clean = m[2].trim(); }
+      if (clean.length >= 3) {
+        commits.push({ hash: hash, subject: clean, breaking: isBreakingCommit(clean) });
+      }
+    });
+    return commits.slice(0, MAX_COMMITS);
+  }
+
+  function matchScore(entryTokens, commitTokens) {
+    if (!entryTokens.length || !commitTokens.length) return { shared: [], ratio: 0 };
+    var inCommit = {};
+    commitTokens.forEach(function (t) { inCommit[t] = true; });
+    var shared = entryTokens.filter(function (t) { return inCommit[t]; });
+    return { shared: shared, ratio: shared.length / Math.min(entryTokens.length, commitTokens.length) };
+  }
+
+  function mentionsBreaking(entry) {
+    return /\bbreaking\b|\bmigrat\w*\b|action required|must update|update your/i.test(entry);
+  }
+
+  function analyze(changelogText, commitsText) {
+    var entries = parseChangelog(changelogText);
+    var commits = parseCommits(commitsText);
+    var commitTokens = commits.map(function (c) { return tokens(c.subject); });
+    var mentioned = {};
+    var results = entries.map(function (entry) {
+      var et = tokens(entry);
+      var best = null;
+      commits.forEach(function (commit, i) {
+        var m = matchScore(et, commitTokens[i]);
+        if (!best || m.ratio > best.ratio || (m.ratio === best.ratio && m.shared.length > best.shared.length)) {
+          best = { index: i, ratio: m.ratio, shared: m.shared };
+        }
+      });
+      var backed = Boolean(best && best.shared.length >= 2 && best.ratio >= MATCH_RATIO);
+      if (backed) mentioned[best.index] = true;
+      return {
+        entry: entry,
+        backed: backed,
+        commit: backed ? commits[best.index] : null,
+        nearest: best && commits.length ? commits[best.index] : null,
+        shared: best ? best.shared : [],
+        ratio: best ? best.ratio : 0,
+        hasNumber: /\d/.test(entry),
+        labelsBreaking: mentionsBreaking(entry)
+      };
+    });
+    var breaking = commits.map(function (commit, i) {
+      if (!commit.breaking) return null;
+      var covering = null;
+      results.forEach(function (r) {
+        if (r.backed && r.commit === commit) covering = r;
+      });
+      var covered = Boolean(covering && covering.labelsBreaking);
+      return {
+        commit: commit,
+        covered: covered,
+        matchedEntry: covering ? covering.entry : null,
+        reason: covered ? "covered"
+          : covering ? "matched entry does not label it breaking"
+          : "no changelog entry matches this breaking commit"
+      };
+    }).filter(Boolean);
+    var undocumented = commits.filter(function (c, i) { return !mentioned[i]; });
+    var backedCount = results.filter(function (r) { return r.backed; }).length;
+    var coveredCount = breaking.filter(function (b) { return b.covered; }).length;
+    var score = null;
+    if (entries.length && commits.length) {
+      score = Math.round(
+        60 * (backedCount / entries.length) +
+        25 * (breaking.length ? coveredCount / breaking.length : 1) +
+        15 * ((commits.length - undocumented.length) / commits.length)
+      );
+    }
+    return {
+      entries: results, commits: commits, breaking: breaking,
+      undocumented: undocumented, backedCount: backedCount,
+      unbackedCount: entries.length - backedCount,
+      missingBreaking: breaking.filter(function (b) { return !b.covered; }),
+      score: score
+    };
+  }
+
+  function scoreLabel(score) {
+    if (score === null) return "Paste both lists to get a score. One list alone proves nothing.";
+    if (score >= 85) return "The two lists line up well on paper. Still read the diff before shipping.";
+    if (score >= 60) return "Mostly lined up, with gaps worth closing before users read this.";
+    if (score >= 35) return "Thin alignment. Several claims or breaking changes need editorial work.";
+    return "The lists barely recognise each other. Reword, add the missing lines, or cut the claims.";
+  }
+
+  function buildReport(result) {
+    var lines = [];
+    lines.push("Changelog Truth Checker — text-match report");
+    lines.push("Text matching only: shared words between two pasted lists. This verifies nothing about the code.");
+    lines.push("Truth score: " + (result.score === null ? "— (need both lists)" : result.score + " / 100"));
+    lines.push("Entries backed: " + result.backedCount + " of " + result.entries.length +
+      "; unbacked claims: " + result.unbackedCount +
+      "; breaking changes missing or unlabelled: " + result.missingBreaking.length +
+      " of " + result.breaking.length + ".");
+    lines.push("");
+    result.entries.forEach(function (r, i) {
+      lines.push((r.backed ? "[backed]   " : "[UNBACKED] ") + "Entry " + (i + 1) + ": " + r.entry);
+      if (r.backed) {
+        lines.push("           commit: " + (r.commit.hash ? r.commit.hash + " " : "") + r.commit.subject);
+        lines.push("           shared words: " + r.shared.join(", "));
+      } else if (r.nearest) {
+        lines.push("           nearest commit: " + r.nearest.subject +
+          " (shared: " + (r.shared.join(", ") || "none") + " — below the match bar)");
+      }
+      if (r.hasNumber && !r.backed) lines.push("           note: contains a number with no matching commit text.");
+    });
+    if (result.missingBreaking.length) {
+      lines.push("");
+      lines.push("Breaking changes the changelog missed:");
+      result.missingBreaking.forEach(function (b) {
+        lines.push("- " + b.commit.subject + " — " + b.reason + ".");
+      });
+    }
+    if (result.undocumented.length) {
+      lines.push("");
+      lines.push("Commits no entry mentions (decide if each belongs in the changelog):");
+      result.undocumented.forEach(function (c) { lines.push("- " + c.subject); });
+    }
+    return lines.join("\n") + "\n";
+  }
+
+  function selfTests() {
+    var t = [];
+    function check(name, cond) { t.push({ name: name, ok: !!cond }); }
+    var sample = analyze(SAMPLE_CHANGELOG, SAMPLE_COMMITS);
+    check("sample: 5 entries, 6 commits", sample.entries.length === 5 && sample.commits.length === 6);
+    check("sample: 3 backed, 2 unbacked", sample.backedCount === 3 && sample.unbackedCount === 2);
+    check("sample: truth score 56", sample.score === 56);
+    check("sample: 2 breaking commits, 1 missing",
+      sample.breaking.length === 2 && sample.missingBreaking.length === 1);
+    check("sample: missing breaking is the XML endpoint removal",
+      sample.missingBreaking[0].commit.subject.indexOf("XML") !== -1);
+    check("sample: 40% claim unbacked with a number flag",
+      sample.entries[2].backed === false && sample.entries[2].hasNumber === true);
+    check("headings and bullets stripped",
+      parseChangelog("## v1\n- Added export\n* Fixed login")[0] === "Added export");
+    check("hashes parsed, subjects kept",
+      parseCommits("a1b2c3d feat: add export")[0].hash === "a1b2c3d");
+    check("feat!: counts as breaking", isBreakingCommit("feat!: change the config format"));
+    check("plain feat does not count as breaking", !isBreakingCommit("feat: add export button"));
+    check("stemming links fixed/fix and reports/report",
+      tokens("Fixed reports").join(",") === tokens("fix report").join(","));
+    check("one shared word is not a match",
+      analyze("- Faster dashboard everywhere", "perf: cache dashboard queries").entries[0].backed === false);
+    check("empty side gives no score", analyze("", SAMPLE_COMMITS).score === null);
+    check("report names the missing breaking change",
+      buildReport(sample).indexOf("legacy XML") !== -1);
+    return t;
+  }
+
+  return {
+    analyze: analyze, parseChangelog: parseChangelog, parseCommits: parseCommits,
+    tokens: tokens, isBreakingCommit: isBreakingCommit, scoreLabel: scoreLabel,
+    buildReport: buildReport, selfTests: selfTests,
+    SAMPLE_CHANGELOG: SAMPLE_CHANGELOG, SAMPLE_COMMITS: SAMPLE_COMMITS
+  };
+})();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = ChangelogTruthChecker;
+}
+
+if (typeof document !== "undefined") {
+  (function () {
+    var changelog = document.getElementById("changelog");
+    var commits = document.getElementById("commits");
+    var count = document.getElementById("count");
+    var summary = document.getElementById("summary");
+    var liveSummary = document.getElementById("liveSummary");
+    var entryList = document.getElementById("entryList");
+    var emptyNote = document.getElementById("emptyNote");
+    var extraLists = document.getElementById("extraLists");
+    var report = document.getElementById("report");
+    var copyBtn = document.getElementById("copyBtn");
+    var copyStatus = document.getElementById("copyStatus");
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (typeof text === "string") node.textContent = text;
+      return node;
+    }
+    function updateCount() {
+      count.textContent = changelog.value.length.toLocaleString("en-US") + " / 20,000 + " +
+        commits.value.length.toLocaleString("en-US") + " / 20,000";
+    }
+    function fillList(id, items, emptyText) {
+      var list = document.getElementById(id);
+      list.replaceChildren();
+      if (!items.length) list.appendChild(el("li", null, emptyText));
+      items.forEach(function (text) { list.appendChild(el("li", null, text)); });
+    }
+
+    function render(result) {
+      entryList.replaceChildren();
+      summary.hidden = false;
+      document.getElementById("statScore").textContent = result.score === null ? "—" : String(result.score);
+      document.getElementById("statBacked").textContent = result.backedCount + " / " + result.entries.length;
+      document.getElementById("statUnbacked").textContent = String(result.unbackedCount);
+      document.getElementById("statBreaking").textContent = String(result.missingBreaking.length);
+      document.getElementById("meterFill").style.width = (result.score === null ? 0 : result.score) + "%";
+      document.getElementById("meter").setAttribute("aria-label",
+        result.score === null
+          ? "Truth score: none, both lists are needed"
+          : "Truth score " + result.score + " out of 100. Text matching only, not verification.");
+      document.getElementById("scoreNote").textContent = ChangelogTruthChecker.scoreLabel(result.score);
+      liveSummary.textContent =
+        result.entries.length + " changelog entr" + (result.entries.length === 1 ? "y" : "ies") +
+        " against " + result.commits.length + " commit" + (result.commits.length === 1 ? "" : "s") + ". " +
+        result.backedCount + " backed, " + result.unbackedCount + " unbacked, " +
+        result.missingBreaking.length + " breaking change" + (result.missingBreaking.length === 1 ? "" : "s") +
+        " missing or unlabelled." +
+        (result.score === null ? "" : " Truth score " + result.score + " out of 100, text matching only.");
+      emptyNote.hidden = result.entries.length > 0;
+      if (!result.entries.length) emptyNote.textContent = "No changelog entries found. Paste one entry per line.";
+      extraLists.hidden = false;
+      fillList("breakingList",
+        result.missingBreaking.map(function (b) { return b.commit.subject + " — " + b.reason + "."; }),
+        "None. Every breaking commit found is matched and labelled — in text, at least.");
+      fillList("undocumentedList",
+        result.undocumented.map(function (c) { return c.subject; }),
+        "None. Every commit is mentioned by some entry.");
+      report.value = ChangelogTruthChecker.buildReport(result);
+      copyBtn.disabled = false;
+      copyStatus.textContent = "";
+
+      result.entries.forEach(function (r, i) {
+        var li = el("li", "item");
+        var head = el("div", "item-head");
+        head.appendChild(el("span", "item-no", "Entry " + (i + 1)));
+        head.appendChild(el("span", "item-score", r.backed ? "backed" : "unbacked"));
+        li.appendChild(head);
+        li.appendChild(el("blockquote", r.backed ? null : "bad", r.entry));
+        var chips = el("ul", "chips");
+        chips.setAttribute("aria-label", "Flags for this entry");
+        chips.appendChild(el("li", r.backed ? "chip good" : "chip",
+          r.backed ? "matched commit" : "unbacked claim"));
+        if (r.hasNumber) chips.appendChild(el("li", "chip", "contains a number"));
+        if (r.labelsBreaking) chips.appendChild(el("li", "chip good", "labels breaking change"));
+        li.appendChild(chips);
+        var flags = el("ul", "flags");
+        var line = el("li");
+        if (r.backed) {
+          line.appendChild(el("strong", null, "Commit: "));
+          line.appendChild(document.createTextNode(
+            (r.commit.hash ? r.commit.hash + " " : "") + r.commit.subject +
+            " (shared words: " + r.shared.join(", ") + ")."));
+        } else if (r.nearest) {
+          line.appendChild(el("strong", null, "Nearest commit, below the match bar: "));
+          line.appendChild(document.createTextNode(
+            r.nearest.subject + " (shared: " + (r.shared.join(", ") || "none") +
+            "). Reword one side, cite the commit, or cut the claim."));
+        } else {
+          line.textContent = "No commits to match against.";
+        }
+        flags.appendChild(line);
+        if (r.hasNumber && !r.backed) {
+          flags.appendChild(el("li", null,
+            "The number in this entry has no backing in the commit text. Show the measurement or soften it."));
+        }
+        li.appendChild(flags);
+        entryList.appendChild(li);
+      });
+    }
+
+    function runCheck(focusSummary) {
+      render(ChangelogTruthChecker.analyze(changelog.value, commits.value));
+      if (focusSummary) document.getElementById("resultsTitle").focus();
+    }
+
+    document.getElementById("checkBtn").addEventListener("click", function () { runCheck(true); });
+    document.getElementById("sampleBtn").addEventListener("click", function () {
+      changelog.value = ChangelogTruthChecker.SAMPLE_CHANGELOG;
+      commits.value = ChangelogTruthChecker.SAMPLE_COMMITS;
+      updateCount();
+      runCheck(false);
+    });
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      changelog.value = ""; commits.value = "";
+      updateCount();
+      entryList.replaceChildren();
+      summary.hidden = true;
+      extraLists.hidden = true;
+      report.value = "";
+      copyBtn.disabled = true;
+      copyStatus.textContent = "";
+      emptyNote.hidden = false;
+      emptyNote.textContent = "Checked entries will appear here, each with its best-matching commit or an unbacked flag.";
+      liveSummary.textContent = "Cleared. Nothing checked yet.";
+      changelog.focus();
+    });
+    [changelog, commits].forEach(function (box) {
+      box.addEventListener("input", updateCount);
+      box.addEventListener("keydown", function (event) {
+        if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+          event.preventDefault();
+          runCheck(true);
+        }
+      });
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (!report.value) return;
+      function done() { copyStatus.textContent = "Report copied."; }
+      function fallback() {
+        report.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        copyStatus.textContent = ok ? "Report copied."
+          : "Copy blocked — report selected, press Ctrl/Cmd+C.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(report.value).then(done, fallback);
+      } else { fallback(); }
+    });
+
+    document.getElementById("selfTestBtn").addEventListener("click", function () {
+      var tests = ChangelogTruthChecker.selfTests();
+      var passed = tests.filter(function (t) { return t.ok; }).length;
+      document.getElementById("selfTestStatus").textContent =
+        "Self-tests: " + passed + " of " + tests.length + " passed.";
+      var list = document.getElementById("selfTestList");
+      list.replaceChildren();
+      tests.forEach(function (t) {
+        list.appendChild(el("li", null, (t.ok ? "✓ " : "✗ ") + t.name));
+      });
+    });
+
+    var themeBtn = document.getElementById("themeBtn");
+    function syncThemeButton() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+        (!document.documentElement.hasAttribute("data-theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    }
+    themeBtn.addEventListener("click", function () {
+      var dark = themeBtn.getAttribute("aria-pressed") === "true";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      syncThemeButton();
+    });
+    syncThemeButton();
+    updateCount();
+  })();
+}
+</script>
+
+<!-- tm-upgrade:v1:script -->
+<script>
+(function(){
+"use strict";
+var bar=document.querySelector(".tm-progress");
+function progress(){
+ if(!bar)return;
+ var h=document.documentElement;
+ var max=h.scrollHeight-h.clientHeight;
+ bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%";
+}
+if(bar){addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);progress();}
+var btn=document.querySelector(".tm-share");
+var status=document.querySelector(".tm-share-status");
+function done(msg){if(status)status.textContent=msg;}
+if(btn){btn.addEventListener("click",function(){
+ var url=location.href;
+ function fallback(){
+  var ta=document.createElement("textarea");
+  ta.value=url;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  done(ok?"Link copied.":"Copy this link: "+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done("Link copied.");},fallback);
+ }else{fallback();}
+});}
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var targets=document.querySelectorAll("main section, main article, .tm-next");
+if(reduced||!("IntersectionObserver" in window)){return;}
+document.documentElement.classList.add("tm-js");
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("tm-in");io.unobserve(en.target);}
+ });
+},{threshold:0,rootMargin:"0px 0px -36px 0px"});
+targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
+})();
+</script>
+<!-- /tm-upgrade:v1:script -->
+</body>
+</html>

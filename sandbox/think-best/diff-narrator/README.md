@@ -1,6 +1,6 @@
 # Diff Narrator
 
-Private staging build — 2026-12-26 14:41 America/Los_Angeles.
+public Think Best tool build — 2026-12-26 14:41 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version, rank 28.
 
 Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and

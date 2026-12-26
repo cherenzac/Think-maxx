@@ -1,8 +1,8 @@
-# Claim Checker — Think Best (private local draft)
+# Claim Checker — Think Best (public Think Best tool)
 
 - **Date:** 2026-12-26 13:44 PST (America/Los_Angeles)
 - **Supersedes:** nothing — first local draft of this tool
-- **What changed:** initial build, staged privately. No GitHub writes, nothing published.
+- **What changed:** initial build, public Think Best toolly. No GitHub writes, nothing published.
 - **Files:** `index.html` (the whole tool, single file) and this `README.md`
 
 ## What it does

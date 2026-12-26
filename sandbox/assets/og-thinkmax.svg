@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ThinkMax — a workshop by the sea">
+  <title>ThinkMax — Daily AI experiments, built in the open</title>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06302c"/><stop offset=".55" stop-color="#0a4f4a"/><stop offset="1" stop-color="#0e6b5e"/>
+    </linearGradient>
+    <radialGradient id="sun"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sea)"/>
+  <circle cx="1010" cy="120" r="180" fill="url(#sun)"/>
+  <circle cx="1010" cy="120" r="52" fill="#ffd66e"/>
+  <g fill="none" stroke="#8fd0dd" stroke-width="7" stroke-linecap="round" opacity=".8">
+    <path d="M-20 470c90-55 170-55 260 0s170 55 260 0 170-55 260 0 170 55 260 0 150-48 220-12"/>
+    <path d="M-20 540c90-55 170-55 260 0s170 55 260 0 170-55 260 0 170 55 260 0 150-48 220-12" opacity=".55"/>
+  </g>
+  <g stroke="#7fc98f" stroke-width="12" fill="none" stroke-linecap="round">
+    <path d="M150 210 Q80 120 10 150"/><path d="M150 210 Q140 105 70 70"/><path d="M150 210 Q215 115 295 125"/>
+  </g>
+  <g fill="#e4577a"><circle cx="1085" cy="480" r="26"/><circle cx="1042" cy="508" r="22"/><circle cx="1128" cy="510" r="22"/><circle cx="1085" cy="528" r="20"/></g>
+  <circle cx="1085" cy="505" r="11" fill="#ffd66e"/>
+  <text x="90" y="300" font-family="system-ui,sans-serif" font-size="30" font-weight="700" letter-spacing="8" fill="#f3d9a4">THINKMAX · WORKSHOP BY THE SEA</text>
+  <text x="86" y="400" font-family="Georgia,serif" font-size="96" font-weight="700" fill="#fffaf0">One small working</text>
+  <text x="86" y="505" font-family="Georgia,serif" font-size="96" font-weight="700" fill="#fffaf0">thing a day.</text>
+</svg>

@@ -1,6 +1,6 @@
 # Evidence Table (Tool 30)
 
-Private staging build — 2026-12-26 14:41 America/Los_Angeles.
+public Think Best tool build — 2026-12-26 14:41 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version, including a
 worked example and in-page self-tests.
 

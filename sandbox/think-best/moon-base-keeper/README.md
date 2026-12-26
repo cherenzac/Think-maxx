@@ -1,6 +1,6 @@
 # Moon Base Keeper (Game 19)
 
-Private staging build — 2026-12-26, America/Los_Angeles.
+public Think Best tool build — 2026-12-26, America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version.
 Updated 2026-12-26 14:41 America/Los_Angeles: worked-example section added before the footer; no logic changed.
 

@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<title>Review Strictness Dial — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/review-strictness-dial/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Review Strictness Dial — Think Best">
+<meta property="og:description" content="A bounded local calibration game: turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings and their rank framing change. Heuristic only.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/review-strictness-dial/">
+<meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Review Strictness Dial — Think Best">
+<meta name="twitter:description" content="A bounded local calibration game: turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings and their rank framing change. Heuristic only.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="A bounded local calibration game: turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings and their rank framing change. Heuristic only.">
+<style>
+  :root{
+    --bg:#f4e7d0; --paper:#fffaf0; --paper-2:#fbf0dc;
+    --ink:#2d2016; --muted:#59422c; --line:#8a6f52;
+    --rust:#8f2d0c; --rust-ink:#7c2408; --rust-bg:#fbe3d3;
+    --green:#14532d; --green-ink:#14401f; --green-bg:#e2efe0;
+    --btn-bg:#8f2d0c; --btn-ink:#fffaf0;
+    --focus:#14532d; --shadow:0 10px 30px rgba(69,42,18,.16);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+      --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+      --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+      --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+      --btn-bg:#f2a97e; --btn-ink:#2d1608;
+      --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#17120e; --paper:#241c15; --paper-2:#2c2219;
+    --ink:#f7ecdc; --muted:#dec7a8; --line:#a98a68;
+    --rust:#f2a97e; --rust-ink:#ffd9c2; --rust-bg:#4a2413;
+    --green:#a7d7b5; --green-ink:#c9ecd2; --green-bg:#1d3a24;
+    --btn-bg:#f2a97e; --btn-ink:#2d1608;
+    --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header{border-bottom:3px double var(--line);padding:14px 0 18px;margin-bottom:20px}
+  .toprow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:bold;color:var(--rust);margin:0}
+  h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:.15em 0 .2em;font-weight:normal}
+  .lede{font-size:1.12rem;margin:0;max-width:42em}
+  .limits{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--rust);border-radius:6px;padding:14px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  .limits h2{font-size:1.05rem;margin:0 0 6px;color:var(--rust)}
+  .limits p{margin:0}
+  section.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  h2{font-size:1.45rem;line-height:1.2;margin:0 0 10px;font-weight:normal}
+  h3{font-size:1.08rem;margin:14px 0 8px}
+  label{font-weight:bold;display:block;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+  textarea{width:100%;min-height:190px;resize:vertical;padding:14px;font:inherit;color:var(--ink);background:var(--paper-2);border:1.5px solid var(--line);border-radius:6px}
+  textarea::placeholder{color:var(--muted);opacity:1}
+  textarea[readonly]{min-height:170px}
+  input[type="number"]{font:inherit;color:var(--ink);background:var(--paper-2);border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;min-height:48px;width:9em;max-width:100%}
+  fieldset{border:1px dashed var(--line);border-radius:6px;margin:14px 0;padding:12px 14px}
+  legend{font-weight:bold;padding:0 6px}
+  .dial{display:flex;flex-wrap:wrap;gap:10px}
+  .dial label{display:flex;align-items:center;gap:9px;min-height:48px;margin:0;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:var(--paper-2);touch-action:manipulation}
+  .dial input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--rust)}
+  .dial label:has(input:checked){border-color:var(--rust);background:var(--rust-bg);color:var(--rust-ink)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  button{font:inherit;font-weight:bold;min-height:48px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--rust);cursor:pointer;background:var(--paper);color:var(--rust);touch-action:manipulation}
+  button.primary{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+  button.green{border-color:var(--green);color:var(--green)}
+  button[disabled]{opacity:.55;cursor:not-allowed}
+  button:active{transform:translateY(1px)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .count{color:var(--muted);font-size:.92rem;margin-left:auto}
+  .summary-grid{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+  .stat{flex:1 1 140px;background:var(--paper-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+  .stat .num{font-size:2rem;line-height:1.1;display:block}
+  .stat .cap{color:var(--muted);font-size:.92rem}
+  .ladder{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;padding:0;list-style:none}
+  .ladder li{flex:1 1 120px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--paper-2)}
+  .ladder .num{font-size:1.6rem;display:block;line-height:1.15}
+  .ladder .cap{color:var(--muted);font-size:.92rem}
+  ol.items{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  li.item{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:16px}
+  .item-head{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline}
+  .item-no{letter-spacing:.1em;text-transform:uppercase;font-size:.76rem;font-weight:bold;color:var(--rust)}
+  .item-score{font-size:.92rem;color:var(--muted)}
+  blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--rust);background:var(--paper);font-size:1rem;overflow-wrap:anywhere}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:0;list-style:none}
+  .chip{font-size:.86rem;font-weight:bold;padding:4px 10px;border-radius:999px;background:var(--rust-bg);color:var(--rust-ink);border:1px solid var(--rust)}
+  .chip.good{background:var(--green-bg);color:var(--green-ink);border-color:var(--green)}
+  .flags{margin:8px 0;padding-left:1.25em}
+  .flags li{margin:4px 0;overflow-wrap:anywhere}
+  .empty{color:var(--muted);font-style:italic}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:bold;min-height:44px;display:flex;align-items:center;color:var(--green)}
+  code{font-family:ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+  footer{border-top:3px double var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:.94rem}
+  @media (max-width:420px){
+    body{font-size:16px}
+    .wrap{padding:14px 12px 40px}
+    .row button{flex:1 1 100%}
+    .dial label{flex:1 1 42%}
+    .count{margin-left:0}
+    section.panel,li.item{padding:14px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+    button:active{transform:none}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+
+<!-- tm-upgrade:v1:style -->
+<style>
+/* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
+.tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+.tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
+ margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
+ box-shadow:0 18px 44px rgba(20,40,38,.28)}
+.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+.tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
+.tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
+ letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
+.tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
+ color:#fffaf0;max-width:34rem}
+.tm-hero-art{flex:0 1 10.5rem;width:min(10.5rem,42vw);height:auto;margin-inline:auto}
+.tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
+.tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
+ padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+.tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
+ font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
+ transition:transform .18s ease,background .18s ease}
+.tm-share:hover{transform:translateY(-2px);background:rgba(0,0,0,.45)}
+.tm-share-status{font-size:.9rem;color:#fffaf0;min-height:1.2em}
+.tm-chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0 0;padding:0;list-style:none}
+.tm-chips li{background:rgba(0,0,0,.32);border:1px solid rgba(255,250,240,.45);
+ color:#fffaf0;border-radius:999px;padding:.34rem .8rem;font-size:.86rem;font-weight:650}
+.tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
+ padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
+ background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+.tm-pills::-webkit-scrollbar{display:none}
+.tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
+ padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
+.tm-pills a:hover{background:#0e5a63;color:#fffaf0}
+.tm-pills a.tm-pill-try{background:#0e5a63;color:#fffaf0}
+.tm-orig-title{font-size:1.3rem;font-weight:750;line-height:1.25;margin:.4rem 0}
+.tm-anchor{display:block;height:0}
+#main,#tm-try,#tm-example,#tm-limits,#tm-next{scroll-margin-top:5.2rem}
+.tm-next{margin:2.6rem 0 1.6rem}
+.tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
+.tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
+.tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
+main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
+main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
+ box-shadow:0 14px 32px rgba(30,45,40,.18)}
+.tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
+.tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
+html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
+ transition:opacity .55s ease,transform .55s ease}
+html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
+@media (prefers-color-scheme:dark){
+ .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+ .tm-pills a{color:#fffaf0}}
+[data-theme="dark"] .tm-pills{background:rgba(24,32,30,.9);border-color:rgba(255,250,240,.25)}
+[data-theme="dark"] .tm-pills a{color:#fffaf0}
+[data-theme="light"] .tm-pills{background:rgba(255,250,240,.88)}
+[data-theme="light"] .tm-pills a{color:#17302b}
+@media (max-width:380px){.tm-hero{border-radius:20px;padding:1.25rem 1.1rem}
+ .tm-hero-art{width:7.5rem}.tm-cta,.tm-share{padding:.7rem 1.1rem}}
+@media (prefers-reduced-motion:reduce){
+ .tm-cta,.tm-share,.tm-next-card,main :is(.card,[class*="card"]){transition:none}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,
+ main :is(.card,[class*="card"]):hover{transform:none}
+ html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
+</style>
+<!-- /tm-upgrade:v1:style -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Review Strictness Dial</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+
+<!-- tm-upgrade:v1:hero -->
+<div class="tm-progress" aria-hidden="true"></div>
+<section class="tm-hero" style="background:linear-gradient(135deg,#052a3d 0%,#0a4a66 55%,#0f6584 100%)" aria-label="Introduction">
+<div class="tm-hero-grid">
+<div class="tm-hero-copy">
+<p class="tm-kicker">Think Best · Code &amp; build</p>
+<h1 class="tm-hero-title">Review Strictness Dial</h1>
+<p class="tm-promise">Calibration game: turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings and their…</p>
+<div class="tm-cta-row">
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
+<span class="tm-share-status" role="status" aria-live="polite"></span>
+</div>
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+</div>
+<svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#8fd0dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 38L20 60l22 22M78 38l22 22-22 22M68 30L52 90"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
+</div>
+</section>
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+<!-- /tm-upgrade:v1:hero -->
+<header>
+    <div class="toprow">
+      <p class="kicker">Think Best · Local tool</p>
+      <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    </div>
+    <p class="tm-orig-title">Review Strictness Dial</p>
+    <p class="lede">Paste code or writing, then turn one dial — gentle, standard, strict, ruthless. The findings multiply and their rank framing hardens. The game is calibration: guess the ruthless count before you reveal it, and notice which strictness you actually wanted.</p>
+  </header>
+
+  <div class="limits" role="note" aria-labelledby="limitsTitle">
+    <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="limitsTitle">Honest limits — read first</h2>
+    <p><strong>Heuristic only.</strong> Every finding is a pattern match on pasted text — no compiler, no tests, no reading for meaning. It cannot tell a deliberate <code>eval</code> in a sandbox from a hole, or a passive sentence that earns its keep from a lazy one. Counts compare strictness settings against each other; they are not a quality grade, and this is deliberately not a scorecard. Ruthless is blunt about the work, never about the person — and even ruthless here is a game, not a review standard to inflict on anyone.</p>
+  </div>
+
+  <main id="main">
+    <section class="panel" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">1. Paste, then set the dial</h2>
+      <label for="input">Code or writing to review</label>
+      <p class="hint" id="inputHint">Up to 20,000 characters. Nothing leaves this page; there is no upload, account, or tracking. Press Ctrl+Enter (or Cmd+Enter) to review.</p>
+      <textarea id="input" maxlength="20000" aria-describedby="inputHint" placeholder="Paste a function, a diff hunk, a paragraph, a pitch…"></textarea>
+      <fieldset>
+        <legend>Reviewing</legend>
+        <div class="dial" id="modeDial">
+          <label><input type="radio" name="mode" value="auto" checked> Auto-detect</label>
+          <label><input type="radio" name="mode" value="code"> Code</label>
+          <label><input type="radio" name="mode" value="writing"> Writing</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Strictness dial</legend>
+        <div class="dial" id="levelDial">
+          <label><input type="radio" name="level" value="1" checked> 1 · Gentle</label>
+          <label><input type="radio" name="level" value="2"> 2 · Standard</label>
+          <label><input type="radio" name="level" value="3"> 3 · Strict</label>
+          <label><input type="radio" name="level" value="4"> 4 · Ruthless</label>
+        </div>
+        <p class="hint" style="margin:10px 0 0">Gentle shows only the riskiest patterns. Each turn of the dial admits smaller things — and re-ranks everything already shown, from “worth a look” up to “blocker”.</p>
+      </fieldset>
+      <div class="row">
+        <button type="button" class="primary" id="reviewBtn">Review at this strictness</button>
+        <button type="button" class="green" id="codeSampleBtn">Load fictional code sample</button>
+        <button type="button" id="writingSampleBtn">Load fictional writing sample</button>
+        <button type="button" id="clearBtn">Clear</button>
+        <span class="count" id="count" aria-hidden="true">0 / 20,000</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle" tabindex="-1">2. Findings at this strictness</h2>
+      <p id="liveSummary" aria-live="polite">Nothing reviewed yet.</p>
+      <div id="summary" hidden>
+        <div class="summary-grid">
+          <div class="stat"><span class="num" id="statCount">0</span><span class="cap" id="statCountCap">findings shown</span></div>
+          <div class="stat"><span class="num" id="statMode">—</span><span class="cap">mode used</span></div>
+          <div class="stat"><span class="num" id="statScanned">0</span><span class="cap" id="statScannedCap">lines scanned</span></div>
+        </div>
+      </div>
+      <p class="empty" id="emptyNote">Findings will appear here. Turn the dial and watch the count — and the framing — change.</p>
+      <ol class="items" id="findingList"></ol>
+      <details>
+        <summary>What each turn of the dial admits</summary>
+        <p><strong>Code.</strong> Gentle: <code>eval</code>/<code>new Function</code>, <code>innerHTML</code> assignment, hard-coded secret-looking values, empty <code>catch</code>. Standard adds loose equality, <code>console.*</code>, TODO/FIXME, <code>await</code> with no <code>try</code> anywhere, very long lines and deep nesting. Strict adds <code>var</code>, <code>any</code>, commented-out code, many-parameter functions, large magic numbers, repeated lines. Ruthless adds single-letter names, smaller magic numbers, and merely long lines or moderate nesting. One issue is counted once, at the mildest dial where its size earns a mention — a 130-character line appears at standard, not three times.</p>
+        <p><strong>Writing.</strong> Gentle: absolute or superlative claims, numbers with no source cue in the sentence. Standard adds intensifiers (<em>very, really, just…</em>), passive constructions, clichés, and sentences over 35 words. Strict adds hedges, exclamation marks, repeated words, adverb clusters, and 26–35-word sentences. Ruthless adds single adverbs, weak openers (“There is…”), shouting capitals, spacing slips, and 19–25-word sentences.</p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="gameTitle">
+      <h2 id="gameTitle">3. The calibration game</h2>
+      <p>Before turning the dial up or revealing the ladder: how many findings
+      will <strong>ruthless</strong> produce on this text? Guess, then reveal.
+      The lesson is usually about the reviewer, not the text — most of us
+      either brace for a massacre or wave everything through.</p>
+      <label for="guess">Your guess for the ruthless count</label>
+      <div class="row" style="margin-top:0">
+        <input type="number" id="guess" min="0" max="999" inputmode="numeric" placeholder="e.g. 9">
+        <button type="button" class="primary" id="revealBtn" disabled>Reveal the ladder</button>
+        <span id="gameStatus" aria-live="polite"></span>
+      </div>
+      <div id="ladderWrap" hidden>
+        <ul class="ladder" id="ladder"></ul>
+        <p class="hint" id="ladderNote"></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="reportTitle">
+      <h2 id="reportTitle">4. Copyable review</h2>
+      <label for="report">Review at the selected strictness (plain text)</label>
+      <textarea id="report" readonly spellcheck="false" placeholder="Run a review and the copyable text appears here, framed at the dial setting you chose."></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="copyBtn" disabled>Copy review</button>
+        <span id="copyStatus" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="exampleTitle">
+      <span id="tm-example" class="tm-anchor" aria-hidden="true"></span><h2 id="exampleTitle">Worked example (fictional)</h2>
+      <p>Two invented samples, counts computed by this page:</p>
+      <ol>
+        <li><strong>Code sample — ladder 4 / 7 / 10 / 12.</strong> Gentle finds
+        four: a hard-coded token, <code>eval</code>, an <code>innerHTML</code>
+        assignment, and an empty <code>catch</code> — framed as “worth a look”.
+        Standard adds loose equality, a <code>console.log</code>, and a TODO.
+        Strict adds five parameters, a <code>var</code>, and the magic number
+        250. Ruthless adds a single-letter name and the magic number 42 — and
+        re-frames the original four as “blocker”.</li>
+        <li><strong>Writing sample — ladder 2 / 5 / 7 / 10.</strong> Gentle
+        finds the superlative claim and the unsourced 40%. Standard adds two
+        intensifier clusters and a passive. Strict adds a hedge and an
+        exclamation mark. Ruthless adds a lone adverb, a 23-word sentence, and
+        a “There is…” opener.</li>
+        <li>Same text, four reviewers. If your guess for ruthless was far off,
+        that gap — not the count — is the calibration data. Pick the dial
+        whose findings you would actually act on, and say so in the review.</li>
+      </ol>
+      <div class="row">
+        <button type="button" id="selfTestBtn">Run self-tests</button>
+        <span id="selfTestStatus" role="status" aria-live="polite"></span>
+      </div>
+      <ul class="flags" id="selfTestList"></ul>
+    </section>
+  </main>
+
+  
+<!-- tm-upgrade:v1:next -->
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#4a1c07 0%,#7c340c 55%,#9c4a12 100%)" href="../rome-in-a-day/"><span class="tm-next-cat">Play &amp; games</span><span class="tm-next-name">Rome in a Day</span><span class="tm-next-promise">Govern an invented Roman province for 20 years, one petition at a time.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#3d0f2b 0%,#701c44 55%,#93305c 100%)" href="../safety-case-builder/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Safety Case Builder</span><span class="tm-next-promise">Guided safety-case builder: claim, hazards, controls, evidence, residual risk, and flagged gaps.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<!-- /tm-upgrade:v1:next -->
+<footer>
+    <p>Bounded by design: pattern-matching heuristics, no execution, no meaning, no quality verdict. A finding is a prompt to look, not proof of a defect; a clean gentle pass is not proof of good work. Choose strictness on purpose and name it — that is the whole game.</p>
+  <!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</div>
+
+<script>
+"use strict";
+var ReviewStrictnessDial = (function () {
+  var LEVELS = ["gentle", "standard", "strict", "ruthless"];
+  var MAX_LINES = 600;
+  var MAX_SENTENCES = 200;
+
+  var CODE_SAMPLE = [
+    "function loadReport(userId, region, format, includeArchived, notifyOwner) {",
+    "  var token = \"fictional-demo-token\";",
+    "  console.log(\"loading\", userId);",
+    "  if (format == \"csv\") { rows = eval(payload); }",
+    "  element.innerHTML = rows.join(\"\");",
+    "  // TODO: handle the empty case",
+    "  try { parse(rows); } catch (e) {}",
+    "  const x = rows.length + 42;",
+    "  return rows.slice(0, 250);",
+    "}"
+  ].join("\n");
+
+  var WRITING_SAMPLE = [
+    "Our fictional harbour app is the fastest way for everyone to plan a crossing.",
+    "It improved on-time arrivals by 40% last season.",
+    "The schedule was updated very carefully by the team.",
+    "Perhaps the new timetable will basically help passengers who really need certainty when the weather turns rough along the northern route during winter.",
+    "There is a clear, simple, friendly guide inside!"
+  ].join(" ");
+
+  /* Rank framing: how a finding of each kind is labelled at each dial stop. */
+  var RANK = {
+    1: { risk: "worth a look", correctness: "worth a look", clarity: "small suggestion", style: "small suggestion" },
+    2: { risk: "should fix", correctness: "should fix", clarity: "consider fixing", style: "nit" },
+    3: { risk: "must fix", correctness: "must fix", clarity: "should fix", style: "fix or justify" },
+    4: { risk: "blocker", correctness: "blocker", clarity: "must fix", style: "no excuses — fix it" }
+  };
+  var TONE = {
+    1: "Thanks for sharing this. A few things worth a look:",
+    2: "Review at standard strictness. Findings:",
+    3: "Review at strict strictness. Fix or justify each item:",
+    4: "Review at ruthless strictness. Blunt about the work, never the person. Findings:"
+  };
+
+  function rankLabel(level, kind) {
+    return RANK[level][kind] || RANK[level].clarity;
+  }
+
+  function detectMode(text) {
+    var signals = 0;
+    if (/[{};]/.test(text)) signals++;
+    if (/\b(function|const|let|var|class|import|return|def|public|private)\b/.test(text)) signals++;
+    if (/=>|::|\(\)\s*\{/.test(text)) signals++;
+    if (/^\s*(if|for|while)\s*\(/m.test(text)) signals++;
+    return signals >= 2 ? "code" : "writing";
+  }
+
+  function finding(level, kind, where, excerpt, note) {
+    return { level: level, kind: kind, where: where, excerpt: excerpt.trim().slice(0, 160), note: note };
+  }
+
+  function codeFindings(text) {
+    var lines = String(text == null ? "" : text).split(/\r?\n/).slice(0, MAX_LINES);
+    var out = [];
+    var seen = {};
+    lines.forEach(function (line, i) {
+      var where = "line " + (i + 1);
+      var trimmed = line.trim();
+      if (!trimmed) return;
+      if (/\beval\s*\(|new\s+Function\s*\(/.test(line)) {
+        out.push(finding(1, "risk", where, line, "Dynamic code execution. If the input can be influenced by anyone else, this is a hole; if not, say why it is safe."));
+      }
+      if (/\.innerHTML\s*=|document\.write\s*\(/.test(line)) {
+        out.push(finding(1, "risk", where, line, "Markup injected as HTML. Prefer textContent, or show the escaping that makes this safe."));
+      }
+      if (/\b(password|passwd|secret|token|api[_-]?key|private[_-]?key)\b\s*[:=]\s*["'][^"']{3,}["']/i.test(line)) {
+        out.push(finding(1, "risk", where, line, "Secret-looking value hard-coded in source. Move it to configuration or a secret store, and rotate it if it was ever real."));
+      }
+      if (/catch\s*(\([^)]*\))?\s*\{\s*\}/.test(line)) {
+        out.push(finding(1, "correctness", where, line, "Empty catch swallows the failure. Handle it, log it, or comment why silence is correct."));
+      }
+      if (/(?<![=!<>])==(?!=)|!=(?!=)/.test(line)) {
+        out.push(finding(2, "correctness", where, line, "Loose equality coerces types. Use strict equality unless the coercion is the point."));
+      }
+      if (/\bconsole\.(log|debug|info)\s*\(/.test(line)) {
+        out.push(finding(2, "clarity", where, line, "Debug output left in. Remove it or route it through real logging."));
+      }
+      if (/\b(TODO|FIXME|XXX|HACK)\b/.test(line)) {
+        out.push(finding(2, "clarity", where, line, "Unfinished-work marker. File it, fix it, or delete the comment so it stops pretending to be a plan."));
+      }
+      if (/\blocalhost\b|127\.0\.0\.1/.test(line)) {
+        out.push(finding(2, "correctness", where, line, "Local address hard-coded. This breaks anywhere but one machine."));
+      }
+      if (/^\s*var\s+/.test(line)) {
+        out.push(finding(3, "style", where, line, "var hoists and leaks scope. Prefer const, then let."));
+      }
+      if (/:\s*any\b|\bas\s+any\b/.test(line)) {
+        out.push(finding(3, "correctness", where, line, "any switches the type checker off here. Name the real type or narrow it."));
+      }
+      if (/^\s*\/\/.*[;={}]/.test(line) && !/\b(TODO|FIXME)\b/.test(line)) {
+        out.push(finding(3, "clarity", where, line, "Commented-out code. Version control remembers; delete it."));
+      }
+      var params = line.match(/\bfunction\s*\w*\s*\(([^)]*)\)/) || line.match(/\(([^)]*)\)\s*=>/);
+      if (params && params[1].trim()) {
+        var count = params[1].split(",").length;
+        if (count >= 5) {
+          out.push(finding(count >= 7 ? 2 : 3, "clarity", where, line,
+            count + " parameters. Consider an options object so call sites read clearly."));
+        }
+      }
+      var magic = line.match(/\b(\d{2,})\b/g);
+      if (magic) {
+        var biggest = Math.max.apply(null, magic.map(Number));
+        if (biggest >= 100) {
+          out.push(finding(3, "clarity", where, line, "Magic number " + biggest + ". Name it so the next reader knows what it means."));
+        } else if (biggest >= 10) {
+          out.push(finding(4, "style", where, line, "Magic number " + biggest + ". A named constant would explain itself."));
+        }
+      }
+      var single = line.match(/\b(?:const|let|var)\s+([a-z])\s*=/);
+      if (single && "ijk".indexOf(single[1]) === -1) {
+        out.push(finding(4, "style", where, line, "Single-letter name \"" + single[1] + "\" carries no meaning. Name the thing."));
+      }
+      var indent = (line.match(/^(\s*)/)[1].replace(/\t/g, "    ").length) / 4;
+      if (indent >= 5) {
+        out.push(finding(2, "clarity", where, line, "Nested about " + Math.floor(indent) + " levels deep. Extract a function or return early."));
+      } else if (indent >= 4) {
+        out.push(finding(3, "clarity", where, line, "Nested about 4 levels deep. Flattening would help the next reader."));
+      } else if (indent >= 3) {
+        out.push(finding(4, "style", where, line, "Nested about 3 levels deep. Ruthless says flatten it anyway."));
+      }
+      if (line.length > 120) {
+        out.push(finding(2, "clarity", where, line, "Line is " + line.length + " characters. Split it so it can be read without scrolling sideways."));
+      } else if (line.length > 100) {
+        out.push(finding(3, "style", where, line, "Line is " + line.length + " characters. Strict mode wants it split."));
+      } else if (line.length > 80) {
+        out.push(finding(4, "style", where, line, "Line is " + line.length + " characters. Ruthless wants it split."));
+      }
+      if (trimmed.length > 12) {
+        seen[trimmed] = (seen[trimmed] || 0) + 1;
+        if (seen[trimmed] === 3) {
+          out.push(finding(3, "clarity", where, line, "This exact line appears at least 3 times. Extract the repetition."));
+        }
+      }
+    });
+    if (/\bawait\b/.test(text) && !/\btry\s*\{/.test(text)) {
+      out.push(finding(2, "correctness", "whole snippet", "await … (no try anywhere)",
+        "Awaited work with no try/catch in the snippet. Show where failures land."));
+    }
+    return { findings: out, scanned: lines.length };
+  }
+
+  function splitSentences(text) {
+    var prepared = String(text == null ? "" : text).replace(/(\d)\.(\d)/g, "$1\u0001$2");
+    var parts = prepared.match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g) || [];
+    return parts.map(function (p) {
+      return p.split("\u0001").join(".").replace(/\s+/g, " ").trim();
+    }).filter(function (p) { return p.length >= 3; }).slice(0, MAX_SENTENCES);
+  }
+
+  function writingFindings(text) {
+    var sentences = splitSentences(text);
+    var out = [];
+    sentences.forEach(function (sentence, i) {
+      var where = "sentence " + (i + 1);
+      var words = sentence.split(/\s+/).filter(Boolean);
+      if (/\b(always|never|everyone|everybody|nobody|guaranteed|best|fastest|slowest|largest|only|proven|impossible)\b/i.test(sentence)) {
+        out.push(finding(1, "risk", where, sentence, "Absolute or superlative claim. Add scope — for whom, where, measured how — or soften it."));
+      }
+      if (/\d/.test(sentence) && !/\b(according to|survey|study|report|measured|source)\b/i.test(sentence)) {
+        out.push(finding(1, "risk", where, sentence, "Number with no source cue in the sentence. Name where it came from, with a date."));
+      }
+      var intensifiers = sentence.match(/\b(very|really|just|actually|literally|basically|simply|truly)\b/gi);
+      if (intensifiers) {
+        out.push(finding(2, "clarity", where, sentence, "Intensifier" + (intensifiers.length > 1 ? "s" : "") +
+          " (" + intensifiers.join(", ").toLowerCase() + ") doing work evidence should do. Cut or prove."));
+      }
+      if (/\b(was|were|been|being|is|are)\s+\w+ed\b/i.test(sentence)) {
+        out.push(finding(2, "clarity", where, sentence, "Passive construction hides the actor. Name who did it, unless the actor truly does not matter."));
+      }
+      if (/\b(leverage|synergy|game-changer|delve|robust|seamless|unlock|cutting-edge|world-class)\b/i.test(sentence)) {
+        out.push(finding(2, "clarity", where, sentence, "Cliché alert. Say the concrete thing instead."));
+      }
+      if (/\b(maybe|perhaps|possibly|probably|might|could potentially)\b/i.test(sentence)) {
+        out.push(finding(3, "clarity", where, sentence, "Hedge. Either commit, or state what would settle it."));
+      }
+      if (/!/.test(sentence)) {
+        out.push(finding(3, "style", where, sentence, "Exclamation mark. Let the fact carry the excitement."));
+      }
+      if (/\b(\w+)\s+\1\b/i.test(sentence)) {
+        out.push(finding(3, "correctness", where, sentence, "Repeated word. Proofread this sentence aloud."));
+      }
+      var adverbs = sentence.match(/\b\w+ly\b/gi) || [];
+      var realAdverbs = adverbs.filter(function (w) {
+        return !/^(only|family|friendly|early|likely|apply|reply|supply|very|really|just|actually|literally|basically|simply|truly)$/i.test(w);
+      });
+      if (realAdverbs.length >= 2) {
+        out.push(finding(3, "style", where, sentence, "Adverb cluster (" + realAdverbs.join(", ").toLowerCase() + "). Stronger verbs would carry this."));
+      } else if (realAdverbs.length === 1) {
+        out.push(finding(4, "style", where, sentence, "Lone adverb (" + realAdverbs[0].toLowerCase() + "). Ruthless cuts it and checks the sentence still stands."));
+      }
+      if (/^(there is|there are|it is important to note|in order to)\b/i.test(sentence)) {
+        out.push(finding(4, "style", where, sentence, "Weak opener delays the subject. Start with the thing itself."));
+      }
+      if (/\b[A-Z]{4,}\b/.test(sentence)) {
+        out.push(finding(4, "style", where, sentence, "All-caps word reads as shouting. Lower the volume."));
+      }
+      if (/ {2,}|\s[,.!?;]/.test(sentence)) {
+        out.push(finding(4, "style", where, sentence, "Spacing slip (double space or space before punctuation)."));
+      }
+      if (words.length > 35) {
+        out.push(finding(2, "clarity", where, sentence, words.length + "-word sentence. Split it; readers should not need a breath plan."));
+      } else if (words.length >= 26) {
+        out.push(finding(3, "clarity", where, sentence, words.length + "-word sentence. Strict mode splits at 26."));
+      } else if (words.length >= 19) {
+        out.push(finding(4, "style", where, sentence, words.length + "-word sentence. Ruthless splits at 19."));
+      }
+    });
+    return { findings: out, scanned: sentences.length };
+  }
+
+  function analyze(text, mode) {
+    var usedMode = (mode === "code" || mode === "writing") ? mode : detectMode(text || "");
+    var result = usedMode === "code" ? codeFindings(text) : writingFindings(text);
+    var findings = result.findings.slice().sort(function (a, b) {
+      return a.level - b.level;
+    });
+    var ladder = [1, 2, 3, 4].map(function (level) {
+      return findings.filter(function (f) { return f.level <= level; }).length;
+    });
+    return { mode: usedMode, findings: findings, ladder: ladder, scanned: result.scanned };
+  }
+
+  function atLevel(result, level) {
+    return result.findings.filter(function (f) { return f.level <= level; });
+  }
+
+  function guessVerdict(guess, actual) {
+    if (guess === null || guess === undefined || isNaN(guess)) {
+      return "No guess entered — the ladder is revealed anyway. Guess first next time; that is the game.";
+    }
+    var diff = Math.abs(guess - actual);
+    if (diff === 0) return "Exact. Calibrated — you know what ruthless does to this kind of text.";
+    if (diff === 1) return "Off by one. Well calibrated.";
+    if (guess < actual) return "You guessed " + guess + ", ruthless found " + actual +
+      ". You brace less than the dial does — check which findings you were waving through.";
+    return "You guessed " + guess + ", ruthless found " + actual +
+      ". You braced for worse — check whether you review harsher than the work needs.";
+  }
+
+  function buildReview(result, level, ladderRevealed) {
+    var shown = atLevel(result, level);
+    var lines = [];
+    lines.push("Review Strictness Dial — " + LEVELS[level - 1] + " (" + level + " of 4), " + result.mode + " mode");
+    lines.push("Heuristic pattern-matching only. Findings are prompts to look, not proof of defects.");
+    if (ladderRevealed) {
+      lines.push("Ladder: gentle " + result.ladder[0] + " · standard " + result.ladder[1] +
+        " · strict " + result.ladder[2] + " · ruthless " + result.ladder[3] + " findings.");
+    }
+    lines.push("");
+    lines.push(TONE[level]);
+    if (!shown.length) {
+      lines.push("- Nothing flagged at " + LEVELS[level - 1] + " strictness. That is not proof of quality — turn the dial or read it yourself.");
+    }
+    shown.forEach(function (f) {
+      lines.push("- [" + rankLabel(level, f.kind) + "] " + f.where + " (" + f.kind +
+        ", admitted at " + LEVELS[f.level - 1] + "): " + f.note);
+      lines.push("  > " + f.excerpt);
+    });
+    return lines.join("\n") + "\n";
+  }
+
+  function selfTests() {
+    var t = [];
+    function check(name, cond) { t.push({ name: name, ok: !!cond }); }
+    var code = analyze(CODE_SAMPLE, "code");
+    check("code sample ladder is 4/7/10/12", code.ladder.join("/") === "4/7/10/12");
+    var writing = analyze(WRITING_SAMPLE, "writing");
+    check("writing sample ladder is 2/5/7/10", writing.ladder.join("/") === "2/5/7/10");
+    check("ladder never decreases", code.ladder.every(function (n, i) {
+      return i === 0 || n >= code.ladder[i - 1];
+    }));
+    check("auto-detect reads the code sample as code", analyze(CODE_SAMPLE, "auto").mode === "code");
+    check("auto-detect reads the writing sample as writing", analyze(WRITING_SAMPLE, "auto").mode === "writing");
+    check("gentle framing is softer than ruthless framing",
+      rankLabel(1, "risk") === "worth a look" && rankLabel(4, "risk") === "blocker");
+    check("strict equality is not loose equality",
+      analyze("if (a === b) { go(); }", "code").findings.length === 0);
+    check("a 130-character line is counted once, at standard",
+      analyze("const value = computeSomething(argumentOne, argumentTwo, argumentThree, argumentFour, argumentFive, argumentSix, argumentSeven);", "code")
+        .findings.filter(function (f) { return /characters/.test(f.note); }).length === 1);
+    check("exact guess verdict", /Exact/.test(guessVerdict(12, 12)));
+    check("low guess verdict names both numbers", /guessed 3.*found 12/.test(guessVerdict(3, 12)));
+    check("review carries the heuristic warning",
+      buildReview(code, 4, true).indexOf("Heuristic") !== -1);
+    check("ruthless review re-frames gentle findings as blockers",
+      buildReview(code, 4, true).indexOf("[blocker]") !== -1);
+    check("empty text finds nothing", analyze("", "code").ladder.join("/") === "0/0/0/0");
+    return t;
+  }
+
+  return {
+    analyze: analyze, atLevel: atLevel, detectMode: detectMode,
+    rankLabel: rankLabel, guessVerdict: guessVerdict, buildReview: buildReview,
+    selfTests: selfTests, LEVELS: LEVELS,
+    CODE_SAMPLE: CODE_SAMPLE, WRITING_SAMPLE: WRITING_SAMPLE
+  };
+})();
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = ReviewStrictnessDial;
+}
+
+if (typeof document !== "undefined") {
+  (function () {
+    var input = document.getElementById("input");
+    var count = document.getElementById("count");
+    var summary = document.getElementById("summary");
+    var liveSummary = document.getElementById("liveSummary");
+    var findingList = document.getElementById("findingList");
+    var emptyNote = document.getElementById("emptyNote");
+    var report = document.getElementById("report");
+    var copyBtn = document.getElementById("copyBtn");
+    var copyStatus = document.getElementById("copyStatus");
+    var guess = document.getElementById("guess");
+    var revealBtn = document.getElementById("revealBtn");
+    var gameStatus = document.getElementById("gameStatus");
+    var ladderWrap = document.getElementById("ladderWrap");
+    var lastResult = null;
+    var ladderRevealed = false;
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (typeof text === "string") node.textContent = text;
+      return node;
+    }
+    function selected(name) {
+      var checked = document.querySelector("input[name=\"" + name + "\"]:checked");
+      return checked ? checked.value : null;
+    }
+    function level() { return parseInt(selected("level") || "1", 10); }
+    function updateCount() {
+      count.textContent = input.value.length.toLocaleString("en-US") + " / 20,000";
+    }
+
+    function render() {
+      if (!lastResult) return;
+      var lv = level();
+      var shown = ReviewStrictnessDial.atLevel(lastResult, lv);
+      summary.hidden = false;
+      document.getElementById("statCount").textContent = String(shown.length);
+      document.getElementById("statCountCap").textContent =
+        "findings at " + ReviewStrictnessDial.LEVELS[lv - 1] + " strictness";
+      document.getElementById("statMode").textContent = lastResult.mode;
+      document.getElementById("statScanned").textContent = String(lastResult.scanned);
+      document.getElementById("statScannedCap").textContent =
+        lastResult.mode === "code" ? "lines scanned" : "sentences scanned";
+      liveSummary.textContent = shown.length + " finding" + (shown.length === 1 ? "" : "s") +
+        " at " + ReviewStrictnessDial.LEVELS[lv - 1] + " strictness (" + lastResult.mode +
+        " mode, heuristic only)." +
+        (lv < 4 ? " Turn the dial up to admit smaller things." : " This is everything the patterns can see.");
+      emptyNote.hidden = shown.length > 0;
+      if (!shown.length) {
+        emptyNote.textContent = "Nothing flagged at " + ReviewStrictnessDial.LEVELS[lv - 1] +
+          " strictness. That is not proof of quality — turn the dial or read it yourself.";
+      }
+      findingList.replaceChildren();
+      shown.forEach(function (f, i) {
+        var li = el("li", "item");
+        var head = el("div", "item-head");
+        head.appendChild(el("span", "item-no", "Finding " + (i + 1) + " · " + f.where));
+        head.appendChild(el("span", "item-score", "admitted at " + ReviewStrictnessDial.LEVELS[f.level - 1]));
+        li.appendChild(head);
+        li.appendChild(el("blockquote", null, f.excerpt));
+        var chips = el("ul", "chips");
+        chips.setAttribute("aria-label", "Rank framing at the selected strictness");
+        chips.appendChild(el("li", "chip", ReviewStrictnessDial.rankLabel(lv, f.kind)));
+        chips.appendChild(el("li", "chip good", f.kind));
+        li.appendChild(chips);
+        li.appendChild(el("p", null, f.note));
+        findingList.appendChild(li);
+      });
+      report.value = ReviewStrictnessDial.buildReview(lastResult, lv, ladderRevealed);
+      copyBtn.disabled = false;
+      copyStatus.textContent = "";
+      revealBtn.disabled = false;
+    }
+
+    function runReview(focusSummary) {
+      lastResult = ReviewStrictnessDial.analyze(input.value, selected("mode") || "auto");
+      render();
+      if (focusSummary) document.getElementById("resultsTitle").focus();
+    }
+    function resetGame() {
+      ladderRevealed = false;
+      ladderWrap.hidden = true;
+      gameStatus.textContent = "";
+    }
+
+    document.getElementById("reviewBtn").addEventListener("click", function () { runReview(true); });
+    document.getElementById("codeSampleBtn").addEventListener("click", function () {
+      input.value = ReviewStrictnessDial.CODE_SAMPLE;
+      document.querySelector("input[name=\"mode\"][value=\"code\"]").checked = true;
+      updateCount(); resetGame(); guess.value = "";
+      runReview(false);
+    });
+    document.getElementById("writingSampleBtn").addEventListener("click", function () {
+      input.value = ReviewStrictnessDial.WRITING_SAMPLE;
+      document.querySelector("input[name=\"mode\"][value=\"writing\"]").checked = true;
+      updateCount(); resetGame(); guess.value = "";
+      runReview(false);
+    });
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      input.value = ""; guess.value = "";
+      updateCount(); resetGame();
+      lastResult = null;
+      findingList.replaceChildren();
+      summary.hidden = true;
+      report.value = "";
+      copyBtn.disabled = true;
+      revealBtn.disabled = true;
+      copyStatus.textContent = "";
+      emptyNote.hidden = false;
+      emptyNote.textContent = "Findings will appear here. Turn the dial and watch the count — and the framing — change.";
+      liveSummary.textContent = "Cleared. Nothing reviewed yet.";
+      input.focus();
+    });
+    input.addEventListener("input", function () {
+      updateCount();
+      resetGame();
+    });
+    input.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        event.preventDefault();
+        runReview(true);
+      }
+    });
+    document.getElementById("levelDial").addEventListener("change", function () {
+      if (lastResult) render();
+    });
+    document.getElementById("modeDial").addEventListener("change", function () {
+      if (lastResult) { resetGame(); runReview(false); }
+    });
+
+    revealBtn.addEventListener("click", function () {
+      if (!lastResult) return;
+      ladderRevealed = true;
+      var ladder = document.getElementById("ladder");
+      ladder.replaceChildren();
+      lastResult.ladder.forEach(function (n, i) {
+        var li = el("li");
+        li.appendChild(el("span", "num", String(n)));
+        li.appendChild(el("span", "cap", ReviewStrictnessDial.LEVELS[i] + " findings"));
+        ladder.appendChild(li);
+      });
+      ladderWrap.hidden = false;
+      var g = guess.value === "" ? null : parseInt(guess.value, 10);
+      var verdict = ReviewStrictnessDial.guessVerdict(g, lastResult.ladder[3]);
+      gameStatus.textContent = verdict;
+      document.getElementById("ladderNote").textContent = verdict +
+        " Now pick the dial whose findings you would actually act on — and name it in the review.";
+      render();
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (!report.value) return;
+      function done() { copyStatus.textContent = "Review copied."; }
+      function fallback() {
+        report.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        copyStatus.textContent = ok ? "Review copied."
+          : "Copy blocked — review selected, press Ctrl/Cmd+C.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(report.value).then(done, fallback);
+      } else { fallback(); }
+    });
+
+    document.getElementById("selfTestBtn").addEventListener("click", function () {
+      var tests = ReviewStrictnessDial.selfTests();
+      var passed = tests.filter(function (t) { return t.ok; }).length;
+      document.getElementById("selfTestStatus").textContent =
+        "Self-tests: " + passed + " of " + tests.length + " passed.";
+      var list = document.getElementById("selfTestList");
+      list.replaceChildren();
+      tests.forEach(function (t) {
+        list.appendChild(el("li", null, (t.ok ? "✓ " : "✗ ") + t.name));
+      });
+    });
+
+    var themeBtn = document.getElementById("themeBtn");
+    function syncThemeButton() {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+        (!document.documentElement.hasAttribute("data-theme") &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      themeBtn.textContent = dark ? "Light mode" : "Dark mode";
+    }
+    themeBtn.addEventListener("click", function () {
+      var dark = themeBtn.getAttribute("aria-pressed") === "true";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      syncThemeButton();
+    });
+    syncThemeButton();
+    updateCount();
+  })();
+}
+</script>
+
+<!-- tm-upgrade:v1:script -->
+<script>
+(function(){
+"use strict";
+var bar=document.querySelector(".tm-progress");
+function progress(){
+ if(!bar)return;
+ var h=document.documentElement;
+ var max=h.scrollHeight-h.clientHeight;
+ bar.style.width=(max>0?Math.min(100,(h.scrollTop/max)*100):0)+"%";
+}
+if(bar){addEventListener("scroll",progress,{passive:true});
+ addEventListener("resize",progress);progress();}
+var btn=document.querySelector(".tm-share");
+var status=document.querySelector(".tm-share-status");
+function done(msg){if(status)status.textContent=msg;}
+if(btn){btn.addEventListener("click",function(){
+ var url=location.href;
+ function fallback(){
+  var ta=document.createElement("textarea");
+  ta.value=url;ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  var ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  done(ok?"Link copied.":"Copy this link: "+url);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).then(function(){done("Link copied.");},fallback);
+ }else{fallback();}
+});}
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var targets=document.querySelectorAll("main section, main article, .tm-next");
+if(reduced||!("IntersectionObserver" in window)){return;}
+document.documentElement.classList.add("tm-js");
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){en.target.classList.add("tm-in");io.unobserve(en.target);}
+ });
+},{threshold:0,rootMargin:"0px 0px -36px 0px"});
+targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
+})();
+</script>
+<!-- /tm-upgrade:v1:script -->
+</body>
+</html>
