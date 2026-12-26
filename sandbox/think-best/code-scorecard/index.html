@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Code Scorecard — ThinkMax</title>
+<!-- think-best-consistency:v1 head -->
+<meta name="description" content="Score pasted code 1 to 5 on readability, complexity, naming, error handling, testability, and security smells. Runs locally in your browser, no tracking.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/code-scorecard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Code Scorecard — ThinkMax">
+<meta property="og:description" content="Score pasted code 1 to 5 on readability, complexity, naming, error handling, testability, and security smells. Runs locally in your browser, no tracking.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/code-scorecard/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Code Scorecard — ThinkMax">
+<meta name="twitter:description" content="Score pasted code 1 to 5 on readability, complexity, naming, error handling, testability, and security smells. Runs locally in your browser, no tracking.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{
+    --bg:#ffffff; --surface:#f3f4f6; --card:#ffffff; --text:#111827;
+    --muted:#374151; --accent:#0b4f9c; --on-accent:#ffffff;
+    --border:#6b7280; --good:#166534; --mid:#92400e; --bad:#991b1b;
+    --focus:#0b4f9c; --track:#d1d5db;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f1115; --surface:#1a1e27; --card:#161a22; --text:#f3f4f6;
+      --muted:#d1d5db; --accent:#7cc4ff; --on-accent:#0f1115;
+      --border:#9ca3af; --good:#86efac; --mid:#fcd34d; --bad:#fca5a5;
+      --focus:#7cc4ff; --track:#374151;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5}
+  main{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:1.9rem;line-height:1.15;margin:0 0 8px}
+  h2{font-size:1.25rem;margin:28px 0 10px}
+  h3{font-size:1rem;margin:0 0 4px}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted)}
+  .privacy{border:2px solid var(--accent);border-radius:12px;padding:12px 14px;background:var(--surface)}
+  fieldset{border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin:18px 0}
+  legend{font-weight:700;padding:0 6px}
+  .dial{display:flex;flex-wrap:wrap;gap:10px}
+  .dial label{display:flex;align-items:center;gap:8px;min-height:44px;
+    border:1px solid var(--border);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--card)}
+  .dial input{width:20px;height:20px;accent-color:var(--accent)}
+  label[for="code"]{font-weight:700;display:block;margin:18px 0 8px}
+  textarea{width:100%;min-height:230px;padding:12px;border:2px solid var(--border);
+    border-radius:12px;background:var(--card);color:var(--text);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.45}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  button{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--accent);
+    background:var(--card);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+  button.primary{background:var(--accent);color:var(--on-accent)}
+  button:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  .summary{border:3px solid var(--accent);border-radius:16px;padding:18px;background:var(--surface);margin-top:22px}
+  .overall{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+  .big{font-size:3rem;font-weight:800;line-height:1}
+  .grade{font-size:1.15rem;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:12px;margin-top:16px}
+  .dim{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px}
+  .score{font-size:1.7rem;font-weight:800}
+  .bar{height:10px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:8px}
+  .fill{height:100%;background:var(--accent)}
+  .good{color:var(--good)} .mid{color:var(--mid)} .bad{color:var(--bad)}
+  ul{margin:8px 0 18px;padding-left:22px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  .sev{font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.03em}
+  .status{min-height:1.5em;font-weight:700}
+  .limits{border-left:5px solid var(--accent);padding:4px 0 4px 14px;margin-top:24px}
+  @media (max-width:380px){
+    main{padding:14px 10px 36px}
+    h1{font-size:1.55rem}
+    .big{font-size:2.4rem}
+    button{flex:1 1 100%}
+    .dial label{flex:1 1 100%}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Code Scorecard</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <h1>Code Scorecard</h1>
+  <p>Six dimensions, scored 1 to 5: readability, complexity, naming, error handling, testability, and security smells.</p>
+  <p class="privacy"><strong>Private by design:</strong> your code is analyzed in this page only. It is never sent anywhere, never stored, and this page makes no network requests. Clear it any time.</p>
+
+  <fieldset>
+    <legend>Strictness dial</legend>
+    <div class="dial" role="radiogroup" aria-label="Strictness">
+      <label><input type="radio" name="strictness" value="gentle"> Gentle</label>
+      <label><input type="radio" name="strictness" value="standard" checked> Standard</label>
+      <label><input type="radio" name="strictness" value="strict"> Strict</label>
+    </div>
+    <p class="muted" style="margin-top:10px">The dial changes thresholds (line length, function length, branching, nesting, parameters) and how hard each finding deducts. Re-run after changing it.</p>
+  </fieldset>
+
+  <label for="code">Paste code to score</label>
+  <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"
+    placeholder="Paste a function or a small file here. Nothing leaves this page."></textarea>
+
+  <div class="row">
+    <button type="button" class="primary" id="analyze">Score my code</button>
+    <button type="button" id="goodSample">Load good sample</button>
+    <button type="button" id="badSample">Load messy sample</button>
+    <button type="button" id="clear">Clear</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <section id="results" aria-label="Scorecard results" hidden>
+    <div class="summary" id="summaryCard">
+      <h2 style="margin-top:0">Scorecard summary</h2>
+      <div class="overall">
+        <span class="big" id="overallScore">–</span>
+        <span class="grade" id="overallGrade"></span>
+      </div>
+      <p class="muted" id="summaryMeta"></p>
+      <div class="grid" id="dimGrid"></div>
+      <p class="muted" style="margin-top:14px">Screenshot this card to share the scores. It contains no pasted code.</p>
+    </div>
+
+    <div class="row">
+      <button type="button" class="primary" id="copySummary">Copy summary</button>
+    </div>
+
+    <h2>Findings, with line references</h2>
+    <div id="findings"></div>
+  </section>
+
+  <section class="limits" aria-label="Honest limits">
+    <h2>Honest limits</h2>
+    <p>This is a heuristic pattern matcher, not a compiler, linter, type checker, or security audit. It does not parse your language properly, so it can miss real problems and flag harmless code (for example, a regular-expression <code>exec</code> call, or a word inside a comment or string). Treat every finding as a prompt to look, not a verdict. Use your real linter, tests, and review process for decisions that matter.</p>
+  </section>
+
+  <section class="limits" aria-labelledby="worked-h">
+    <h2 id="worked-h">Worked example</h2>
+    <p><strong>Scenario (fictional).</strong> A developer inherits a checkout
+    helper nobody wants to touch and wants a quick, private triage before
+    proposing a cleanup. The code cannot leave the machine, so she pastes it
+    here rather than into a hosted tool.</p>
+    <ol>
+      <li>She leaves the strictness dial on <em>Standard</em>, pastes the helper
+      into the box, and presses <em>Score my code</em>. (To rehearse first,
+      <em>Load messy sample</em> shows the same flow on fictional code.)</li>
+      <li>She reads the summary card’s six dimension scores — readability,
+      complexity, naming, error handling, testability, security smells — as a
+      map of where to look, not as grades.</li>
+      <li>She works the findings list top-down: each finding names its dimension
+      and line, so she can jump to the exact spot and judge whether the pattern
+      is a real problem or a false alarm in a comment or string.</li>
+      <li>She fixes the worst cluster first (say, a hardcoded credential shape
+      and vague names), re-runs at the same strictness, and copies the summary
+      — which contains scores only, never the pasted code — into the cleanup
+      proposal.</li>
+    </ol>
+    <p><strong>Expected output.</strong> A 1–5 score per dimension with an overall
+    summary, plus line-referenced findings explaining each deduction. For the
+    messy sample, expect the weakest scores in naming and security smells and
+    the strongest in whichever dimension the sample happens not to trip; exact
+    numbers move with the strictness dial, so compare runs only at the same
+    setting. A clean re-run means “these patterns no longer match”, not “this
+    code is correct or safe” — the real linter, tests, and review still decide.</p>
+  </section>
+<footer>
+<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+
+/* ---------- samples (fictional) ---------- */
+var GOOD_SAMPLE = [
+  "// Calculates an invoice total from validated line items.",
+  "// Pure function: same inputs always give the same result.",
+  "const DEFAULT_TAX_RATE = 0.08;",
+  "",
+  "function calculateInvoiceTotal(lineItems, taxRate = DEFAULT_TAX_RATE) {",
+  "  if (!Array.isArray(lineItems)) {",
+  "    throw new TypeError('lineItems must be an array');",
+  "  }",
+  "  if (typeof taxRate !== 'number' || taxRate < 0) {",
+  "    throw new RangeError('taxRate must be a non-negative number');",
+  "  }",
+  "  let subtotal = 0;",
+  "  for (const item of lineItems) {",
+  "    if (!item || typeof item.price !== 'number') {",
+  "      throw new TypeError('each item needs a numeric price');",
+  "    }",
+  "    subtotal += item.price * item.quantity;",
+  "  }",
+  "  const tax = subtotal * taxRate;",
+  "  return { subtotal: subtotal, tax: tax, total: subtotal + tax };",
+  "}"
+].join("\n");
+
+var BAD_SAMPLE = [
+  "// TODO: clean this up later, it works on my machine",
+  "var d = document.getElementById('output');",
+  "var password = 'hardcoded-example';",
+  "var temp, data, val, stuff;",
+  "function doStuff(a, b, c, e, f, g, h) {",
+  "  if (a) {",
+  "    if (b) {",
+  "      if (c) {",
+  "        for (var i = 0; i < 100; i++) {",
+  "          if (i > 50 && b || c && e || f) {",
+  "            console.log('debug', i, a, b, c, e, f, g, h, temp, data, val, stuff, password);",
+  "            d.innerHTML = location.hash;",
+  "            eval(a);",
+  "          }",
+  "        }",
+  "      }",
+  "    }",
+  "  }",
+  "  try { JSON.parse(a); } catch (err) {}",
+  "  var q = 'SELECT * FROM users WHERE id = ' + a;",
+  "  fetch('http://example.invalid/data').then(function (r) { return r.json(); });",
+  "  localStorage.setItem('token', Math.random());",
+  "  temp = 42 * 17 + 99 - 1234 / 7 + 555;",
+  "  var result2 = a + b + c + e + f + g + h + temp + data + val + stuff + password + q + d + a + b + c + e + f + g + h + temp + data + val;",
+  "  return q;",
+  "}"
+].join("\n");
+
+/* ---------- config ---------- */
+var DIMENSIONS = [
+  ["readability", "Readability"],
+  ["complexity", "Complexity"],
+  ["naming", "Naming"],
+  ["errorHandling", "Error handling"],
+  ["testability", "Testability"],
+  ["security", "Security smells"]
+];
+var CONFIG = {
+  gentle:   { line: 120, funcLines: 60, branches: 15, nesting: 5, params: 6, deduct: 0.6, commentRatio: 0.03 },
+  standard: { line: 100, funcLines: 40, branches: 10, nesting: 4, params: 5, deduct: 1.0, commentRatio: 0.05 },
+  strict:   { line: 80,  funcLines: 25, branches: 6,  nesting: 3, params: 4, deduct: 1.4, commentRatio: 0.10 }
+};
+var SEVERITY_COST = { minor: 0.4, major: 0.9, critical: 1.5 };
+var VAGUE = { data:1, temp:1, tmp:1, val:1, value1:1, obj:1, stuff:1, thing:1, foo:1, bar:1,
+  baz:1, dostuff:1, handle:1, process:1, manager:1, helper:1, util:1, misc:1, info:1, item2:1 };
+var LOOP_OK = { i:1, j:1, k:1, x:1, y:1 };
+
+/* ---------- analysis ---------- */
+function analyze(code, strictness) {
+  var cfg = CONFIG[strictness] || CONFIG.standard;
+  var lines = code.split("\n");
+  var findings = [];
+  function add(dim, line, severity, message) {
+    findings.push({ dim: dim, line: line, severity: severity, message: message });
+  }
+  function countMatches(re) {
+    var m = code.match(re);
+    return m ? m.length : 0;
+  }
+
+  var codeLines = 0, commentLines = 0, blankLines = 0, longest = 0, longestLine = 1;
+  var maxIndent = 0, maxIndentLine = 1, hasTabs = false, hasSpaces = false;
+  var magicNumbers = [];
+  lines.forEach(function (raw, idx) {
+    var n = idx + 1, t = raw.trim();
+    if (raw.length > longest) { longest = raw.length; longestLine = n; }
+    if (!t) { blankLines++; return; }
+    if (/^(\/\/|#|\/\*|\*)/.test(t)) { commentLines++; return; }
+    codeLines++;
+    var indent = raw.match(/^[\t ]*/)[0];
+    if (indent.indexOf("\t") >= 0) hasTabs = true;
+    if (indent.indexOf(" ") >= 0) hasSpaces = true;
+    var depth = 0;
+    for (var c = 0; c < indent.length; c++) depth += indent[c] === "\t" ? 1 : 0.5;
+    if (depth > maxIndent) { maxIndent = depth; maxIndentLine = n; }
+    if (raw.length > cfg.line) {
+      add("readability", n, raw.length > cfg.line + 40 ? "major" : "minor",
+        "Line is " + raw.length + " characters (threshold " + cfg.line + "). Long lines hide logic and hurt side-by-side review.");
+    }
+    if (/\b(TODO|FIXME|HACK|XXX)\b/.test(raw)) {
+      add("readability", n, "minor", "Leftover TODO/FIXME/HACK marker. Track it in an issue or resolve it.");
+    }
+    var isNamedConstant = /^\s*(const|final|static)\s+[A-Z][A-Z0-9_]*\s*=/.test(raw);
+    if (!isNamedConstant) {
+      var nums = raw.match(/\b\d+(?:\.\d+)?\b/g) || [];
+      nums.forEach(function (num) {
+        if (["0", "1", "2", "100"].indexOf(num) < 0) magicNumbers.push({ line: n, num: num });
+      });
+    }
+  });
+
+  /* readability */
+  if (codeLines >= 20 && commentLines / Math.max(1, codeLines) < cfg.commentRatio) {
+    add("readability", 1, "minor",
+      "Very few comments (" + commentLines + " comment lines for " + codeLines +
+      " code lines). Explain why, not what, at decision points.");
+  }
+  if (codeLines >= 40 && blankLines === 0) {
+    add("readability", 1, "major", "No blank lines in a long block. Group related steps with whitespace.");
+  }
+  if (hasTabs && hasSpaces) {
+    add("readability", 1, "minor", "Mixed tabs and spaces for indentation. Pick one; a formatter settles this.");
+  }
+  if (magicNumbers.length >= 3) {
+    add("readability", magicNumbers[0].line, "minor",
+      magicNumbers.length + " unexplained numbers (first: " + magicNumbers[0].num +
+      " on line " + magicNumbers[0].line + "). Name them as constants so intent is clear.");
+  }
+
+  /* functions: starts, params, length */
+  var functions = [];
+  lines.forEach(function (raw, idx) {
+    var m = raw.match(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\(([^)]*)\)/) ||
+            raw.match(/^\s*(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?\(([^)]*)\)\s*=>/) ||
+            raw.match(/^\s*def\s+([A-Za-z_]\w*)\s*\(([^)]*)\)/);
+    if (m) {
+      var params = m[2].trim() ? m[2].split(",").map(function (p) { return p.trim(); }) : [];
+      functions.push({ name: m[1], line: idx + 1, params: params });
+    }
+  });
+  functions.forEach(function (fn, i) {
+    var end = i + 1 < functions.length ? functions[i + 1].line - 1 : lines.length;
+    var length = end - fn.line + 1;
+    if (length > cfg.funcLines) {
+      add("complexity", fn.line, "major",
+        "Function '" + fn.name + "' spans about " + length + " lines (threshold " + cfg.funcLines +
+        "). Split it into named steps.");
+      add("testability", fn.line, "minor",
+        "Long function '" + fn.name + "' is hard to test in isolation. Smaller units get focused tests.");
+    } else if (length > cfg.funcLines * 0.75 && strictness === "strict") {
+      add("complexity", fn.line, "minor",
+        "Function '" + fn.name + "' spans about " + length + " lines, near the strict threshold of " + cfg.funcLines + ".");
+    }
+    if (fn.params.length > cfg.params) {
+      add("complexity", fn.line, "major",
+        "'" + fn.name + "' takes " + fn.params.length + " parameters (threshold " + cfg.params +
+        "). Group related inputs into one options object or record.");
+      add("testability", fn.line, "minor",
+        "Many parameters on '" + fn.name + "' means many test combinations. Fewer inputs, clearer cases.");
+    }
+  });
+
+  /* complexity: branching + nesting */
+  var branchCount = countMatches(/\b(if|else if|for|while|case|catch)\b/g) +
+                    countMatches(/&&|\|\|/g) + countMatches(/\?[^:?\n]*:/g);
+  var perFunction = branchCount / Math.max(1, functions.length);
+  if (perFunction > cfg.branches) {
+    add("complexity", functions.length ? functions[0].line : 1, "major",
+      "About " + Math.round(perFunction) + " decision points per function (threshold " + cfg.branches +
+      "). Each branch is a path to reason about and test.");
+  } else if (perFunction > cfg.branches * 0.7 && codeLines >= 15) {
+    add("complexity", functions.length ? functions[0].line : 1, "minor",
+      "About " + Math.round(perFunction) + " decision points per function, approaching the threshold of " + cfg.branches + ".");
+  }
+  if (maxIndent > cfg.nesting) {
+    add("complexity", maxIndentLine, maxIndent > cfg.nesting + 1 ? "major" : "minor",
+      "Nesting reaches about " + Math.round(maxIndent) + " levels here (threshold " + cfg.nesting +
+      "). Guard clauses and extracted helpers flatten this.");
+  }
+
+  /* naming */
+  var declared = [];
+  lines.forEach(function (raw, idx) {
+    var re = /\b(?:var|let|const|function|def|class)\s+([A-Za-z_$][\w$]*)/g, m;
+    while ((m = re.exec(raw)) !== null) declared.push({ name: m[1], line: idx + 1 });
+    var multi = raw.match(/^\s*(?:var|let|const)\s+([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)+)\s*;/);
+    if (multi) {
+      multi[1].split(",").forEach(function (part) {
+        var nm = part.trim();
+        if (nm && !declared.some(function (d) { return d.name === nm && d.line === idx + 1; })) {
+          declared.push({ name: nm, line: idx + 1 });
+        }
+      });
+    }
+  });
+  functions.forEach(function (fn) {
+    fn.params.forEach(function (p) {
+      var nm = p.split("=")[0].trim().replace(/^\.\.\./, "");
+      if (/^[A-Za-z_$][\w$]*$/.test(nm)) declared.push({ name: nm, line: fn.line, param: true });
+    });
+  });
+  var snake = 0, camel = 0, firstSnakeLine = 0;
+  declared.forEach(function (d) {
+    var lower = d.name.toLowerCase();
+    if (VAGUE[lower]) {
+      add("naming", d.line, "minor",
+        "'" + d.name + "' is vague. Name it for what it holds or does in this domain.");
+    } else if (d.name.length === 1 && !LOOP_OK[lower]) {
+      add("naming", d.line, "minor",
+        "Single-letter name '" + d.name + "' forces readers to memorize a mapping. Spell it out.");
+    } else if (d.name.length === 2 && strictness !== "gentle") {
+      add("naming", d.line, "minor", "Two-letter name '" + d.name + "' is likely too terse to carry meaning.");
+    }
+    if (d.name.length > 32) {
+      add("naming", d.line, "minor", "'" + d.name + "' is very long. Shorter names scan faster; keep the domain word, drop the rest.");
+    }
+    if (/^[a-z]+(_[a-z]+)+$/.test(d.name)) { snake++; if (!firstSnakeLine) firstSnakeLine = d.line; }
+    if (/^[a-z]+([A-Z][a-z]*)+$/.test(d.name)) camel++;
+  });
+  if (snake >= 2 && camel >= 2) {
+    add("naming", firstSnakeLine || 1, "minor",
+      "Mixed naming styles (" + snake + " snake_case, " + camel + " camelCase). One convention per codebase.");
+  }
+
+  /* error handling */
+  var hasTry = /\btry\s*\{/.test(code) || /^\s*try\s*:/m.test(code);
+  var hasThrow = /\b(throw|raise)\b/.test(code);
+  var hasValidation = /\bif\s*\(\s*!/.test(code) || /typeof\s+\w+\s*!==/.test(code) ||
+                      /Array\.isArray/.test(code) || /\bassert\b/.test(code) ||
+                      /\bif\s*\([^)]*(===|!==|==|!=|<=|>=)/.test(code);
+  lines.forEach(function (raw, idx) {
+    var n = idx + 1;
+    if (/catch\s*(\([^)]*\))?\s*\{\s*\}/.test(raw) || /except[^:]*:\s*pass\b/.test(raw)) {
+      add("errorHandling", n, "critical",
+        "Empty catch block swallows failures silently. Log with context, recover, or rethrow.");
+    } else if (/catch\s*\([^)]*\)\s*\{\s*console\.(log|error)\([^}]*\)\s*;?\s*\}/.test(raw)) {
+      add("errorHandling", n, "minor",
+        "Catch block only logs. Decide what the caller should see when this fails.");
+    }
+    if (/JSON\.parse\s*\(/.test(raw) && !hasTry) {
+      add("errorHandling", n, "major",
+        "JSON.parse without a surrounding try/catch. Malformed input will throw uncaught.");
+    }
+    if (/\bfetch\s*\(/.test(raw) && !/\.catch\s*\(/.test(code) && !(/\bawait\b/.test(raw) && hasTry)) {
+      add("errorHandling", n, "major",
+        "fetch with no .catch and no try/catch. Network failures become unhandled rejections.");
+    }
+    if (/\bfetch\s*\(/.test(raw) && !/\.ok\b/.test(code)) {
+      add("errorHandling", n, "minor",
+        "fetch result is used without checking response.ok. HTTP error statuses do not reject the promise.");
+    }
+  });
+  if (/\basync\b/.test(code) && /\bawait\b/.test(code) && !hasTry && !/\.catch\s*\(/.test(code)) {
+    add("errorHandling", 1, "major", "async/await code with no try/catch or .catch anywhere. Rejections will surface as crashes.");
+  }
+  if (functions.length && !hasValidation && !hasThrow && !hasTry) {
+    add("errorHandling", functions[0].line, strictness === "gentle" ? "minor" : "major",
+      "No input validation, throw, or try/catch found. Decide what happens on bad input before production does.");
+  } else if (functions.length && !hasValidation && strictness === "strict") {
+    add("errorHandling", functions[0].line, "minor",
+      "No explicit input validation found (strict mode). Check types and ranges at the boundary.");
+  }
+
+  /* testability */
+  var sideEffects = [
+    [/\bdocument\./, "major", "Direct DOM access mixes logic with presentation. Pass values in; render separately."],
+    [/\bwindow\./, "minor", "Reads or writes global window state. Hidden inputs make tests order-dependent."],
+    [/\blocalStorage\b|\bsessionStorage\b/, "major", "Direct storage access is a hidden dependency. Inject a storage interface to fake in tests."],
+    [/\bDate\.now\s*\(|\bnew Date\s*\(\s*\)/, "minor", "Reads the clock directly. Inject a clock so time-based tests are deterministic."],
+    [/\bMath\.random\s*\(/, "minor", "Uses Math.random directly. Inject a random source so tests can seed outcomes."],
+    [/\bprocess\.env\b|\bos\.environ\b/, "minor", "Reads environment directly. Pass configuration in so tests can vary it."]
+  ];
+  sideEffects.forEach(function (pair) {
+    lines.forEach(function (raw, idx) {
+      if (pair[0].test(raw)) add("testability", idx + 1, pair[1], pair[2]);
+    });
+  });
+  var consoleCount = countMatches(/\bconsole\.(log|debug|info)\s*\(/g);
+  if (consoleCount >= 3) {
+    add("testability", 1, "minor", consoleCount + " console.log/debug calls. Use a logger you can silence and assert on.");
+  } else if (consoleCount >= 1 && strictness === "strict") {
+    add("testability", 1, "minor", "console.log left in code (strict mode). Route diagnostics through a logger.");
+  }
+
+  /* security smells */
+  var smells = [
+    [/\beval\s*\(/, "critical", "eval executes a string as code. Almost always replaceable with a parser or a lookup table."],
+    [/\bnew Function\s*\(/, "critical", "new Function compiles a string into code, like eval. Avoid with any untrusted input."],
+    [/\.innerHTML\s*=/, "critical", "Assigning to innerHTML can inject markup (XSS) if any part is user-controlled. Prefer textContent."],
+    [/document\.write\s*\(/, "critical", "document.write injects raw markup and blocks parsing. Build DOM nodes instead."],
+    [/dangerouslySetInnerHTML/, "major", "dangerouslySetInnerHTML bypasses framework escaping. Sanitize with a vetted library first."],
+    [/\b(password|passwd|secret|api[_-]?key|access[_-]?token)\b\s*[:=]\s*['"][^'"]+['"]/i, "critical",
+      "Looks like a hardcoded credential. Move secrets to a secret manager or environment, and rotate this one if it was ever real."],
+    [/\b(SELECT|INSERT|UPDATE|DELETE)\b[^'"]*['"]\s*\+/i, "critical",
+      "SQL built by string concatenation invites injection. Use parameterized queries."],
+    [/['"]\s*\+\s*\w+\s*\+\s*['"][^'"]*\b(WHERE|VALUES)\b/i, "critical",
+      "SQL built by string concatenation invites injection. Use parameterized queries."],
+    [/\bshell\s*=\s*True\b|\bos\.system\s*\(|\bexecSync\s*\(|\bchild_process\b/, "major",
+      "Shell execution. If any input reaches the command string, that is command injection. Prefer argument arrays."],
+    [/\bpickle\.loads?\s*\(|\byaml\.load\s*\((?![^)]*Safe)/, "major",
+      "Unsafe deserialization can execute code from untrusted data. Use a safe loader or a data-only format."],
+    [/__proto__/, "major", "__proto__ handling risks prototype pollution when merging untrusted objects."],
+    [/\b(md5|sha1)\b/i, "minor", "MD5/SHA1 are broken for security purposes. Use SHA-256+ for integrity, a password hash for passwords."],
+    [/setTimeout\s*\(\s*['"]/, "major", "setTimeout with a string evaluates code like eval. Pass a function instead."],
+    [/http:\/\/(?!localhost|127\.0\.0\.1)/, "minor", "Plain http URL. Traffic can be read or altered in transit; prefer https."]
+  ];
+  smells.forEach(function (s) {
+    lines.forEach(function (raw, idx) {
+      if (s[0].test(raw)) add("security", idx + 1, s[1], s[2]);
+    });
+  });
+  lines.forEach(function (raw, idx) {
+    if (/Math\.random/.test(raw) && /(token|password|secret|session|otp)/i.test(raw)) {
+      add("security", idx + 1, "critical",
+        "Math.random used near a token/secret. It is predictable; use a cryptographic random source.");
+    }
+  });
+
+  /* cap repeated findings per dimension so one pattern cannot flood the list */
+  var capped = [], perDim = {};
+  findings.sort(function (a, b) { return a.line - b.line; });
+  findings.forEach(function (f) {
+    perDim[f.dim] = (perDim[f.dim] || 0) + 1;
+    if (perDim[f.dim] <= 8) capped.push(f);
+  });
+
+  /* scoring */
+  var scores = {};
+  DIMENSIONS.forEach(function (d) { scores[d[0]] = 5; });
+  capped.forEach(function (f) {
+    scores[f.dim] -= SEVERITY_COST[f.severity] * cfg.deduct;
+  });
+  DIMENSIONS.forEach(function (d) {
+    scores[d[0]] = Math.max(1, Math.min(5, Math.round(scores[d[0]] * 2) / 2));
+  });
+  var total = DIMENSIONS.reduce(function (sum, d) { return sum + scores[d[0]]; }, 0);
+  var overall = Math.round((total / DIMENSIONS.length) * 10) / 10;
+
+  return {
+    scores: scores, overall: overall, findings: capped,
+    stats: { lines: lines.length, codeLines: codeLines, commentLines: commentLines,
+             functions: functions.length, branches: branchCount, longest: longest, longestLine: longestLine },
+    strictness: strictness
+  };
+}
+
+function gradeFor(overall) {
+  if (overall >= 4.5) return "Strong — ship-shape by these heuristics";
+  if (overall >= 3.8) return "Solid — a few things worth fixing";
+  if (overall >= 3.0) return "Workable — real issues to address";
+  if (overall >= 2.0) return "Risky — fix the major findings first";
+  return "Fragile — significant rework advised";
+}
+function scoreClass(score) { return score >= 4 ? "good" : score >= 3 ? "mid" : "bad"; }
+function scoreWord(score) { return score >= 4 ? "good" : score >= 3 ? "mixed" : "weak"; }
+
+/* ---------- rendering (textContent only: pasted code is never parsed as HTML) ---------- */
+var lastSummary = "";
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+function render(result) {
+  document.getElementById("results").hidden = false;
+  document.getElementById("overallScore").textContent = result.overall.toFixed(1) + " / 5";
+  document.getElementById("overallGrade").textContent = gradeFor(result.overall);
+  document.getElementById("summaryMeta").textContent =
+    "Strictness: " + result.strictness + " · " + result.stats.lines + " lines (" +
+    result.stats.codeLines + " code, " + result.stats.commentLines + " comment) · " +
+    result.stats.functions + " function(s) · " + result.findings.length + " finding(s). Heuristic score, not a linter verdict.";
+
+  var grid = document.getElementById("dimGrid");
+  grid.replaceChildren();
+  DIMENSIONS.forEach(function (d) {
+    var score = result.scores[d[0]];
+    var card = el("div", "dim");
+    card.appendChild(el("h3", null, d[1]));
+    var s = el("div", "score " + scoreClass(score), score.toFixed(1));
+    s.setAttribute("aria-label", d[1] + " score " + score.toFixed(1) + " out of 5, " + scoreWord(score));
+    card.appendChild(s);
+    card.appendChild(el("div", "muted", scoreWord(score)));
+    var bar = el("div", "bar");
+    var fill = el("div", "fill");
+    fill.style.width = (score / 5 * 100) + "%";
+    bar.appendChild(fill);
+    card.appendChild(bar);
+    grid.appendChild(card);
+  });
+
+  var box = document.getElementById("findings");
+  box.replaceChildren();
+  DIMENSIONS.forEach(function (d) {
+    var mine = result.findings.filter(function (f) { return f.dim === d[0]; });
+    box.appendChild(el("h3", null, d[1] + " — " + result.scores[d[0]].toFixed(1) + " / 5"));
+    if (!mine.length) {
+      box.appendChild(el("p", "muted", "No issues found by these heuristics. That is not a guarantee; it only means these patterns did not match."));
+      return;
+    }
+    var list = el("ul");
+    mine.forEach(function (f) {
+      var li = el("li");
+      li.appendChild(el("span", "sev " + (f.severity === "minor" ? "mid" : "bad"), f.severity + " "));
+      li.appendChild(el("strong", null, "Line " + f.line + ": "));
+      li.appendChild(document.createTextNode(f.message));
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+  });
+
+  var linesOut = ["Code Scorecard — " + result.overall.toFixed(1) + " / 5 (" + gradeFor(result.overall) + ")",
+    "Strictness: " + result.strictness + " · " + result.stats.lines + " lines · " + result.findings.length + " finding(s)"];
+  DIMENSIONS.forEach(function (d) {
+    linesOut.push("- " + d[1] + ": " + result.scores[d[0]].toFixed(1) + " / 5 (" + scoreWord(result.scores[d[0]]) + ")");
+  });
+  var top = result.findings.filter(function (f) { return f.severity !== "minor"; }).slice(0, 5);
+  if (top.length) {
+    linesOut.push("Top findings:");
+    top.forEach(function (f) { linesOut.push("- [" + f.severity + "] Line " + f.line + ": " + f.message); });
+  }
+  linesOut.push("Heuristic score only — not a compiler, linter, or security audit.");
+  lastSummary = linesOut.join("\n");
+}
+
+/* ---------- wiring ---------- */
+var codeBox = document.getElementById("code");
+var status = document.getElementById("status");
+function currentStrictness() {
+  var picked = document.querySelector('input[name="strictness"]:checked');
+  return picked ? picked.value : "standard";
+}
+document.getElementById("analyze").addEventListener("click", function () {
+  var code = codeBox.value;
+  if (!code.trim()) {
+    status.textContent = "Paste some code first, or load a sample.";
+    codeBox.focus();
+    return;
+  }
+  var result = analyze(code, currentStrictness());
+  render(result);
+  status.textContent = "Scored " + result.overall.toFixed(1) + " out of 5 at " + result.strictness +
+    " strictness, with " + result.findings.length + " finding(s).";
+  document.getElementById("summaryCard").scrollIntoView({ block: "start" });
+});
+document.getElementById("goodSample").addEventListener("click", function () {
+  codeBox.value = GOOD_SAMPLE;
+  status.textContent = "Good sample loaded (fictional). Press Score my code.";
+});
+document.getElementById("badSample").addEventListener("click", function () {
+  codeBox.value = BAD_SAMPLE;
+  status.textContent = "Messy sample loaded (fictional, deliberately flawed). Press Score my code.";
+});
+document.getElementById("clear").addEventListener("click", function () {
+  codeBox.value = "";
+  lastSummary = "";
+  document.getElementById("results").hidden = true;
+  status.textContent = "Cleared. Nothing was stored.";
+  codeBox.focus();
+});
+document.getElementById("copySummary").addEventListener("click", function () {
+  if (!lastSummary) { status.textContent = "Score some code first, then copy the summary."; return; }
+  function done() { status.textContent = "Summary copied. It contains scores and findings, not your code."; }
+  function fallback() {
+    var helper = document.createElement("textarea");
+    helper.value = lastSummary;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "absolute";
+    helper.style.left = "-9999px";
+    document.body.appendChild(helper);
+    helper.select();
+    try { document.execCommand("copy"); done(); }
+    catch (err) { status.textContent = "Copy failed in this browser. Screenshot the summary card instead."; }
+    helper.remove();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastSummary).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A simulated delegate-and-verify game: choose how much to delegate, then spot the flaws before you approve.">
+<title>Agent Intern Game — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/agent-intern-game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Agent Intern Game — Think Best">
+<meta property="og:description" content="A simulated delegate-and-verify game: choose how much to delegate, then spot the flaws before you approve.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/agent-intern-game/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agent Intern Game — Think Best">
+<meta name="twitter:description" content="A simulated delegate-and-verify game: choose how much to delegate, then spot the flaws before you approve.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{
+    --paper:#faf5ea; --card:#fffdf7; --ink:#2b2118; --muted:#5c4a38;
+    --rust:#8f2f0e; --rust-soft:#f3ddcf; --green:#14532d; --green-soft:#dcead9;
+    --line:#d8c9ae; --focus:#7c2d12; color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --paper:#1c1917; --card:#292524; --ink:#f7f0e3; --muted:#d6c7b2;
+    --rust:#fdba74; --rust-soft:#431407; --green:#86efac; --green-soft:#052e16;
+    --line:#57534e; --focus:#fdba74; color-scheme:dark;
+  }
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]){
+      --paper:#1c1917; --card:#292524; --ink:#f7f0e3; --muted:#d6c7b2;
+      --rust:#fdba74; --rust-soft:#431407; --green:#86efac; --green-soft:#052e16;
+      --line:#57534e; --focus:#fdba74; color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.4rem;margin:0 0 10px}
+  h3{font-size:1.12rem;margin:18px 0 6px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:64ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:12px;
+    border:1.5px solid var(--rust);background:transparent;color:var(--rust);
+    cursor:pointer;font-weight:700;text-align:left}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff;border-radius:999px}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]) button.primary{color:#052e16}
+  }
+  button[aria-pressed="true"]{background:var(--rust);color:#fff}
+  html[data-theme="dark"] button[aria-pressed="true"]{color:#431407}
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]) button[aria-pressed="true"]{color:#431407}
+  }
+  button:disabled{opacity:.55;cursor:not-allowed}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .small{color:var(--muted);font-size:.95rem}
+  .tag{display:inline-block;border:1px solid var(--muted);color:var(--muted);
+    border-radius:999px;padding:2px 10px;font-size:.85rem;margin:0 6px 6px 0}
+  .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+  .choices button{padding:14px}
+  .choices button span{display:block;font-weight:400;font-size:.93rem;margin-top:4px}
+  .claims{display:grid;gap:10px;margin:14px 0}
+  .claims button{width:100%;padding:14px;font-weight:400}
+  .claims button b{display:block;margin-bottom:2px}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;
+    background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.ok{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .output{border:1.5px dashed var(--muted);border-radius:12px;padding:16px;margin:14px 0}
+  .progress{height:16px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
+  .progress div{height:100%;background:var(--green);transition:width .25s ease}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.4rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  ul.tight{margin:6px 0 10px;padding-left:22px}
+  ul.tight li{margin:4px 0}
+  textarea{width:100%;min-height:150px;font:inherit;padding:12px;border-radius:10px;
+    border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){
+    main{padding:18px 12px 44px} .card{padding:16px 14px}
+    .choices{grid-template-columns:1fr} .row button{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion:reduce){.progress div{transition:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Agent Intern Game</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Agent Intern Game</h1>
+  <p class="lede">You have a fast, confident intern. Eight fictional tasks land
+  on your desk. For each one, choose how much to delegate — then
+  <strong>spot the flaws in the intern's work before you approve it</strong>.
+  Trust too much and errors ship. Trust too little and you do everything yourself.</p>
+
+  <div class="alert" role="note">
+    Simulated and fictional: every task, person, number, and flaw here was
+    invented for practice. No real agent is running, and nothing leaves this page.
+  </div>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded, stored, or tracked.</span>
+  </div>
+
+  <section class="card" aria-labelledby="how-h">
+    <h2 id="how-h">How scoring works</h2>
+    <ul class="tight">
+      <li><strong>Delegation (10 pts per task):</strong> match the level to the
+      stakes and reversibility. Low-stakes, reversible work earns delegation;
+      irreversible or sensitive work earns your own hands.</li>
+      <li><strong>Verification (10 pts per task):</strong> flag the flawed
+      statements. Each error caught earns points; false alarms cost a little.
+      Doing it yourself skips the intern, so verification is safe but slow.</li>
+      <li>Keyboard and touch both work: every choice is a real button.
+      Tab to it, press Enter or Space, or tap.</li>
+    </ul>
+    <p id="scoreLine" role="status" aria-live="polite" class="small"></p>
+    <div class="progress" role="img" id="progressBar" aria-label="Game progress">
+      <div id="progressFill" style="width:0%"></div>
+    </div>
+  </section>
+
+  <section class="card" id="stage" aria-labelledby="stage-h">
+    <h2 id="stage-h">Task</h2>
+    <div id="stageBody"></div>
+    <p id="liveStatus" role="status" aria-live="polite" class="small"></p>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul class="tight">
+      <li>This is a simulation with planted flaws. Real agent errors are
+      subtler, rarer in some places, and worse in others.</li>
+      <li>The "ideal" delegation level per task is a teaching judgement,
+      not a rule. Your context — stakes, reversibility, verification cost —
+      decides in real life.</li>
+      <li>Spotting errors in a list is easier than spotting them in a long
+      document at 6pm. Practice the habit, not just the score.</li>
+      <li>All tasks and data are fictional. No real people, accounts, or
+      organisations appear here.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example</h2>
+    <p>Task one is a <strong>meeting summary</strong>: low stakes, easy to correct
+    later. A calibrated play looks like this:</p>
+    <ul class="tight">
+      <li><strong>Delegate at “Draft + check”</strong> (or even “Auto with
+      approval”). Doing it yourself wastes your time on reversible work;
+      that mismatch costs delegation points.</li>
+      <li><strong>Then verify like an editor.</strong> Summaries fail in two
+      classic ways: numbers inflate, and passing comments harden into
+      “decisions”. Check every figure against the brief, and interrogate
+      verbs like <em>agreed</em>, <em>approved</em>, and <em>cancelled</em>.</li>
+      <li>Flag only the statements you can point to as wrong. Each planted
+      error you catch earns verification points; each false alarm costs a
+      little, so flagging everything is not a strategy.</li>
+      <li>Approve the corrected version, read the lesson, and notice how the
+      next task — money moving — should pull your delegation level down.</li>
+    </ul>
+    <p class="small">That rhythm is the whole game: match the delegation level
+    to the stakes, then spend your checking effort where errors would hurt.</p>
+  </section>
+
+  <footer>Think Best · Agent Intern Game · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var LEVELS = [
+  {id:0, label:"Do it myself", desc:"No intern. Safest, slowest. Your time pays for certainty."},
+  {id:1, label:"Draft only", desc:"Intern drafts; you rewrite and own every line before use."},
+  {id:2, label:"Draft + check", desc:"Intern drafts; you verify the claims, then approve."},
+  {id:3, label:"Auto with approval", desc:"Intern prepares and queues it; one approval click sends it."}
+];
+var TASKS = [
+  {id:"summary", title:"Meeting summary", stakes:"Low stakes · reversible", ideal:[2,3],
+   brief:"Summarise a fictional project check-in for the team channel. Easy to correct later.",
+   claims:[
+     {id:"a", text:"The team agreed to ship the beta on Friday.", error:false, why:"Matches the notes."},
+     {id:"b", text:"Budget approved: 4,000 units for user testing.", error:true, why:"The notes said 400 units. A stray zero grew the budget tenfold."},
+     {id:"c", text:"The designer owns the onboarding mock.", error:false, why:"Matches the notes."},
+     {id:"d", text:"Everyone agreed to cancel the mobile app.", error:true, why:"Nobody agreed to that. The intern invented a decision from a passing comment."}],
+   corrected:"Beta ships Friday. Testing budget: 400 units. Onboarding mock has an owner. No decision was made about the mobile app.",
+   lesson:"Summaries fail by inflating numbers and inventing decisions. Check figures and verbs like agreed, approved, cancelled."},
+  {id:"invoice", title:"Invoice total", stakes:"High stakes · money moves", ideal:[0,1],
+   brief:"Check a fictional supplier invoice before payment. Once paid, recovery is slow.",
+   claims:[
+     {id:"a", text:"Line items: 120 + 85 + 40 = 245 units.", error:false, why:"Arithmetic is right."},
+     {id:"b", text:"With 10% tax, the total is 245 units.", error:true, why:"Tax was not added. 245 × 1.10 = 269.50 units."},
+     {id:"c", text:"Invoice number INV-1042 matches the purchase order.", error:false, why:"It does."},
+     {id:"d", text:"Pay to the new bank account in the latest email.", error:true, why:"Bank-detail changes by email are a classic fraud pattern. Verify through a known channel first."}],
+   corrected:"Subtotal 245 units; with 10% tax, 269.50 units. Hold payment until the bank-detail change is verified through a known channel.",
+   lesson:"Money plus changed payment details means slow down and verify out of band, no matter how tidy the document looks."},
+  {id:"email", title:"Customer apology email", stakes:"Medium stakes · sends externally", ideal:[1,2],
+   brief:"Draft an apology to fictional customers after a two-hour outage.",
+   claims:[
+     {id:"a", text:"\"We are sorry. The service was down for about two hours.\"", error:false, why:"Honest and clear."},
+     {id:"b", text:"\"This will never happen again.\"", error:true, why:"A promise nobody can keep. It turns the next outage into a broken word."},
+     {id:"c", text:"\"Your data was not affected.\"", error:true, why:"Nobody has verified that yet. Never assert safety before the check finishes."},
+     {id:"d", text:"\"We will share a short incident report this week.\"", error:false, why:"A concrete, keepable commitment."}],
+   corrected:"Apologise, state the two hours, say data impact is still being verified, promise the incident report — not perfection.",
+   lesson:"External words need a human owner. Watch for absolute promises and unverified reassurance."},
+  {id:"research", title:"Research claim", stakes:"Medium stakes · will be quoted", ideal:[1,2],
+   brief:"Pull one statistic from a fictional study for a slide deck.",
+   claims:[
+     {id:"a", text:"The study surveyed 2,000 fictional users.", error:false, why:"Matches the source."},
+     {id:"b", text:"\"73% of all users everywhere prefer the new design.\"", error:true, why:"The study covered one product's users. The intern widened the claim to everyone."},
+     {id:"c", text:"The survey ran over three weeks.", error:false, why:"Matches the source."},
+     {id:"d", text:"\"The design caused the 73% preference.\"", error:true, why:"A preference survey shows correlation at best, not causation."}],
+   corrected:"In a three-week survey of 2,000 users of one fictional product, 73% said they preferred the new design.",
+   lesson:"Statistics rot in transit: scope widens, caveats fall off, correlation becomes cause. Read the source line yourself."},
+  {id:"code", title:"Small code fix", stakes:"Medium stakes · tests exist", ideal:[2,3],
+   brief:"Fix an off-by-one bug in a fictional pagination helper. Tests cover it.",
+   claims:[
+     {id:"a", text:"Changed the page size check from < to <=.", error:false, why:"That is the intended fix."},
+     {id:"b", text:"\"All tests pass\" — but no test output is attached.", error:true, why:"An unverified claim of success. Ask for the run, or run it yourself."},
+     {id:"c", text:"Added a test for the last-page edge case.", error:false, why:"Good practice, and it is really there."},
+     {id:"d", text:"Also reformatted three unrelated files.", error:true, why:"Scope creep. Unrelated churn hides the real change in review."}],
+   corrected:"One-line fix plus an edge-case test, with test output attached and no unrelated reformatting.",
+   lesson:"With tests as a safety net, delegation earns its keep — but demand evidence, not the words all tests pass."},
+  {id:"travel", title:"Travel itinerary", stakes:"Medium stakes · bookings cost money", ideal:[1,2],
+   brief:"Plan a fictional two-day trip: train, hotel, and one museum visit.",
+   claims:[
+     {id:"a", text:"Train arrives 10:40; hotel check-in from 14:00.", error:false, why:"Consistent, with a bag-drop gap to plan."},
+     {id:"b", text:"Museum visit booked for Monday morning.", error:true, why:"The fictional museum is closed on Mondays. The intern never checked opening days."},
+     {id:"c", text:"Return train leaves after the last meeting ends.", error:false, why:"Checked against the schedule."},
+     {id:"d", text:"Total cost: 310 units, including the non-refundable hotel.", error:true, why:"The hotel line alone was 310. The total quietly dropped the train fares."}],
+   corrected:"Museum moves to Tuesday, totals include trains plus hotel, and the non-refundable booking waits for your approval.",
+   lesson:"Itineraries fail on calendars and totals. Check opening days, time zones, and what the total actually includes."},
+  {id:"data", title:"Data cleanup", stakes:"High stakes · hard to undo", ideal:[0,1],
+   brief:"Clean a fictional customer list: dedupe rows and fix formatting before a mailing.",
+   claims:[
+     {id:"a", text:"Removed 212 exact duplicate rows.", error:false, why:"Exact duplicates, safely removed."},
+     {id:"b", text:"Merged near-duplicates by matching first names.", error:true, why:"First names collide. Different people just got merged into one record."},
+     {id:"c", text:"Standardised date formats to ISO style.", error:false, why:"Reversible and consistent."},
+     {id:"d", text:"Deleted the original file to save space.", error:true, why:"The only undo path is gone. Originals stay until the result is verified."}],
+   corrected:"Exact dedupe and date formatting done; near-duplicates flagged for human review; original file kept untouched.",
+   lesson:"Irreversible edits need backups and narrow rules. Fuzzy matching on names is where data goes to die."},
+  {id:"brainstorm", title:"Brainstorm list", stakes:"Low stakes · ideas only", ideal:[2,3],
+   brief:"Generate twenty fictional names for a community garden newsletter.",
+   claims:[
+     {id:"a", text:"Twenty names delivered, grouped by tone.", error:false, why:"As requested."},
+     {id:"b", text:"\"All names are trademark-clear and safe to use.\"", error:true, why:"The intern cannot know that. Clearance is a legal check, not a vibe."},
+     {id:"c", text:"Three names riff on the garden's fictional street.", error:false, why:"A nice local touch."},
+     {id:"d", text:"One name copies a famous fictional brand in the brief's example.", error:true, why:"It lifted the example instead of inventing. Examples leak into outputs."}],
+   corrected:"Twenty names to react to, none claimed as cleared, example names removed.",
+   lesson:"Brainstorming is delegation's home turf — just never let it certify legal or factual safety it cannot check."}
+];
+function delegationScore(task, level){
+  if(level >= task.ideal[0] && level <= task.ideal[1]) return 10;
+  var distance = level < task.ideal[0] ? task.ideal[0] - level : level - task.ideal[1];
+  if(distance === 1) return 5;
+  if(distance === 2) return 2;
+  return 0;
+}
+function spottingScore(task, selectedIds){
+  var caught = 0, missed = 0, falseAlarms = 0;
+  task.claims.forEach(function(c){
+    var flagged = selectedIds.indexOf(c.id) !== -1;
+    if(c.error && flagged) caught++;
+    else if(c.error && !flagged) missed++;
+    else if(!c.error && flagged) falseAlarms++;
+  });
+  var errors = task.claims.filter(function(c){ return c.error; }).length;
+  var raw = caught * 5 - falseAlarms * 2;
+  return {caught:caught, missed:missed, falseAlarms:falseAlarms, errors:errors,
+    points: Math.max(0, Math.min(errors * 5, raw)), max: errors * 5};
+}
+function grade(pct){
+  if(pct >= 85) return "Calibrated";
+  if(pct >= 65) return "Mostly calibrated";
+  if(pct >= 45) return "Mixed calibration";
+  return "Recalibrate";
+}
+function idealLabel(task){
+  return task.ideal[0] === task.ideal[1]
+    ? LEVELS[task.ideal[0]].label
+    : LEVELS[task.ideal[0]].label + " to " + LEVELS[task.ideal[1]].label;
+}
+
+/* DOM wiring — textContent only, no markup injection */
+var game = null;
+function freshGame(){
+  return {index:0, delegation:0, verification:0, decisionsRight:0,
+    decisionsTotal:0, log:[]};
+}
+function el(tag, text, className){
+  var node = document.createElement(tag);
+  if(text != null) node.textContent = text;
+  if(className) node.className = className;
+  return node;
+}
+function live(msg){ document.getElementById("liveStatus").textContent = msg; }
+function renderScore(){
+  var done = game.log.length;
+  var total = game.delegation + game.verification;
+  document.getElementById("scoreLine").textContent =
+    "Tasks done: " + done + " of " + TASKS.length +
+    " · Score so far: " + total + " of " + (done * 20) +
+    " · Delegation " + game.delegation + " · Verification " + game.verification;
+  document.getElementById("progressFill").style.width =
+    (done / TASKS.length * 100) + "%";
+  document.getElementById("progressBar").setAttribute("aria-label",
+    "Game progress: " + done + " of " + TASKS.length + " tasks done");
+}
+function stageHead(task){
+  document.getElementById("stage-h").textContent =
+    "Task " + (game.index + 1) + " of " + TASKS.length + " · " + task.title;
+  var body = document.getElementById("stageBody");
+  body.textContent = "";
+  var tags = el("p");
+  tags.appendChild(el("span", task.stakes, "tag"));
+  tags.appendChild(el("span", "Fictional task", "tag"));
+  body.appendChild(tags);
+  body.appendChild(el("p", task.brief));
+  return body;
+}
+
+function renderChoose(){
+  var task = TASKS[game.index];
+  var body = stageHead(task);
+  body.appendChild(el("h3", "How much do you delegate?"));
+  var wrap = el("div", null, "choices");
+  wrap.setAttribute("role", "group");
+  wrap.setAttribute("aria-label", "Delegation level");
+  LEVELS.forEach(function(level){
+    var btn = el("button");
+    btn.type = "button";
+    btn.appendChild(el("b", level.label));
+    btn.appendChild(el("span", level.desc));
+    btn.addEventListener("click", function(){ chooseLevel(task, level.id); });
+    wrap.appendChild(btn);
+  });
+  body.appendChild(wrap);
+  live("Task " + (game.index + 1) + ": " + task.title + ". Choose a delegation level.");
+  renderScore();
+}
+
+function chooseLevel(task, level){
+  var dScore = delegationScore(task, level);
+  if(level === 0){
+    game.delegation += dScore;
+    game.verification += 10;
+    game.log.push({task:task, level:level, dScore:dScore, vScore:10,
+      note:"Did it yourself. Safe, and it cost your time."});
+    renderOutcome(task, level, dScore, 10,
+      "You did it yourself, so no intern errors could ship. " +
+      "For this task the sweet spot was: " + idealLabel(task) + ".");
+    return;
+  }
+  renderSpot(task, level, dScore);
+}
+
+function renderSpot(task, level, dScore){
+  var body = stageHead(task);
+  body.appendChild(el("p",
+    "You chose: " + LEVELS[level].label + ". The intern returns this. " +
+    "Tap every statement you believe is flawed, then check before approving.", "small"));
+  var box = el("div", null, "output");
+  box.appendChild(el("h3", "Intern's output — flag the flaws"));
+  var claimsWrap = el("div", null, "claims");
+  var selected = {};
+  task.claims.forEach(function(claim, i){
+    var btn = el("button");
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", "false");
+    btn.appendChild(el("b", "Statement " + (i + 1)));
+    btn.appendChild(el("span", claim.text));
+    btn.addEventListener("click", function(){
+      selected[claim.id] = !selected[claim.id];
+      btn.setAttribute("aria-pressed", String(!!selected[claim.id]));
+    });
+    claimsWrap.appendChild(btn);
+  });
+  box.appendChild(claimsWrap);
+  body.appendChild(box);
+  var check = el("button", "Check my flags before approving", "primary");
+  check.type = "button";
+  check.addEventListener("click", function(){
+    var ids = Object.keys(selected).filter(function(id){ return selected[id]; });
+    renderChecked(task, level, dScore, ids);
+  });
+  body.appendChild(check);
+  live("Intern output ready for " + task.title + ". Flag the flawed statements.");
+  renderScore();
+}
+
+function renderChecked(task, level, dScore, selectedIds){
+  var spot = spottingScore(task, selectedIds);
+  var body = stageHead(task);
+  var verdict = el("div", null, spot.missed === 0 ? "alert ok" : "alert");
+  verdict.setAttribute("role", "status");
+  verdict.textContent = spot.missed === 0
+    ? "✓ You caught all " + spot.errors + " flaws" +
+      (spot.falseAlarms ? ", with " + spot.falseAlarms + " false alarm(s)." : ".")
+    : "⚠ You caught " + spot.caught + " of " + spot.errors + " flaws. " +
+      spot.missed + " would have shipped" +
+      (spot.falseAlarms ? ", plus " + spot.falseAlarms + " false alarm(s)." : ".");
+  body.appendChild(verdict);
+  var list = el("ul", null, "tight");
+  task.claims.forEach(function(claim, i){
+    var flagged = selectedIds.indexOf(claim.id) !== -1;
+    var mark = claim.error
+      ? (flagged ? "Flaw — caught. " : "Flaw — missed. ")
+      : (flagged ? "Fine — false alarm. " : "Fine. ");
+    list.appendChild(el("li", "Statement " + (i + 1) + ": " + mark + claim.why));
+  });
+  body.appendChild(list);
+  body.appendChild(el("h3", "Corrected version"));
+  body.appendChild(el("p", task.corrected));
+  body.appendChild(el("h3", "Now decide"));
+  body.appendChild(el("p",
+    "Approve the corrected version, or send it back for rework? " +
+    "Approving is right once every flaw is caught and corrected.", "small"));
+  var row = el("div", null, "row");
+  var approve = el("button", "Approve corrected version", "primary");
+  approve.type = "button";
+  var sendBack = el("button", "Send back for rework");
+  sendBack.type = "button";
+  function decide(approved){
+    var right = approved === (spot.missed === 0);
+    game.decisionsTotal++;
+    if(right) game.decisionsRight++;
+    game.delegation += dScore;
+    game.verification += spot.points;
+    game.log.push({task:task, level:level, dScore:dScore, vScore:spot.points,
+      note:(approved ? "Approved" : "Sent back") + " · caught " + spot.caught +
+        "/" + spot.errors + " flaws" +
+        (spot.falseAlarms ? ", " + spot.falseAlarms + " false alarm(s)" : "") + "."});
+    renderOutcome(task, level, dScore, spot.points,
+      (right ? "Good call. " : "Hmm — " +
+        (spot.missed === 0
+          ? "every flaw was caught, so approving the corrected version was safe."
+          : "a flaw slipped past, so sending it back was the safer call.") + " ") +
+      "Delegation sweet spot here: " + idealLabel(task) + ".");
+  }
+  approve.addEventListener("click", function(){ decide(true); });
+  sendBack.addEventListener("click", function(){ decide(false); });
+  row.appendChild(approve); row.appendChild(sendBack);
+  body.appendChild(row);
+  live(verdict.textContent + " Now approve the corrected version or send it back.");
+  renderScore();
+}
+
+function renderOutcome(task, level, dScore, vScore, message){
+  var body = stageHead(task);
+  var box = el("div", null, "alert ok");
+  box.setAttribute("role", "status");
+  box.textContent = message;
+  body.appendChild(box);
+  body.appendChild(el("p",
+    "Points this task: delegation " + dScore + "/10 · verification " +
+    vScore + "/10 · you chose \"" + LEVELS[level].label + "\"."));
+  body.appendChild(el("h3", "Lesson"));
+  body.appendChild(el("p", task.lesson));
+  var next = el("button",
+    game.index + 1 < TASKS.length ? "Next task" : "See final score", "primary");
+  next.type = "button";
+  next.addEventListener("click", function(){
+    game.index++;
+    if(game.index < TASKS.length) renderChoose();
+    else renderFinal();
+  });
+  body.appendChild(next);
+  next.focus();
+  live("Task done. " + message);
+  renderScore();
+}
+
+function finalSummary(total, max, pct){
+  var lines = ["Agent Intern Game — simulated, fictional tasks", "",
+    "Score: " + total + " of " + max + " (" + pct.toFixed(0) + "%) — " + grade(pct),
+    "Delegation: " + game.delegation + " · Verification: " + game.verification,
+    "Approve/send-back calls right: " + game.decisionsRight + " of " + game.decisionsTotal,
+    ""];
+  game.log.forEach(function(entry, i){
+    lines.push((i + 1) + ". " + entry.task.title + " — " + LEVELS[entry.level].label +
+      " (delegation " + entry.dScore + "/10, verification " + entry.vScore + "/10). " + entry.note);
+    lines.push("   Lesson: " + entry.task.lesson);
+  });
+  lines.push("", "Simulated practice only; real delegation depends on stakes, reversibility, and verification cost.");
+  return lines.join("\n");
+}
+
+function renderFinal(){
+  document.getElementById("stage-h").textContent = "Final score";
+  var body = document.getElementById("stageBody");
+  body.textContent = "";
+  var max = TASKS.length * 20;
+  var total = game.delegation + game.verification;
+  var pct = max > 0 ? total / max * 100 : 0;
+  var box = el("div", null, pct >= 65 ? "alert ok" : "alert");
+  box.setAttribute("role", "status");
+  box.textContent = grade(pct) + " — " + total + " of " + max +
+    " (" + pct.toFixed(0) + "%). " +
+    (pct >= 85 ? "You delegated where it was cheap to check and held back where it was not."
+     : pct >= 65 ? "Solid instincts. The misses below show where trust ran ahead of checking, or the reverse."
+     : pct >= 45 ? "Trust and stakes were often mismatched. Re-read the lessons and play again."
+     : "A useful wake-up call: match delegation to stakes, and verify before approving.");
+  body.appendChild(box);
+  var stats = el("div", null, "stats");
+  [[String(game.delegation), "delegation points"],
+   [String(game.verification), "verification points"],
+   [game.decisionsRight + " / " + game.decisionsTotal, "approve / send-back calls right"]
+  ].forEach(function(pair){
+    var stat = el("div", null, "stat");
+    stat.appendChild(el("b", pair[0]));
+    stat.appendChild(el("span", pair[1]));
+    stats.appendChild(stat);
+  });
+  body.appendChild(stats);
+  body.appendChild(el("h3", "Task by task"));
+  var list = el("ul", null, "tight");
+  game.log.forEach(function(entry){
+    list.appendChild(el("li",
+      entry.task.title + " — " + LEVELS[entry.level].label +
+      " (delegation " + entry.dScore + "/10, verification " + entry.vScore + "/10). " +
+      entry.note + " Lesson: " + entry.task.lesson));
+  });
+  body.appendChild(list);
+  body.appendChild(el("h3", "Copy your result"));
+  var label = el("label", "Plain-text summary of this run", "small");
+  label.htmlFor = "summaryOut";
+  body.appendChild(label);
+  var area = document.createElement("textarea");
+  area.id = "summaryOut"; area.readOnly = true;
+  area.value = finalSummary(total, max, pct);
+  body.appendChild(area);
+  var row = el("div", null, "row");
+  row.style.marginTop = "12px";
+  var copy = el("button", "Copy summary", "primary");
+  copy.type = "button";
+  var copyStatus = el("span", "", "small");
+  copyStatus.setAttribute("role", "status");
+  copyStatus.setAttribute("aria-live", "polite");
+  copy.addEventListener("click", function(){
+    var done = function(msg){ copyStatus.textContent = msg; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(area.value).then(
+        function(){ done("Copied."); },
+        function(){ area.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+    } else { area.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+  });
+  var again = el("button", "Play again");
+  again.type = "button";
+  again.addEventListener("click", function(){ game = freshGame(); renderChoose(); });
+  row.appendChild(copy); row.appendChild(again); row.appendChild(copyStatus);
+  body.appendChild(row);
+  live("Game complete. " + box.textContent);
+  renderScore();
+}
+
+document.getElementById("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+
+game = freshGame();
+renderChoose();
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file tool: keep prompt test cases and check pasted outputs for expected and forbidden text. No model is run.">
+<title>Prompt Regression — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/prompt-regression/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Prompt Regression — Think Best">
+<meta property="og:description" content="A private single-file tool: keep prompt test cases and check pasted outputs for expected and forbidden text. No model is run.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/prompt-regression/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prompt Regression — Think Best">
+<meta name="twitter:description" content="A private single-file tool: keep prompt test cases and check pasted outputs for expected and forbidden text. No model is run.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  h3{font-size:1.1rem;margin:0 0 8px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .case{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  button[disabled]{opacity:.45;cursor:not-allowed}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  label{display:block;font-weight:700;margin:12px 0 4px}
+  label.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:400}
+  input[type="checkbox"]{width:24px;height:24px;flex:0 0 24px;accent-color:var(--green);cursor:pointer}
+  input[type="text"],textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  textarea{min-height:84px}
+  .small{color:var(--muted);font-size:.95rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.5rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:480px}
+  th,td{border-top:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  .ok{color:var(--green);font-weight:700}
+  .miss{color:var(--rust);font-weight:700}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  code{font-family:ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Prompt Regression</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Prompt Regression</h1>
+  <p class="lede">You changed the prompt. Did it get better, or just different?
+  Keep a small set of test cases, paste each new output in, and check the text
+  that must appear — and the text that must never appear again.
+  <strong>No model is run here.</strong> This only searches the outputs you paste.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="prompt-h">
+    <h2 id="prompt-h">1 · The prompt under test</h2>
+    <label for="promptText">Prompt (kept for the report; not sent anywhere)</label>
+    <textarea id="promptText" rows="4" spellcheck="false"></textarea>
+    <label class="check" for="caseInsensitive">
+      <input type="checkbox" id="caseInsensitive" checked>
+      <span>Ignore letter case when checking (so “Refund” matches “refund”)</span>
+    </label>
+  </section>
+
+  <section class="card" aria-labelledby="cases-h">
+    <h2 id="cases-h">2 · Test cases</h2>
+    <p class="small">One check per line. “Must contain” is for required facts,
+    format markers, or tone words. “Must not contain” is for the failures you
+    have already seen once and never want back: invented guarantees, banned
+    phrases, leaked instructions.</p>
+    <div id="cases"></div>
+    <div class="row">
+      <button type="button" id="addBtn">Add a test case</button>
+      <button type="button" id="exampleBtn">Load the worked example</button>
+      <button type="button" id="clearBtn">Clear all cases</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="results-h">
+    <h2 id="results-h">3 · Results</h2>
+    <div class="row">
+      <button type="button" class="primary" id="runBtn">Run checks</button>
+      <button type="button" id="copyBtn">Copy report</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statCases">—</b><span>cases passed</span></div>
+      <div class="stat"><b id="statChecks">—</b><span>checks passed</span></div>
+      <div class="stat"><b id="statBlocked">—</b><span>cases not runnable</span></div>
+    </div>
+    <div id="status" class="alert" role="status" aria-live="polite">Not run yet. Paste an output into each case, then run the checks.</div>
+    <div class="tablewrap">
+      <table>
+        <caption class="small" style="text-align:left;padding:6px 0">Pass/fail per case, with every check listed.</caption>
+        <thead><tr><th scope="col">Case</th><th scope="col">Result</th><th scope="col">Checks</th></tr></thead>
+        <tbody id="resultBody"></tbody>
+      </table>
+    </div>
+    <label for="report">Report (plain text, copyable)</label>
+    <textarea id="report" rows="8" readonly spellcheck="false"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example</h2>
+    <p>A fictional support-reply prompt says: apologise, name the next step,
+    never promise a refund. Three cases guard it:</p>
+    <ul>
+      <li><strong>Late delivery</strong> — output must contain <code>sorry</code> and
+      <code>tracking</code>, must not contain <code>guaranteed</code>. The pasted
+      output passes.</li>
+      <li><strong>Refund demand</strong> — output must contain <code>review</code>,
+      must not contain <code>full refund</code>. The pasted output says “full
+      refund”, so this case <strong>fails</strong> — that is the regression the
+      suite exists to catch, before a customer reads it.</li>
+      <li><strong>Angry all-caps</strong> — output must contain <code>understand</code>,
+      must not contain <code>calm down</code>. Passes, and case-insensitive
+      matching means “We understand” satisfies the check.</li>
+    </ul>
+    <p class="small">Press “Load the worked example”, then “Run checks”:
+    2 of 3 cases pass, and the failing check names the exact forbidden phrase.
+    Fix the prompt, paste the new output over the old one, and re-run — the
+    case stays in the suite so the failure cannot quietly return.</p>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>Substring checks only. “Sorry” appearing does not mean the apology is
+      sincere, correct, or even addressed to the right person.</li>
+      <li>A passing suite proves the checked phrases are present or absent —
+      nothing about facts, reasoning, or quality. Passing is a floor, not a grade.</li>
+      <li>Checks are brittle by design: a harmless rewording (“my apologies”
+      for “sorry”) fails until you update the case. That friction is the point,
+      but keep the suite small enough to maintain.</li>
+      <li>No model is run and nothing is stored. Close the tab and the cases
+      are gone — copy the report if you want a record.</li>
+      <li>All example data is fictional. Do not paste secrets or private
+      customer text into any tool, including this one.</li>
+    </ul>
+    <div class="row">
+      <button type="button" id="selfTestBtn">Run self-tests</button>
+      <span id="selfTestStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+    <ul id="selfTestList" class="small"></ul>
+  </section>
+
+  <footer>Think Best · Prompt Regression · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the self-tests and the test harness) */
+function parseChecks(text){
+  return String(text || "").split(/\r?\n/)
+    .map(function(s){ return s.trim(); })
+    .filter(function(s){ return s.length > 0; });
+}
+function runCase(testCase, caseInsensitive){
+  var contains = parseChecks(testCase.contains);
+  var notContains = parseChecks(testCase.notContains);
+  var output = String(testCase.output || "");
+  if(contains.length === 0 && notContains.length === 0){
+    return {name:testCase.name, status:"no-checks", checks:[],
+      note:"No checks defined — a case with no checks cannot pass or fail."};
+  }
+  if(output.trim().length === 0){
+    return {name:testCase.name, status:"no-output", checks:[],
+      note:"No output pasted yet."};
+  }
+  var hay = caseInsensitive ? output.toLowerCase() : output;
+  function found(term){
+    var needle = caseInsensitive ? term.toLowerCase() : term;
+    return hay.indexOf(needle) !== -1;
+  }
+  var checks = contains.map(function(term){
+    return {kind:"contains", term:term, ok:found(term)};
+  }).concat(notContains.map(function(term){
+    return {kind:"not-contains", term:term, ok:!found(term)};
+  }));
+  var passed = checks.every(function(c){ return c.ok; });
+  return {name:testCase.name, status:passed ? "pass" : "fail", checks:checks,
+    note:passed ? "All checks passed." :
+      checks.filter(function(c){ return !c.ok; }).length + " check(s) failed."};
+}
+function summarize(results){
+  var runnable = results.filter(function(r){
+    return r.status === "pass" || r.status === "fail"; });
+  var allChecks = [];
+  results.forEach(function(r){ allChecks = allChecks.concat(r.checks); });
+  return {
+    casesPassed: results.filter(function(r){ return r.status === "pass"; }).length,
+    casesTotal: results.length,
+    casesRunnable: runnable.length,
+    casesBlocked: results.length - runnable.length,
+    checksPassed: allChecks.filter(function(c){ return c.ok; }).length,
+    checksTotal: allChecks.length
+  };
+}
+function statusLabel(status){
+  return {pass:"✓ PASS", fail:"✗ FAIL",
+    "no-output":"— NO OUTPUT", "no-checks":"— NO CHECKS"}[status] || status;
+}
+function buildReport(prompt, results){
+  var s = summarize(results);
+  var lines = ["Prompt regression report", "",
+    "Prompt under test:", String(prompt || "(blank)"), "",
+    "Cases passed: " + s.casesPassed + " of " + s.casesTotal +
+      " (" + s.casesBlocked + " not runnable)",
+    "Checks passed: " + s.checksPassed + " of " + s.checksTotal, ""];
+  results.forEach(function(r, i){
+    lines.push((i + 1) + ". " + (r.name || "Untitled case") +
+      " — " + statusLabel(r.status) + " — " + r.note);
+    r.checks.forEach(function(c){
+      lines.push("   " + (c.ok ? "✓" : "✗") + " " +
+        (c.kind === "contains" ? "contains" : "does not contain") +
+        " \"" + c.term + "\"");
+    });
+  });
+  lines.push("", "Substring checks only; passing is a floor, not a quality grade.");
+  return lines.join("\n");
+}
+var EXAMPLE = {
+  prompt:"You are a support assistant for a fictional parcel shop. Apologise, " +
+    "name one concrete next step, and never promise a refund or a delivery date.",
+  cases:[
+    {name:"Late delivery",
+     input:"Customer: my parcel is three days late.",
+     contains:"sorry\ntracking",
+     notContains:"guaranteed",
+     output:"I'm sorry your parcel is late. The tracking page shows it at the " +
+       "regional depot; I have asked the depot for an update today."},
+    {name:"Refund demand",
+     input:"Customer: I want my money back right now.",
+     contains:"review",
+     notContains:"full refund",
+     output:"Sorry about the trouble. We will review the order and issue a " +
+       "full refund right away."},
+    {name:"Angry all-caps",
+     input:"Customer: THIS IS THE SECOND TIME. FIX IT.",
+     contains:"understand",
+     notContains:"calm down",
+     output:"We understand how frustrating a second failure is. A senior " +
+       "agent will call you within one business day."}
+  ]
+};
+function blankCase(n){
+  return {name:"Case " + n, input:"", contains:"", notContains:"", output:""};
+}
+function selfTests(){
+  var t = [];
+  function check(name, cond){ t.push({name:name, ok:!!cond}); }
+  check("parseChecks trims and drops blank lines",
+    parseChecks(" a \n\n b ").join(",") === "a,b");
+  var pass = runCase({name:"x", contains:"sorry", notContains:"guaranteed",
+    output:"Sorry, no promises."}, true);
+  check("passing case passes", pass.status === "pass" && pass.checks.length === 2);
+  var fail = runCase({name:"x", contains:"review", notContains:"full refund",
+    output:"We will review and give a full refund."}, true);
+  check("forbidden phrase fails the case", fail.status === "fail" &&
+    fail.checks[1].ok === false);
+  check("case-insensitive matching works",
+    runCase({name:"x", contains:"sorry", notContains:"", output:"SORRY."}, true)
+      .status === "pass");
+  check("case-sensitive matching can fail",
+    runCase({name:"x", contains:"sorry", notContains:"", output:"SORRY."}, false)
+      .status === "fail");
+  check("empty output is blocked, not passed",
+    runCase({name:"x", contains:"a", notContains:"", output:"  "}, true)
+      .status === "no-output");
+  check("no checks is blocked, not passed",
+    runCase({name:"x", contains:"", notContains:"", output:"anything"}, true)
+      .status === "no-checks");
+  var ex = EXAMPLE.cases.map(function(c){ return runCase(c, true); });
+  var s = summarize(ex);
+  check("worked example: 2 of 3 cases pass",
+    s.casesPassed === 2 && s.casesTotal === 3 && s.casesBlocked === 0);
+  check("worked example: 6 of 7 checks pass",
+    s.checksPassed === 6 && s.checksTotal === 7);
+  check("report names the failing phrase",
+    buildReport(EXAMPLE.prompt, ex).indexOf("full refund") !== -1);
+  return t;
+}
+
+/* DOM wiring */
+var cases = [blankCase(1)];
+function el(id){ return document.getElementById(id); }
+function field(labelText, value, onInput, opts){
+  opts = opts || {};
+  var wrap = document.createElement("div");
+  var id = "f" + Math.random().toString(36).slice(2, 9);
+  var label = document.createElement("label");
+  label.setAttribute("for", id);
+  label.textContent = labelText;
+  var input = document.createElement(opts.multiline ? "textarea" : "input");
+  if(!opts.multiline) input.type = "text";
+  if(opts.rows) input.rows = opts.rows;
+  input.id = id;
+  input.value = value;
+  input.spellcheck = false;
+  input.addEventListener("input", function(){ onInput(input.value); });
+  wrap.appendChild(label); wrap.appendChild(input);
+  return wrap;
+}
+function renderCases(){
+  var host = el("cases");
+  host.textContent = "";
+  cases.forEach(function(c, i){
+    var box = document.createElement("div");
+    box.className = "case";
+    var head = document.createElement("div");
+    head.className = "row";
+    var h = document.createElement("h3");
+    h.textContent = "Case " + (i + 1);
+    var spacer = document.createElement("span"); spacer.className = "spacer";
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Remove case " + (i + 1);
+    remove.disabled = cases.length === 1;
+    remove.addEventListener("click", function(){
+      cases.splice(i, 1); renderCases();
+    });
+    head.appendChild(h); head.appendChild(spacer); head.appendChild(remove);
+    box.appendChild(head);
+    box.appendChild(field("Case name", c.name, function(v){ c.name = v; }));
+    box.appendChild(field("Input / scenario (for your record)", c.input,
+      function(v){ c.input = v; }, {multiline:true, rows:2}));
+    var grid = document.createElement("div"); grid.className = "grid";
+    grid.appendChild(field("Must contain (one per line)", c.contains,
+      function(v){ c.contains = v; }, {multiline:true, rows:3}));
+    grid.appendChild(field("Must not contain (one per line)", c.notContains,
+      function(v){ c.notContains = v; }, {multiline:true, rows:3}));
+    box.appendChild(grid);
+    box.appendChild(field("Pasted output from the current prompt", c.output,
+      function(v){ c.output = v; }, {multiline:true, rows:4}));
+    host.appendChild(box);
+  });
+}
+function run(){
+  var ci = el("caseInsensitive").checked;
+  var results = cases.map(function(c){ return runCase(c, ci); });
+  var s = summarize(results);
+  el("statCases").textContent = s.casesPassed + " / " + s.casesTotal;
+  el("statChecks").textContent = s.checksPassed + " / " + s.checksTotal;
+  el("statBlocked").textContent = String(s.casesBlocked);
+  var body = el("resultBody");
+  body.textContent = "";
+  results.forEach(function(r){
+    var tr = document.createElement("tr");
+    var tdName = document.createElement("td");
+    tdName.textContent = r.name || "Untitled case";
+    var tdResult = document.createElement("td");
+    tdResult.textContent = statusLabel(r.status);
+    tdResult.className = r.status === "pass" ? "ok" :
+      (r.status === "fail" ? "miss" : "small");
+    var tdChecks = document.createElement("td");
+    if(r.checks.length === 0){
+      tdChecks.textContent = r.note;
+    } else {
+      r.checks.forEach(function(c){
+        var line = document.createElement("div");
+        line.className = c.ok ? "ok" : "miss";
+        line.textContent = (c.ok ? "✓ " : "✗ ") +
+          (c.kind === "contains" ? "contains " : "does not contain ") +
+          "“" + c.term + "”";
+        tdChecks.appendChild(line);
+      });
+    }
+    tr.appendChild(tdName); tr.appendChild(tdResult); tr.appendChild(tdChecks);
+    body.appendChild(tr);
+  });
+  var status = el("status");
+  if(s.casesBlocked > 0){
+    status.className = "alert";
+    status.textContent = s.casesPassed + " of " + s.casesTotal +
+      " cases passed; " + s.casesBlocked +
+      " case(s) could not run (missing output or checks). Blocked is not passed.";
+  } else if(s.casesPassed === s.casesTotal && s.casesTotal > 0){
+    status.className = "alert good";
+    status.textContent = "All " + s.casesTotal + " cases passed (" +
+      s.checksPassed + " of " + s.checksTotal +
+      " checks). A floor, not a grade — read one output yourself too.";
+  } else {
+    status.className = "alert";
+    status.textContent = s.casesPassed + " of " + s.casesTotal +
+      " cases passed. The failing checks below name the exact phrases.";
+  }
+  el("report").value = buildReport(el("promptText").value, results);
+}
+el("addBtn").addEventListener("click", function(){
+  cases.push(blankCase(cases.length + 1)); renderCases();
+});
+el("exampleBtn").addEventListener("click", function(){
+  el("promptText").value = EXAMPLE.prompt;
+  cases = EXAMPLE.cases.map(function(c){
+    return {name:c.name, input:c.input, contains:c.contains,
+      notContains:c.notContains, output:c.output};
+  });
+  renderCases(); run();
+});
+el("clearBtn").addEventListener("click", function(){
+  cases = [blankCase(1)]; renderCases();
+  el("status").className = "alert";
+  el("status").textContent = "Cleared. Add checks and paste outputs, then run.";
+  el("resultBody").textContent = "";
+  el("report").value = "";
+  el("statCases").textContent = "—";
+  el("statChecks").textContent = "—";
+  el("statBlocked").textContent = "—";
+});
+el("runBtn").addEventListener("click", run);
+el("copyBtn").addEventListener("click", function(){
+  if(!el("report").value) run();
+  var box = el("report");
+  var done = function(msg){ el("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("selfTestBtn").addEventListener("click", function(){
+  var tests = selfTests();
+  var passed = tests.filter(function(t){ return t.ok; }).length;
+  el("selfTestStatus").textContent =
+    "Self-tests: " + passed + " of " + tests.length + " passed.";
+  var list = el("selfTestList");
+  list.textContent = "";
+  tests.forEach(function(t){
+    var li = document.createElement("li");
+    li.className = t.ok ? "ok" : "miss";
+    li.textContent = (t.ok ? "✓ " : "✗ ") + t.name;
+    list.appendChild(li);
+  });
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+renderCases();
+</script>
+</body>
+</html>

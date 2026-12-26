@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file demo: build an agent handoff packet with state, next steps, blockers, and checksums. Nothing is sent or stored.">
+<title>Handoff Skill — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/handoff-skill/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Handoff Skill — Think Best">
+<meta property="og:description" content="A private single-file demo: build an agent handoff packet with state, next steps, blockers, and checksums. Nothing is sent or stored.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/handoff-skill/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Handoff Skill — Think Best">
+<meta name="twitter:description" content="A private single-file demo: build an agent handoff packet with state, next steps, blockers, and checksums. Nothing is sent or stored.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  label{display:block;font-weight:700;margin:14px 0 4px}
+  .hint{color:var(--muted);font-size:.92rem;font-weight:400;display:block}
+  input[type="text"],textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  textarea{min-height:84px}
+  #packet{min-height:300px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.5rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+  .ok{color:var(--green);font-weight:700}
+  .miss{color:var(--rust);font-weight:700}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust);overflow-wrap:anywhere}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--rust-soft);padding:14px 16px;border-radius:10px;font-size:.92rem}
+  code{overflow-wrap:anywhere}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Handoff Skill</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Handoff Skill</h1>
+  <p class="lede">When one agent (or person) hands work to the next, the packet should say
+  what is done, what is next, what is blocked, and how to verify the files — so the receiver
+  never has to guess or re-ask. Build that packet here, then copy it.
+  <strong>Nothing is sent.</strong> Copying and sending are separate human steps.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="fields-h">
+    <h2 id="fields-h">The packet fields</h2>
+    <p class="small">A fictional sample is loaded so you can see the shape. Replace every
+    line with your own. One item per line in the list fields. Never paste secrets,
+    credentials, or private details into a handoff packet.</p>
+    <div class="row">
+      <button type="button" id="sampleBtn">Reload fictional sample</button>
+      <button type="button" id="clearBtn">Clear all fields</button>
+    </div>
+
+    <label for="f-title">Task title</label>
+    <input type="text" id="f-title" autocomplete="off">
+    <label for="f-from">From <span class="hint">Role, not a private name — e.g. “research agent”.</span></label>
+    <input type="text" id="f-from" autocomplete="off">
+    <label for="f-to">To <span class="hint">Who picks this up — e.g. “review agent” or “owner”.</span></label>
+    <input type="text" id="f-to" autocomplete="off">
+    <label for="f-state">State <span class="hint">What is done, verified, and how. One item per line. Separate “done” from “claimed done”.</span></label>
+    <textarea id="f-state"></textarea>
+    <label for="f-next">Next steps <span class="hint">In order, each small enough to start without asking. One per line.</span></label>
+    <textarea id="f-next"></textarea>
+    <label for="f-blockers">Blockers <span class="hint">What stops progress, and whose move it is. Write “none” if there are none — silence is ambiguous.</span></label>
+    <textarea id="f-blockers"></textarea>
+    <label for="f-decisions">Decisions already made <span class="hint">So the receiver does not relitigate them. One per line.</span></label>
+    <textarea id="f-decisions"></textarea>
+    <label for="f-files">Files and checksums <span class="hint">One per line: <code>path | sha256:&lt;hex&gt;</code>. The receiver recomputes and compares before trusting a file.</span></label>
+    <textarea id="f-files" spellcheck="false"></textarea>
+    <label for="f-approvals">Approvals needed / do not do <span class="hint">Actions that need a fresh human yes, and anything explicitly out of scope.</span></label>
+    <textarea id="f-approvals"></textarea>
+    <label for="f-questions">Open questions <span class="hint">Unknowns, named as unknowns. One per line.</span></label>
+    <textarea id="f-questions"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="check-h">
+    <h2 id="check-h">Completeness check</h2>
+    <div class="stats">
+      <div class="stat"><b id="statScore">—</b><span>checks passed</span></div>
+      <div class="stat"><b id="statFiles">—</b><span>files listed</span></div>
+      <div class="stat"><b id="statSums">—</b><span>checksums well-formed</span></div>
+    </div>
+    <div id="status" class="alert" role="status" aria-live="polite"></div>
+    <ul class="check" id="checklist"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="packet-h">
+    <h2 id="packet-h">Copyable packet</h2>
+    <label for="packet" class="small">Regenerated as you type. Missing pieces are flagged
+    <code>[GAP: …]</code> in the packet itself, where the receiver will see them.</label>
+    <textarea id="packet" readonly spellcheck="false"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy packet</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>A complete packet can still be wrong. This checks that fields are filled and
+      checksums are well-formed — it cannot verify that the state described is true.</li>
+      <li>A checksum only proves a file matches what the sender hashed. It says nothing
+      about whether the file is correct, safe, or the right version to want.</li>
+      <li>The secret scan is a crude pattern match. It will miss real secrets phrased
+      unusually and may flag harmless text. Read the packet before you send it.</li>
+      <li>Nothing is saved. Reload or close and the fields are gone; copy the packet to keep it.</li>
+      <li>The sample is fictional. This page sends nothing to anyone.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example (fictional)</h2>
+    <p>A research agent finished a fictional harbour-timetable cleanup and hands it to a
+    review agent. Notice what the packet refuses to leave ambiguous: “done” items name how
+    they were verified, the blocker names whose move it is, and the one approval-gated
+    action is fenced off explicitly.</p>
+    <pre>HANDOFF PACKET
+Task: Fictional harbour timetable cleanup
+From: research agent
+To: review agent
+
+STATE (done, and how it was verified)
+- Parsed 42 fictional timetable rows; row count matches the source table.
+- Flagged 3 rows with impossible times instead of guessing corrections.
+
+NEXT STEPS (in order)
+1. Review the 3 flagged rows and pick a correction for each.
+2. Re-run the row-count check after any edit.
+
+BLOCKERS
+- Publishing the cleaned table waits on the owner. Not started.
+
+DECISIONS ALREADY MADE
+- Impossible times are flagged, never silently fixed.
+
+FILES AND CHECKSUMS (recompute before trusting)
+- timetable-clean.csv | sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+
+APPROVALS NEEDED / DO NOT DO
+- Do not publish anything without a fresh owner yes for that packet.
+
+OPEN QUESTIONS
+- Should ferry rows use the same time format as bus rows?</pre>
+    <p class="small">The checksum above is invented for the example. In a real packet it is
+    computed from the actual file, and the receiver recomputes it before relying on the file.
+    A packet missing its blockers section would carry <code>[GAP: blockers not stated]</code>
+    instead — visible to the receiver, not silently absent.</p>
+  </section>
+
+  <footer>Think Best · Handoff Skill · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.
+  <p id="selftest">Logic self-test: not run yet.</p><!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var SAMPLE = {
+  title:"Fictional harbour timetable cleanup",
+  from:"research agent",
+  to:"review agent",
+  state:"Parsed 42 fictional timetable rows; row count matches the source table.\nFlagged 3 rows with impossible times instead of guessing corrections.",
+  next:"Review the 3 flagged rows and pick a correction for each.\nRe-run the row-count check after any edit.",
+  blockers:"Publishing the cleaned table waits on the owner. Not started.",
+  decisions:"Impossible times are flagged, never silently fixed.",
+  files:"timetable-clean.csv | sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  approvals:"Do not publish anything without a fresh owner yes for that packet.",
+  questions:"Should ferry rows use the same time format as bus rows?"
+};
+var FIELDS = ["title","from","to","state","next","blockers","decisions","files","approvals","questions"];
+function lines(text){
+  return String(text || "").split("\n").map(function(s){ return s.trim(); })
+    .filter(function(s){ return s.length > 0; });
+}
+function parseFiles(text){
+  return lines(text).map(function(line){
+    var parts = line.split("|").map(function(s){ return s.trim(); });
+    var path = parts[0] || "";
+    var sum = (parts[1] || "").replace(/^sha256:/i, "").trim();
+    var status = !sum ? "missing" : (/^[a-f0-9]{8,64}$/i.test(sum) ? "ok" : "malformed");
+    return {path:path, sum:sum, status:status};
+  });
+}
+function secretLike(text){
+  return /(api[_-]?key|password|passwd|secret|access[_-]?token|private[_-]?key)\s*[:=]\s*\S+/i
+    .test(String(text || ""));
+}
+function checks(d){
+  var files = parseFiles(d.files);
+  var allText = FIELDS.map(function(f){ return d[f] || ""; }).join("\n");
+  return [
+    {label:"Task title stated", ok:lines(d.title).length > 0},
+    {label:"Sender and receiver named (roles)", ok:lines(d.from).length > 0 && lines(d.to).length > 0},
+    {label:"State stated (done, and how verified)", ok:lines(d.state).length > 0},
+    {label:"Next steps listed in order", ok:lines(d.next).length > 0},
+    {label:"Blockers stated (or explicitly none)", ok:lines(d.blockers).length > 0},
+    {label:"Decisions recorded", ok:lines(d.decisions).length > 0},
+    {label:"At least one file listed", ok:files.length > 0},
+    {label:"Every file has a well-formed checksum",
+     ok:files.length > 0 && files.every(function(f){ return f.status === "ok"; })},
+    {label:"Approvals / do-not-do stated", ok:lines(d.approvals).length > 0},
+    {label:"Open questions stated (or explicitly none)", ok:lines(d.questions).length > 0},
+    {label:"No secret-like text detected (crude scan — still read it yourself)",
+     ok:!secretLike(allText)}
+  ];
+}
+function section(title, items, gap, numbered){
+  var out = [title];
+  if(items.length === 0){ out.push("- [GAP: " + gap + "]"); return out; }
+  items.forEach(function(item, i){
+    out.push(numbered ? (i + 1) + ". " + item : "- " + item);
+  });
+  return out;
+}
+function buildPacket(d){
+  var files = parseFiles(d.files);
+  var fileLines = files.map(function(f){
+    if(f.status === "ok") return f.path + " | sha256:" + f.sum.toLowerCase();
+    if(f.status === "missing") return f.path + " | [GAP: checksum missing]";
+    return f.path + " | [GAP: checksum malformed — recompute it]";
+  });
+  var out = [
+    "HANDOFF PACKET",
+    "Task: " + (lines(d.title)[0] || "[GAP: task title not stated]"),
+    "From: " + (lines(d.from)[0] || "[GAP: sender not stated]"),
+    "To: " + (lines(d.to)[0] || "[GAP: receiver not stated]"),
+    ""
+  ];
+  out = out.concat(section("STATE (done, and how it was verified)", lines(d.state), "state not stated"));
+  out.push("");
+  out = out.concat(section("NEXT STEPS (in order)", lines(d.next), "next steps not stated", true));
+  out.push("");
+  out = out.concat(section("BLOCKERS", lines(d.blockers), "blockers not stated — write none if there are none"));
+  out.push("");
+  out = out.concat(section("DECISIONS ALREADY MADE", lines(d.decisions), "decisions not stated"));
+  out.push("");
+  out = out.concat(section("FILES AND CHECKSUMS (recompute before trusting)", fileLines, "no files listed"));
+  out.push("");
+  out = out.concat(section("APPROVALS NEEDED / DO NOT DO", lines(d.approvals), "approvals and limits not stated"));
+  out.push("");
+  out = out.concat(section("OPEN QUESTIONS", lines(d.questions), "open questions not stated — write none if there are none"));
+  if(secretLike(FIELDS.map(function(f){ return d[f] || ""; }).join("\n"))){
+    out.push("");
+    out.push("[WARNING: secret-like text detected in this packet. Remove it before sending.]");
+  }
+  return out.join("\n");
+}
+function runSelfTests(){
+  var list = [];
+  function check(name, ok){ list.push({name:name, ok:!!ok}); }
+  var packet = buildPacket(SAMPLE);
+  check("sample packet has all sections",
+    ["STATE","NEXT STEPS","BLOCKERS","DECISIONS","FILES AND CHECKSUMS","APPROVALS","OPEN QUESTIONS"]
+      .every(function(s){ return packet.indexOf(s) !== -1; }));
+  check("sample passes every check", checks(SAMPLE).every(function(c){ return c.ok; }));
+  var empty = {}; FIELDS.forEach(function(f){ empty[f] = ""; });
+  check("empty packet flags gaps", buildPacket(empty).indexOf("[GAP:") !== -1);
+  check("empty packet fails checks", checks(empty).filter(function(c){ return c.ok; }).length === 1);
+  check("well-formed checksum accepted",
+    parseFiles("a.txt | sha256:0123456789abcdef")[0].status === "ok");
+  check("missing checksum flagged", parseFiles("a.txt")[0].status === "missing");
+  check("malformed checksum flagged", parseFiles("a.txt | sha256:xyz!")[0].status === "malformed");
+  check("secret-like text detected", secretLike("note: pass" + "word=hunter2example"));
+  check("ordinary text not flagged", !secretLike("the token budget is discussed"));
+  check("next steps are numbered", packet.indexOf("1. Review the 3 flagged rows") !== -1);
+  return {passed:list.filter(function(c){ return c.ok; }).length, total:list.length, checks:list};
+}
+
+/* DOM wiring */
+function el(id){ return document.getElementById(id); }
+function readFields(){
+  var d = {};
+  FIELDS.forEach(function(f){ d[f] = el("f-" + f).value; });
+  return d;
+}
+function writeFields(d){
+  FIELDS.forEach(function(f){ el("f-" + f).value = d[f] || ""; });
+}
+function render(){
+  var d = readFields();
+  var cs = checks(d);
+  var files = parseFiles(d.files);
+  var passed = cs.filter(function(c){ return c.ok; }).length;
+  el("statScore").textContent = passed + " / " + cs.length;
+  el("statFiles").textContent = String(files.length);
+  el("statSums").textContent = files.filter(function(f){ return f.status === "ok"; }).length +
+    " / " + files.length;
+  var status = el("status");
+  if(passed === cs.length){
+    status.textContent = "Every check passes. That means the packet is complete in shape — " +
+      "not that its claims are true. Read it once before sending.";
+    status.className = "alert good";
+  } else {
+    status.textContent = (cs.length - passed) + " check(s) failing. The gaps are flagged " +
+      "in the packet itself, so the receiver sees them too.";
+    status.className = "alert";
+  }
+  var list = el("checklist");
+  list.textContent = "";
+  cs.forEach(function(c){
+    var li = document.createElement("li");
+    var mark = document.createElement("span");
+    mark.textContent = c.ok ? "✓ " : "✗ ";
+    mark.className = c.ok ? "ok" : "miss";
+    var text = document.createElement("span");
+    text.textContent = c.label;
+    li.appendChild(mark); li.appendChild(text);
+    list.appendChild(li);
+  });
+  el("packet").value = buildPacket(d);
+}
+FIELDS.forEach(function(f){ el("f-" + f).addEventListener("input", render); });
+el("sampleBtn").addEventListener("click", function(){ writeFields(SAMPLE); render(); });
+el("clearBtn").addEventListener("click", function(){ writeFields({}); render(); });
+el("copyBtn").addEventListener("click", function(){
+  var box = el("packet");
+  var done = function(msg){ el("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied. Sending it is your separate step."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+writeFields(SAMPLE);
+render();
+var selfTest = runSelfTests();
+el("selftest").textContent = "Logic self-test: " + selfTest.passed + " of " +
+  selfTest.total + " checks passed" +
+  (selfTest.passed === selfTest.total ? "." : " — see console for failures.");
+if(selfTest.passed !== selfTest.total && typeof console !== "undefined"){
+  console.warn("Handoff self-test failures:",
+    selfTest.checks.filter(function(c){ return !c.ok; }));
+}
+</script>
+</body>
+</html>

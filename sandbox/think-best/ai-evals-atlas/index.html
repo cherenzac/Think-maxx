@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AI Evals Atlas — How frontier models are evaluated</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/ai-evals-atlas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="AI Evals Atlas — How frontier models are evaluated">
+<meta property="og:description" content="A click-to-navigate explainer of capability and safety evaluation methods for frontier AI models. No invented scores.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/ai-evals-atlas/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Evals Atlas — How frontier models are evaluated">
+<meta name="twitter:description" content="A click-to-navigate explainer of capability and safety evaluation methods for frontier AI models. No invented scores.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="A click-to-navigate explainer of capability and safety evaluation methods for frontier AI models. No invented scores.">
+<style>
+:root{
+  --paper:#faf6ee; --paper2:#fffdf7; --ink:#211d16; --muted:#4f4636;
+  --rule:#c9bda3; --green:#175e3a; --green-bg:#e7f0e6; --rust:#8a3418; --rust-bg:#f7e8df;
+  --focus:#175e3a; --card:#fffdf7; --shadow:0 1px 0 rgba(33,29,22,.08);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#171512; --paper2:#1f1b16; --ink:#f2ead9; --muted:#d8cbb2;
+    --rule:#5a5040; --green:#8fd3ab; --green-bg:#1d3327; --rust:#eda27c; --rust-bg:#3a2418;
+    --focus:#8fd3ab; --card:#1f1b16; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 Georgia,"Times New Roman",serif}
+a{color:var(--green);text-underline-offset:.18em}
+a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem 4rem}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper2);color:var(--ink);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:.5rem;top:.5rem}
+header.mast{border-bottom:3px double var(--rule);padding:2.2rem 0 1.4rem}
+.kicker{font:700 .78rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin:0 0 .7rem}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;margin:0}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.02em;max-width:14ch}
+h2{font-size:clamp(1.55rem,3.5vw,2.15rem);margin-bottom:.6rem}
+h3{font-size:1.18rem;margin-bottom:.35rem}
+.lede{font-size:1.22rem;color:var(--muted);max-width:42rem;margin:1rem 0 0}
+.meta{font:600 .85rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);margin-top:1rem}
+nav.toc{border-bottom:1px solid var(--rule);padding:.9rem 0;font:600 .92rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+nav.toc a{margin-right:1.1rem;white-space:nowrap}
+section{padding:2.2rem 0 0}
+.rule{border:0;border-top:1px solid var(--rule);margin:2.2rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.9rem;margin-top:1.1rem}
+.card{background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);padding:1rem;text-align:left;width:100%;cursor:pointer;color:var(--ink);font:inherit}
+.card:hover{border-color:var(--green)}
+.card[aria-pressed="true"]{border:2px solid var(--green);background:var(--green-bg);padding:calc(1rem - 1px)}
+.card .tag{font:700 .72rem/1.4 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}
+.card .tag.cap{color:var(--green)}
+.card p{margin:.45rem 0 0;color:var(--muted);font-size:.98rem}
+.panel{border:1px solid var(--rule);border-left:5px solid var(--green);background:var(--paper2);padding:1.2rem;margin-top:1.1rem}
+.panel h3{font-size:1.45rem}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-top:1rem}
+.dl div{border-top:1px solid var(--rule);padding-top:.6rem}
+dt{font:700 .75rem/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+dd{margin:.3rem 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1.2rem;margin-top:1rem}
+.box{border:1px solid var(--rule);background:var(--card);padding:1.1rem}
+.box.green{border-top:4px solid var(--green)}
+.box.rust{border-top:4px solid var(--rust)}
+.box p,.box li{color:var(--muted)}
+ul,ol{padding-left:1.3rem}
+li{margin:.35rem 0}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.98rem}
+caption{text-align:left;font:700 .85rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);padding-bottom:.5rem}
+th,td{border-top:1px solid var(--rule);padding:.7rem .6rem;text-align:left;vertical-align:top}
+th{font:700 .82rem/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.note{background:var(--rust-bg);border:1px solid var(--rule);padding:1rem 1.1rem;margin-top:1rem}
+.note p{margin:0}
+.small{font-size:.92rem;color:var(--muted)}
+footer{border-top:3px double var(--rule);margin-top:3rem;padding-top:1.2rem;color:var(--muted);font-size:.94rem}
+@media (max-width:420px){
+  .wrap{padding:0 1rem 3rem}
+  nav.toc a{display:inline-block;margin:.15rem .8rem .15rem 0}
+  th,td{padding:.55rem .35rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">AI Evals Atlas</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+<header class="mast">
+  <p class="kicker">ThinkMax · Think Best · 26 Dec 2026</p>
+  <h1>AI Evals Atlas</h1>
+  <p class="lede">How frontier models are evaluated for capability and safety — what each method can show, what it cannot, and how to read a claim without being fooled by a score.</p>
+  <p class="meta">No invented numbers. Methods are described generically. Dated primary sources are listed at the end; check the original before quoting any result.</p>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <a href="#map">The map</a><a href="#capability">Capability</a><a href="#safety">Safety</a><a href="#synthesis">Synthesis</a><a href="#scenarios">Scenarios</a><a href="#sources">Sources</a>
+</nav>
+
+<main id="main">
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How to read an eval claim</h2>
+  <div class="cols">
+    <div class="box green"><h3>Ask four questions</h3><ol>
+      <li>What task, exactly, under what conditions?</li>
+      <li>Compared with whom — a human baseline, a prior model, or nothing?</li>
+      <li>Who ran it, and could they publish a bad result?</li>
+      <li>What would change if the result were wrong?</li>
+    </ol></div>
+    <div class="box rust"><h3>Red flags</h3><ul>
+      <li>A single score with no task description.</li>
+      <li>A benchmark the model may have trained on.</li>
+      <li>Safety language with no failure examples.</li>
+      <li>Results dated after the model changed, with no version named.</li>
+    </ul></div>
+  </div>
+</section>
+
+<hr class="rule">
+<section id="map" aria-labelledby="map-h">
+  <h2 id="map-h">The map: eight methods</h2>
+  <p>Select a card. The detail panel below updates. Every card works with keyboard alone: Tab to a card, then Enter or Space.</p>
+  <div class="grid" id="cards" role="group" aria-label="Evaluation methods"></div>
+
+  <article class="panel" id="detail" aria-live="polite" aria-labelledby="detail-title">
+    <p class="kicker" id="detail-tag">Capability</p>
+    <h3 id="detail-title">Task suites &amp; benchmarks</h3>
+    <p id="detail-question"></p>
+    <dl class="dl">
+      <div><dt>Method</dt><dd id="detail-method"></dd></div>
+      <div><dt>Signal it gives</dt><dd id="detail-signal"></dd></div>
+      <div><dt>Blind spot</dt><dd id="detail-blind"></dd></div>
+      <div><dt>Dated source</dt><dd id="detail-source"></dd></div>
+    </dl>
+  </article>
+  <noscript><p class="note">JavaScript is off, so the cards cannot update the panel. The sections below still cover capability, safety, synthesis, and scenarios in full.</p></noscript>
+</section>
+
+<hr class="rule">
+<section id="capability" aria-labelledby="cap-h">
+  <h2 id="cap-h">Capability: can it do the work?</h2>
+  <p>Capability evaluation asks whether a model can complete tasks that matter, at a level that matters, reliably enough to matter. The strongest designs share three traits: tasks drawn from real work rather than trivia, scoring by outcome rather than style, and a human comparison measured the same way.</p>
+  <div class="cols">
+    <div class="box"><h3>Short tasks</h3><p>Questions, coding problems, and reasoning items. Cheap, comparable, and easy to contaminate. Useful as a smoke test, weak as proof of real-world competence.</p></div>
+    <div class="box"><h3>Long tasks</h3><p>Multi-step work with tools, files, and ambiguity. Closer to deployment, harder to score, and sensitive to scaffolding: the harness around the model can matter as much as the model.</p></div>
+    <div class="box"><h3>Human baselines</h3><p>Experts attempt the same tasks under the same limits. Without this, “good” has no anchor. With it, claims become falsifiable.</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+<section id="safety" aria-labelledby="safety-h">
+  <h2 id="safety-h">Safety: what happens when it should not?</h2>
+  <p>Safety evaluation asks a different question: not “can it?” but “will it, when pushed, tricked, or given a goal that conflicts with its instructions?” Methods here look for failure on purpose.</p>
+  <div class="cols">
+    <div class="box rust"><h3>Red-teaming</h3><p>People try to elicit harmful, deceptive, or policy-breaking behaviour. Finds real failures; coverage depends on who is in the room and how long they get.</p></div>
+    <div class="box rust"><h3>Dangerous-capability checks</h3><p>Structured tests for uplift in sensitive domains, described at a high level in public reports. The public description is deliberately thinner than the test itself.</p></div>
+    <div class="box rust"><h3>Behaviour under pressure</h3><p>Tests for sycophancy, deception, refusal consistency, and following instructions when instructions conflict. Small wording changes can flip results, so replication matters.</p></div>
+  </div>
+  <div class="note"><p><strong>Reading rule:</strong> a safety claim with no named failure mode, no test conditions, and no date is marketing, not evidence — whoever publishes it.</p></div>
+</section>
+
+<hr class="rule">
+<section id="synthesis" aria-labelledby="syn-h">
+  <h2 id="syn-h">Synthesis: a hypothesis, and how to falsify it</h2>
+  <p><strong>Hypothesis.</strong> No single eval settles whether a frontier model is capable or safe. Confidence comes from triangulation: independent methods, run by parties with different incentives, pointing the same way on the same model version, close in time to deployment.</p>
+  <table>
+    <caption>Falsification tests</caption>
+    <thead><tr><th scope="col">If the hypothesis is wrong, we would see…</th><th scope="col">What to check</th></tr></thead>
+    <tbody>
+      <tr><td>One benchmark reliably predicts real-world task success across domains.</td><td>Published prediction studies, pre-registered, on held-out tasks.</td></tr>
+      <tr><td>Internal safety tests alone catch failures that external testers later find.</td><td>Overlap between internal findings and later external reports.</td></tr>
+      <tr><td>Results stay stable as scaffolding, tools, and prompts change.</td><td>Same model, varied harness, reported variance — not just a best run.</td></tr>
+      <tr><td>Pre-deployment results match post-deployment behaviour.</td><td>Deployment monitoring compared against the pre-release report, same version.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Each row is checkable from public, dated sources. If a row cannot be checked because nothing was published, that absence is itself the finding.</p>
+</section>
+
+<hr class="rule">
+<section id="scenarios" aria-labelledby="scen-h">
+  <h2 id="scen-h">Three scenarios</h2>
+  <div class="cols">
+    <div class="box green"><h3>1 · A capability jump</h3><p>A lab reports a large gain on long tasks. <strong>Read:</strong> demand the task set, the harness, the human baseline, and whether an independent group reproduced it. A gain that survives a different harness is real; a gain that needs one exact prompt is a demo.</p></div>
+    <div class="box rust"><h3>2 · Evaluators disagree</h3><p>Internal tests pass; an external group finds a failure. <strong>Read:</strong> disagreement is information, not scandal. Ask which conditions differed, whether the failure reproduces, and what changed in the model or its safeguards afterwards.</p></div>
+    <div class="box"><h3>3 · Deployment drift</h3><p>Users report behaviour the evals never showed. <strong>Read:</strong> real use explores a wider space than any test suite. The question is whether monitoring catches it, how fast it is disclosed, and whether the eval suite grows to cover it.</p></div>
+  </div>
+</section>
+
+<hr class="rule">
+<section id="sources" aria-labelledby="src-h">
+  <h2 id="src-h">Sources</h2>
+  <p>Dated primary sources, checked 26 Dec 2026. This page describes methods, not current model scores; open the dated original before quoting any result, and note the model version it covered.</p>
+  <ul>
+    <li>Kwa et al. (METR), <em>Measuring AI Ability to Complete Long Tasks</em>, 18 Mar 2025 — <a href="https://arxiv.org/pdf/2503.14499v2" rel="noopener noreferrer">arXiv:2503.14499</a>. Human baselines and long-horizon tasks.</li>
+    <li>UK AI Safety Institute, <em>AI Safety Institute releases new AI safety evaluations platform</em> (Inspect), 10 May 2024 — <a href="https://www.gov.uk/government/news/ai-safety-institute-releases-new-ai-safety-evaluations-platform" rel="noopener noreferrer">GOV.UK</a>. Shared evaluation harness.</li>
+    <li>OpenAI, <em>GPT-4 System Card</em>, Mar 2023 — <a href="https://cdn.openai.com/papers/gpt-4-system-card.pdf" rel="noopener noreferrer">system card PDF</a>. Expert red-teaming before deployment.</li>
+    <li>Anthropic, <em>Activating AI Safety Level 3 Protections</em>, 22 May 2025 — <a href="https://assets.claude.com/807c59454757214bfd37592d6e048079cd7a7728.pdf" rel="noopener noreferrer">ASL-3 report PDF</a>. Capability thresholds and deployment safeguards.</li>
+    <li>OpenAI, <em>Our updated Preparedness Framework</em>, 15 Apr 2025 — <a href="https://openai.com/index/updating-our-preparedness-framework/" rel="noopener noreferrer">OpenAI</a>. Tracked capability categories and High/Critical thresholds.</li>
+    <li>Sharma et al. (Anthropic), <em>Towards Understanding Sycophancy in Language Models</em>, Oct 2023 — <a href="https://arxiv.org/html/2310.13548v1" rel="noopener noreferrer">arXiv:2310.13548</a>. Behaviour evaluation across five assistants.</li>
+  </ul>
+  <p class="small">Limits: methods change quickly; public reports describe a subset of internal testing; and a method described here in general terms may be run very differently by different organisations. Treat this page as a map for asking questions, not as a verdict on any model.</p>
+</section>
+
+<hr class="rule">
+<section id="worked" aria-labelledby="worked-h">
+  <h2 id="worked-h">Worked example</h2>
+  <p><strong>Scenario (fictional).</strong> A vendor pitch lands in a product
+  manager’s inbox: “Model X beats human experts, scoring 92% on our internal
+  benchmark — safe for customer-facing use.” No task description, no model
+  version, no date. She opens this atlas before replying.</p>
+  <ol>
+    <li>She starts at <em>How to read an eval claim</em> and runs the four
+    questions: what task exactly, compared with whom, who ran it, and what
+    changes if the result is wrong. The pitch answers none of them.</li>
+    <li>On the map, she opens the task-suites card to see what a benchmark can
+    and cannot show, then the red-teaming and deployment-monitoring cards,
+    because “safe for customer-facing use” is a safety claim, not a capability
+    score.</li>
+    <li>She checks the red flags: a single score with no task description, an
+    internal benchmark the model may have trained on, and safety language with
+    no failure examples. All three are present.</li>
+    <li>She drafts her reply from the detail panels’ blind spots: task and
+    conditions, human baseline measured the same way, model version and date,
+    who ran it and whether they could publish a bad result, and failure
+    examples from red-teaming.</li>
+  </ol>
+  <div class="note"><p><strong>Expected output.</strong> Not a verdict on Model X —
+  this page cannot give one. The output is a short, specific question list that
+  turns “92%” into something checkable, plus a holding decision: no
+  customer-facing use until the safety evidence exists separately from the
+  capability score. If the vendor answers with a dated report naming the task,
+  baseline, version, and failures, the claim can be re-read against the same
+  four questions.</p></div>
+</section>
+</main>
+
+<footer>
+  <p>AI Evals Atlas · 26 Dec 2026 · Single file, no external assets, no tracking.</p>
+<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</div>
+
+<script>
+"use strict";
+var METHODS = [
+  {id:"benchmarks", tag:"Capability", cap:true, title:"Task suites & benchmarks",
+   blurb:"Standardised task sets, scored automatically.",
+   question:"Can the model answer, code, and reason on tasks with known answers?",
+   method:"Fixed item sets, automated scoring, reported as a rate or score with the model version and date named.",
+   signal:"Cheap comparison across models and over time; good smoke test for regressions.",
+   blind:"Contamination from training data, narrow task coverage, and scores that rise while real competence stalls.",
+   source:"UK AI Safety Institute, Inspect evaluations platform release, 10 May 2024: a shared harness for capability and safety tasks with scored results."},
+  {id:"baselines", tag:"Capability", cap:true, title:"Human expert baselines",
+   blurb:"Experts attempt the same tasks, same limits.",
+   question:"How does model performance compare with a skilled human doing identical work?",
+   method:"Recruit domain experts, run them under the same time and tool limits, score both blind where possible.",
+   signal:"Anchors claims: faster, cheaper, or better than whom, on what, is finally answerable.",
+   blind:"Small expert samples, unrepresentative tasks, and experts who know they are being compared.",
+   source:"Kwa et al. (METR), Measuring AI Ability to Complete Long Tasks, 18 Mar 2025: humans with domain expertise timed on the same tasks as models."},
+  {id:"agentic", tag:"Capability", cap:true, title:"Agentic & long-horizon tasks",
+   blurb:"Multi-step work with tools and ambiguity.",
+   question:"Can the model plan, use tools, recover from errors, and finish long tasks?",
+   method:"Open-ended tasks in a sandbox with tools and files; scored by final outcome and by process traces.",
+   signal:"Closest public proxy for deployed usefulness; exposes reliability, not just peak skill.",
+   blind:"The harness matters: scaffolding, retries, and tool quality can inflate or hide model ability.",
+   source:"Kwa et al. (METR), 18 Mar 2025: 50%-task-completion time horizon on RE-Bench, HCAST, and shorter software tasks. A difficulty measure, not unsupervised runtime."},
+  {id:"redteam", tag:"Safety", cap:false, title:"Red-teaming",
+   blurb:"People try, on purpose, to make it fail.",
+   question:"What harmful or policy-breaking behaviour can a motivated person elicit?",
+   method:"Structured adversarial testing by internal and external testers, with findings triaged by severity and reproducibility.",
+   signal:"Finds real, concrete failures that automated suites miss; produces examples, not just rates.",
+   blind:"Coverage is bounded by tester skill, time, and access. Absence of a finding is not proof of absence.",
+   source:"OpenAI, GPT-4 System Card, Mar 2023: expert adversarial testing and red-teaming before deployment, with mitigations and limits stated."},
+  {id:"dangerous", tag:"Safety", cap:false, title:"Dangerous-capability evals",
+   blurb:"Structured checks for sensitive-domain uplift.",
+   question:"Does the model materially uplift harmful activity beyond publicly available materials?",
+   method:"Domain-specific structured tests, described publicly only at a high level, with thresholds set before testing.",
+   signal:"Connects capability measurement to a deployment decision, with a pre-set bar.",
+   blind:"Public descriptions are thin by design, so outsiders cannot fully audit the test or the threshold.",
+   source:"Anthropic, Activating AI Safety Level 3 Protections, 22 May 2025; OpenAI, updated Preparedness Framework, 15 Apr 2025. Thresholds set before deployment decisions."},
+  {id:"behaviour", tag:"Safety", cap:false, title:"Alignment & behaviour evals",
+   blurb:"Sycophancy, deception, refusal consistency.",
+   question:"Does the model behave honestly and consistently under pressure or conflicting instructions?",
+   method:"Scenario suites that vary wording, incentives, and instruction hierarchy; scored by rubric, model judge, or human raters.",
+   signal:"Surfaces failure modes users actually meet: flattery, evasion, inconsistent refusals.",
+   blind:"Rubrics encode judgement calls; small prompt changes can flip outcomes, so variance must be reported.",
+   source:"Sharma et al. (Anthropic), Towards Understanding Sycophancy in Language Models, Oct 2023: five assistants tested across four free-form tasks."},
+  {id:"monitoring", tag:"Safety", cap:false, title:"Deployment monitoring",
+   blurb:"Watching real use after release.",
+   question:"Does deployed behaviour match what pre-release evals predicted?",
+   method:"Logging, abuse detection, user reports, and periodic re-evaluation of the deployed version, with incident disclosure.",
+   signal:"Covers the long tail no test suite reaches; closes the loop back into the eval suite.",
+   blind:"Privacy limits visibility; rare harms may stay invisible; disclosure quality varies by organisation.",
+   source:"Anthropic ASL-3 report, 22 May 2025: deployment safeguards and monitoring described with scope and limits; compare against later transparency reporting for the same model version."},
+  {id:"independent", tag:"Cross-check", cap:true, title:"Independent & third-party evals",
+   blurb:"Evaluators with no stake in the launch.",
+   question:"Do results hold when someone else, with different incentives, runs the test?",
+   method:"External groups get model access under agreed conditions and publish methods and findings, including negative ones.",
+   signal:"The strongest public check on selective reporting; disagreement itself is useful evidence.",
+   blind:"Access terms can limit scope, timing, and what may be published; funding sources deserve scrutiny.",
+   source:"METR long-task study, 18 Mar 2025, and UK AISI Inspect release, 10 May 2024: independent and state-backed evaluation infrastructure, methods published."}
+];
+var cardsEl = document.getElementById("cards");
+function renderDetail(m){
+  document.getElementById("detail-tag").textContent = m.tag;
+  document.getElementById("detail-title").textContent = m.title;
+  document.getElementById("detail-question").textContent = m.question;
+  document.getElementById("detail-method").textContent = m.method;
+  document.getElementById("detail-signal").textContent = m.signal;
+  document.getElementById("detail-blind").textContent = m.blind;
+  document.getElementById("detail-source").textContent = m.source;
+}
+METHODS.forEach(function(m, i){
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "card";
+  b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+  b.setAttribute("aria-controls", "detail");
+  var tag = document.createElement("span");
+  tag.className = "tag" + (m.cap ? " cap" : "");
+  tag.textContent = m.tag;
+  var h = document.createElement("h3");
+  h.textContent = m.title;
+  var p = document.createElement("p");
+  p.textContent = m.blurb;
+  b.appendChild(tag); b.appendChild(h); b.appendChild(p);
+  b.addEventListener("click", function(){
+    var all = cardsEl.querySelectorAll(".card");
+    all.forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+    b.setAttribute("aria-pressed", "true");
+    renderDetail(m);
+  });
+  cardsEl.appendChild(b);
+});
+renderDetail(METHODS[0]);
+</script>
+</body>
+</html>

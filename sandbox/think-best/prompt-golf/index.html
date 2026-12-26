@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file game: rewrite bloated fictional prompts under par while keeping the required elements.">
+<title>Prompt Golf — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/prompt-golf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Prompt Golf — Think Best">
+<meta property="og:description" content="A private single-file game: rewrite bloated fictional prompts under par while keeping the required elements.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/prompt-golf/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prompt Golf — Think Best">
+<meta name="twitter:description" content="A private single-file game: rewrite bloated fictional prompts under par while keeping the required elements.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  button[disabled]{opacity:.45;cursor:not-allowed}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  #rewrite{min-height:150px}
+  .bloated{border-left:4px solid var(--rust);background:var(--rust-soft);padding:12px 16px;border-radius:0 10px 10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.5rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .meter{height:18px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--rust-soft)}
+  .meter>div{height:100%;background:var(--green);width:0;transition:width .2s ease}
+  ul.check{list-style:none;padding:0;margin:0}
+  ul.check li{border-top:1px solid var(--line);padding:8px 0}
+  ul.check label{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer;padding:6px 0}
+  input[type="checkbox"]{width:24px;height:24px;flex:0 0 24px;accent-color:var(--green);margin-top:2px;cursor:pointer}
+  .kw{color:var(--muted);font-size:.92rem;display:block}
+  .ok{color:var(--green);font-weight:700}
+  .miss{color:var(--rust);font-weight:700}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}}
+  @media (prefers-reduced-motion:reduce){.meter>div{transition:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Prompt Golf</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Prompt Golf</h1>
+  <p class="lede">Six fictional prompts, each bloated well past par. Rewrite each one
+  shorter while keeping the required elements. Score is half brevity, half coverage.
+  <strong>No model is run</strong> — this only counts characters and looks for keywords.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="round-h">
+    <div class="row">
+      <h2 id="round-h" style="margin:0">Round</h2>
+      <span class="spacer"></span>
+      <span id="roundLabel" class="small"></span>
+    </div>
+    <p id="roundTitle" style="font-weight:700;font-size:1.15rem;margin:10px 0 6px"></p>
+    <p class="small" style="margin-top:0">The bloated original (fictional):</p>
+    <p class="bloated" id="bloated"></p>
+    <p class="small" id="parLine"></p>
+    <div class="row">
+      <button type="button" id="prevBtn">← Previous round</button>
+      <button type="button" id="nextBtn">Next round →</button>
+      <button type="button" id="resetBtn">Reset this round</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="rewrite-h">
+    <h2 id="rewrite-h">Your rewrite</h2>
+    <label for="rewrite" class="small">Edit the prompt down. Keep every required element you leave switched on.</label>
+    <textarea id="rewrite" rows="7" spellcheck="false"></textarea>
+
+    <div class="stats">
+      <div class="stat"><b id="statChars">—</b><span>characters</span></div>
+      <div class="stat"><b id="statTokens">—</b><span>approx. tokens (chars ÷ 4)</span></div>
+      <div class="stat"><b id="statPar">—</b><span>par (characters)</span></div>
+      <div class="stat"><b id="statScore">—</b><span>score / 100</span></div>
+      <div class="stat"><b id="statBest">—</b><span>best this round (this visit)</span></div>
+      <div class="stat"><b id="statTotal">—</b><span>best total, all rounds / 600</span></div>
+    </div>
+
+    <p class="small" id="scoreBreakdown"></p>
+    <div class="meter" role="img" id="meter" aria-label="Score meter"><div id="meterFill"></div></div>
+    <div id="status" class="alert" role="status" aria-live="polite"></div>
+
+    <div class="row">
+      <button type="button" id="hintBtn" aria-expanded="false">Show a hint</button>
+      <button type="button" class="primary" id="copyBtn">Copy final prompt</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+    <p id="hint" class="small" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="check-h">
+    <h2 id="check-h">Required elements</h2>
+    <p class="small">An element counts as covered when any of its keywords appears in your
+    rewrite (case does not matter). Switch an element off to drop it from the score —
+    useful when you decide a requirement is not actually required.</p>
+    <ul class="check" id="checklist"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>Keyword coverage is crude. It cannot tell whether an element is expressed
+      well, or even meant — typing the keyword alone “covers” it.</li>
+      <li>Shorter is not always better. Cutting context, examples, or constraints can
+      make a prompt worse even as the score rises.</li>
+      <li>No model is run, so nothing here measures answer quality.</li>
+      <li>Token counts are a rough characters-divided-by-four estimate. Real counts
+      depend on the model and tokenizer.</li>
+      <li>Par values are invented for the game, not recommendations.</li>
+      <li>All prompts are fictional. Best scores live only in this page visit.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example (fictional)</h2>
+    <p>Round 1, “The meeting summary”, starts at over 400 characters of politeness.
+    One clean rewrite:</p>
+    <p class="bloated">Summarize the meeting notes for busy managers as a bullet list, under 150 words. Example: Budget approved for spring.</p>
+    <p>That is 117 characters against a par of 170, so brevity scores the full 50.
+    All five required elements survive — goal (summarize), audience (busy managers),
+    format (bullet list), constraint (under 150 words), example — so coverage scores
+    the full 50 too: 100 of 100.</p>
+    <p class="small">Now the honest part: the game cannot tell whether that prompt is
+    actually good. It does not know what the notes contain, whether 150 words is the
+    right cap, or whether the example biases the summary. Paste the rewrite in and
+    then delete “busy managers” — the score drops, correctly, because a requirement
+    vanished. Delete only the example and it drops the same amount, even though a
+    real prompt might be better without it. Par is a game; requirements are a judgement.</p>
+  </section>
+
+  <footer>Think Best · Prompt Golf · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var ELEMENT_KINDS = ["goal","audience","format","constraint","example"];
+var ROUNDS = [
+  {title:"The meeting summary",
+   bloated:"Hello there, I hope you are doing very well today. I would really appreciate it if you could please take some time to summarize the attached meeting notes for our busy managers, who do not have much time to read long documents, and present the summary as a short bullet list, keeping the whole thing under 150 words if that is at all possible, and for example you might write something like 'Example: Budget approved for spring.' Thank you so much in advance for your help with this!",
+   par:170,
+   hint:"One sentence can carry goal, audience, and format. Keep the word limit and one short example; cut every politeness clause.",
+   elements:[
+     {kind:"goal",label:"Goal: summarize the notes",keywords:["summarize","summary"]},
+     {kind:"audience",label:"Audience: busy managers",keywords:["managers","manager"]},
+     {kind:"format",label:"Format: bullet list",keywords:["bullet","bullets"]},
+     {kind:"constraint",label:"Constraint: under 150 words",keywords:["150 words"]},
+     {kind:"example",label:"Example line included",keywords:["example:","e.g."]}
+   ]},
+  {title:"The weeknight recipe",
+   bloated:"Hi! So basically what I am looking for, if it is not too much trouble, is a recipe idea for a vegetarian dinner that complete beginners in the kitchen could follow without getting confused, written out as numbered steps so it is easy to track, and it really needs to take under 30 minutes from start to finish because weeknights are hectic, and for example a chickpea curry would be the sort of thing I mean, something like that would be great, thanks a lot!",
+   par:180,
+   hint:"Name the dish type, the audience, and the time limit in the first line. Numbered steps and one example dish do the rest.",
+   elements:[
+     {kind:"goal",label:"Goal: a vegetarian dinner recipe",keywords:["vegetarian","recipe"]},
+     {kind:"audience",label:"Audience: beginners",keywords:["beginners","beginner"]},
+     {kind:"format",label:"Format: numbered steps",keywords:["numbered steps","steps"]},
+     {kind:"constraint",label:"Constraint: under 30 minutes",keywords:["30 minutes","30 min"]},
+     {kind:"example",label:"Example dish named",keywords:["example","e.g.","curry"]}
+   ]},
+  {title:"The bug explanation",
+   bloated:"Good morning team, I am writing to ask whether somebody might be able to explain, in a clear and thorough manner, why the fictional checkout service keeps timing out, in a way that our developers can act on quickly, ideally organized as a table of likely causes and checks, and please use no code in the answer because we want plain reasoning first, and for example a row might read 'Example: slow database query — check the query log.' Many thanks for looking into this when you get a chance.",
+   par:200,
+   hint:"“Explain X for developers, as a table, no code” is most of the prompt. One example row shows the shape.",
+   elements:[
+     {kind:"goal",label:"Goal: explain the timeouts",keywords:["explain","why"]},
+     {kind:"audience",label:"Audience: developers",keywords:["developers","developer"]},
+     {kind:"format",label:"Format: a table",keywords:["table"]},
+     {kind:"constraint",label:"Constraint: no code",keywords:["no code","without code"]},
+     {kind:"example",label:"Example row included",keywords:["example:","e.g."]}
+   ]},
+  {title:"The lesson plan",
+   bloated:"Dear assistant, I would be extremely grateful if you could design a lesson plan about how volcanoes form, intended for school teachers who will deliver it to their classes, structured as a simple outline with timings for each part, fitting inside a single 45 minutes class period in total, and for example the opening might be 'Example: show a photo of an eruption and ask what students notice.' I really appreciate any help you can offer on this topic, thank you!",
+   par:190,
+   hint:"Topic, audience, outline, total time, one example opener. Everything else is decoration.",
+   elements:[
+     {kind:"goal",label:"Goal: a lesson plan on volcanoes",keywords:["lesson plan","volcano"]},
+     {kind:"audience",label:"Audience: teachers",keywords:["teachers","teacher"]},
+     {kind:"format",label:"Format: an outline with timings",keywords:["outline"]},
+     {kind:"constraint",label:"Constraint: fits 45 minutes",keywords:["45 minutes","45 min"]},
+     {kind:"example",label:"Example opener included",keywords:["example:","e.g."]}
+   ]},
+  {title:"The launch email",
+   bloated:"Hello, I hope this message finds you well. We are about to launch a fictional scheduling app and I was wondering if you might be able to draft a launch email aimed at small business owners who are short on time, including a subject line plus three short paragraphs so it stays easy to scan, keeping the whole email under 120 words in total, and for example the tone could be like 'Example: Your calendar, handled in minutes.' Thank you very much for considering this request!",
+   par:200,
+   hint:"Audience plus structure plus word cap plus one tone example. The greeting and thanks earn no points.",
+   elements:[
+     {kind:"goal",label:"Goal: draft a launch email",keywords:["launch email","draft"]},
+     {kind:"audience",label:"Audience: small business owners",keywords:["small business owners","business owners"]},
+     {kind:"format",label:"Format: subject line + three paragraphs",keywords:["subject line","paragraphs"]},
+     {kind:"constraint",label:"Constraint: under 120 words",keywords:["120 words"]},
+     {kind:"example",label:"Example tone line included",keywords:["example:","e.g."]}
+   ]},
+  {title:"The fictional city trip",
+   bloated:"Hi there, we are planning a trip to the fictional city of Port Lumen and it would be absolutely wonderful if you could put together a travel itinerary for first-time visitors who have never been before, arranged day by day so we can follow it easily, keeping to a low budget throughout the whole trip, and for example a morning might start with 'Example: sunrise at the old lighthouse, free entry.' Thanks so much, we are really looking forward to it!",
+   par:190,
+   hint:"Place, audience, day-by-day shape, budget cap, one example morning. Cut the travel-brochure filler.",
+   elements:[
+     {kind:"goal",label:"Goal: a travel itinerary",keywords:["itinerary"]},
+     {kind:"audience",label:"Audience: first-time visitors",keywords:["first-time visitors","first time visitors"]},
+     {kind:"format",label:"Format: day by day",keywords:["day by day","day-by-day"]},
+     {kind:"constraint",label:"Constraint: low budget",keywords:["low budget","budget"]},
+     {kind:"example",label:"Example morning included",keywords:["example:","e.g."]}
+   ]}
+];
+function approxTokens(text){ return Math.ceil(String(text).length / 4); }
+function elementCovered(text, element){
+  var hay = String(text).toLowerCase();
+  return element.keywords.some(function(k){ return hay.indexOf(k.toLowerCase()) !== -1; });
+}
+/* enabled: array of booleans parallel to round.elements.
+   Score 0-100: up to 50 for brevity (full at or under par, scaled above it),
+   up to 50 for coverage of the enabled elements. Empty text scores 0. */
+function scoreRound(text, round, enabled){
+  var chars = String(text).length;
+  var flags = enabled || round.elements.map(function(){ return true; });
+  var covered = round.elements.map(function(el){ return elementCovered(text, el); });
+  var enabledCount = flags.filter(Boolean).length;
+  var coveredEnabled = covered.filter(function(c,i){ return c && flags[i]; }).length;
+  if(chars === 0){
+    return {chars:0,tokens:0,covered:covered,enabledCount:enabledCount,
+      coveredEnabled:0,brevity:0,coverage:0,total:0,underPar:false};
+  }
+  var brevity = 50 * Math.min(1, round.par / chars);
+  var coverage = enabledCount === 0 ? 50 : 50 * coveredEnabled / enabledCount;
+  return {chars:chars,tokens:approxTokens(text),covered:covered,
+    enabledCount:enabledCount,coveredEnabled:coveredEnabled,
+    brevity:brevity,coverage:coverage,total:Math.round(brevity + coverage),
+    underPar:chars <= round.par};
+}
+function verdict(score, round){
+  if(score.chars === 0) return "Empty prompt. Nothing to score yet.";
+  var missing = round.elements.filter(function(el,i){ return !score.covered[i]; }).length;
+  if(score.underPar && score.coveredEnabled === score.enabledCount){
+    return "Under par with every switched-on element covered. That is the hole played cleanly — but remember, keyword coverage is not quality.";
+  }
+  if(score.underPar){
+    return "Under par, but " + (score.enabledCount - score.coveredEnabled) +
+      " switched-on element(s) missing. Short and incomplete scores less than short and complete.";
+  }
+  if(missing === 0){
+    return "All elements covered, but " + (score.chars - round.par) +
+      " characters over par. Cut filler, not requirements.";
+  }
+  return (score.chars - round.par) + " characters over par and elements missing. " +
+    "Trim politeness and repetition first.";
+}
+
+/* DOM wiring */
+var roundIndex = 0;
+var drafts = ROUNDS.map(function(r){ return r.bloated; });
+var enabledState = ROUNDS.map(function(r){ return r.elements.map(function(){ return true; }); });
+var best = ROUNDS.map(function(){ return 0; });
+var hintShown = ROUNDS.map(function(){ return false; });
+
+function el(id){ return document.getElementById(id); }
+
+function renderChecklist(score){
+  var list = el("checklist");
+  list.textContent = "";
+  ROUNDS[roundIndex].elements.forEach(function(element, i){
+    var li = document.createElement("li");
+    var label = document.createElement("label");
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = enabledState[roundIndex][i];
+    box.setAttribute("aria-label", "Count this element in the score: " + element.label);
+    box.addEventListener("change", function(){
+      enabledState[roundIndex][i] = box.checked;
+      render();
+    });
+    var text = document.createElement("span");
+    var head = document.createElement("span");
+    head.textContent = element.label + " — ";
+    var state = document.createElement("span");
+    if(!enabledState[roundIndex][i]){
+      state.textContent = "switched off";
+      state.className = "kw";
+    } else if(score.covered[i]){
+      state.textContent = "✓ covered";
+      state.className = "ok";
+    } else {
+      state.textContent = "✗ missing";
+      state.className = "miss";
+    }
+    var kw = document.createElement("span");
+    kw.className = "kw";
+    kw.textContent = "Detected by any of: " + element.keywords.join(" · ");
+    text.appendChild(head); text.appendChild(state); text.appendChild(kw);
+    label.appendChild(box); label.appendChild(text);
+    li.appendChild(label);
+    list.appendChild(li);
+  });
+}
+
+function render(){
+  var round = ROUNDS[roundIndex];
+  var text = el("rewrite").value;
+  drafts[roundIndex] = text;
+  var score = scoreRound(text, round, enabledState[roundIndex]);
+  if(score.total > best[roundIndex]) best[roundIndex] = score.total;
+
+  el("roundLabel").textContent = "Round " + (roundIndex + 1) + " of " + ROUNDS.length;
+  el("roundTitle").textContent = round.title;
+  el("bloated").textContent = round.bloated;
+  el("parLine").textContent = "Original: " + round.bloated.length + " characters " +
+    "(≈" + approxTokens(round.bloated) + " tokens). Par: " + round.par +
+    " characters (≈" + approxTokens("x".repeat(round.par)) + " tokens).";
+  el("prevBtn").disabled = roundIndex === 0;
+  el("nextBtn").disabled = roundIndex === ROUNDS.length - 1;
+
+  el("statChars").textContent = String(score.chars);
+  el("statTokens").textContent = "≈" + score.tokens;
+  el("statPar").textContent = String(round.par);
+  el("statScore").textContent = String(score.total);
+  el("statBest").textContent = String(best[roundIndex]);
+  el("statTotal").textContent = String(best.reduce(function(a,b){ return a + b; }, 0));
+  el("scoreBreakdown").textContent =
+    "Brevity " + score.brevity.toFixed(1) + " / 50 · Coverage " +
+    score.coverage.toFixed(1) + " / 50 (" + score.coveredEnabled + " of " +
+    score.enabledCount + " switched-on elements).";
+  el("meterFill").style.width = score.total + "%";
+  el("meter").setAttribute("aria-label", "Score meter: " + score.total + " of 100");
+  var status = el("status");
+  status.textContent = verdict(score, round);
+  status.className = "alert" + (score.underPar &&
+    score.coveredEnabled === score.enabledCount && score.chars > 0 ? " good" : "");
+
+  el("hint").hidden = !hintShown[roundIndex];
+  el("hint").textContent = round.hint;
+  el("hintBtn").textContent = hintShown[roundIndex] ? "Hide hint" : "Show a hint";
+  el("hintBtn").setAttribute("aria-expanded", String(hintShown[roundIndex]));
+
+  renderChecklist(score);
+}
+
+function goTo(i){
+  roundIndex = Math.max(0, Math.min(ROUNDS.length - 1, i));
+  el("rewrite").value = drafts[roundIndex];
+  el("copyStatus").textContent = "";
+  render();
+}
+el("rewrite").addEventListener("input", render);
+el("prevBtn").addEventListener("click", function(){ goTo(roundIndex - 1); });
+el("nextBtn").addEventListener("click", function(){ goTo(roundIndex + 1); });
+el("resetBtn").addEventListener("click", function(){
+  drafts[roundIndex] = ROUNDS[roundIndex].bloated;
+  enabledState[roundIndex] = ROUNDS[roundIndex].elements.map(function(){ return true; });
+  el("rewrite").value = drafts[roundIndex];
+  render();
+});
+el("hintBtn").addEventListener("click", function(){
+  hintShown[roundIndex] = !hintShown[roundIndex];
+  render();
+});
+el("copyBtn").addEventListener("click", function(){
+  var box = el("rewrite");
+  var done = function(msg){ el("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+
+el("rewrite").value = drafts[0];
+render();
+</script>
+</body>
+</html>

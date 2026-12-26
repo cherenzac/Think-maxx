@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file demo of a curated tiny-tools index capped at 25 entries, with search, filters, and a one-in-one-out swap check. All entries are fictional.">
+<title>Tiny Tools Index — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/tiny-tools-index/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Tiny Tools Index — Think Best">
+<meta property="og:description" content="A private single-file demo of a curated tiny-tools index capped at 25 entries, with search, filters, and a one-in-one-out swap check. All entries are fictional.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/tiny-tools-index/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tiny Tools Index — Think Best">
+<meta name="twitter:description" content="A private single-file demo of a curated tiny-tools index capped at 25 entries, with search, filters, and a one-in-one-out swap check. All entries are fictional.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  h3{font-size:1.05rem;margin:0 0 6px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  label{font-weight:700;display:block;margin:14px 0 6px}
+  input[type="search"],input[type="text"],select,textarea{width:100%;font:inherit;min-height:44px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  textarea{min-height:76px}
+  .controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+  .controls label{margin-top:0}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.5rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .meter{height:18px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--rust-soft)}
+  .meter>div{height:100%;background:var(--green);width:0;transition:width .2s ease}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0}
+  .entry{border:1px solid var(--line);border-radius:11px;padding:14px;background:var(--card)}
+  .entry p{margin:0 0 8px}
+  .tag{display:inline-block;border:1.5px solid var(--rust);color:var(--rust);border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:700;margin:0 6px 8px 0}
+  .tag.green{border-color:var(--green);color:var(--green)}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .expected{border-left:4px solid var(--green);background:var(--green-soft);padding:12px 16px;border-radius:0 10px 10px 0}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:640px){.controls{grid-template-columns:1fr}}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}.grid{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.meter>div{transition:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Tiny Tools Index</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Tiny Tools Index</h1>
+  <p class="lede">A curated index of small, shipped-style tools, <strong>capped at 25
+  entries on purpose</strong>. Search and filter the demo shelf, then try to add a
+  twenty-sixth tool: the cap makes you retire something first. Every entry below is
+  fictional, so the cards carry no links.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="shelf-h">
+    <h2 id="shelf-h">The shelf (demo)</h2>
+    <div class="stats">
+      <div class="stat"><b id="statCount">—</b><span>entries on the shelf</span></div>
+      <div class="stat"><b>25</b><span>the cap</span></div>
+      <div class="stat"><b id="statHeadroom">—</b><span>slots free</span></div>
+      <div class="stat"><b id="statShown">—</b><span>shown by your filter</span></div>
+    </div>
+    <div class="meter" role="img" id="meter" aria-label="Shelf fullness"><div id="meterFill"></div></div>
+    <p class="small" id="capLine"></p>
+
+    <div class="controls">
+      <div>
+        <label for="query">Search name, category, or blurb</label>
+        <input type="search" id="query" autocomplete="off" placeholder="Try: notes, budget, dice">
+      </div>
+      <div>
+        <label for="category">Category</label>
+        <select id="category"></select>
+      </div>
+      <div>
+        <label for="sort">Sort</label>
+        <select id="sort">
+          <option value="name">Name (A–Z)</option>
+          <option value="newest">Newest first</option>
+          <option value="category">Category, then name</option>
+        </select>
+      </div>
+    </div>
+    <p class="small" id="resultLine" role="status" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <p class="small" id="emptyLine" hidden>No fictional entries match. Clear the search
+    or pick “All categories”.</p>
+  </section>
+
+  <section class="card" aria-labelledby="cap-h">
+    <h2 id="cap-h">Why cap it at 25?</h2>
+    <ul>
+      <li><strong>Choice stays visible.</strong> A shelf of 25 can be scanned in one
+      sitting. A shelf of 200 is a warehouse nobody browses.</li>
+      <li><strong>One in, one out forces ranking.</strong> Adding a tool means naming
+      the weakest current entry and retiring it, so quality rises instead of volume.</li>
+      <li><strong>Upkeep is the real budget.</strong> Every entry needs link checks,
+      screenshots, and honest-limit reviews. The cap prices that work in advance.</li>
+      <li><strong>Retirement is normal, not failure.</strong> A retired tool can live in
+      an archive list; the index is the short list you would hand a friend today.</li>
+      <li><strong>25 is a choice, not a law.</strong> The number matters less than
+      having one and enforcing it in the tool, not in a comment.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="swap-h">
+    <h2 id="swap-h">Propose a swap</h2>
+    <p class="small">Demo only: applying a swap changes this page visit, nothing else.
+    While the shelf is full, a candidate needs a named retiree.</p>
+    <label for="candName">Candidate name (3–40 characters)</label>
+    <input type="text" id="candName" autocomplete="off" maxlength="60"
+      placeholder="Example: Standup Note Trimmer">
+    <label for="candCategory">Candidate category</label>
+    <select id="candCategory"></select>
+    <label for="candBlurb">One-line blurb (12–110 characters)</label>
+    <textarea id="candBlurb" maxlength="160"
+      placeholder="Example: Trims a rambling standup note to three lines: done, next, blocked."></textarea>
+    <label for="retire">Retire this entry to make room</label>
+    <select id="retire"></select>
+    <div class="row" style="margin-top:16px">
+      <button type="button" id="checkBtn">Check the swap</button>
+      <button type="button" class="primary" id="applyBtn">Apply swap (demo)</button>
+      <button type="button" id="resetBtn">Reset demo shelf</button>
+    </div>
+    <div id="status" class="alert" role="status" aria-live="polite">The shelf starts full at 25 of 25. A candidate needs a retiree.</div>
+  </section>
+
+  <section class="card" aria-labelledby="worked-h">
+    <h2 id="worked-h">Worked example</h2>
+    <p><strong>Scenario (fictional).</strong> Priya curates a tiny-tools index for her
+    team. She has just shipped a standup-note trimmer and wants it on the shelf, but
+    the shelf is already at the 25-entry cap. She uses this demo to rehearse the swap
+    before touching the real index.</p>
+    <ol>
+      <li>She searches <em>notes</em> and filters to <em>Write</em> to see what the new
+      tool would sit next to, and spots “Meeting Notes Diet”, shipped early and now
+      overlapping the candidate.</li>
+      <li>She enters the candidate: name “Standup Note Trimmer”, category “Write”,
+      blurb “Trims a rambling standup note to three lines: done, next, blocked.”</li>
+      <li>She first picks “— retire nobody —” and presses <em>Check the swap</em> to
+      confirm the cap blocks a twenty-sixth entry.</li>
+      <li>She then selects “Meeting Notes Diet” as the retiree and checks again.</li>
+      <li>Satisfied, she presses <em>Apply swap (demo)</em> and searches <em>standup</em>
+      to confirm the new card is on the shelf.</li>
+    </ol>
+    <div class="expected">
+      <p style="margin-top:0"><strong>Expected output.</strong> Step 3 is refused with
+      “Shelf is full at 25. Name an entry to retire (one in, one out).” Step 4 passes:
+      “Swap is valid: ‘Standup Note Trimmer’ in, ‘Meeting Notes Diet’ out. Shelf stays
+      at 25 of 25.” After applying, the count still reads 25 entries, 0 slots free, and
+      the standup search shows exactly one card. On the real index, Priya would now
+      archive the retired tool and add the new one — the demo itself saves nothing.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>All 25 entries, dates, and upkeep labels are fictional. There are no links,
+      because inventing links to tools that do not exist would be worse than none.</li>
+      <li>The cap enforces a count, not quality. A bad swap still passes if the fields
+      are well formed; judging “better than the retiree” stays human work.</li>
+      <li>Search is plain substring matching over name, category, and blurb. It does
+      not understand synonyms or rank by usefulness.</li>
+      <li>Swaps live only in this page visit. Reloading restores the original shelf.</li>
+      <li>“Shipped” dates are part of the fiction, included so sorting has something
+      honest to sort by.</li>
+    </ul>
+  </section>
+
+  <footer>Think Best · Tiny Tools Index · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var CAP = 25;
+var CATEGORIES = ["Evaluate", "Write", "Build", "Plan", "Play"];
+var ENTRIES = [
+  {id:"eval-claim-decoder",name:"Eval Claim Decoder",category:"Evaluate",blurb:"Turns a model score claim into four questions: task, baseline, runner, stakes.",shipped:"2026-11",upkeep:"low"},
+  {id:"red-team-prompt-deck",name:"Red-Team Prompt Deck",category:"Evaluate",blurb:"A shuffled deck of harmless probe prompts for spotting refusal and sycophancy patterns.",shipped:"2026-08",upkeep:"low"},
+  {id:"scorecard-for-scores",name:"Scorecard for Scores",category:"Evaluate",blurb:"Grades a benchmark report on task clarity, baselines, and failure examples.",shipped:"2026-05",upkeep:"medium"},
+  {id:"drift-diary",name:"Drift Diary",category:"Evaluate",blurb:"A dated log template for noticing when a tool's answers quietly change.",shipped:"2026-02",upkeep:"low"},
+  {id:"judge-disagreement-log",name:"Judge Disagreement Log",category:"Evaluate",blurb:"Records where two graders split, so rubric gaps surface before launch.",shipped:"2025-11",upkeep:"medium"},
+  {id:"headline-trimmer",name:"Headline Trimmer",category:"Write",blurb:"Cuts a headline to length three ways: plain, specific, and curious.",shipped:"2026-10",upkeep:"low"},
+  {id:"meeting-notes-diet",name:"Meeting Notes Diet",category:"Write",blurb:"Slims meeting notes to decisions, owners, and dates. Overlaps newer note tools.",shipped:"2025-09",upkeep:"medium"},
+  {id:"tone-dial",name:"Tone Dial",category:"Write",blurb:"Rewrites one paragraph at five warmth settings, side by side.",shipped:"2026-07",upkeep:"low"},
+  {id:"citation-gardener",name:"Citation Gardener",category:"Write",blurb:"Lists every claim in a draft with no source attached, for pruning or proof.",shipped:"2026-04",upkeep:"medium"},
+  {id:"plain-language-pass",name:"Plain-Language Pass",category:"Write",blurb:"Flags jargon, passive voice, and sentences over thirty words.",shipped:"2026-01",upkeep:"low"},
+  {id:"regex-receipts",name:"Regex Receipts",category:"Build",blurb:"Explains a regular expression piece by piece, with matching and failing examples.",shipped:"2026-09",upkeep:"low"},
+  {id:"json-shape-sketch",name:"JSON Shape Sketch",category:"Build",blurb:"Infers a readable schema sketch from one pasted JSON sample.",shipped:"2026-06",upkeep:"medium"},
+  {id:"error-message-clinic",name:"Error Message Clinic",category:"Build",blurb:"Rewrites error messages to say what happened and what to try next.",shipped:"2026-03",upkeep:"low"},
+  {id:"dependency-diet",name:"Dependency Diet",category:"Build",blurb:"Weighs each dependency by size, age, and what breaks if it leaves.",shipped:"2025-12",upkeep:"medium"},
+  {id:"csp-cookbook-card",name:"CSP Cookbook Card",category:"Build",blurb:"A one-page content-security-policy starter for single-file pages.",shipped:"2025-10",upkeep:"low"},
+  {id:"weekend-sprint-board",name:"Weekend Sprint Board",category:"Plan",blurb:"Fits a hobby project into two days with a hard stop and a demo slot.",shipped:"2026-11",upkeep:"low"},
+  {id:"trip-budget-sketch",name:"Trip Budget Sketch",category:"Plan",blurb:"Splits a trip budget into stay, move, eat, and surprises, with ranges.",shipped:"2026-08",upkeep:"low"},
+  {id:"pantry-to-plate",name:"Pantry-to-Plate",category:"Plan",blurb:"Builds three dinners from what is already in the pantry.",shipped:"2026-05",upkeep:"medium"},
+  {id:"study-sprint-timer",name:"Study Sprint Timer",category:"Plan",blurb:"Twenty-five-minute sprints with a recall question at every break.",shipped:"2026-02",upkeep:"low"},
+  {id:"weighted-decision-coin",name:"Weighted Decision Coin",category:"Plan",blurb:"A coin flip weighted by your own pros and cons, with the maths shown.",shipped:"2025-11",upkeep:"low"},
+  {id:"emoji-weather-tales",name:"Emoji Weather Tales",category:"Play",blurb:"Turns a week of weather into a five-panel emoji story.",shipped:"2026-10",upkeep:"low"},
+  {id:"tiny-dungeon-dice",name:"Tiny Dungeon Dice",category:"Play",blurb:"A pocket dice roller with a one-room dungeon generator.",shipped:"2026-07",upkeep:"low"},
+  {id:"word-ladder-sprint",name:"Word Ladder Sprint",category:"Play",blurb:"Change one letter at a time from cat to dog against the clock.",shipped:"2026-04",upkeep:"low"},
+  {id:"museum-of-bugs",name:"Museum of Bugs",category:"Play",blurb:"A gallery of famous failure shapes, each with a harmless replica.",shipped:"2026-01",upkeep:"medium"},
+  {id:"moon-mail-postcards",name:"Moon Mail Postcards",category:"Play",blurb:"Designs a postcard from a fictional lunar post office.",shipped:"2025-09",upkeep:"low"}
+];
+
+function normalize(text){ return String(text == null ? "" : text).trim().toLowerCase(); }
+function slugify(name){
+  var slug = normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  return slug || "candidate";
+}
+function capStatus(entries){
+  return {count: entries.length, cap: CAP, full: entries.length >= CAP,
+    headroom: Math.max(0, CAP - entries.length)};
+}
+/* Every whitespace-separated query word must appear in name+category+blurb. */
+function filterEntries(entries, query, category, sort){
+  var words = normalize(query).split(/\s+/).filter(Boolean);
+  var out = entries.filter(function(entry){
+    if(category && category !== "All" && entry.category !== category) return false;
+    var hay = normalize(entry.name + " " + entry.category + " " + entry.blurb);
+    return words.every(function(w){ return hay.indexOf(w) !== -1; });
+  });
+  out.sort(function(a, b){
+    if(sort === "newest") return b.shipped.localeCompare(a.shipped) || a.name.localeCompare(b.name);
+    if(sort === "category") return a.category.localeCompare(b.category) || a.name.localeCompare(b.name);
+    return a.name.localeCompare(b.name);
+  });
+  return out;
+}
+/* Returns a list of human-readable problems; empty means the swap is valid. */
+function validateCandidate(entries, candidate, retireId){
+  var errors = [];
+  var name = String(candidate.name || "").trim();
+  var blurb = String(candidate.blurb || "").trim();
+  if(name.length < 3 || name.length > 40) errors.push("Candidate name must be 3–40 characters.");
+  if(CATEGORIES.indexOf(candidate.category) === -1) errors.push("Pick a category from the list.");
+  if(blurb.length < 12 || blurb.length > 110) errors.push("Blurb must be 12–110 characters: one honest line.");
+  var retiree = null;
+  entries.forEach(function(e){ if(e.id === retireId) retiree = e; });
+  if(retireId && !retiree) errors.push("That retiree is not on the shelf any more.");
+  var duplicate = entries.some(function(e){
+    return normalize(e.name) === normalize(name) && e.id !== retireId;
+  });
+  if(name && duplicate) errors.push("“" + name + "” is already on the shelf. Names stay unique.");
+  if(entries.length >= CAP && !retireId){
+    errors.push("Shelf is full at " + CAP + ". Name an entry to retire (one in, one out).");
+  }
+  return errors;
+}
+/* Assumes validateCandidate passed. Returns a new array; input is untouched. */
+function applySwap(entries, candidate, retireId){
+  var base = slugify(candidate.name);
+  var id = base, n = 2;
+  var taken = {};
+  entries.forEach(function(e){ if(e.id !== retireId) taken[e.id] = true; });
+  while(taken[id]){ id = base + "-" + n; n += 1; }
+  var next = entries.filter(function(e){ return e.id !== retireId; });
+  next.push({id: id, name: String(candidate.name).trim(), category: candidate.category,
+    blurb: String(candidate.blurb).trim(), shipped: "candidate", upkeep: "unknown"});
+  return next;
+}
+
+/* DOM wiring */
+var shelf = ENTRIES.slice();
+
+function el(id){ return document.getElementById(id); }
+function fillSelect(select, values, keepValue){
+  var previous = keepValue ? select.value : "";
+  select.textContent = "";
+  values.forEach(function(v){
+    var opt = document.createElement("option");
+    opt.value = v.value;
+    opt.textContent = v.label;
+    select.appendChild(opt);
+  });
+  if(previous && values.some(function(v){ return v.value === previous; })) select.value = previous;
+}
+function renderRetireOptions(){
+  var values = [{value: "", label: "— retire nobody —"}].concat(
+    shelf.slice().sort(function(a,b){ return a.name.localeCompare(b.name); })
+      .map(function(e){ return {value: e.id, label: e.name + " (" + e.category + ", " + e.shipped + ")"}; }));
+  fillSelect(el("retire"), values, true);
+}
+function render(){
+  var shown = filterEntries(shelf, el("query").value, el("category").value, el("sort").value);
+  var status = capStatus(shelf);
+  el("statCount").textContent = String(status.count);
+  el("statHeadroom").textContent = String(status.headroom);
+  el("statShown").textContent = String(shown.length);
+  el("meterFill").style.width = Math.min(100, status.count / CAP * 100) + "%";
+  el("meter").setAttribute("aria-label", "Shelf fullness: " + status.count + " of " + CAP + " entries");
+  el("capLine").textContent = status.full
+    ? "Shelf is full at " + CAP + " of " + CAP + ". The next addition must retire an entry."
+    : status.headroom + " slot(s) free before the cap bites.";
+  el("resultLine").textContent = "Showing " + shown.length + " of " + shelf.length + " fictional entries.";
+  el("emptyLine").hidden = shown.length !== 0;
+
+  var grid = el("grid");
+  grid.textContent = "";
+  shown.forEach(function(entry){
+    var card = document.createElement("article");
+    card.className = "entry";
+    var title = document.createElement("h3");
+    title.textContent = entry.name;
+    var tags = document.createElement("p");
+    var cat = document.createElement("span");
+    cat.className = "tag";
+    cat.textContent = entry.category;
+    var meta = document.createElement("span");
+    meta.className = "tag green";
+    meta.textContent = entry.shipped === "candidate" ? "candidate" : "shipped " + entry.shipped;
+    tags.appendChild(cat); tags.appendChild(meta);
+    var blurb = document.createElement("p");
+    blurb.textContent = entry.blurb;
+    var upkeep = document.createElement("p");
+    upkeep.className = "small";
+    upkeep.textContent = "Upkeep: " + entry.upkeep + " · fictional entry, no link";
+    card.appendChild(title); card.appendChild(tags);
+    card.appendChild(blurb); card.appendChild(upkeep);
+    grid.appendChild(card);
+  });
+  renderRetireOptions();
+}
+function readCandidate(){
+  return {name: el("candName").value, category: el("candCategory").value,
+    blurb: el("candBlurb").value};
+}
+function showStatus(message, good){
+  var box = el("status");
+  box.textContent = message;
+  box.className = "alert" + (good ? " good" : "");
+}
+function retireeName(retireId){
+  var found = shelf.filter(function(e){ return e.id === retireId; })[0];
+  return found ? found.name : "";
+}
+function checkSwap(){
+  var candidate = readCandidate();
+  var retireId = el("retire").value;
+  var errors = validateCandidate(shelf, candidate, retireId);
+  if(errors.length){
+    showStatus(errors.join(" "), false);
+    return false;
+  }
+  var after = capStatus(applySwap(shelf, candidate, retireId));
+  showStatus("Swap is valid: “" + candidate.name.trim() + "” in" +
+    (retireId ? ", “" + retireeName(retireId) + "” out" : ", nobody retired") +
+    ". Shelf stays at " + after.count + " of " + CAP + ".", true);
+  return true;
+}
+
+fillSelect(el("category"),
+  [{value: "All", label: "All categories"}].concat(
+    CATEGORIES.map(function(c){ return {value: c, label: c}; })), false);
+fillSelect(el("candCategory"),
+  CATEGORIES.map(function(c){ return {value: c, label: c}; }), false);
+
+["query", "category", "sort"].forEach(function(id){
+  el(id).addEventListener("input", render);
+  el(id).addEventListener("change", render);
+});
+el("checkBtn").addEventListener("click", checkSwap);
+el("applyBtn").addEventListener("click", function(){
+  if(!checkSwap()) return;
+  var candidate = readCandidate();
+  var retireId = el("retire").value;
+  var outName = retireeName(retireId);
+  shelf = applySwap(shelf, candidate, retireId);
+  el("candName").value = "";
+  el("candBlurb").value = "";
+  el("retire").value = "";
+  render();
+  showStatus("Applied (demo only): “" + candidate.name.trim() + "” is on the shelf" +
+    (outName ? " and “" + outName + "” retired" : "") +
+    ". Shelf: " + shelf.length + " of " + CAP + ". Reload to restore the original.", true);
+});
+el("resetBtn").addEventListener("click", function(){
+  shelf = ENTRIES.slice();
+  el("query").value = "";
+  el("category").value = "All";
+  el("candName").value = "";
+  el("candBlurb").value = "";
+  render();
+  showStatus("Demo shelf reset: " + shelf.length + " of " + CAP + ". A candidate needs a retiree.", true);
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+
+render();
+</script>
+</body>
+</html>

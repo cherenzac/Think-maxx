@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private, single-file static HTML accessibility heuristic checker with a contrast calculator.">
+<title>Accessibility Audit Kit — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/accessibility-audit-kit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Accessibility Audit Kit — Think Best">
+<meta property="og:description" content="A private, single-file static HTML accessibility heuristic checker with a contrast calculator.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/accessibility-audit-kit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Accessibility Audit Kit — Think Best">
+<meta name="twitter:description" content="A private, single-file static HTML accessibility heuristic checker with a contrast calculator.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+:root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+.kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+h2{font-size:1.35rem;margin:0 0 10px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+button{font:inherit;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+button:hover{background:var(--rust-soft)}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="dark"] button.primary{color:#052e16}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+label{font-weight:700;display:block;margin:12px 0 6px}
+textarea,input[type="text"]{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+textarea{min-height:180px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
+input[type="text"]{min-height:44px}
+input[type="color"]{width:64px;height:44px;padding:4px;border:1.5px solid var(--muted);border-radius:9px;background:var(--card);cursor:pointer}
+.small{color:var(--muted);font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:1.6rem;line-height:1.15}.stat span{color:var(--muted);font-size:.92rem}
+.alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700}
+.alert.ok{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
+.alert.warn{background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+ul.findings,ul.tips{margin:8px 0;padding-left:22px}ul.findings li{margin:8px 0}
+.sev{font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.swatch{border:1.5px solid var(--ink);border-radius:11px;padding:18px;margin:14px 0;font-size:1.1rem}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:8px 0;border-top:1px solid var(--line);font-weight:400;margin:0;cursor:pointer}
+.check input{width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:var(--green)}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+@media (max-width:560px){main{padding:18px 12px 44px}.card{padding:16px 14px}.grid2{grid-template-columns:1fr}button{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Accessibility Audit Kit</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+<p class="kicker">Think Best</p>
+<h1>Accessibility Audit Kit</h1>
+<p class="lede">Paste HTML and get fast static checks: language, title, viewport,
+image alt text, heading order, link and button labels, form labels, positive
+tabindex, removed focus outlines, plus a contrast calculator.
+<strong>Heuristics only — not WCAG certification.</strong></p>
+
+<div class="row">
+<button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+<span class="spacer"></span><span class="small">Runs locally. Pasted HTML never leaves this page.</span>
+</div>
+
+<section class="card" aria-labelledby="input-h">
+<h2 id="input-h">1. Paste HTML</h2>
+<div class="row" role="group" aria-label="Fictional samples">
+<button type="button" id="goodBtn">Load good sample</button>
+<button type="button" id="badBtn">Load flawed sample</button>
+<button type="button" id="clearBtn">Clear</button>
+</div>
+<p class="small">Samples are fictional. Paste a full document or a fragment;
+document-level checks (lang, title, viewport) only make sense for full pages.</p>
+<label for="htmlInput">HTML to check</label>
+<textarea id="htmlInput" spellcheck="false" placeholder="Paste HTML here…"></textarea>
+<div class="row" style="margin-top:12px">
+<button type="button" class="primary" id="auditBtn">Run audit</button>
+<span id="auditStatus" role="status" aria-live="polite" class="small"></span>
+</div>
+</section>
+
+<section class="card" aria-labelledby="results-h">
+<h2 id="results-h">2. Findings</h2>
+<div id="verdict" class="alert ok" role="status" aria-live="polite">Load a sample or paste HTML, then run the audit.</div>
+<div class="stats">
+<div class="stat"><b id="statScore">—</b><span>heuristic score / 100</span></div>
+<div class="stat"><b id="statErrors">—</b><span>errors</span></div>
+<div class="stat"><b id="statWarnings">—</b><span>warnings</span></div>
+<div class="stat"><b id="statPasses">—</b><span>checks passed</span></div>
+</div>
+<ul class="findings" id="findings"></ul>
+<p class="small">Line numbers are approximate positions in the pasted text.
+A clean score means these static checks passed — nothing more.</p>
+</section>
+
+<section class="card" aria-labelledby="contrast-h">
+<h2 id="contrast-h">3. Contrast pair</h2>
+<p class="small">Enter foreground and background hex colors. AA needs 4.5:1 for
+normal text and 3:1 for large text (about 24px, or 19px bold). AAA needs 7:1 / 4.5:1.</p>
+<div class="grid2">
+<div><label for="fgText">Foreground hex</label>
+<div class="row"><input type="color" id="fgColor" value="#2b2118" aria-label="Foreground color picker">
+<input type="text" id="fgText" value="#2b2118" spellcheck="false" style="flex:1"></div></div>
+<div><label for="bgText">Background hex</label>
+<div class="row"><input type="color" id="bgColor" value="#faf5ea" aria-label="Background color picker">
+<input type="text" id="bgText" value="#faf5ea" spellcheck="false" style="flex:1"></div></div>
+</div>
+<div class="swatch" id="swatch">The quick brown fox — sample text at this pair.</div>
+<div id="contrastResult" class="alert ok" role="status" aria-live="polite"></div>
+</section>
+
+<section class="card" aria-labelledby="manual-h">
+<h2 id="manual-h">4. Manual checklist (this tool cannot test these)</h2>
+<div id="checklist"></div>
+<p class="small" id="checkStatus" role="status" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-labelledby="copy-h">
+<h2 id="copy-h">5. Copy the report</h2>
+<label for="report" class="small">Plain-text report, including contrast and checklist state</label>
+<textarea id="report" readonly style="min-height:150px"></textarea>
+<div class="row" style="margin-top:12px">
+<button type="button" class="primary" id="copyBtn">Copy report</button>
+<span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+</div>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<h2 id="limits-h">Honest limits</h2>
+<ul class="tips">
+<li>Static heuristics over pasted text. Not WCAG certification, not a conformance claim.</li>
+<li>It cannot test screen-reader output, keyboard flow, focus order in a live page,
+zoom/reflow, motion, timing, or whether alt text is actually meaningful.</li>
+<li>Regex parsing can miss or misread complex markup, shadow DOM, and script-rendered content.
+CSS in external files is not seen, so focus-outline and contrast findings are partial.</li>
+<li>Target size is a manual check here: measure real rendered targets (aim for at least 44×44 CSS px).</li>
+<li>Contrast math assumes solid hex colors; gradients, images, and transparency change real ratios.</li>
+<li>The score is a triage aid with capped deductions per rule, not a grade from any standard.</li>
+</ul>
+</section>
+<section class="card" aria-labelledby="example-h">
+<h2 id="example-h">Worked example (fictional)</h2>
+<p>Load the flawed sample, run the audit, then load the good sample and run it again.</p>
+<ol>
+<li><strong>Flawed sample: heuristic score 0/100</strong>, with 8 errors and 5 warnings.
+The errors include missing <code>lang</code> and <code>title</code>, two images with no
+<code>alt</code>, an empty link, an unlabelled button and email input, and a removed focus
+outline (<code>a:focus{outline:none}</code>). Warnings cover the missing viewport, two
+<code>&lt;h1&gt;</code> elements and a skipped heading level, “click here” link text, and a
+positive <code>tabindex</code>.</li>
+<li><strong>Good sample: 100/100</strong>, no errors or warnings, all 10 static checks pass —
+language, title, viewport, alt text, heading order, descriptive link, labelled button and
+input, no positive tabindex, visible focus.</li>
+<li>Try the contrast pair <code>#2b2118</code> on <code>#faf5ea</code>: about 14.48:1,
+passing AA and AAA for normal and large text.</li>
+</ol>
+<p>100 here means these static checks passed — nothing more. The manual checklist above
+(keyboard flow, screen reader, 320px reflow, target size) is still yours to run.</p>
+</section>
+<footer>Think Best · Accessibility Audit Kit · 2026-12-26.
+Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness in Node) */
+var VAGUE_LINK_TEXT = ["click here","here","link","more","read more","this","go","click","learn more","details"];
+function lineAt(text, index){ return text.slice(0, Math.max(0,index)).split("\n").length; }
+function stripTags(s){ return String(s).replace(/<[^>]*>/g," ").replace(/&nbsp;/gi," ").replace(/\s+/g," ").trim(); }
+function attr(tag, name){
+  var m = new RegExp("\\b"+name+"\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))","i").exec(tag);
+  if(!m) return null;
+  return m[1] !== undefined ? m[1] : (m[2] !== undefined ? m[2] : m[3]);
+}
+function hasAttr(tag, name){ return new RegExp("\\b"+name+"(\\s*=|\\s|>|\\/)","i").test(tag); }
+
+function auditHtml(html){
+  html = String(html == null ? "" : html);
+  var findings = [], passes = [];
+  function add(sev, rule, msg, index){
+    findings.push({severity:sev, rule:rule, message:msg,
+      line: index == null ? null : lineAt(html, index)});
+  }
+  if(!html.trim()){
+    add("error","empty","Nothing to audit: paste HTML or load a sample.",0);
+    return finish(findings, passes);
+  }
+  /* lang */
+  var htmlTag = /<html\b[^>]*>/i.exec(html);
+  if(!htmlTag) add("warning","lang","No <html> tag found. For a full page, add <html lang=\"en\"> (or the page language).",0);
+  else if(!attr(htmlTag[0],"lang")) add("error","lang","<html> is missing a lang attribute; screen readers need it to pick pronunciation.",htmlTag.index);
+  else passes.push("lang");
+  /* title */
+  var title = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+  if(!title || !stripTags(title[1])) add("error","title","Missing or empty <title>; it is the first thing announced and shown in tabs/search.", title?title.index:0);
+  else passes.push("title");
+  /* viewport */
+  if(!/<meta\b[^>]*name\s*=\s*["']viewport["'][^>]*>/i.test(html))
+    add("warning","viewport","No viewport meta tag; mobile browsers may render a zoomed-out desktop layout.",0);
+  else passes.push("viewport");
+  /* images */
+  var imgRe = /<img\b[^>]*>/gi, m, imgCount=0, imgBad=0;
+  while((m = imgRe.exec(html))){
+    imgCount++;
+    if(!hasAttr(m[0],"alt")){ imgBad++; add("error","img-alt","Image missing alt attribute. Add descriptive alt, or alt=\"\" if purely decorative.",m.index); }
+  }
+  if(imgCount && !imgBad) passes.push("img-alt");
+  /* headings */
+  var hRe = /<h([1-6])\b[^>]*>/gi, heads=[];
+  while((m = hRe.exec(html))) heads.push({level:Number(m[1]), index:m.index});
+  var h1s = heads.filter(function(h){return h.level===1;});
+  if(!heads.length) add("warning","headings","No headings found; headings are the main navigation map for many assistive tools.",0);
+  else {
+    if(h1s.length===0) add("warning","headings","No <h1> found; most pages should have exactly one.",heads[0].index);
+    if(h1s.length>1) add("warning","headings",h1s.length+" <h1> elements found; usually keep one top-level heading.",h1s[1].index);
+    if(heads[0].level!==1) add("warning","headings","First heading is h"+heads[0].level+", not h1.",heads[0].index);
+    var skips=0;
+    for(var i=1;i<heads.length;i++){
+      if(heads[i].level > heads[i-1].level+1){ skips++;
+        add("warning","headings","Heading level skips from h"+heads[i-1].level+" to h"+heads[i].level+"; do not skip levels for styling.",heads[i].index); }
+    }
+    if(h1s.length===1 && heads[0].level===1 && !skips) passes.push("headings");
+  }
+  /* links */
+  var aRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi, linkCount=0, linkBad=0;
+  while((m = aRe.exec(html))){
+    linkCount++;
+    var text = stripTags(m[2]).toLowerCase();
+    var label = attr("<a"+m[1]+">","aria-label");
+    if(!text && !label){ linkBad++; add("error","link-text","Link has no text or aria-label; its purpose cannot be announced.",m.index); }
+    else if(text && VAGUE_LINK_TEXT.indexOf(text)>=0 && !label){ linkBad++;
+      add("warning","link-text","Vague link text \""+text+"\"; links should describe their destination out of context.",m.index); }
+  }
+  if(linkCount && !linkBad) passes.push("link-text");
+  /* buttons */
+  var bRe = /<button\b([^>]*)>([\s\S]*?)<\/button>/gi, btnCount=0, btnBad=0;
+  while((m = bRe.exec(html))){
+    btnCount++;
+    if(!stripTags(m[2]) && !attr("<button"+m[1]+">","aria-label") && !attr("<button"+m[1]+">","aria-labelledby")){
+      btnBad++; add("error","button-label","Button has no visible text or aria-label.",m.index); }
+  }
+  if(btnCount && !btnBad) passes.push("button-label");
+  /* form labels */
+  var labelFors = {};
+  var lRe = /<label\b[^>]*>/gi;
+  while((m = lRe.exec(html))){ var f = attr(m[0],"for"); if(f) labelFors[f]=true; }
+  var fRe = /<(input|select|textarea)\b[^>]*>/gi, fieldCount=0, fieldBad=0;
+  while((m = fRe.exec(html))){
+    var type = (attr(m[0],"type")||"").toLowerCase();
+    if(type==="hidden"||type==="submit"||type==="button"||type==="reset"||type==="image") continue;
+    fieldCount++;
+    var id = attr(m[0],"id");
+    if(attr(m[0],"aria-label")||attr(m[0],"aria-labelledby")) continue;
+    if(id && labelFors[id]) continue;
+    fieldBad++;
+    add("error","form-label","Form field <"+m[1].toLowerCase()+(id?" id=\""+id+"\"":"")+
+      "> has no associated <label for>, aria-label, or aria-labelledby. Placeholder text is not a label.",m.index);
+  }
+  if(fieldCount && !fieldBad) passes.push("form-label");
+  /* positive tabindex */
+  var tRe = /tabindex\s*=\s*["']?([0-9]+)/gi, tabBad=0;
+  while((m = tRe.exec(html))){
+    if(Number(m[1])>0){ tabBad++; add("warning","tabindex","tabindex=\""+m[1]+"\" hijacks natural tab order; use 0 or -1 and fix DOM order instead.",m.index); }
+  }
+  if(!tabBad) passes.push("tabindex");
+  /* focus outline removal (inline styles / style blocks only) */
+  var oRe = /outline\s*:\s*(none|0)\b/gi, outBad=0;
+  while((m = oRe.exec(html))){
+    outBad++; add("error","focus-outline","outline: "+m[1]+" removes the focus indicator. Replace it with a visible :focus-visible style, never nothing.",m.index);
+  }
+  if(!outBad) passes.push("focus-outline");
+  return finish(findings, passes);
+}
+function finish(findings, passes){
+  var errors = findings.filter(function(f){return f.severity==="error";}).length;
+  var warnings = findings.length - errors;
+  var perRule = {}, deduction = 0;
+  findings.forEach(function(f){
+    var cost = f.severity==="error" ? 10 : 5;
+    perRule[f.rule] = (perRule[f.rule]||0) + cost;
+  });
+  Object.keys(perRule).forEach(function(k){ deduction += Math.min(20, perRule[k]); });
+  return {findings:findings, passes:passes, errors:errors, warnings:warnings,
+    score: Math.max(0, 100 - deduction)};
+}
+/* Contrast */
+function parseHex(s){
+  if(typeof s!=="string") return null;
+  var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(s.trim());
+  if(!m) return null;
+  var h = m[1];
+  if(h.length===3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return {r:parseInt(h.slice(0,2),16), g:parseInt(h.slice(2,4),16), b:parseInt(h.slice(4,6),16)};
+}
+function luminance(c){
+  function ch(v){ v=v/255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+  return 0.2126*ch(c.r)+0.7152*ch(c.g)+0.0722*ch(c.b);
+}
+function contrastRatio(fg, bg){
+  var a=parseHex(fg), b=parseHex(bg);
+  if(!a||!b) return null;
+  var l1=luminance(a), l2=luminance(b);
+  if(l1<l2){ var t=l1; l1=l2; l2=t; }
+  return (l1+0.05)/(l2+0.05);
+}
+function contrastVerdict(ratio){
+  if(ratio==null) return null;
+  return {ratio:ratio, aaNormal:ratio>=4.5, aaLarge:ratio>=3, aaaNormal:ratio>=7, aaaLarge:ratio>=4.5};
+}
+var MANUAL_CHECKS = [
+  "Keyboard only: Tab through everything; order is logical, nothing traps focus, Enter/Space activate controls.",
+  "Focus is always visible, with a clear outline that is not removed or clipped.",
+  "Target size: buttons, links, and inputs are at least 44×44 CSS px (measure the rendered page).",
+  "Screen reader pass: headings, landmarks, labels, and alt text make sense read aloud.",
+  "Zoom to 200% and narrow to 320px: no clipped text, no two-dimensional scrolling for reading.",
+  "Color is never the only signal (errors, status, and links have text or shape cues too).",
+  "Motion: animation respects prefers-reduced-motion and nothing flashes more than 3 times per second.",
+  "Errors are described in text, tied to their fields, and focus moves to a summary or the first error."
+];
+var GOOD_SAMPLE = [
+"<!doctype html>","<html lang=\"en\">","<head>","<meta charset=\"utf-8\">",
+"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+"<title>Maple Street Bakery — Menu</title>","<style>:focus-visible{outline:3px solid #7c2d12}</style>",
+"</head>","<body>","<h1>Maple Street Bakery</h1>","<h2>Today's menu</h2>",
+"<img src=\"loaf.jpg\" alt=\"Sourdough loaf with a scored crust on a wooden board\">",
+"<p><a href=\"/order\">Order sourdough for pickup</a></p>",
+"<label for=\"qty\">Loaves</label>","<input id=\"qty\" type=\"number\" min=\"1\" value=\"1\">",
+"<button type=\"button\">Add to basket</button>","</body>","</html>"].join("\n");
+var BAD_SAMPLE = [
+"<html>","<head><style>a:focus{outline:none}</style></head>","<body>",
+"<h1>Welcome</h1>","<h1>Sale!</h1>","<h3>Details</h3>",
+"<img src=\"banner.jpg\">","<img src=\"team.jpg\">",
+"<p><a href=\"/sale\">click here</a> <a href=\"/x\"></a></p>",
+"<input type=\"email\" placeholder=\"Email\">",
+"<button type=\"button\"></button>",
+"<div tabindex=\"3\">Jump the queue</div>","</body>","</html>"].join("\n");
+
+if(typeof module!=="undefined" && module.exports){
+  module.exports={auditHtml:auditHtml,contrastRatio:contrastRatio,contrastVerdict:contrastVerdict,
+    parseHex:parseHex,GOOD_SAMPLE:GOOD_SAMPLE,BAD_SAMPLE:BAD_SAMPLE,MANUAL_CHECKS:MANUAL_CHECKS};
+}
+
+/* DOM wiring */
+if(typeof document!=="undefined"){
+var lastAudit=null;
+function el(id){return document.getElementById(id);}
+function renderContrast(){
+  var fg=el("fgText").value, bg=el("bgText").value;
+  var v=contrastVerdict(contrastRatio(fg,bg));
+  var box=el("contrastResult"), sw=el("swatch");
+  if(!v){ box.className="alert warn"; box.textContent="Enter valid hex colors like #2b2118 to compute contrast."; return null; }
+  sw.style.color=fg; sw.style.background=bg;
+  box.className="alert "+(v.aaNormal?"ok":"warn");
+  box.textContent="Contrast "+v.ratio.toFixed(2)+":1 — AA normal text: "+(v.aaNormal?"pass":"fail")+
+    " · AA large text: "+(v.aaLarge?"pass":"fail")+" · AAA normal: "+(v.aaaNormal?"pass":"fail")+
+    " · AAA large: "+(v.aaaLarge?"pass":"fail")+".";
+  return v;
+}
+function checklistState(){
+  return MANUAL_CHECKS.map(function(_,i){ return el("check"+i).checked; });
+}
+function renderReport(){
+  var lines=["Accessibility audit report (static heuristics, not WCAG certification)",""];
+  if(lastAudit){
+    lines.push("Score: "+lastAudit.score+"/100 · Errors: "+lastAudit.errors+
+      " · Warnings: "+lastAudit.warnings+" · Checks passed: "+lastAudit.passes.length);
+    if(lastAudit.findings.length){
+      lines.push("","Findings:");
+      lastAudit.findings.forEach(function(f){
+        lines.push("- ["+f.severity+"] "+f.rule+(f.line?" (line ~"+f.line+")":"")+": "+f.message);
+      });
+    } else lines.push("","No findings from these static checks.");
+  } else lines.push("Audit not run yet.");
+  var v=contrastVerdict(contrastRatio(el("fgText").value,el("bgText").value));
+  lines.push("","Contrast: "+el("fgText").value+" on "+el("bgText").value+
+    (v?" = "+v.ratio.toFixed(2)+":1 (AA normal "+(v.aaNormal?"pass":"fail")+
+       ", AA large "+(v.aaLarge?"pass":"fail")+")":" = invalid hex"));
+  var state=checklistState();
+  lines.push("","Manual checklist: "+state.filter(Boolean).length+"/"+state.length+" done");
+  MANUAL_CHECKS.forEach(function(c,i){ lines.push("- ["+(state[i]?"x":" ")+"] "+c); });
+  lines.push("","Limits: static heuristics only. Cannot test screen readers, keyboard flow,");
+  lines.push("rendered target size, zoom, or external CSS. Not a conformance claim.");
+  el("report").value=lines.join("\n");
+}
+function runAudit(){
+  lastAudit=auditHtml(el("htmlInput").value);
+  el("statScore").textContent=lastAudit.score;
+  el("statErrors").textContent=lastAudit.errors;
+  el("statWarnings").textContent=lastAudit.warnings;
+  el("statPasses").textContent=lastAudit.passes.length;
+  var verdict=el("verdict");
+  if(!lastAudit.findings.length){
+    verdict.className="alert ok";
+    verdict.textContent="✓ No findings from these static checks. Still do the manual checklist below.";
+  } else {
+    verdict.className="alert warn";
+    verdict.textContent="Found "+lastAudit.errors+" error(s) and "+lastAudit.warnings+
+      " warning(s). Fix errors first, then re-run.";
+  }
+  var list=el("findings"); list.replaceChildren();
+  lastAudit.findings.forEach(function(f){
+    var li=document.createElement("li");
+    var sev=document.createElement("span"); sev.className="sev";
+    sev.textContent=f.severity+" · "+f.rule+(f.line?" · line ~"+f.line:"")+" — ";
+    li.appendChild(sev);
+    li.appendChild(document.createTextNode(f.message));
+    list.appendChild(li);
+  });
+  el("auditStatus").textContent="Audit complete: score "+lastAudit.score+" of 100.";
+  renderReport();
+}
+MANUAL_CHECKS.forEach(function(text,i){
+  var label=document.createElement("label"); label.className="check";
+  var box=document.createElement("input"); box.type="checkbox"; box.id="check"+i;
+  box.addEventListener("change",function(){
+    var n=checklistState().filter(Boolean).length;
+    el("checkStatus").textContent=n+" of "+MANUAL_CHECKS.length+" manual checks done.";
+    renderReport();
+  });
+  var span=document.createElement("span"); span.textContent=text;
+  label.appendChild(box); label.appendChild(span);
+  el("checklist").appendChild(label);
+});
+el("goodBtn").addEventListener("click",function(){ el("htmlInput").value=GOOD_SAMPLE; runAudit(); });
+el("badBtn").addEventListener("click",function(){ el("htmlInput").value=BAD_SAMPLE; runAudit(); });
+el("clearBtn").addEventListener("click",function(){ el("htmlInput").value=""; el("htmlInput").focus(); });
+el("auditBtn").addEventListener("click",runAudit);
+[["fgText","fgColor"],["bgText","bgColor"]].forEach(function(pair){
+  el(pair[0]).addEventListener("input",function(){
+    if(parseHex(el(pair[0]).value)) el(pair[1]).value=el(pair[0]).value;
+    renderContrast(); renderReport();
+  });
+  el(pair[1]).addEventListener("input",function(){
+    el(pair[0]).value=el(pair[1]).value; renderContrast(); renderReport();
+  });
+});
+el("copyBtn").addEventListener("click",function(){
+  var box=el("report");
+  var done=function(msg){ el("copyStatus").textContent=msg; };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){done("Copied.");},
+      function(){box.select();done("Copy blocked — text selected, press Ctrl/Cmd+C.");});
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("themeBtn").addEventListener("click",function(e){
+  var osDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current=document.documentElement.getAttribute("data-theme")||(osDark?"dark":"light");
+  var next=current==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  e.currentTarget.setAttribute("aria-pressed",String(next==="dark"));
+  e.currentTarget.textContent=next==="dark"?"Light mode":"Dark mode";
+});
+el("htmlInput").value=BAD_SAMPLE;
+renderContrast(); runAudit();
+}
+</script>
+</body>
+</html>

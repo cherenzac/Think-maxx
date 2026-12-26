@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>CSP / Zero-Asset Validator — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<meta name="description" content="Paste HTML and get a score, line-referenced findings, and a suggested strict Content Security Policy. Runs locally, nothing is uploaded.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/csp-validator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="CSP / Zero-Asset Validator — Think Best">
+<meta property="og:description" content="Paste HTML and get a score, line-referenced findings, and a suggested strict Content Security Policy. Runs locally, nothing is uploaded.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/csp-validator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CSP / Zero-Asset Validator — Think Best">
+<meta name="twitter:description" content="Paste HTML and get a score, line-referenced findings, and a suggested strict Content Security Policy. Runs locally, nothing is uploaded.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{
+    --paper:#fdf8ee; --surface:#fffdf7; --surface-2:#f7ecd7;
+    --ink:#2a1f16; --muted:#5c4632; --border:#c9b18c;
+    --rust:#8c2f12; --rust-strong:#73250d; --green:#245c36; --green-strong:#1b4729;
+    --focus:#8c2f12; --code-bg:#f3e6cf; --shadow:0 1px 0 rgba(42,31,22,.08);
+    --crit-bg:#8c2f12; --crit-ink:#ffffff;
+    --high-bg:#9a3412; --high-ink:#ffffff;
+    --med-bg:#fde68a; --med-ink:#5f3a08;
+    --low-bg:#dceadd; --low-ink:#1b4729;
+    --info-bg:#efe3cb; --info-ink:#4a3826;
+    --pass-bg:#245c36; --pass-ink:#ffffff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#17120d; --surface:#241c14; --surface-2:#2d2318;
+      --ink:#f7ead2; --muted:#dec7a6; --border:#6f5940;
+      --rust:#f2b28c; --rust-strong:#ffc9a8; --green:#9fd3ae; --green-strong:#bfe6c9;
+      --focus:#f2b28c; --code-bg:#17120d; --shadow:none;
+      --crit-bg:#c2410c; --crit-ink:#ffffff;
+      --high-bg:#9a3412; --high-ink:#ffffff;
+      --med-bg:#713f12; --med-ink:#fde68a;
+      --low-bg:#1b4729; --low-ink:#cdeeda;
+      --info-bg:#3a2c1e; --info-ink:#f0ddba;
+      --pass-bg:#245c36; --pass-ink:#ffffff;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Georgia,"Times New Roman",Times,serif;
+    font-size:17px; line-height:1.55;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+  header{border-bottom:3px double var(--border);padding:12px 0 18px;margin-bottom:20px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700;margin:0 0 6px}
+  h1{font-size:2rem;line-height:1.15;margin:0 0 8px;color:var(--rust-strong);font-weight:700}
+  h2{font-size:1.3rem;line-height:1.25;margin:0 0 10px;color:var(--rust-strong)}
+  h3{font-size:1.05rem;margin:18px 0 8px;color:var(--green-strong)}
+  p{margin:0 0 12px}
+  .lede{font-size:1.08rem;max-width:44em}
+  .muted{color:var(--muted)}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:18px;margin:0 0 18px;box-shadow:var(--shadow);
+  }
+  .limits{border-left:6px solid var(--rust);background:var(--surface-2)}
+  .limits ul,.tight{margin:8px 0 4px;padding-left:1.25em}
+  .limits li,.tight li{margin:0 0 6px}
+  label{font-weight:700;display:block;margin:0 0 6px}
+  .hint{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+  textarea{
+    width:100%;min-height:260px;resize:vertical;padding:12px;border-radius:8px;
+    border:2px solid var(--border);background:var(--surface);color:var(--ink);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.9rem;line-height:1.45;
+  }
+  textarea[readonly]{min-height:150px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+  button{
+    appearance:none;border:2px solid var(--green);border-radius:999px;
+    background:var(--surface);color:var(--green-strong);
+    font-family:inherit;font-size:1rem;font-weight:700;line-height:1.2;
+    min-height:48px;padding:11px 18px;cursor:pointer;touch-action:manipulation;
+  }
+  button.primary{background:var(--green);color:#ffffff;border-color:var(--green)}
+  @media (prefers-color-scheme: dark){
+    button.primary{background:#245c36;color:#ffffff;border-color:#9fd3ae}
+  }
+  button:hover{border-color:var(--rust);color:var(--rust-strong)}
+  button.primary:hover{background:var(--green-strong);color:#ffffff}
+  button:active{transform:translateY(1px)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+  textarea:focus-visible{outline-offset:0}
+  .status{min-height:1.5em;margin:10px 0 0;color:var(--green-strong);font-weight:700}
+  .score-grid{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  .score-box{
+    min-width:150px;text-align:center;border:2px solid var(--border);
+    border-radius:10px;padding:14px 18px;background:var(--surface-2);
+  }
+  .score-num{font-size:3rem;line-height:1;font-weight:700;color:var(--rust-strong)}
+  .score-label{font-weight:700;color:var(--green-strong);margin-top:6px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;flex:1 1 320px;margin:0}
+  .stats div{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface)}
+  .stats dt{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stats dd{margin:2px 0 0;font-size:1.35rem;font-weight:700}
+  ol.findings{list-style:none;margin:0;padding:0}
+  ol.findings li{
+    border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin:0 0 10px;
+    background:var(--surface);overflow-wrap:anywhere;
+  }
+  .finding-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+  .badge{
+    display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;
+    font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.5;
+  }
+  .badge-critical{background:var(--crit-bg);color:var(--crit-ink)}
+  .badge-high{background:var(--high-bg);color:var(--high-ink)}
+  .badge-medium{background:var(--med-bg);color:var(--med-ink)}
+  .badge-low{background:var(--low-bg);color:var(--low-ink)}
+  .badge-info{background:var(--info-bg);color:var(--info-ink)}
+  .badge-pass{background:var(--pass-bg);color:var(--pass-ink)}
+  .where{color:var(--muted);font-size:.92rem;font-weight:700}
+  .finding-msg{margin:0 0 6px}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .evidence{
+    display:block;background:var(--code-bg);border:1px solid var(--border);
+    border-radius:6px;padding:8px 10px;font-size:.85rem;line-height:1.45;
+    white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+  }
+  pre.suggested{
+    background:var(--code-bg);border:1px solid var(--border);border-radius:8px;
+    padding:14px;font-size:.88rem;line-height:1.5;white-space:pre-wrap;
+    overflow-wrap:anywhere;word-break:break-word;margin:0;
+  }
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:700;min-height:48px;padding:12px 4px;color:var(--green-strong)}
+  footer{border-top:3px double var(--border);padding-top:16px;color:var(--muted);font-size:.94rem}
+  .hidden{display:none}
+  @media (max-width:480px){
+    body{font-size:16px}
+    .wrap{padding:14px 12px 36px}
+    h1{font-size:1.65rem}
+    .card{padding:14px}
+    .row button{flex:1 1 100%}
+    .score-box{flex:1 1 100%}
+    textarea{min-height:220px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important}
+    button:active{transform:none}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">CSP / Zero-Asset Validator</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+<header>
+    <p class="kicker">Think Best · Local only</p>
+    <h1>CSP / Zero-Asset Validator</h1>
+    <p class="lede">Paste HTML. Get a score, line-referenced findings, and a suggested strict Content Security Policy. Nothing leaves this page: no network calls, no storage, no external assets.</p>
+  </header>
+
+  <main id="main">
+    <section class="card limits" aria-labelledby="limits-h">
+      <h2 id="limits-h">Honest limits — read first</h2>
+      <ul>
+        <li><strong>Static text check only.</strong> This reads pasted markup as text. It does not run, render, or fetch the page, so it cannot see what scripts do at runtime, what a server sends in response headers, or assets loaded after interaction.</li>
+        <li>A CSP sent as an HTTP response header will not appear in pasted HTML. “No CSP found” means none in the markup, not proof the live site has none.</li>
+        <li>Words inside comments, sample strings, or documentation can trigger findings. A finding is a prompt to look, not a verdict.</li>
+        <li>The score is a rough triage aid with capped deductions per category. It is not a security audit and passing it does not make a page safe.</li>
+        <li>Do not paste secrets, tokens, or private data. You do not need to: structure alone is enough, and this tool never sends or stores what you paste.</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="input-h">
+      <h2 id="input-h">1. Paste HTML</h2>
+      <label for="input">HTML source to check</label>
+      <p class="hint" id="input-hint">Treated as plain text and rendered back only as text — pasted markup is never inserted into this page as live HTML. Keyboard: Tab to the box, paste, then Tab to Analyze. Press Ctrl+Enter (or Cmd+Enter) in the box to analyze.</p>
+      <textarea id="input" aria-describedby="input-hint" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a full HTML document or a fragment here…"></textarea>
+      <div class="row">
+        <button type="button" class="primary" id="analyze">Analyze</button>
+        <button type="button" id="sample-clean">Load clean sample</button>
+        <button type="button" id="sample-leaky">Load leaky sample</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <noscript><p><strong>JavaScript is off.</strong> This validator needs JavaScript to analyze pasted text locally. Nothing is sent anywhere either way.</p></noscript>
+    </section>
+
+    <section class="card hidden" id="results" aria-labelledby="results-h">
+      <h2 id="results-h">2. Results</h2>
+      <div class="score-grid">
+        <div class="score-box" aria-label="Score">
+          <div class="score-num" id="score-num">—</div>
+          <div class="score-label" id="score-label">Not analyzed yet</div>
+        </div>
+        <dl class="stats">
+          <div><dt>Lines</dt><dd id="stat-lines">0</dd></div>
+          <div><dt>Characters</dt><dd id="stat-chars">0</dd></div>
+          <div><dt>External refs</dt><dd id="stat-external">0</dd></div>
+          <div><dt>Findings</dt><dd id="stat-findings">0</dd></div>
+        </dl>
+      </div>
+
+      <h3>Findings, worst first</h3>
+      <ol class="findings" id="findings"></ol>
+
+      <h3>Suggested strict CSP</h3>
+      <p class="muted">Start from the zero-asset version. If external origins must stay, allowlist only origins you have reviewed — never a wildcard. Prefer sending CSP as an HTTP response header; a meta tag cannot set every directive.</p>
+      <pre class="suggested" id="suggested" tabindex="0" aria-label="Suggested strict Content Security Policy"></pre>
+      <div class="row">
+        <button type="button" id="copy-csp">Copy suggested CSP</button>
+        <button type="button" id="copy-report">Copy plain-text report</button>
+      </div>
+      <details>
+        <summary>Plain-text report (for copying by hand)</summary>
+        <label for="report">Report text</label>
+        <textarea id="report" readonly spellcheck="false"></textarea>
+      </details>
+    </section>
+    <section class="card" aria-labelledby="worked-h">
+      <h2 id="worked-h">Worked example</h2>
+      <p>Two built-in fictional samples, analyzed end to end:</p>
+      <ol>
+        <li><strong>Load clean sample</strong>, then <strong>Analyze</strong>. Score:
+        <strong>97 / 100</strong> (“Strong — close to zero-asset”). The few findings are
+        low/info/pass: <code>style-src</code> allows <code>'unsafe-inline'</code> (common,
+        lower-risk), the CSP arrives via meta tag rather than the stronger response
+        header, and the passes confirm a restrictive <code>default-src</code>, no external
+        scripts, no trackers, no external assets.</li>
+        <li><strong>Load leaky sample</strong>, then <strong>Analyze</strong>. Score:
+        <strong>0 / 100</strong> (“Very leaky”) with 19 findings, worst first: external
+        scripts from another origin, a tracker signature, an image over plain HTTP, an
+        unsandboxed iframe, a <code>javascript:</code> URL, and more. Each finding carries
+        a severity, category, line number, explanation, and the matching snippet shown
+        as inert text — the pasted markup never runs.</li>
+        <li><strong>Read the suggested CSP</strong> under the findings. It starts from the
+        zero-asset policy and allowlists only origins actually seen in the markup —
+        never a wildcard. Copy it as a meta tag or, preferably, send it as an HTTP
+        response header, since a meta tag cannot set every directive.</li>
+        <li><strong>Fix in severity order, re-analyze after each pass.</strong> Deductions
+        are capped per category, so the score rewards removing whole classes of problem
+        (all external scripts, say) rather than polishing one repeated issue.</li>
+      </ol>
+      <p class="muted">Remember the limit: this is a static text check. “No CSP found”
+      means none in the pasted markup — a header-delivered CSP is invisible here, and
+      runtime behaviour is never observed.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Single file. Zero external assets. Strict CSP meta tag on this page itself: <code>default-src 'none'</code> with inline script and style allowed only because a single file has nowhere else to put them. Samples are fictional and use example domains only.</p>
+    <p id="selftest">Logic self-test: not run yet.</p>
+  <!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Fictional samples ----------
+     Tag and URL pieces are joined from fragments so this file itself
+     contains no literal external script, style, image, or frame tags
+     for a naive grep (or this validator) to mistake for real assets.
+     The samples are inert text placed in the textarea; they never load. */
+  var HTTPS = 'https:' + '//';
+  var HTTP = 'http:' + '//';
+  var SCRIPT_OPEN = '<scr' + 'ipt';
+  var SCRIPT_CLOSE = '<' + '/script>';
+
+  var CLEAN_SAMPLE = [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'">',
+    '<title>Fictional Clean Page</title>',
+    '<style>body{font-family:Georgia,serif;background:#fdf8ee;color:#2a1f16}</style>',
+    '</head>',
+    '<body>',
+    '<h1>A quiet page</h1>',
+    '<p>Everything it needs is already here. No scripts, no trackers, no calls home.</p>',
+    '<p><a href="#notes">Jump to notes</a></p>',
+    '<h2 id="notes">Notes</h2>',
+    '<p>Fictional sample text only.</p>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  var LEAKY_SAMPLE = [
+    '<!DOCTYPE html>',
+    '<html lang="en">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<title>Fictional Leaky Page</title>',
+    SCRIPT_OPEN + ' src="' + HTTPS + 'cdn.example.com/app.js">' + SCRIPT_CLOSE,
+    '<li' + 'nk rel="stylesheet" href="' + HTTPS + 'fonts.example.com/site.css">',
+    SCRIPT_OPEN + ' src="' + HTTPS + 'www.' + 'google-' + 'analytics' + '.example.com/analytics.js">' + SCRIPT_CLOSE,
+    '</head>',
+    '<body>',
+    '<h1>A noisy page</h1>',
+    '<im' + 'g src="' + HTTP + 'images.example.com/banner.png" alt="Fictional banner">',
+    '<ifr' + 'ame src="' + HTTPS + 'video.example.com/embed/123" title="Fictional video"></iframe>',
+    '<p><a href="' + HTTP + 'example.com/old-page" target="_blank">Old page, new tab</a></p>',
+    '<p><a href="javascript:void(0)" onclick="trackClick()">Click me</a></p>',
+    '<form action="' + HTTPS + 'collect.example.com/submit" method="post">',
+    '<label>Email <input type="email" name="email"></label>',
+    '<button type="submit">Send</button>',
+    '</form>',
+    SCRIPT_OPEN + '>',
+    'local' + 'Storage.setItem("seen", "yes");',
+    'fet' + 'ch("' + HTTPS + 'api.example.com/ping");',
+    'eval("1 + 1");',
+    SCRIPT_CLOSE,
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  /* ---------- Analysis (pure text in, plain object out) ---------- */
+
+  var SEVERITY_POINTS = { critical: 18, high: 12, medium: 7, low: 3, info: 0, pass: 0 };
+  var SEVERITY_RANK = { critical: 0, high: 1, medium: 2, low: 3, info: 4, pass: 5 };
+  var CATEGORY_CAP = 25;
+
+  function lineOf(text, index) {
+    var line = 1;
+    for (var i = 0; i < index && i < text.length; i++) {
+      if (text.charAt(i) === '\n') line++;
+    }
+    return line;
+  }
+
+  function snippet(raw) {
+    var s = String(raw).replace(/\s+/g, ' ').trim();
+    if (s.length > 140) s = s.slice(0, 137) + '...';
+    return s;
+  }
+
+  function attrValue(tag, name) {
+    var re = new RegExp('\\b' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\'|([^\\s>]+))', 'i');
+    var m = re.exec(tag);
+    if (!m) return null;
+    if (m[1] !== undefined) return m[1];
+    if (m[2] !== undefined) return m[2];
+    return m[3];
+  }
+
+  function isExternalUrl(url) {
+    return /^(?:https?:)?\/\//i.test(url || '');
+  }
+
+  function originOf(url) {
+    try {
+      var normalized = url.indexOf('//') === 0 ? 'https:' + url : url;
+      return new URL(normalized).origin;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  var TRACKERS = [
+    { name: 'Google Analytics / Tag Manager', re: /google-analytics|googletagmanager|gtag\s*\(/i },
+    { name: 'Google Ads / DoubleClick', re: /doubleclick|adsbygoogle|googleadservices/i },
+    { name: 'Meta / Facebook Pixel', re: /connect\.facebook\.net|fbq\s*\(/i },
+    { name: 'Mixpanel', re: /mixpanel/i },
+    { name: 'Segment', re: /cdn\.segment\.com|analytics\.track\s*\(/i },
+    { name: 'Hotjar', re: /hotjar/i },
+    { name: 'Microsoft Clarity', re: /clarity\.ms/i },
+    { name: 'FullStory', re: /fullstory/i },
+    { name: 'Amplitude', re: /amplitude/i },
+    { name: 'Intercom', re: /intercom/i },
+    { name: 'Plausible analytics', re: /plausible\.io/i }
+  ];
+
+  var STORAGE_NETWORK = [
+    { name: 'localStorage', re: /\blocalStorage\b/, severity: 'medium',
+      msg: 'Uses localStorage. Data persists on the device; check what is stored and whether the person agreed to it.' },
+    { name: 'sessionStorage', re: /\bsessionStorage\b/, severity: 'low',
+      msg: 'Uses sessionStorage. Shorter-lived than localStorage, but still on-device state worth naming.' },
+    { name: 'IndexedDB', re: /\bindexedDB\b/, severity: 'medium',
+      msg: 'Uses IndexedDB. A full on-device database; check what is kept and for how long.' },
+    { name: 'document.cookie', re: /document\s*\.\s*cookie/, severity: 'medium',
+      msg: 'Reads or writes cookies from script. Such cookies cannot be HttpOnly; prefer server-set HttpOnly cookies for anything sensitive.' },
+    { name: 'fetch()', re: /\bfetch\s*\(/, severity: 'medium',
+      msg: 'Makes a network call with fetch(). Confirm the destination, the payload, and that connect-src in the CSP matches.' },
+    { name: 'XMLHttpRequest', re: /\bXMLHttpRequest\b/, severity: 'medium',
+      msg: 'Makes a network call with XMLHttpRequest. Confirm the destination and payload.' },
+    { name: 'WebSocket', re: /\bWebSocket\s*\(/, severity: 'medium',
+      msg: 'Opens a WebSocket. A persistent channel deserves an explicit connect-src entry and a named purpose.' },
+    { name: 'EventSource', re: /\bEventSource\s*\(/, severity: 'low',
+      msg: 'Opens an EventSource stream. Confirm the destination and what arrives over it.' },
+    { name: 'navigator.sendBeacon', re: /sendBeacon\s*\(/, severity: 'high',
+      msg: 'Uses navigator.sendBeacon, the classic analytics exit ping. Data leaves even as the page closes; make sure that is intended and disclosed.' }
+  ];
+
+  function analyzeHtml(input) {
+    var text = typeof input === 'string' ? input : '';
+    var findings = [];
+    var origins = {};
+    var externalRefs = 0;
+    var hasInlineScript = false;
+    var hasInlineStyle = false;
+    var hasForm = false;
+    var hasDataImage = false;
+
+    function add(severity, category, line, message, evidence) {
+      findings.push({
+        severity: severity, category: category,
+        line: line || null, message: message,
+        evidence: evidence ? snippet(evidence) : ''
+      });
+    }
+
+    function eachMatch(re, fn) {
+      var m;
+      re.lastIndex = 0;
+      while ((m = re.exec(text)) !== null) {
+        fn(m, lineOf(text, m.index));
+        if (m[0].length === 0) re.lastIndex++;
+      }
+    }
+
+    function noteExternal(url) {
+      externalRefs++;
+      var origin = originOf(url);
+      if (origin) origins[origin] = true;
+    }
+
+    if (!text.trim()) {
+      return {
+        empty: true, score: null, grade: '—', label: 'Nothing to analyze',
+        findings: [], origins: [], suggestedCsp: '',
+        stats: { lines: 0, chars: 0, externalRefs: 0, findings: 0 }
+      };
+    }
+
+    /* --- CSP presence and strength --- */
+    var cspContent = null;
+    var cspLine = null;
+    eachMatch(/<meta\b[^>]*>/gi, function (m, line) {
+      var equiv = attrValue(m[0], 'http-equiv');
+      if (equiv && equiv.toLowerCase() === 'content-security-policy') {
+        cspContent = attrValue(m[0], 'content') || '';
+        cspLine = line;
+      }
+    });
+
+    if (cspContent === null) {
+      add('high', 'CSP', null,
+        'No Content-Security-Policy meta tag in the markup. If the server also sends no CSP header, any injected script can run and call anywhere. Add a strict CSP (suggestion below), preferably as a response header.',
+        '');
+    } else {
+      add('info', 'CSP', cspLine,
+        'CSP found in a meta tag. A response header is stronger: meta CSP cannot set frame-ancestors, report-uri, or sandbox, and only applies after the tag is parsed.',
+        cspContent);
+      var directives = {};
+      cspContent.split(';').forEach(function (part) {
+        var bits = part.trim().split(/\s+/).filter(Boolean);
+        if (bits.length) directives[bits[0].toLowerCase()] = bits.slice(1);
+      });
+      function dir(name) { return directives[name] || null; }
+      function hasToken(list, token) { return !!list && list.indexOf(token) !== -1; }
+
+      var def = dir('default-src');
+      if (!def) {
+        add('medium', 'CSP', cspLine,
+          'CSP has no default-src, so every resource type without its own directive is unrestricted. Start from default-src \'none\' and open only what the page needs.', cspContent);
+      } else if (hasToken(def, '*') || hasToken(def, 'http:') || hasToken(def, 'https:') || hasToken(def, 'data:')) {
+        add('high', 'CSP', cspLine,
+          'default-src is broad (' + def.join(' ') + '). A wildcard or scheme-wide default undoes most of the policy.', cspContent);
+      } else if (hasToken(def, "'none'") || hasToken(def, "'self'")) {
+        add('pass', 'CSP', cspLine,
+          'default-src is restrictive (' + def.join(' ') + '). Good base for a strict policy.', cspContent);
+      }
+
+      var scriptSrc = dir('script-src') || def;
+      if (scriptSrc) {
+        if (hasToken(scriptSrc, "'unsafe-eval'")) {
+          add('high', 'CSP', cspLine,
+            'script-src allows \'unsafe-eval\', which permits eval() and string-to-code execution. Remove it and fix the code that needed it.', cspContent);
+        }
+        if (hasToken(scriptSrc, "'unsafe-inline'")) {
+          add('medium', 'CSP', cspLine,
+            'script-src allows \'unsafe-inline\', so injected inline script would run. Prefer external files with hashes or nonces; a single-file page may have to accept this and should say so.', cspContent);
+        }
+        if (hasToken(scriptSrc, '*') || hasToken(scriptSrc, 'http:')) {
+          add('high', 'CSP', cspLine,
+            'script-src allows scripts from anywhere or over plain HTTP. Name exact origins instead.', cspContent);
+        }
+      } else {
+        add('medium', 'CSP', cspLine,
+          'Neither script-src nor default-src restricts where scripts may come from.', cspContent);
+      }
+
+      var styleSrc = dir('style-src') || def;
+      if (styleSrc && hasToken(styleSrc, "'unsafe-inline'")) {
+        add('low', 'CSP', cspLine,
+          'style-src allows \'unsafe-inline\'. Common and lower-risk than inline script, but external stylesheets with hashes are cleaner.', cspContent);
+      }
+      if (!dir('object-src') && !(def && hasToken(def, "'none'"))) {
+        add('low', 'CSP', cspLine,
+          'No object-src and default-src is not \'none\', so plugins/objects are not explicitly shut off. Add object-src \'none\'.', cspContent);
+      }
+      if (!dir('base-uri')) {
+        add('low', 'CSP', cspLine,
+          'No base-uri directive. An injected <base> tag could reroute relative URLs. Add base-uri \'none\' (or \'self\').', cspContent);
+      }
+      if (!dir('form-action')) {
+        add('low', 'CSP', cspLine,
+          'No form-action directive, so a form could post anywhere. Add form-action \'none\' or name the exact destination.', cspContent);
+      }
+      if (dir('frame-ancestors')) {
+        add('info', 'CSP', cspLine,
+          'frame-ancestors is present in a meta tag, where browsers ignore it. Send it in the HTTP header to control embedding.', cspContent);
+      }
+    }
+
+    /* --- External scripts --- */
+    var externalScripts = 0;
+    eachMatch(/<script\b[^>]*>/gi, function (m, line) {
+      var src = attrValue(m[0], 'src');
+      if (src) {
+        if (isExternalUrl(src)) {
+          externalScripts++;
+          noteExternal(src);
+          add('high', 'External script', line,
+            'External script loads code from another origin. That origin can change the code at any time and sees every visitor. Inline it, self-host it, or pin it with Subresource Integrity (integrity=) and a CSP allowlist entry.',
+            m[0]);
+          if (!/\bintegrity\s*=/i.test(m[0])) {
+            add('medium', 'External script', line,
+              'External script has no integrity= hash, so a compromised or changed file would run unchecked.',
+              m[0]);
+          }
+        } else if (/^data:/i.test(src)) {
+          add('medium', 'External script', line,
+            'Script loaded from a data: URL. Hard to review and often blocked by a strict CSP; use a real file or inline code you can read.',
+            m[0]);
+        }
+      } else {
+        hasInlineScript = true;
+      }
+    });
+    if (externalScripts === 0) {
+      add('pass', 'External script', null, 'No external scripts. Code the page runs is code in the page.', '');
+    }
+
+    /* --- External styles --- */
+    eachMatch(/<link\b[^>]*>/gi, function (m, line) {
+      var rel = (attrValue(m[0], 'rel') || '').toLowerCase();
+      var href = attrValue(m[0], 'href') || '';
+      if (!href) return;
+      if (isExternalUrl(href)) {
+        noteExternal(href);
+        if (rel.indexOf('stylesheet') !== -1) {
+          add('medium', 'External style', line,
+            'External stylesheet. It can restyle or hide content, leaks the visit to that origin, and breaks offline. Inline critical CSS or self-host it.',
+            m[0]);
+        } else if (rel.indexOf('preconnect') !== -1 || rel.indexOf('dns-prefetch') !== -1) {
+          add('low', 'External style', line,
+            'Preconnect / dns-prefetch to another origin. It contacts that origin before anything is clicked; keep it only for origins the page truly loads from.',
+            m[0]);
+        } else {
+          add('low', 'External reference', line,
+            'External <link> reference (rel="' + (rel || 'none') + '"). Confirm the origin is needed.',
+            m[0]);
+        }
+      }
+    });
+    eachMatch(/@import\s+(?:url\()?["']?([^"')\s]+)/gi, function (m, line) {
+      if (isExternalUrl(m[1])) {
+        noteExternal(m[1]);
+        add('medium', 'External style', line,
+          'CSS @import pulls a stylesheet from another origin, render-blocking and outside the HTML you reviewed.',
+          m[0]);
+      }
+    });
+    eachMatch(/<style\b[^>]*>/gi, function () { hasInlineStyle = true; });
+    eachMatch(/\sstyle\s*=/gi, function (m, line) {
+      hasInlineStyle = true;
+      add('low', 'Inline style', line,
+        'Inline style attribute. Harmless alone, but it forces style-src \'unsafe-inline\' (or hashes) in a strict CSP.',
+        snippet(text.slice(Math.max(0, m.index - 40), m.index + 60)));
+    });
+
+    /* --- Images, frames, embeds --- */
+    eachMatch(/<img\b[^>]*>/gi, function (m, line) {
+      var src = attrValue(m[0], 'src') || '';
+      var srcset = attrValue(m[0], 'srcset') || '';
+      if (/^data:/i.test(src)) hasDataImage = true;
+      if (isExternalUrl(src)) {
+        noteExternal(src);
+        add(/^http:\/\//i.test(src) ? 'high' : 'medium', 'External image', line,
+          'Image loaded from another origin' + (/^http:\/\//i.test(src) ? ' over plain HTTP, so it can be swapped in transit and leaks the visit' : ', which leaks the visit to that origin and can change or vanish') + '. Self-host it or inline it as data: if small.',
+          m[0]);
+      }
+      if (srcset && /(?:https?:)?\/\//i.test(srcset)) {
+        add('medium', 'External image', line,
+          'srcset points at another origin. Same leak and availability concerns as an external src.',
+          m[0]);
+      }
+      if (!/\balt\s*=/i.test(m[0])) {
+        add('low', 'Accessibility', line,
+          'Image has no alt attribute. Add alt text, or alt="" if purely decorative.',
+          m[0]);
+      }
+    });
+    eachMatch(/<iframe\b[^>]*>/gi, function (m, line) {
+      var src = attrValue(m[0], 'src') || '';
+      if (src && isExternalUrl(src)) {
+        noteExternal(src);
+        add('high', 'Iframe', line,
+          'Iframe embeds another origin. It can track visitors and run its own scripts. Add sandbox= with the minimum permissions, loading="lazy", and a frame-src CSP entry naming the exact origin.',
+          m[0]);
+      } else {
+        add('medium', 'Iframe', line,
+          'Iframe present. Confirm it is needed; add sandbox= and a title for screen readers.',
+          m[0]);
+      }
+      if (!/\bsandbox\b/i.test(m[0])) {
+        add('medium', 'Iframe', line, 'Iframe has no sandbox attribute, so the embedded page gets full privileges for its origin.', m[0]);
+      }
+      if (!/\btitle\s*=/i.test(m[0])) {
+        add('low', 'Accessibility', line, 'Iframe has no title attribute for screen readers.', m[0]);
+      }
+    });
+    eachMatch(/<(?:object|embed|applet)\b[^>]*>/gi, function (m, line) {
+      add('high', 'Embed', line,
+        'Object/embed/applet element. Legacy plugin surface; remove it and set object-src \'none\'.',
+        m[0]);
+    });
+
+    /* --- Inline handlers and dangerous URLs --- */
+    eachMatch(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, function (m, line) {
+      add('medium', 'Inline handler', line,
+        'Inline event handler (' + m[0].trim().split('=')[0] + '=). It forces script-src \'unsafe-inline\' and mixes behavior into markup. Use addEventListener in a script instead.',
+        snippet(text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 20)));
+    });
+    eachMatch(/(?:href|src|action)\s*=\s*["']\s*javascript:/gi, function (m, line) {
+      add('high', 'Dangerous URL', line,
+        'javascript: URL. It runs script on click, breaks open-in-new-tab, and is a classic injection landing spot. Use a button with a real handler.',
+        snippet(text.slice(Math.max(0, m.index - 30), m.index + 80)));
+    });
+    eachMatch(/\beval\s*\(|new\s+Function\s*\(/g, function (m, line) {
+      add('high', 'Code execution', line,
+        'eval() or new Function() turns strings into code. Anything that reaches it becomes script execution; a strict CSP will block it.',
+        snippet(text.slice(Math.max(0, m.index - 30), m.index + 80)));
+    });
+    eachMatch(/\.innerHTML\s*=/g, function (m, line) {
+      add('medium', 'Code execution', line,
+        'Assigns to innerHTML. If any part of that string came from a user or the network, it is an XSS hole. Prefer textContent and createElement.',
+        snippet(text.slice(Math.max(0, m.index - 30), m.index + 80)));
+    });
+
+    /* --- Plain-HTTP references and links --- */
+    eachMatch(/(?:href|src|action|poster)\s*=\s*["'](http:\/\/[^"']+)["']/gi, function (m, line) {
+      add('medium', 'HTTP reference', line,
+        'Plain-HTTP reference. Browsers block or upgrade mixed content, and the request itself is readable in transit. Use HTTPS.',
+        m[0]);
+    });
+
+    /* --- target=_blank without rel --- */
+    eachMatch(/<a\b[^>]*>/gi, function (m, line) {
+      var target = (attrValue(m[0], 'target') || '').toLowerCase();
+      var href = attrValue(m[0], 'href') || '';
+      if (target === '_blank') {
+        var rel = (attrValue(m[0], 'rel') || '').toLowerCase();
+        if (rel.indexOf('noopener') === -1 && rel.indexOf('noreferrer') === -1) {
+          add('medium', 'Link safety', line,
+            'target="_blank" without rel="noopener noreferrer". The new page may reach back through window.opener and learns the referring URL. Add rel="noopener noreferrer".',
+            m[0]);
+        }
+      }
+      if (isExternalUrl(href) && /^https?:/i.test(href)) {
+        /* A plain outbound link is normal; count it for the origin list only. */
+        var origin = originOf(href);
+        if (origin) origins[origin] = true;
+      }
+    });
+
+    /* --- Forms --- */
+    eachMatch(/<form\b[^>]*>/gi, function (m, line) {
+      hasForm = true;
+      var action = attrValue(m[0], 'action');
+      var method = (attrValue(m[0], 'method') || 'get').toLowerCase();
+      if (action && /^http:\/\//i.test(action)) {
+        noteExternal(action);
+        add('critical', 'Form', line, 'Form submits over plain HTTP. Field values travel readable in transit.', m[0]);
+      } else if (action && isExternalUrl(action)) {
+        noteExternal(action);
+        add('high', 'Form', line,
+          'Form posts to another origin. Everything typed into it leaves for that origin; confirm it is the intended recipient and name it in form-action.',
+          m[0]);
+      } else if (!action) {
+        add('info', 'Form', line,
+          'Form has no action, so it submits to the same URL. Fine if intended; form-action \'self\' in the CSP keeps it that way.',
+          m[0]);
+      }
+      if (method === 'get' && /password|email/i.test(text.slice(m.index, m.index + 2000))) {
+        add('medium', 'Form', line,
+          'Form uses GET (the default) near email/password fields, which would put values in the URL, history, and logs. Use method="post".',
+          m[0]);
+      }
+    });
+
+    /* --- Storage and network calls --- */
+    STORAGE_NETWORK.forEach(function (item) {
+      var re = new RegExp(item.re.source, 'g');
+      eachMatch(re, function (m, line) {
+        add(item.severity, 'Storage / network', line, item.msg,
+          snippet(text.slice(Math.max(0, m.index - 30), m.index + 90)));
+      });
+    });
+
+    /* --- Trackers --- */
+    var trackerHits = 0;
+    TRACKERS.forEach(function (tracker) {
+      var re = new RegExp(tracker.re.source, 'gi');
+      eachMatch(re, function (m, line) {
+        trackerHits++;
+        add('high', 'Tracker', line,
+          'Possible tracker: ' + tracker.name + '. It reports visitors to a third party. Remove it, self-host analytics, or disclose it and gate it behind consent.',
+          snippet(text.slice(Math.max(0, m.index - 40), m.index + 80)));
+      });
+    });
+    if (trackerHits === 0) {
+      add('pass', 'Tracker', null, 'No known tracker signatures found in the markup.', '');
+    }
+
+    /* --- Misc structure --- */
+    eachMatch(/<base\b[^>]*>/gi, function (m, line) {
+      add('medium', 'Structure', line,
+        '<base> tag reroutes every relative URL on the page. Remove it, or lock it down with base-uri in the CSP.',
+        m[0]);
+    });
+    eachMatch(/<meta\b[^>]*http-equiv\s*=\s*["']refresh["'][^>]*>/gi, function (m, line) {
+      add('medium', 'Structure', line,
+        'Meta refresh redirects without a click. It can bounce visitors somewhere unexpected; use a real link or a server redirect.',
+        m[0]);
+    });
+    if (externalRefs === 0) {
+      add('pass', 'Zero-asset', null,
+        'No external assets referenced. The page can work offline and leaks no visits to other origins.', '');
+    }
+
+    /* --- Score: capped deductions per category --- */
+    var byCategory = {};
+    findings.forEach(function (f) {
+      var pts = SEVERITY_POINTS[f.severity] || 0;
+      if (pts) byCategory[f.category] = (byCategory[f.category] || 0) + pts;
+    });
+    var deduction = 0;
+    Object.keys(byCategory).forEach(function (cat) {
+      deduction += Math.min(byCategory[cat], CATEGORY_CAP);
+    });
+    var score = Math.max(0, 100 - deduction);
+    var grade = score >= 90 ? 'A' : score >= 80 ? 'B' : score >= 65 ? 'C' : score >= 50 ? 'D' : 'F';
+    var label = score >= 90 ? 'Strong — close to zero-asset'
+      : score >= 80 ? 'Good — a few leaks to plug'
+      : score >= 65 ? 'Fair — review the findings'
+      : score >= 50 ? 'Leaky — several third parties or gaps'
+      : 'Very leaky — start with the critical and high findings';
+
+    findings.sort(function (a, b) {
+      var rank = SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity];
+      if (rank !== 0) return rank;
+      var la = a.line === null ? 1e9 : a.line;
+      var lb = b.line === null ? 1e9 : b.line;
+      return la - lb;
+    });
+
+    /* --- Suggested strict CSP --- */
+    var originList = Object.keys(origins).sort();
+    var scriptDirective = hasInlineScript ? "script-src 'unsafe-inline'" : "script-src 'none'";
+    var styleDirective = hasInlineStyle ? "style-src 'unsafe-inline'" : "style-src 'none'";
+    var imgDirective = hasDataImage ? 'img-src data:' : "img-src 'none'";
+    var formDirective = hasForm ? "form-action 'self'" : "form-action 'none'";
+    var metaPolicy = [
+      "default-src 'none'", scriptDirective, styleDirective, imgDirective,
+      "base-uri 'none'", formDirective
+    ].join('; ');
+    var headerPolicy = metaPolicy + "; frame-ancestors 'none'";
+    var suggested = [
+      'Ideal zero-asset version (remove external references first):',
+      '',
+      'As a meta tag:',
+      '<meta http-equiv="Content-Security-Policy" content="' + metaPolicy + '">',
+      '',
+      'As an HTTP response header (preferred):',
+      'Content-Security-Policy: ' + headerPolicy,
+      '',
+      hasInlineScript
+        ? "Note: script-src 'unsafe-inline' is included only because the pasted page has inline script. Moving script to a same-origin file lets you drop it for script-src 'self'."
+        : "Note: no inline script was found, so script-src 'none' shuts script off entirely. If the page needs its own script file, use script-src 'self'.",
+      hasForm
+        ? "Note: form-action 'self' assumes the form should post to its own origin. Name the exact destination if it must post elsewhere."
+        : "Note: no form was found, so form-action 'none' blocks form submission entirely.",
+      '',
+      originList.length
+        ? 'External origins seen in the markup (allowlist only ones you reviewed, in the matching directive; never use a wildcard):\n' +
+          originList.map(function (o) { return '  ' + o; }).join('\n')
+        : 'No external origins seen in the markup.'
+    ].join('\n');
+
+    var lines = text.split('\n').length;
+    return {
+      empty: false, score: score, grade: grade, label: label,
+      findings: findings, origins: originList, suggestedCsp: suggested,
+      stats: { lines: lines, chars: text.length, externalRefs: externalRefs, findings: findings.length }
+    };
+  }
+
+  function buildReport(result) {
+    if (!result || result.empty) return 'Nothing analyzed yet.';
+    var out = [];
+    out.push('CSP / Zero-Asset Validator report');
+    out.push('Score: ' + result.score + '/100 (' + result.grade + ') — ' + result.label);
+    out.push('Lines: ' + result.stats.lines + ' · Characters: ' + result.stats.chars +
+             ' · External refs: ' + result.stats.externalRefs + ' · Findings: ' + result.stats.findings);
+    out.push('');
+    result.findings.forEach(function (f) {
+      out.push('[' + f.severity.toUpperCase() + '] ' + f.category +
+               (f.line ? ' (line ' + f.line + ')' : '') + ': ' + f.message);
+      if (f.evidence) out.push('    ' + f.evidence);
+    });
+    out.push('');
+    out.push(result.suggestedCsp);
+    out.push('');
+    out.push('Static text check only. It does not run the page or see response headers.');
+    return out.join('\n');
+  }
+
+  /* ---------- Logic self-test ---------- */
+  function runSelfTests() {
+    var checks = [];
+    function check(name, ok) { checks.push({ name: name, ok: !!ok }); }
+
+    var clean = analyzeHtml(CLEAN_SAMPLE);
+    var leaky = analyzeHtml(LEAKY_SAMPLE);
+    check('clean sample scores 85+', clean.score >= 85);
+    check('leaky sample scores below clean', leaky.score < clean.score);
+    check('leaky sample scores under 50', leaky.score < 50);
+    check('empty input is empty, not scored', analyzeHtml('   ').empty === true);
+    check('leaky: external script found',
+      leaky.findings.some(function (f) { return f.category === 'External script' && f.line; }));
+    check('leaky: tracker found',
+      leaky.findings.some(function (f) { return f.category === 'Tracker'; }));
+    check('leaky: target=_blank without rel found',
+      leaky.findings.some(function (f) { return f.category === 'Link safety'; }));
+    check('leaky: missing CSP found',
+      leaky.findings.some(function (f) { return f.category === 'CSP' && f.severity === 'high'; }));
+    check('leaky: form to other origin found',
+      leaky.findings.some(function (f) { return f.category === 'Form'; }));
+    check('clean: zero-asset pass present',
+      clean.findings.some(function (f) { return f.category === 'Zero-asset' && f.severity === 'pass'; }));
+    check('suggested CSP starts from default-src none',
+      clean.suggestedCsp.indexOf("default-src 'none'") !== -1);
+    check('findings are worst-first',
+      leaky.findings.length > 1 &&
+      SEVERITY_RANK[leaky.findings[0].severity] <= SEVERITY_RANK[leaky.findings[leaky.findings.length - 1].severity]);
+    check('report mentions the score', buildReport(leaky).indexOf('Score:') !== -1);
+
+    var passed = checks.filter(function (c) { return c.ok; }).length;
+    return { passed: passed, total: checks.length, checks: checks };
+  }
+
+  /* ---------- Browser wiring (textContent only; pasted markup is never
+     inserted as HTML, so it cannot run or render in this page) ---------- */
+  function init() {
+    var input = document.getElementById('input');
+    var status = document.getElementById('status');
+    var results = document.getElementById('results');
+    var lastResult = null;
+
+    function setStatus(msg) { status.textContent = msg; }
+
+    function render(result) {
+      lastResult = result;
+      results.classList.remove('hidden');
+      document.getElementById('score-num').textContent =
+        result.empty ? '—' : String(result.score);
+      document.getElementById('score-label').textContent =
+        result.empty ? result.label : result.grade + ' · ' + result.label;
+      document.getElementById('stat-lines').textContent = String(result.stats.lines);
+      document.getElementById('stat-chars').textContent = String(result.stats.chars);
+      document.getElementById('stat-external').textContent = String(result.stats.externalRefs);
+      document.getElementById('stat-findings').textContent = String(result.stats.findings);
+
+      var list = document.getElementById('findings');
+      while (list.firstChild) list.removeChild(list.firstChild);
+      if (result.empty) {
+        var li = document.createElement('li');
+        li.textContent = 'Paste some HTML first, or load a sample.';
+        list.appendChild(li);
+      }
+      result.findings.forEach(function (f) {
+        var item = document.createElement('li');
+        var head = document.createElement('p');
+        head.className = 'finding-head';
+        var badge = document.createElement('span');
+        badge.className = 'badge badge-' + f.severity;
+        badge.textContent = f.severity;
+        head.appendChild(badge);
+        var where = document.createElement('span');
+        where.className = 'where';
+        where.textContent = f.category + (f.line ? ' · line ' + f.line : ' · whole document');
+        head.appendChild(where);
+        item.appendChild(head);
+        var msg = document.createElement('p');
+        msg.className = 'finding-msg';
+        msg.textContent = f.message;
+        item.appendChild(msg);
+        if (f.evidence) {
+          var ev = document.createElement('code');
+          ev.className = 'evidence';
+          ev.textContent = f.evidence;
+          item.appendChild(ev);
+        }
+        list.appendChild(item);
+      });
+
+      document.getElementById('suggested').textContent =
+        result.empty ? 'Analyze something first.' : result.suggestedCsp;
+      document.getElementById('report').value = buildReport(result);
+    }
+
+    function analyze() {
+      var result = analyzeHtml(input.value);
+      render(result);
+      if (result.empty) {
+        setStatus('Nothing to analyze yet. Paste HTML or load a sample.');
+      } else {
+        setStatus('Done. Score ' + result.score + ' out of 100, ' +
+                  result.stats.findings + ' findings. Results below.');
+      }
+    }
+
+    function loadSample(sample, name) {
+      input.value = sample;
+      analyze();
+      setStatus(name + ' loaded and analyzed. It is fictional text in the box above; nothing was loaded from the network.');
+      input.focus();
+    }
+
+    function copyText(text, doneMsg) {
+      function fallback() {
+        setStatus('Copy was blocked by the browser. Select the text and copy it by hand (Ctrl+C or Cmd+C).');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          setStatus(doneMsg);
+        }, fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    document.getElementById('analyze').addEventListener('click', analyze);
+    document.getElementById('sample-clean').addEventListener('click', function () {
+      loadSample(CLEAN_SAMPLE, 'Clean sample');
+    });
+    document.getElementById('sample-leaky').addEventListener('click', function () {
+      loadSample(LEAKY_SAMPLE, 'Leaky sample');
+    });
+    document.getElementById('clear').addEventListener('click', function () {
+      input.value = '';
+      lastResult = null;
+      results.classList.add('hidden');
+      setStatus('Cleared. Nothing was stored.');
+      input.focus();
+    });
+    document.getElementById('copy-csp').addEventListener('click', function () {
+      if (lastResult && !lastResult.empty) copyText(lastResult.suggestedCsp, 'Suggested CSP copied.');
+      else setStatus('Analyze something first, then copy the suggestion.');
+    });
+    document.getElementById('copy-report').addEventListener('click', function () {
+      if (lastResult && !lastResult.empty) copyText(buildReport(lastResult), 'Plain-text report copied.');
+      else setStatus('Analyze something first, then copy the report.');
+    });
+    input.addEventListener('keydown', function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+        event.preventDefault();
+        analyze();
+      }
+    });
+
+    var selfTest = runSelfTests();
+    document.getElementById('selftest').textContent =
+      'Logic self-test: ' + selfTest.passed + ' of ' + selfTest.total + ' checks passed' +
+      (selfTest.passed === selfTest.total ? '.' : ' — see console for failures.');
+    if (selfTest.passed !== selfTest.total && typeof console !== 'undefined') {
+      console.warn('CSP validator self-test failures:',
+        selfTest.checks.filter(function (c) { return !c.ok; }));
+    }
+  }
+
+  if (typeof document !== 'undefined' && document.getElementById && document.getElementById('input')) {
+    init();
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      analyzeHtml: analyzeHtml,
+      buildReport: buildReport,
+      runSelfTests: runSelfTests,
+      CLEAN_SAMPLE: CLEAN_SAMPLE,
+      LEAKY_SAMPLE: LEAKY_SAMPLE
+    };
+  }
+})();
+</script>
+</body>
+</html>

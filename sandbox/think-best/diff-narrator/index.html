@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file tool: paste a fictional diff, get a plain-language summary and heuristic risk flags. Nothing is uploaded or stored.">
+<title>Diff Narrator — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/diff-narrator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Diff Narrator — Think Best">
+<meta property="og:description" content="A private single-file tool: paste a fictional diff, get a plain-language summary and heuristic risk flags. Nothing is uploaded or stored.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/diff-narrator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Diff Narrator — Think Best">
+<meta name="twitter:description" content="A private single-file tool: paste a fictional diff, get a plain-language summary and heuristic risk flags. Nothing is uploaded or stored.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  label{display:block;font-weight:700;margin:14px 0 4px}
+  textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  #diff{min-height:240px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+  #summary{min-height:200px}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.5rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  ul.flags{list-style:none;padding:0;margin:0}
+  ul.flags li{border-top:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}
+  .sev{font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.08em}
+  .sev-high{color:var(--rust)}
+  .sev-medium{color:var(--rust)}
+  .sev-low{color:var(--muted)}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust);overflow-wrap:anywhere}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--rust-soft);padding:14px 16px;border-radius:10px;font-size:.9rem}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Diff Narrator</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Diff Narrator</h1>
+  <p class="lede">Paste a unified diff and get a plain-language summary plus heuristic risk
+  flags: what changed, how big it is, and what a reviewer should look at first.
+  <strong>Heuristics only</strong> — no code is run and nothing leaves this page.
+  Paste fictional or already-shareable diffs; never paste real secrets.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="input-h">
+    <h2 id="input-h">The diff</h2>
+    <div class="row">
+      <button type="button" id="calmBtn">Load calm fictional sample</button>
+      <button type="button" id="riskyBtn">Load risky fictional sample</button>
+      <button type="button" id="clearBtn">Clear</button>
+    </div>
+    <label for="diff">Unified diff text</label>
+    <textarea id="diff" spellcheck="false" placeholder="diff --git a/example.txt b/example.txt"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="result-h">
+    <h2 id="result-h">Plain-language summary</h2>
+    <div class="stats">
+      <div class="stat"><b id="statFiles">—</b><span>files changed</span></div>
+      <div class="stat"><b id="statAdded">—</b><span>lines added</span></div>
+      <div class="stat"><b id="statRemoved">—</b><span>lines removed</span></div>
+      <div class="stat"><b id="statHunks">—</b><span>hunks</span></div>
+      <div class="stat"><b id="statFlags">—</b><span>risk flags</span></div>
+    </div>
+    <div id="status" class="alert" role="status" aria-live="polite"></div>
+    <p id="narrative"></p>
+    <h3>Risk flags for the reviewer</h3>
+    <ul class="flags" id="flagList"></ul>
+    <h3>Files by kind</h3>
+    <ul class="flags" id="fileList"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="copy-h">
+    <h2 id="copy-h">Copyable summary</h2>
+    <label for="summary" class="small">Regenerated as you type. Flagged secret-like lines are
+    described, never quoted.</label>
+    <textarea id="summary" readonly spellcheck="false"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy summary</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>Pattern matching, not understanding. It counts lines and looks for keywords in
+      file names and changed lines. It cannot tell whether a change is correct.</li>
+      <li>No flags does not mean safe. A one-line logic change with no keywords sails
+      through; a harmless comment mentioning “password” gets flagged.</li>
+      <li>It sees only the diff you paste: no surrounding code, no tests run, no history,
+      no idea whether the change was intended.</li>
+      <li>Renames, binary files, and mode changes are reported only when the diff text
+      says so. Generated or minified files can drown the counts.</li>
+      <li>Secret detection is crude and only a prompt to look. If a real secret was ever
+      committed, treat it as exposed and rotate it — deleting the line is not enough.</li>
+      <li>Nothing is saved. Reload or close and the diff is gone.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example (fictional)</h2>
+    <p>The risky sample above is a fictional change to an invented harbour app. Reading its
+    narration like a reviewer:</p>
+    <pre>DIFF SUMMARY (heuristic — verify by reading the diff)
+Changes 3 files: 1 code, 1 dependency, 1 test. Adds 5 lines, removes 1 line, across 3 hunks.
+
+RISK FLAGS
+- [high] Secret-like text added. Do not quote it; if real, rotate it.
+- [high] Authentication or permission keywords changed.
+- [medium] Dependency file changed; check what was added and why.
+- [low] TODO/FIXME added; note who owns finishing it.</pre>
+    <p class="small">The flags set the review order, not the verdict: look at the
+    secret-like line first (the narrator deliberately never quotes it), then the auth
+    change, then the new dependency. The calm sample, by contrast, changes docs and a
+    test together and earns no flags — which means “nothing pattern-matched”, not
+    “approved”. Load each sample and compare.</p>
+  </section>
+
+  <footer>Think Best · Diff Narrator · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.
+  <p id="selftest">Logic self-test: not run yet.</p><!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var CALM_SAMPLE = [
+  "diff --git a/docs/harbour-guide.md b/docs/harbour-guide.md",
+  "--- a/docs/harbour-guide.md",
+  "+++ b/docs/harbour-guide.md",
+  "@@ -1,3 +1,4 @@",
+  " # Harbour guide",
+  "+Ferry times are shown in local time.",
+  " The office opens at nine.",
+  "diff --git a/tests/guide.test.js b/tests/guide.test.js",
+  "--- a/tests/guide.test.js",
+  "+++ b/tests/guide.test.js",
+  "@@ -4,2 +4,3 @@",
+  " test('guide mentions local time', () => {",
+  "+  expect(guide).toContain('local time');",
+  " });"
+].join("\n");
+var RISKY_SAMPLE = [
+  "diff --git a/src/session.js b/src/session.js",
+  "--- a/src/session.js",
+  "+++ b/src/session.js",
+  "@@ -10,4 +10,6 @@",
+  " function startSession(user) {",
+  "-  if (!user.verified) return deny();",
+  "+  // TODO: restore the verified check before launch",
+  "+  const api" + "_key = 'fictional-placeholder-not-a-real-secret';",
+  "+  return grant(user);",
+  " }",
+  "diff --git a/package.json b/package.json",
+  "--- a/package.json",
+  "+++ b/package.json",
+  "@@ -5,3 +5,4 @@",
+  "   \"dependencies\": {",
+  "+    \"fictional-auth-helper\": \"^1.0.0\",",
+  "     \"left-pad-example\": \"^1.0.0\"",
+  "diff --git a/tests/session.test.js b/tests/session.test.js",
+  "--- a/tests/session.test.js",
+  "+++ b/tests/session.test.js",
+  "@@ -2,2 +2,3 @@",
+  " test('session starts', () => {",
+  "+  expect(startSession({})).toBeTruthy();",
+  " });"
+].join("\n");
+
+function fileKind(path){
+  var p = String(path || "").toLowerCase();
+  if(/(^|\/)(test|tests|spec|__tests__)(\/|$)/.test(p) || /\.(test|spec)\.[a-z]+$/.test(p)) return "test";
+  if(/\.(md|rst|txt)$/.test(p) || /(^|\/)docs?\//.test(p)) return "docs";
+  if(/(package(-lock)?\.json|yarn\.lock|pnpm-lock\.yaml|requirements\.txt|pipfile|gemfile|go\.(mod|sum)|cargo\.(toml|lock))$/.test(p)) return "dependency";
+  if(/\.(ya?ml|toml|ini|cfg|conf|json)$/.test(p) || /(^|\/)\.github\//.test(p) || /dockerfile/.test(p)) return "config";
+  if(/(migration|schema)/.test(p) || /\.sql$/.test(p)) return "data";
+  return "code";
+}
+function analyzeDiff(text){
+  var raw = String(text || "");
+  var files = [], added = 0, removed = 0, hunks = 0;
+  var current = null;
+  var addedLines = [], removedLines = [];
+  var deletedFiles = 0, binaryFiles = 0, modeChanges = 0;
+  raw.split("\n").forEach(function(line){
+    var m = line.match(/^diff --git a\/(.+?) b\/(.+)$/);
+    if(m){
+      current = {path:m[2], kind:fileKind(m[2]), added:0, removed:0};
+      files.push(current);
+      return;
+    }
+    if(/^deleted file mode/.test(line)) deletedFiles++;
+    if(/^Binary files .* differ/.test(line)) binaryFiles++;
+    if(/^(old|new) mode/.test(line)) modeChanges++;
+    if(/^@@ /.test(line)){ hunks++; return; }
+    if(/^\+\+\+ /.test(line) || /^--- /.test(line)) return;
+    if(line.charAt(0) === "+"){
+      added++; if(current) current.added++;
+      addedLines.push({path:current ? current.path : "(unknown file)", text:line.slice(1)});
+    } else if(line.charAt(0) === "-"){
+      removed++; if(current) current.removed++;
+      removedLines.push({path:current ? current.path : "(unknown file)", text:line.slice(1)});
+    }
+  });
+  /* A diff pasted without "diff --git" headers: fall back to +++ paths. */
+  if(files.length === 0){
+    var seen = {};
+    raw.split("\n").forEach(function(line){
+      var m = line.match(/^\+\+\+ (?:b\/)?(.+)$/);
+      if(m && m[1] !== "/dev/null" && !seen[m[1]]){
+        seen[m[1]] = true;
+        files.push({path:m[1], kind:fileKind(m[1]), added:0, removed:0});
+      }
+    });
+  }
+  var kinds = {};
+  files.forEach(function(f){ kinds[f.kind] = (kinds[f.kind] || 0) + 1; });
+  var changedText = addedLines.concat(removedLines)
+    .map(function(l){ return l.text; }).join("\n");
+  var pathsText = files.map(function(f){ return f.path; }).join("\n");
+  var flags = [];
+  function flag(sev, text){ flags.push({severity:sev, text:text}); }
+  var secretAdded = addedLines.some(function(l){
+    return /(api[_-]?key|password|passwd|secret|access[_-]?token|private[_-]?key)\s*[:=]\s*\S+/i.test(l.text);
+  });
+  if(secretAdded) flag("high",
+    "Secret-like text added. It is not quoted here. If it is real, treat it as exposed and rotate it.");
+  if(/\b(auth|login|session|permission|verified|deny|grant|admin|role)\b/i.test(changedText + "\n" + pathsText))
+    flag("high", "Authentication or permission keywords changed. Read those lines first.");
+  if(kinds.dependency) flag("medium",
+    "Dependency file changed. Check what was added, its version, and why.");
+  if(kinds.data) flag("medium",
+    "Schema or migration file changed. Check reversibility and existing data.");
+  if(kinds.config) flag("medium",
+    "Configuration or CI file changed. Check what runs differently now.");
+  if(deletedFiles > 0) flag("medium",
+    deletedFiles + " file(s) deleted. Confirm nothing still references them.");
+  if(binaryFiles > 0) flag("medium",
+    binaryFiles + " binary file(s) changed. Their contents cannot be reviewed as text.");
+  if(modeChanges > 0) flag("medium",
+    "File permission mode changed. Confirm the new mode is intended.");
+  if((kinds.code || 0) > 0 && !(kinds.test > 0)) flag("medium",
+    "Code changed with no test file in this diff. Ask what covers the change.");
+  if(added + removed > 400) flag("medium",
+    "Large diff (" + (added + removed) + " changed lines). Consider reviewing in pieces.");
+  if(removed > added * 3 && removed >= 30) flag("low",
+    "Far more removed than added. Confirm the deletion is the point.");
+  if(addedLines.some(function(l){ return /\b(TODO|FIXME|XXX)\b/.test(l.text); }))
+    flag("low", "TODO/FIXME added. Note who owns finishing it.");
+  if(addedLines.some(function(l){ return /console\.log|debugger;/.test(l.text); }))
+    flag("low", "Debug output added (console.log/debugger). Usually removed before merge.");
+  var order = {high:0, medium:1, low:2};
+  flags.sort(function(a, b){ return order[a.severity] - order[b.severity]; });
+  return {empty:raw.trim().length === 0, files:files, kinds:kinds, added:added,
+    removed:removed, hunks:hunks, flags:flags, secretAdded:secretAdded};
+}
+function plural(n, word){ return n + " " + word + (n === 1 ? "" : "s"); }
+function narrative(a){
+  if(a.empty) return "Nothing pasted yet. Load a fictional sample or paste a diff.";
+  if(a.files.length === 0)
+    return "No file headers found. This does not look like a unified diff, " +
+      "or the headers were trimmed off. Counts below may still describe changed lines.";
+  var kindText = Object.keys(a.kinds).sort().map(function(k){
+    return a.kinds[k] + " " + k;
+  }).join(", ");
+  var s = "Changes " + plural(a.files.length, "file") + ": " + kindText + ". " +
+    "Adds " + plural(a.added, "line") + ", removes " + plural(a.removed, "line") +
+    ", across " + plural(a.hunks, "hunk") + ".";
+  if(a.flags.length === 0)
+    s += " No heuristic risk flags matched — that means nothing pattern-matched, not that the change is safe.";
+  else
+    s += " " + plural(a.flags.length, "risk flag") + " below set the review order.";
+  return s;
+}
+function buildSummary(a){
+  var out = ["DIFF SUMMARY (heuristic — verify by reading the diff)", narrative(a), ""];
+  out.push("RISK FLAGS");
+  if(a.flags.length === 0) out.push("- none matched (not a safety verdict)");
+  a.flags.forEach(function(f){ out.push("- [" + f.severity + "] " + f.text); });
+  out.push("");
+  out.push("FILES");
+  if(a.files.length === 0) out.push("- none identified");
+  a.files.forEach(function(f){
+    out.push("- " + f.path + " (" + f.kind + ", +" + f.added + " / -" + f.removed + ")");
+  });
+  return out.join("\n");
+}
+function runSelfTests(){
+  var list = [];
+  function check(name, ok){ list.push({name:name, ok:!!ok}); }
+  var calm = analyzeDiff(CALM_SAMPLE);
+  var risky = analyzeDiff(RISKY_SAMPLE);
+  check("calm sample: 2 files", calm.files.length === 2);
+  check("calm sample: no flags", calm.flags.length === 0);
+  check("calm sample counts", calm.added === 2 && calm.removed === 0 && calm.hunks === 2);
+  check("risky sample: 3 files", risky.files.length === 3);
+  check("risky sample flags secret", risky.secretAdded === true);
+  check("risky sample flags auth, dependency, TODO", risky.flags.length >= 4);
+  check("summary never quotes the secret-like value",
+    buildSummary(risky).indexOf("fictional-placeholder") === -1);
+  check("empty input is empty", analyzeDiff("  \n ").empty === true);
+  check("headerless text finds no files", analyzeDiff("just some words").files.length === 0);
+  check("file kinds classified",
+    fileKind("tests/a.test.js") === "test" && fileKind("docs/a.md") === "docs" &&
+    fileKind("package.json") === "dependency" && fileKind("src/a.js") === "code");
+  check("code without tests is flagged",
+    analyzeDiff("diff --git a/src/x.js b/src/x.js\n@@ -1 +1 @@\n+var a = 1;")
+      .flags.some(function(f){ return /no test file/.test(f.text); }));
+  return {passed:list.filter(function(c){ return c.ok; }).length, total:list.length, checks:list};
+}
+
+/* DOM wiring */
+function el(id){ return document.getElementById(id); }
+function render(){
+  var a = analyzeDiff(el("diff").value);
+  el("statFiles").textContent = String(a.files.length);
+  el("statAdded").textContent = String(a.added);
+  el("statRemoved").textContent = String(a.removed);
+  el("statHunks").textContent = String(a.hunks);
+  el("statFlags").textContent = String(a.flags.length);
+  var status = el("status");
+  var high = a.flags.filter(function(f){ return f.severity === "high"; }).length;
+  if(a.empty){
+    status.textContent = "Paste a diff, or load a fictional sample to see how the narration works.";
+    status.className = "alert";
+  } else if(high > 0){
+    status.textContent = high + " high-severity flag(s). Start the review there.";
+    status.className = "alert";
+  } else if(a.flags.length > 0){
+    status.textContent = "Flags matched. They set the review order, not the verdict.";
+    status.className = "alert";
+  } else {
+    status.textContent = "No flags matched. That is not a safety verdict — read the diff.";
+    status.className = "alert good";
+  }
+  el("narrative").textContent = narrative(a);
+  var flagList = el("flagList");
+  flagList.textContent = "";
+  if(a.flags.length === 0){
+    var li = document.createElement("li");
+    li.textContent = "None matched.";
+    flagList.appendChild(li);
+  }
+  a.flags.forEach(function(f){
+    var li = document.createElement("li");
+    var sev = document.createElement("span");
+    sev.textContent = "[" + f.severity + "] ";
+    sev.className = "sev sev-" + f.severity;
+    var text = document.createElement("span");
+    text.textContent = f.text;
+    li.appendChild(sev); li.appendChild(text);
+    flagList.appendChild(li);
+  });
+  var fileList = el("fileList");
+  fileList.textContent = "";
+  if(a.files.length === 0){
+    var li2 = document.createElement("li");
+    li2.textContent = "No files identified.";
+    fileList.appendChild(li2);
+  }
+  a.files.forEach(function(f){
+    var li = document.createElement("li");
+    li.textContent = f.path + " (" + f.kind + ", +" + f.added + " / -" + f.removed + ")";
+    fileList.appendChild(li);
+  });
+  el("summary").value = buildSummary(a);
+}
+el("diff").addEventListener("input", render);
+el("calmBtn").addEventListener("click", function(){ el("diff").value = CALM_SAMPLE; render(); });
+el("riskyBtn").addEventListener("click", function(){ el("diff").value = RISKY_SAMPLE; render(); });
+el("clearBtn").addEventListener("click", function(){ el("diff").value = ""; render(); });
+el("copyBtn").addEventListener("click", function(){
+  var box = el("summary");
+  var done = function(msg){ el("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+el("diff").value = RISKY_SAMPLE;
+render();
+var selfTest = runSelfTests();
+el("selftest").textContent = "Logic self-test: " + selfTest.passed + " of " +
+  selfTest.total + " checks passed" +
+  (selfTest.passed === selfTest.total ? "." : " — see console for failures.");
+if(selfTest.passed !== selfTest.total && typeof console !== "undefined"){
+  console.warn("Diff Narrator self-test failures:",
+    selfTest.checks.filter(function(c){ return !c.ok; }));
+}
+</script>
+</body>
+</html>

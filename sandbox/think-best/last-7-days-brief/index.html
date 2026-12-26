@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file template builder that turns dated notes into a copyable last-7-days brief.">
+<title>Last 7 Days Brief — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/last-7-days-brief/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Last 7 Days Brief — Think Best">
+<meta property="og:description" content="A private single-file template builder that turns dated notes into a copyable last-7-days brief.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/last-7-days-brief/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Last 7 Days Brief — Think Best">
+<meta name="twitter:description" content="A private single-file template builder that turns dated notes into a copyable last-7-days brief.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  h3{font-size:1.08rem;margin:18px 0 6px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  textarea{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  #notes{min-height:220px}
+  #brief{min-height:260px}
+  input[type="date"]{font:inherit;min-height:44px;padding:8px 10px;border:1.5px solid var(--muted);border-radius:9px;background:var(--card);color:var(--ink)}
+  label{font-weight:700}
+  .small{color:var(--muted);font-size:.95rem}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:var(--rust-soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.5rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  ul.group{margin:4px 0 0;padding-left:22px}
+  ul.group li{margin:4px 0;overflow-wrap:anywhere}
+  .flag{color:var(--rust);font-weight:700}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Last 7 Days Brief</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Last 7 Days Brief</h1>
+  <p class="lede">Paste dated notes, pick the day the week ends, and get a copyable brief
+  grouped into shipped, learned, blocked, decisions, and next.
+  <strong>It organizes your notes only</strong> — no external research, nothing uploaded.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="notes-h">
+    <h2 id="notes-h">Your notes</h2>
+    <p class="small">One note per line. Start with a date like <code>2026-01-06</code>.
+    Add a tag like <code>[shipped]</code> or <code>#blocked</code>, or let keywords sort it.
+    Mark evidence with <code>[source: dashboard]</code> — claim-like lines without a
+    source marker get flagged “evidence needed”.</p>
+    <label for="notes">Notes, one per line</label>
+    <textarea id="notes" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:12px">
+      <label for="endDate">Week ends on</label>
+      <input type="date" id="endDate" value="2026-01-11">
+      <span class="small" id="windowLine"></span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" id="sampleBtn">Load fictional sample week</button>
+      <button type="button" id="clearBtn">Clear notes</button>
+    </div>
+    <div id="status" class="alert good" role="status" aria-live="polite"></div>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <section class="card" aria-labelledby="groups-h">
+    <h2 id="groups-h">Grouped notes</h2>
+    <div id="groups"></div>
+  </section>
+
+  <section class="card" aria-labelledby="brief-h">
+    <h2 id="brief-h">Copyable brief</h2>
+    <label for="brief" class="small">Plain-text brief, regenerated as you type</label>
+    <textarea id="brief" readonly></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy brief</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>It organizes notes you paste. It does no external research and cannot
+      verify any claim in them.</li>
+      <li>Dates are parsed simply: only a leading <code>YYYY-MM-DD</code> counts.
+      Other formats, and impossible dates, land in “undated”.</li>
+      <li>Grouping is tag-first, then keyword matching. A line mentioning several
+      groups goes to the first keyword group that matches, which may be wrong.</li>
+      <li>“Evidence needed” only checks for a source marker on claim-like lines.
+      A marker does not mean the source actually supports the claim.</li>
+      <li>The sample week is fictional. Nothing is saved between visits.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example (fictional)</h2>
+    <p>The fictional sample week ends 2026-01-11, so the window covers 2026-01-05 to
+    2026-01-11. Eleven dated notes land inside it; the 2026-01-02 note is counted as
+    outside the window, and the undated standup idea is counted as undated — neither
+    is silently dropped or guessed into the week.</p>
+    <p>Tags win over keywords: “[blocked] Waiting on the fictional vendor review…”
+    files under Blocked even though it also mentions shipping. Untagged lines file by
+    keyword, so “Decided to keep the weekly demo at 30 minutes” lands in Decisions.</p>
+    <p class="small">The line to watch is “Shipped a fix that cut load time by 40%”.
+    It carries a number and a strong outcome verb but no <code>[source: …]</code>
+    marker, so the brief flags it “evidence needed” — while the checklist line with
+    <code>[source: release log]</code> passes. The flag does not say the 40% is wrong;
+    it says nobody reading the brief can check it. Add the source marker only when a
+    real source backs the number.</p>
+  </section>
+
+  <footer>Think Best · Last 7 Days Brief · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var GROUPS = [
+  {id:"shipped",   label:"Shipped",   keywords:["shipped","launched","released","completed","finished","delivered","published"]},
+  {id:"learned",   label:"Learned",   keywords:["learned","discovered","found that","noticed","insight","realized"]},
+  {id:"blocked",   label:"Blocked",   keywords:["blocked","waiting on","stuck","risk","delayed"]},
+  {id:"decisions", label:"Decisions", keywords:["decided","decision","chose","agreed","approved"]},
+  {id:"next",      label:"Next",      keywords:["next","todo","to do","plan to","will ","follow up","follow-up"]}
+];
+var SAMPLE_END = "2026-01-11";
+var SAMPLE = [
+  "2026-01-05 [shipped] Published the fictional Atlas onboarding checklist [source: release log]",
+  "2026-01-05 Learned that new users skip the second setup step",
+  "2026-01-06 [blocked] Waiting on the fictional vendor review before the export feature can ship",
+  "2026-01-07 Decided to keep the weekly demo at 30 minutes",
+  "2026-01-07 Shipped a fix that cut load time by 40%",
+  "2026-01-08 [learned] Found that most support tickets mention the same confusing label [source: ticket review]",
+  "2026-01-09 Next: draft the fictional Atlas pricing page outline",
+  "2026-01-09 [decisions] Agreed to pause the mobile redesign until February",
+  "2026-01-10 Completed the accessibility pass on the settings screen [source: audit notes]",
+  "2026-01-11 Blocked on test data for the billing flow",
+  "2026-01-11 Todo: book user interviews for next week",
+  "2026-01-02 [shipped] Older note outside the sample window",
+  "Undated idea: try a shorter standup format"
+].join("\n");
+
+function parseDateStr(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+  if(!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  var dt = new Date(Date.UTC(y, mo - 1, d));
+  if(dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return dt;
+}
+function fmtDate(dt){
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return dt.getUTCFullYear() + "-" + p(dt.getUTCMonth() + 1) + "-" + p(dt.getUTCDate());
+}
+function windowFor(endStr){
+  var end = parseDateStr(endStr);
+  if(!end) return null;
+  var start = new Date(end.getTime() - 6 * 86400000);
+  return {start:start, end:end, startStr:fmtDate(start), endStr:fmtDate(end)};
+}
+function hasSource(text){
+  return /\[\s*source\s*:/i.test(text) || /\(\s*source\s*:/i.test(text) ||
+         /\bsource\s*:/i.test(text);
+}
+/* Claim-like: numbers/percentages, or strong outcome verbs. */
+function isClaim(text){
+  return /\d/.test(text) ||
+    /\b(increased|decreased|reduced|improved|grew|dropped|shipped|launched|completed|delivered|decided|approved)\b/i.test(text);
+}
+function needsEvidence(text){ return isClaim(text) && !hasSource(text); }
+
+function classify(text){
+  var lower = " " + text.toLowerCase() + " ";
+  var tag = /\[\s*(shipped|learned|blocked|decisions?|next)\s*\]|#(shipped|learned|blocked|decisions?|next)\b/i.exec(text);
+  if(tag){
+    var name = (tag[1] || tag[2]).toLowerCase();
+    return name === "decision" ? "decisions" : name;
+  }
+  for(var i = 0; i < GROUPS.length; i++){
+    var kws = GROUPS[i].keywords;
+    for(var j = 0; j < kws.length; j++){
+      if(lower.indexOf(kws[j]) !== -1) return GROUPS[i].id;
+    }
+  }
+  return "next"; /* unclassified notes default to Next so nothing is lost */
+}
+
+function parseNotes(text, endStr){
+  var win = windowFor(endStr);
+  var result = {window:win, groups:{}, undated:[], outside:[], total:0, inWindow:0, flagged:0};
+  GROUPS.forEach(function(g){ result.groups[g.id] = []; });
+  String(text || "").split(/\r?\n/).forEach(function(raw){
+    var line = raw.trim();
+    if(!line) return;
+    result.total++;
+    var m = /^(\d{4}-\d{2}-\d{2})\b[\s:—-]*(.*)$/.exec(line);
+    var date = m ? parseDateStr(m[1]) : null;
+    var body = m && date ? (m[2] || line) : line;
+    var item = {date:m && date ? m[1] : null, text:body, raw:line,
+                group:classify(body), evidence:needsEvidence(body)};
+    if(!date){ result.undated.push(item); return; }
+    if(win && (date < win.start || date > win.end)){ result.outside.push(item); return; }
+    result.groups[item.group].push(item);
+    result.inWindow++;
+    if(item.evidence) result.flagged++;
+  });
+  GROUPS.forEach(function(g){
+    result.groups[g.id].sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  });
+  return result;
+}
+
+function buildBrief(parsed){
+  var lines = [];
+  if(parsed.window){
+    lines.push("Last 7 days brief: " + parsed.window.startStr + " to " + parsed.window.endStr);
+  } else {
+    lines.push("Last 7 days brief (no valid end date chosen)");
+  }
+  lines.push(parsed.inWindow + " note(s) in window · " + parsed.flagged +
+    " flagged evidence needed · " + parsed.outside.length + " outside window · " +
+    parsed.undated.length + " undated");
+  GROUPS.forEach(function(g){
+    var items = parsed.groups[g.id];
+    lines.push("", g.label + " (" + items.length + ")");
+    if(items.length === 0){ lines.push("- (none)"); return; }
+    items.forEach(function(it){
+      lines.push("- " + it.date + " " + it.text +
+        (it.evidence ? "  [⚠ evidence needed: add a source marker]" : ""));
+    });
+  });
+  if(parsed.undated.length){
+    lines.push("", "Undated — add a YYYY-MM-DD date to include (" + parsed.undated.length + ")");
+    parsed.undated.forEach(function(it){ lines.push("- " + it.text); });
+  }
+  lines.push("", "Organized from pasted notes only; no external research. " +
+    "Evidence flags only check for a source marker.");
+  return lines.join("\n");
+}
+
+/* DOM wiring */
+function el(id){ return document.getElementById(id); }
+
+function render(){
+  var parsed = parseNotes(el("notes").value, el("endDate").value);
+  el("windowLine").textContent = parsed.window
+    ? "Window: " + parsed.window.startStr + " to " + parsed.window.endStr + " (7 days, inclusive)."
+    : "Pick a valid end date to set the 7-day window.";
+
+  var status = el("status");
+  if(!parsed.window){
+    status.className = "alert";
+    status.textContent = "No valid end date, so dated notes are shown without a window filter.";
+  } else if(parsed.flagged > 0){
+    status.className = "alert";
+    status.textContent = "⚠ " + parsed.flagged + " claim-like note(s) in the window have no source marker. " +
+      "Add [source: …] or soften the claim before sharing.";
+  } else {
+    status.className = "alert good";
+    status.textContent = "✓ " + parsed.inWindow + " note(s) in the window, none flagged for missing evidence.";
+  }
+
+  var stats = el("stats");
+  stats.textContent = "";
+  var cards = GROUPS.map(function(g){ return [parsed.groups[g.id].length, g.label.toLowerCase()]; })
+    .concat([[parsed.flagged, "evidence needed"],
+             [parsed.outside.length, "outside window"],
+             [parsed.undated.length, "undated"]]);
+  cards.forEach(function(c){
+    var div = document.createElement("div"); div.className = "stat";
+    var b = document.createElement("b"); b.textContent = String(c[0]);
+    var s = document.createElement("span"); s.textContent = c[1];
+    div.appendChild(b); div.appendChild(s); stats.appendChild(div);
+  });
+
+  var groupsEl = el("groups");
+  groupsEl.textContent = "";
+  GROUPS.forEach(function(g){
+    var h = document.createElement("h3");
+    h.textContent = g.label + " (" + parsed.groups[g.id].length + ")";
+    groupsEl.appendChild(h);
+    var ul = document.createElement("ul"); ul.className = "group";
+    if(parsed.groups[g.id].length === 0){
+      var li0 = document.createElement("li");
+      li0.className = "small"; li0.textContent = "(none)";
+      ul.appendChild(li0);
+    }
+    parsed.groups[g.id].forEach(function(it){
+      var li = document.createElement("li");
+      li.textContent = it.date + " — " + it.text;
+      if(it.evidence){
+        var flag = document.createElement("span");
+        flag.className = "flag";
+        flag.textContent = "  ⚠ evidence needed";
+        li.appendChild(flag);
+      }
+      ul.appendChild(li);
+    });
+    groupsEl.appendChild(ul);
+  });
+  if(parsed.undated.length){
+    var h2 = document.createElement("h3");
+    h2.textContent = "Undated — excluded until dated (" + parsed.undated.length + ")";
+    groupsEl.appendChild(h2);
+    var ul2 = document.createElement("ul"); ul2.className = "group";
+    parsed.undated.forEach(function(it){
+      var li = document.createElement("li");
+      li.textContent = it.text;
+      ul2.appendChild(li);
+    });
+    groupsEl.appendChild(ul2);
+  }
+
+  el("brief").value = buildBrief(parsed);
+}
+
+el("notes").addEventListener("input", render);
+el("endDate").addEventListener("input", render);
+el("endDate").addEventListener("change", render);
+el("sampleBtn").addEventListener("click", function(){
+  el("notes").value = SAMPLE;
+  el("endDate").value = SAMPLE_END;
+  render();
+});
+el("clearBtn").addEventListener("click", function(){
+  el("notes").value = "";
+  render();
+  el("notes").focus();
+});
+el("copyBtn").addEventListener("click", function(){
+  var box = el("brief");
+  var done = function(msg){ el("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+
+el("notes").value = SAMPLE;
+el("endDate").value = SAMPLE_END;
+render();
+</script>
+</body>
+</html>

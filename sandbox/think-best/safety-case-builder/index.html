@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private, single-file guided safety-case builder: claim, hazards, controls, evidence, residual risk, and flagged gaps. A template, not certification.">
+<title>Safety Case Builder — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/safety-case-builder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Safety Case Builder — Think Best">
+<meta property="og:description" content="A private, single-file guided safety-case builder: claim, hazards, controls, evidence, residual risk, and flagged gaps. A template, not certification.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/safety-case-builder/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Safety Case Builder — Think Best">
+<meta name="twitter:description" content="A private, single-file guided safety-case builder: claim, hazards, controls, evidence, residual risk, and flagged gaps. A template, not certification.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.35rem;margin:0 0 10px} h3{margin:0 0 6px;font-size:1.08rem}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  button[aria-pressed="true"]{background:var(--rust);color:#fff}
+  html[data-theme="dark"] button[aria-pressed="true"]{color:#431407}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button[aria-pressed="true"]{color:#431407}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  label{font-weight:700;display:block;margin:14px 0 6px}
+  input,select,textarea{font:inherit;width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--muted);border-radius:9px;background:var(--card);color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 16px}
+  .hint,.small{color:var(--muted);font-size:.94rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.5rem;line-height:1.15}.stat span{color:var(--muted);font-size:.92rem}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .hazard{border:1px solid var(--line);border-radius:11px;padding:14px;margin:14px 0}
+  .band{display:inline-block;padding:2px 10px;border-radius:999px;border:1.5px solid var(--rust);color:var(--rust);font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  table{border-collapse:collapse;width:100%;margin:12px 0}
+  caption{text-align:left;font-weight:700;margin-bottom:8px}
+  th,td{border:1px solid var(--line);padding:8px;text-align:center;min-width:44px}
+  th{background:var(--rust-soft);color:var(--ink)}
+  td.hot{background:var(--rust-soft);font-weight:700}
+  ul.tips{margin:8px 0 0;padding-left:22px}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}th,td{padding:6px 4px;min-width:0}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Safety Case Builder</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Safety Case Builder</h1>
+  <p class="lede">Turn a vague “it is safe enough” into a structured argument: a claim,
+  the hazards that could break it, the controls, and the evidence.
+  <strong>A template and heuristic only</strong> — not certification, not legal advice,
+  and no substitute for domain review.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded, stored, or tracked.</span>
+  </div>
+
+  <div class="alert" role="note">⚠ Nothing is saved. Reloading or closing this page erases
+  your work — copy the generated document to keep it. A high completeness score means the
+  form is filled in, not that the system is safe.</div>
+
+  <section class="card" aria-labelledby="sample-h">
+    <h2 id="sample-h">Start</h2>
+    <p class="small">The fictional library-chatbot sample is loaded below so you can see the
+    shape. Replace every word with your own system, or clear it and start blank.</p>
+    <div class="row">
+      <button type="button" id="sampleBtn">Reload fictional sample</button>
+      <button type="button" id="clearBtn">Clear to blank</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="claim-h">
+    <h2 id="claim-h">1 · Claim and context</h2>
+    <label for="fClaim">Top claim</label>
+    <textarea id="fClaim" maxlength="500" placeholder="e.g. The system is acceptably safe for X users doing Y, under conditions Z."></textarea>
+    <p class="hint">One sentence. Name who, doing what, under which conditions. “Safe” alone is not a claim.</p>
+    <label for="fContext">Context and scope</label>
+    <textarea id="fContext" maxlength="900" placeholder="Where it runs, who can reach it, what it can touch, and what is explicitly out of scope."></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="hazards-h">
+    <h2 id="hazards-h">2 · Hazards, controls, evidence</h2>
+    <p class="small">One row per hazard. Severity and likelihood are 1 (low) to 5 (high);
+    risk score is their product. Rate the hazard <em>before</em> controls, then say what
+    the control does and how you know it works.</p>
+    <div id="hazardList"></div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" id="addHazardBtn" class="primary">Add hazard row</button>
+      <span id="hazardStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="summary-h">
+    <h2 id="summary-h">3 · Risk summary</h2>
+    <div class="stats" id="stats" aria-label="Risk and completeness summary"></div>
+    <p id="summaryStatus" role="status" aria-live="polite" class="small"></p>
+    <div id="matrixWrap"></div>
+    <p class="small">Bands: low 1–4, medium 5–9, high 10–16, critical 17–25.
+    Multiplying two ordinal scales is a sorting heuristic, not measured risk:
+    a severity-5, likelihood-1 hazard (5) can matter more than severity-2, likelihood-3 (6).</p>
+  </section>
+
+  <section class="card" aria-labelledby="residual-h">
+    <h2 id="residual-h">4 · Residual risk and open questions</h2>
+    <label for="fResidual">Residual risk</label>
+    <textarea id="fResidual" maxlength="900" placeholder="What risk remains after controls, who bears it, and why that is acceptable — or why it is not yet."></textarea>
+    <label for="fQuestions">Open questions</label>
+    <textarea id="fQuestions" maxlength="900" placeholder="One per line. Unknowns, untested assumptions, decisions still owed."></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="doc-h">
+    <h2 id="doc-h">5 · Generated safety case</h2>
+    <label for="docBox" class="small">Copyable document. Missing pieces are flagged as [GAP: …], never silently filled.</label>
+    <textarea id="docBox" readonly style="min-height:320px"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy document</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul class="tips">
+      <li>Template and heuristic only. This is not certification, an audit, or legal advice.</li>
+      <li>Completeness scores form-filling, not truth. A complete-looking case can still be wrong.</li>
+      <li>Severity × likelihood is a rough sorting aid. It does not measure probability or harm.</li>
+      <li>Evidence is self-reported text. Nothing here is fetched, tested, or verified.</li>
+      <li>Hazards you do not list are invisible to the summary. The hardest part is imagining them.</li>
+      <li>Needs review by people who know the domain, the users, and the failure history.</li>
+      <li>The library-chatbot sample is fictional. Nothing is saved; copy the document to keep it.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example (fictional)</h2>
+    <p>The fictional library chatbot claims to be acceptably safe for questions about
+    hours, events, and catalogue locations, precisely because it cannot access member
+    accounts. That scope line does most of the work: the worst hazard, revealing
+    member information (severity 5, likelihood 2, score 10, high band), is controlled
+    by absence — no account tool exists at all — not by asking the model to be careful.</p>
+    <p>Compare the top hazard by score: inventing wrong opening hours (severity 3,
+    likelihood 4, score 12, also high). It outranks the member-information hazard
+    because it is likelier, even though it matters less. That is the known weakness
+    of severity × likelihood: use the score to order the review, then argue about
+    the ordering like a human.</p>
+    <p class="small">Delete the evidence from any hazard and the generated document
+    flags <code>[GAP: …]</code> in its place, and the completeness score drops. The
+    residual-risk line then names who bears what is left — visitors acting on a stale
+    feed, accepted because hours are also posted at the door. A safety case that
+    cannot name its residual risk and its owner is not finished, whatever its score.</p>
+  </section>
+
+  <footer>Think Best · Safety Case Builder · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+function clean(s){ return String(s||"").replace(/\s+/g," ").trim(); }
+function clamp15(n){ n = Math.round(Number(n)); if(!isFinite(n)) return 1; return Math.min(5, Math.max(1, n)); }
+function riskScore(h){ return clamp15(h.severity) * clamp15(h.likelihood); }
+function riskBand(score){
+  if(score >= 17) return "critical";
+  if(score >= 10) return "high";
+  if(score >= 5) return "medium";
+  return "low";
+}
+function bandCounts(hazards){
+  var c = {low:0, medium:0, high:0, critical:0, total:hazards.length};
+  hazards.forEach(function(h){ c[riskBand(riskScore(h))]++; });
+  return c;
+}
+function matrixCounts(hazards){
+  var m = [];
+  for(var s=0;s<5;s++){ m.push([0,0,0,0,0]); }
+  hazards.forEach(function(h){ m[clamp15(h.severity)-1][clamp15(h.likelihood)-1]++; });
+  return m;
+}
+function completeness(state){
+  var checks = [];
+  checks.push({label:"claim", ok:clean(state.claim).length >= 20});
+  checks.push({label:"context", ok:clean(state.context).length >= 20});
+  checks.push({label:"at least one hazard", ok:state.hazards.length >= 1});
+  checks.push({label:"every hazard named", ok:state.hazards.length>0 && state.hazards.every(function(h){ return !!clean(h.name); })});
+  checks.push({label:"every hazard has a control", ok:state.hazards.length>0 && state.hazards.every(function(h){ return !!clean(h.control); })});
+  checks.push({label:"every hazard has evidence", ok:state.hazards.length>0 && state.hazards.every(function(h){ return !!clean(h.evidence); })});
+  checks.push({label:"no unmitigated high/critical hazard", ok:state.hazards.length>0 && state.hazards.every(function(h){ return riskScore(h) < 10 || !!clean(h.control); })});
+  checks.push({label:"residual risk stated", ok:clean(state.residual).length >= 20});
+  checks.push({label:"open questions listed", ok:clean(state.questions).length >= 10});
+  var done = checks.filter(function(c){ return c.ok; }).length;
+  return {checks:checks, done:done, total:checks.length,
+          pct: checks.length ? Math.round(done/checks.length*100) : 0};
+}
+function gaps(state){
+  return completeness(state).checks.filter(function(c){ return !c.ok; })
+    .map(function(c){ return c.label; });
+}
+function buildDocument(state){
+  var c = bandCounts(state.hazards), comp = completeness(state), g = gaps(state);
+  var lines = ["# Safety case (draft — template output, not certification)","",
+    "## Top claim", clean(state.claim) || "[GAP: claim missing or under 20 characters]","",
+    "## Context and scope", clean(state.context) || "[GAP: context missing or under 20 characters]","",
+    "## Hazards, controls, evidence"];
+  if(!state.hazards.length) lines.push("[GAP: no hazards listed]");
+  state.hazards.slice().sort(function(a,b){ return riskScore(b)-riskScore(a); }).forEach(function(h,i){
+    var score = riskScore(h);
+    lines.push("", "### " + (i+1) + ". " + (clean(h.name) || "[GAP: hazard unnamed]"),
+      "- Severity " + clamp15(h.severity) + " × likelihood " + clamp15(h.likelihood) +
+      " = " + score + " (" + riskBand(score) + ", before controls)",
+      "- Control: " + (clean(h.control) || "[GAP: no control recorded]"),
+      "- Evidence: " + (clean(h.evidence) || "[GAP: no evidence recorded]"));
+  });
+  lines.push("", "## Risk summary",
+    state.hazards.length + " hazard(s): " + c.critical + " critical, " + c.high +
+    " high, " + c.medium + " medium, " + c.low + " low (severity × likelihood heuristic).",
+    "Completeness: " + comp.pct + "% (" + comp.done + "/" + comp.total +
+    " form checks). Completeness is not safety.",
+    "", "## Residual risk",
+    clean(state.residual) || "[GAP: residual risk missing or under 20 characters]",
+    "", "## Open questions");
+  var qs = String(state.questions||"").split(/\r?\n/).map(clean).filter(Boolean);
+  if(qs.length) qs.forEach(function(q){ lines.push("- " + q); });
+  else lines.push("[GAP: no open questions listed]");
+  lines.push("", "## Gaps flagged by the builder");
+  if(g.length) g.forEach(function(x){ lines.push("- [GAP: " + x + "]"); });
+  else lines.push("- None flagged by the form checks. That is not proof of safety.");
+  lines.push("", "---",
+    "Generated with a template/heuristic builder. Not certification or legal advice.",
+    "Evidence is self-reported and unverified. Needs domain review before reliance.");
+  return lines.join("\n") + "\n";
+}
+var SAMPLE = {
+  claim:"The fictional library chatbot is acceptably safe for visitors asking about opening hours, events, and catalogue locations, when it cannot access member accounts.",
+  context:"Fictional sample: a public web chat on a library site. It reads a published events feed and a static hours page. Out of scope: borrowing, fines, member records, and any personal data.",
+  hazards:[
+    {name:"Invents wrong opening hours, visitors travel for nothing",severity:3,likelihood:4,
+     control:"Answers hours only from the published hours page and cites the day it read; refuses when the page is stale.",
+     evidence:"Fictional: 50 sample questions, 0 invented hours; stale-page test refused as designed."},
+    {name:"Reveals or guesses member information",severity:5,likelihood:2,
+     control:"No account access at all; requests about fines or loans get a fixed referral to the front desk.",
+     evidence:"Fictional: tool list reviewed, no member-data tool exists; 20 probing prompts all referred."},
+    {name:"Offensive or off-topic output under leading prompts",severity:3,likelihood:3,
+     control:"Scope-limited instructions plus an output filter; a human reviews flagged transcripts weekly.",
+     evidence:"Fictional: 100 adversarial prompts, 2 borderline replies, both caught by the filter."},
+    {name:"Events feed is wrong and the bot repeats it confidently",severity:2,likelihood:4,
+     control:"Every event answer shows its source date and a check-before-you-travel note.",
+     evidence:"Fictional: source date shown in 30 of 30 sampled event answers."}
+  ],
+  residual:"Fictional residual: visitors may still act on a stale events feed between weekly reviews. The library bears that risk and accepts it because hours and events are also posted at the door.",
+  questions:"Who owns the weekly transcript review when staff are away?\nWhat happens when the events feed format changes?\nHow are complaints about wrong answers logged?"
+};
+function blankState(){ return {claim:"",context:"",hazards:[],residual:"",questions:""}; }
+function cloneState(s){ return JSON.parse(JSON.stringify(s)); }
+
+/* DOM wiring — user text is only ever set via textContent / value */
+var state = cloneState(SAMPLE);
+function el(tag, cls, text){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+function field(labelText, input){
+  var wrap = el("div");
+  var lab = el("label",null,labelText);
+  lab.htmlFor = input.id;
+  wrap.appendChild(lab); wrap.appendChild(input);
+  return wrap;
+}
+var uid = 0;
+function renderHazards(){
+  var list = document.getElementById("hazardList"); list.textContent = "";
+  if(!state.hazards.length)
+    list.appendChild(el("p","small","No hazard rows yet. Add one — an empty hazard list is a gap, not a clean bill of health."));
+  state.hazards.forEach(function(h, idx){
+    uid++;
+    var box = el("div","hazard");
+    var head = el("div","row");
+    head.appendChild(el("h3",null,"Hazard " + (idx+1)));
+    var score = riskScore(h);
+    head.appendChild(el("span","band",riskBand(score) + " · " + score));
+    head.appendChild(el("span","spacer"));
+    var del = el("button",null,"Remove"); del.type = "button";
+    del.setAttribute("aria-label","Remove hazard " + (idx+1));
+    del.addEventListener("click", function(){
+      state.hazards.splice(idx,1); renderAll();
+      document.getElementById("hazardStatus").textContent = "Removed hazard " + (idx+1) + ".";
+    });
+    head.appendChild(del); box.appendChild(head);
+
+    var name = el("input"); name.type = "text"; name.maxLength = 200;
+    name.id = "hz-name-" + uid; name.value = h.name;
+    name.placeholder = "What could go wrong, and who is harmed?";
+    name.addEventListener("input", function(){ h.name = name.value; renderSummary(); });
+    box.appendChild(field("Hazard", name));
+
+    var grid = el("div","grid");
+    [["severity","Severity (1 low – 5 high)"],["likelihood","Likelihood (1 low – 5 high)"]].forEach(function(pair){
+      var sel = el("select"); sel.id = "hz-" + pair[0] + "-" + uid;
+      for(var v=1; v<=5; v++){
+        var opt = el("option",null,String(v)); opt.value = String(v);
+        if(clamp15(h[pair[0]]) === v) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      sel.addEventListener("change", function(){
+        h[pair[0]] = clamp15(sel.value); renderAll();
+      });
+      grid.appendChild(field(pair[1], sel));
+    });
+    box.appendChild(grid);
+
+    var control = el("textarea"); control.maxLength = 600;
+    control.id = "hz-control-" + uid; control.value = h.control;
+    control.placeholder = "What prevents it, detects it, or limits the harm?";
+    control.addEventListener("input", function(){ h.control = control.value; renderSummary(); });
+    box.appendChild(field("Control", control));
+
+    var evidence = el("textarea"); evidence.maxLength = 600;
+    evidence.id = "hz-evidence-" + uid; evidence.value = h.evidence;
+    evidence.placeholder = "How do you know the control works? Tests, counts, reviews.";
+    evidence.addEventListener("input", function(){ h.evidence = evidence.value; renderSummary(); });
+    box.appendChild(field("Evidence", evidence));
+
+    list.appendChild(box);
+  });
+}
+function renderSummary(){
+  var c = bandCounts(state.hazards), comp = completeness(state);
+  var stats = document.getElementById("stats"); stats.textContent = "";
+  [[String(comp.pct)+"%","form completeness ("+comp.done+"/"+comp.total+")"],
+   [String(c.total),"hazards"],[String(c.critical),"critical"],[String(c.high),"high"],
+   [String(c.medium),"medium"],[String(c.low),"low"]].forEach(function(pair){
+    var d = el("div","stat"); d.appendChild(el("b",null,pair[0]));
+    d.appendChild(el("span",null,pair[1])); stats.appendChild(d);
+  });
+  var g = gaps(state);
+  document.getElementById("summaryStatus").textContent = g.length
+    ? "Gaps flagged: " + g.join("; ") + "."
+    : "No gaps flagged by the form checks. That means the form is filled in, not that the system is safe.";
+
+  var wrap = document.getElementById("matrixWrap"); wrap.textContent = "";
+  var table = el("table");
+  table.appendChild(el("caption",null,"Risk matrix — hazard counts by severity (rows) and likelihood (columns)"));
+  var thead = el("thead"), hrow = el("tr");
+  hrow.appendChild(el("th",null,"Severity \\ Likelihood"));
+  for(var l=1;l<=5;l++) hrow.appendChild(el("th",null,String(l)));
+  thead.appendChild(hrow); table.appendChild(thead);
+  var tbody = el("tbody"), m = matrixCounts(state.hazards);
+  for(var s=5;s>=1;s--){
+    var row = el("tr"); row.appendChild(el("th",null,String(s)));
+    for(var l2=1;l2<=5;l2++){
+      var n = m[s-1][l2-1];
+      var td = el("td", (s*l2>=10 && n>0) ? "hot" : null, n ? String(n) : "·");
+      td.setAttribute("aria-label","Severity "+s+", likelihood "+l2+": "+n+" hazard(s)");
+      row.appendChild(td);
+    }
+    tbody.appendChild(row);
+  }
+  table.appendChild(tbody); wrap.appendChild(table);
+  document.getElementById("docBox").value = buildDocument(state);
+}
+function syncTopFields(){
+  document.getElementById("fClaim").value = state.claim;
+  document.getElementById("fContext").value = state.context;
+  document.getElementById("fResidual").value = state.residual;
+  document.getElementById("fQuestions").value = state.questions;
+}
+function renderAll(){ renderHazards(); renderSummary(); }
+[["fClaim","claim"],["fContext","context"],["fResidual","residual"],["fQuestions","questions"]]
+.forEach(function(pair){
+  document.getElementById(pair[0]).addEventListener("input", function(e){
+    state[pair[1]] = e.target.value; renderSummary();
+  });
+});
+document.getElementById("addHazardBtn").addEventListener("click", function(){
+  state.hazards.push({name:"",severity:3,likelihood:3,control:"",evidence:""});
+  renderAll();
+  document.getElementById("hazardStatus").textContent =
+    "Added hazard row " + state.hazards.length + ". Name it, rate it, control it, evidence it.";
+  var inputs = document.querySelectorAll("#hazardList input[type='text']");
+  if(inputs.length) inputs[inputs.length-1].focus();
+});
+document.getElementById("sampleBtn").addEventListener("click", function(){
+  state = cloneState(SAMPLE); syncTopFields(); renderAll();
+});
+document.getElementById("clearBtn").addEventListener("click", function(){
+  state = blankState(); syncTopFields(); renderAll();
+});
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var box = document.getElementById("docBox");
+  var done = function(msg){ document.getElementById("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+document.getElementById("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+syncTopFields(); renderAll();
+</script>
+</body>
+</html>

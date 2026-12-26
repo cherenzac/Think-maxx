@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A fictional single-file game: govern an invented Roman province for 20 years, one petitioner at a time.">
+<title>Rome in a Day — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/rome-in-a-day/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Rome in a Day — Think Best">
+<meta property="og:description" content="A fictional single-file game: govern an invented Roman province for 20 years, one petitioner at a time.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/rome-in-a-day/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rome in a Day — Think Best">
+<meta name="twitter:description" content="A fictional single-file game: govern an invented Roman province for 20 years, one petitioner at a time.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  .lede{font-size:1.1rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+  .pillar{border:1px solid var(--line);border-top:6px solid var(--rust);border-radius:6px;padding:10px 12px;text-align:center}
+  .pillar b{display:block;font-size:1.4rem}.pillar span{color:var(--muted);font-size:.92rem}
+  .track{height:12px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:6px;background:var(--paper)}
+  .fill{height:100%;background:var(--green);transition:width .25s ease}.fill.low{background:var(--rust)}
+  .petitioner{font-size:1.15rem}.petitioner strong{color:var(--rust)}
+  .choices{display:grid;gap:12px;margin-top:14px}
+  .choice{text-align:left;border-radius:12px;padding:14px;color:var(--ink);border-color:var(--muted);width:100%}
+  .choice strong{display:block;font-size:1.05rem;color:var(--rust)}
+  .choice small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+  .alert{border-radius:11px;padding:14px 16px;margin:14px 0;font-weight:700}
+  .alert.ok{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
+  .alert.bad{background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  input{font:inherit;min-height:44px;padding:8px 10px;border:1.5px solid var(--muted);border-radius:9px;background:var(--card);color:var(--ink);width:130px}
+  label{font-weight:700}
+  textarea{width:100%;min-height:150px;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  .small{color:var(--muted);font-size:.95rem}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}.pillars{grid-template-columns:repeat(2,1fr)}button{flex:1 1 auto}.choice{flex:none}}
+  @media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Rome in a Day</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best · Game 20</p>
+  <h1>Rome in a Day</h1>
+  <p class="lede">Govern the invented province of <strong>Valdoria</strong> for
+  <strong>20 years</strong>. Each year a petitioner brings a problem and you choose
+  A, B, or C. Treasury, grain, order, and legitimacy all matter; if any reaches
+  zero, your governorship ends early. People and places are fictional and the
+  history is flavor, not a lesson — do not cite this game in an essay.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark theme</button>
+    <span class="spacer"></span>
+    <label for="seed">Seed</label>
+    <input id="seed" type="number" min="1" max="999999" value="44" inputmode="numeric">
+    <button type="button" id="restartBtn" class="primary">Restart reign</button>
+    <button type="button" id="newSeedBtn">New seed</button>
+  </div>
+  <p class="small">Same seed, same petitioners in the same order. Keys <strong>A / B / C</strong>
+  (or 1 / 2 / 3) choose. Arrows hint which meters rise (↑) or fall (↓); exact numbers
+  appear after you decide. Nothing is saved or sent anywhere.</p>
+
+  <section class="card" aria-labelledby="statusH">
+    <h2 id="statusH">Year <span id="yearNow">1</span> of 20</h2>
+    <div class="pillars" id="meters"></div>
+    <p class="small">Each year the province itself consumes treasury −2, grain −3,
+    order −1, legitimacy −1, on top of your decision. Meters cap at 100.</p>
+    <div id="banner" aria-live="polite"></div>
+    <p id="live" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="cardH">
+    <h2 id="cardH">The petitioner</h2>
+    <div id="petition"></div>
+  </section>
+
+  <section class="card" aria-labelledby="chronH">
+    <h2 id="chronH">Chronicle of Valdoria</h2>
+    <label for="chronicle">Your record, ready to copy</label>
+    <textarea id="chronicle" readonly></textarea>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="copyBtn">Copy chronicle</button>
+      <span class="small" id="copyStatus" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example</h2>
+    <p>Valdoria starts at treasury 66, grain 63, order 58, legitimacy 58, and
+    every year quietly consumes a little of each. Suppose a grain merchant
+    offers imported grain at a steep price after a thin harvest. The three
+    choices show arrow hints before you commit:</p>
+    <ul>
+      <li><strong>Buy at his price</strong> — grain and legitimacy rise,
+      treasury falls hard. Full granaries, empty purse.</li>
+      <li><strong>Buy half, haggle hard</strong> — smaller moves in every
+      direction, with a small order cost from the haggling.</li>
+      <li><strong>Refuse and ration</strong> — treasury untouched, but grain,
+      legitimacy, and order all fall. The city blames you at dinner.</li>
+    </ul>
+    <p class="small">There is no free choice, only a choice of which meter
+    pays. Exact numbers appear in the chronicle after you decide; any meter
+    reaching zero ends the reign. Survive 20 years by keeping all four
+    meters away from the edge, not by maximising one.</p>
+  </section>
+
+  <footer>Honest limits: a fictional decision game with Roman flavor. Systems like grain
+  supply and patronage are real in outline; every person, place, and event here is invented
+  and the numbers are tuned for tension, not accuracy. Single file, no network, no storage.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+<script>
+"use strict";
+/* Pure game logic first (testable in Node), DOM wiring at the end. */
+var METERS = ["treasury", "grain", "order", "legitimacy"];
+var LABELS = { treasury: "Treasury", grain: "Grain", order: "Order", legitimacy: "Legitimacy" };
+var START = { treasury: 66, grain: 63, order: 58, legitimacy: 58 };
+var UPKEEP = { treasury: -2, grain: -3, order: -1, legitimacy: -1 };
+var TOTAL_YEARS = 20;
+var COLLAPSE = {
+  treasury: "The coffers echo. Unpaid clerks walk out, and the province is handed to a creditor.",
+  grain: "The granaries stand empty. Valdoria stops listening to a governor who cannot feed it.",
+  order: "Roads, markets, and courts slip from your grip. The legion restores order without you.",
+  legitimacy: "No one believes the seal on your decrees any more. You sail home in quiet disgrace."
+};
+
+/* Each card: petitioner, plea, and three choices [label, consequence, deltas].
+   All people and places are fictional. */
+var CARDS = [
+ ["Maro the grain merchant","Harvest was thin upriver. Maro offers imported grain at a steep price, today only.",
+  [["Buy at his price","Full granaries, empty purse, and Maro owes you a favor.",{treasury:-12,grain:14,legitimacy:2}],
+   ["Buy half, haggle hard","Enough to matter. Maro smiles like it hurts.",{treasury:-6,grain:7,order:-2}],
+   ["Refuse and ration","The city tightens its belt and blames you at dinner.",{grain:-6,legitimacy:-5,order:-3}]]],
+ ["Captain Vella of the border cohort","Raiders test the river forts. Vella wants pay for extra patrols before winter.",
+  [["Fund the patrols","Quiet borders, lighter treasury.",{treasury:-10,order:11,legitimacy:3}],
+   ["Fund half, promise more","Vella salutes. Her eyes do not.",{treasury:-5,order:5,legitimacy:-2}],
+   ["Tell her to hold with what she has","The forts hold. Barely. Word spreads.",{order:-8,legitimacy:-4}]]],
+ ["Priestess Livia","The temple roof leaks onto the altar. Livia asks for marble, or at least tiles.",
+  [["Marble, and a festival","The gods, and the crowd, approve.",{treasury:-9,legitimacy:11,order:3}],
+   ["Tiles and honest labor","Dry altar, modest thanks.",{treasury:-4,legitimacy:5}],
+   ["The gods can wait","Rain on the altar. Omens are read aloud.",{legitimacy:-9,order:-3}]]],
+ ["Engineer Cassian","The aqueduct cracks above the baths. Cassian can patch it, or rebuild the arch properly.",
+  [["Rebuild the arch","Expensive, then forgotten for a generation.",{treasury:-12,order:6,legitimacy:6}],
+   ["Patch it well","Water flows. Cassian mutters about next year.",{treasury:-5,order:3}],
+   ["Close the baths instead","A clean city becomes a grumbling one.",{order:-7,legitimacy:-6}]]],
+ ["Farmer Old Petronius","Flood took his village's seed grain. He asks for seed from the public store.",
+  [["Grant seed freely","Next harvest starts with gratitude.",{grain:-8,legitimacy:8,order:3}],
+   ["Lend seed, repay at harvest","Fair, and everyone knows the terms.",{grain:-4,treasury:4,legitimacy:3}],
+   ["Refuse; the store is for the city","The village sows nothing and remembers.",{grain:3,legitimacy:-8,order:-4}]]],
+ ["Senator's envoy, young Rufus","A powerful senator hints that a gift would smooth your next appointment.",
+  [["Send a generous gift","Doors open in the capital. So does talk.",{treasury:-11,legitimacy:9,order:-3}],
+   ["Send a modest, public gift","Polite, visible, hard to call a bribe.",{treasury:-5,legitimacy:4}],
+   ["Send regrets and a poem","The poem is praised. The senator is not amused.",{legitimacy:-7,treasury:2}]]],
+ ["Baker's guild master, Prima","Bread prices climb. Prima asks you to cap prices or subsidize flour.",
+  [["Subsidize flour","Cheap bread, costly policy, calm streets.",{treasury:-9,grain:-4,order:8,legitimacy:5}],
+   ["Cap prices by decree","Bakers obey in public and shrink loaves in private.",{order:3,legitimacy:2,grain:-3}],
+   ["Let the market decide","Bread is dear and the forum is loud.",{treasury:5,order:-9,legitimacy:-5}]]],
+ ["Envoy of the hill tribes, Sarn","Sarn offers peace and cattle if the border tax on his people is lifted.",
+  [["Lift the tax, sign the peace","Cattle arrive. Revenue does not.",{treasury:-6,grain:8,order:8}],
+   ["Halve the tax for one year","A trial peace, watched by both sides.",{treasury:-3,grain:4,order:4}],
+   ["Keep the tax, double the guard","The hills go quiet in the wrong way.",{treasury:4,order:-9}]]],
+ ["Tax farmer Felix","Felix offers a fat advance if he may collect next year's taxes his own way.",
+  [["Take the advance","Gold now. Complaints later, addressed to you.",{treasury:13,legitimacy:-8,order:-5}],
+   ["Take it, with strict limits","Felix chafes; the province breathes.",{treasury:7,legitimacy:-3}],
+   ["Refuse; collect it honestly","Slower gold, cleaner name.",{treasury:3,legitimacy:6,order:3}]]],
+ ["Widow Aurelia","A land dispute: a veteran claims her late husband's field. Both have documents.",
+  [["Rule for Aurelia","The widow keeps her field; veterans grumble.",{legitimacy:6,order:-4}],
+   ["Split the field, pay the difference","Nobody feasts, nobody starves.",{treasury:-5,order:5,legitimacy:4}],
+   ["Rule for the veteran","The cohort cheers. The town does the arithmetic of fairness.",{order:4,legitimacy:-7}]]],
+ ["Harbor master Nico","Silting closes the harbor mouth. Dredging is slow, dear, and unglamorous.",
+  [["Dredge it properly","Ships return, and so do customs dues.",{treasury:-8,grain:7,order:4}],
+   ["Dredge the main channel","Enough for grain ships, not for pride.",{treasury:-4,grain:4}],
+   ["Let the river decide","Fewer ships. Dearer everything.",{grain:-8,treasury:-4,order:-3}]]],
+ ["Gladiator school owner, Brutus Minor","Games would lift the city's mood. Brutus Minor wants a subsidy and a permit.",
+  [["Fund grand games","A roaring week. The treasury winces.",{treasury:-10,order:9,legitimacy:6}],
+   ["Permit small games","Bread stays dear; spirits lift a little.",{treasury:-3,order:5}],
+   ["Ban the games this year","Virtue, announced to an empty arena.",{legitimacy:3,order:-8}]]],
+ ["Scribe and archivist, Thea","Tax rolls are rotting in a damp cellar. Thea begs for a dry archive and copyists.",
+  [["Build the archive","Boring, permanent, quietly powerful.",{treasury:-7,order:7,legitimacy:4}],
+   ["Move the rolls, hire one copyist","Most records survive. Most.",{treasury:-3,order:4}],
+   ["Paper is not policy","Disputes multiply where records end.",{order:-8,treasury:3}]]],
+ ["Veteran settler, Gaius Longus","Retired soldiers want land grants promised years ago. Gaius speaks for two hundred.",
+  [["Grant the land","Farms, families, and loyal spears in reserve.",{grain:6,order:7,legitimacy:4,treasury:-6}],
+   ["Grant half, promise the rest","Half a promise kept is a debt with witnesses.",{grain:3,order:3,legitimacy:-2}],
+   ["Delay another year","Two hundred men practice marching past your door.",{order:-10,legitimacy:-5}]]],
+ ["Physician Drusa","Fever in the low quarter. Drusa wants clean water carts and a quarantine fund.",
+  [["Fund her fully","The fever breaks. Drusa's name is sung.",{treasury:-9,order:8,legitimacy:7}],
+   ["Fund the water carts only","Better. Not enough, and everyone knows it.",{treasury:-4,order:3,legitimacy:2}],
+   ["Prayers and closed gates","The low quarter remembers who closed them.",{order:-9,legitimacy:-8,grain:-3}]]],
+ ["Mine overseer, Silas","The silver mine needs new timbers or men will die. Silas is blunt about both costs.",
+  [["Timber it properly","Silver flows; so does respect.",{treasury:6,order:4,legitimacy:3}],
+   ["Timber the worst shafts","A gamble with other men's lives.",{treasury:9,order:-3,legitimacy:-3}],
+   ["Close the mine","Safe, silent, and suddenly poor.",{treasury:-9,order:-4}]]],
+ ["Traveling philosopher, Eudora","Eudora asks to lecture in the forum on the duties of rulers. Crowds will come.",
+  [["Host her, front row","You look wise for listening. Mostly.",{legitimacy:8,order:2,treasury:-2}],
+   ["Permit it, stay away","Free speech, safely unattended.",{legitimacy:3,order:-2}],
+   ["Send her to the next province","The lecture happens anyway, about you.",{legitimacy:-8,order:-3}]]],
+ ["Olive grower, Marta","A bumper olive crop rots for want of presses and jars. Marta wants a loan.",
+  [["Lend for presses","Oil, exports, and a harvest festival.",{treasury:8,grain:5,legitimacy:3}],
+   ["Lend half","Half the crop saved, half the thanks.",{treasury:4,grain:3}],
+   ["No loans to farmers","Olives rot. So does goodwill.",{grain:-4,legitimacy:-6,order:-3}]]],
+ ["Road warden, Quintus","Bandits haunt the north road. Quintus wants a mounted patrol and gallows at the crossroads.",
+  [["Patrol and gallows","Merchants return. So does fear, aimed elsewhere.",{treasury:-7,order:12,legitimacy:-2}],
+   ["Patrol only","Safer roads, slower justice.",{treasury:-5,order:7,legitimacy:2}],
+   ["Merchants can hire guards","They do, and charge the city for it.",{treasury:4,order:-9,grain:-3}]]],
+ ["Young heir, Lucius Valens","A rich heir offers to fund a library if it bears his family name in large letters.",
+  [["Accept, letters and all","Books for the city; vanity in stone.",{legitimacy:7,order:3,treasury:3}],
+   ["Accept, name in small letters","He sulks, then pays anyway.",{legitimacy:5,order:3}],
+   ["Refuse private names on public stone","Principled. The library stays a dream.",{legitimacy:-3,order:-2,treasury:-2}]]],
+ ["Drought envoy from the south farms, Ivo","Wells fail in the south. Ivo begs for grain relief before families walk to the city.",
+  [["Send relief convoys","Fed villages stay villages.",{grain:-10,order:7,legitimacy:8}],
+   ["Send half, guard the rest","Some relief, some resentment, no riot.",{grain:-5,order:3,legitimacy:3}],
+   ["The city eats first","Families walk. The city feeds them anyway, angrily.",{grain:-4,order:-10,legitimacy:-6}]]],
+ ["Coin mint master, Octavia","Worn coins invite clipping and counterfeits. Octavia wants a recoinage.",
+  [["Recoin honestly","Trust returns to every market stall.",{treasury:-6,order:8,legitimacy:6}],
+   ["Recoin, slightly light","A quiet profit, a slower trust.",{treasury:8,legitimacy:-5,order:-3}],
+   ["Leave the coins be","Every price becomes an argument.",{order:-8,treasury:2}]]],
+ ["Ferry guild, speaking through old Nestor","The river ferry is the province's throat. The guild wants a bridge toll charter.",
+  [["Charter the bridge","A bridge rises; so does trade.",{treasury:-9,grain:6,order:6,legitimacy:4}],
+   ["Renew the ferry, cap fares","Crossings stay cheap and slow.",{treasury:-2,order:4,legitimacy:3}],
+   ["Seize the ferry for the state","Free crossings, furious ferrymen, no boats.",{order:-8,legitimacy:-5,treasury:3}]]],
+ ["Court poet, Severina","Severina offers an epic of your governorship. She is talented and not cheap.",
+  [["Commission the epic","Your name, in hexameters, forever.",{treasury:-6,legitimacy:10}],
+   ["Commission a short ode","Modest fame at a modest price.",{treasury:-2,legitimacy:5}],
+   ["Decline; deeds speak","They do. In prose. Quietly.",{legitimacy:-4,treasury:2}]]]
+];
+
+function mulberry32(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function deckFor(seed) {
+  var rnd = mulberry32(seed), deck = CARDS.slice(), i, j, tmp;
+  for (i = deck.length - 1; i > 0; i--) {
+    j = Math.floor(rnd() * (i + 1)); tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+  }
+  return deck.slice(0, TOTAL_YEARS);
+}
+function clamp(v) { return Math.max(0, Math.min(100, v)); }
+function createGame(seed) {
+  return { seed: seed, year: 1, res: Object.assign({}, START),
+    deck: deckFor(seed), log: [], over: false, won: false, cause: null };
+}
+function applyFx(res, fx) {
+  METERS.forEach(function (k) { if (fx[k]) res[k] = clamp(res[k] + fx[k]); });
+}
+function fxText(fx) {
+  return METERS.filter(function (k) { return fx[k]; }).map(function (k) {
+    return LABELS[k] + " " + (fx[k] > 0 ? "+" : "") + fx[k];
+  }).join(", ");
+}
+function hintText(fx) {
+  return METERS.filter(function (k) { return fx[k]; }).map(function (k) {
+    return LABELS[k] + " " + (fx[k] > 0 ? "↑" : "↓");
+  }).join(" · ");
+}
+function deadMeter(res) {
+  for (var i = 0; i < METERS.length; i++) if (res[METERS[i]] <= 0) return METERS[i];
+  return null;
+}
+function grade(state) {
+  var vals = METERS.map(function (k) { return state.res[k]; });
+  var avg = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+  var min = Math.min.apply(null, vals);
+  if (!state.won) return { letter: "—", score: (state.year - 1) * 10 + Math.round(avg / 2),
+    text: COLLAPSE[state.cause] };
+  var score = Math.round(200 + avg * 2 + min);
+  var letter = score >= 360 ? "S" : score >= 325 ? "A" : score >= 285 ? "B" : score >= 245 ? "C" : "D";
+  return { letter: letter, score: score,
+    text: "Twenty years served. You retire honored, average meter " + Math.round(avg) +
+      ", weakest " + Math.round(min) + "." };
+}
+function chronicle(state) {
+  var head = "Chronicle of Valdoria (fictional province, seed " + state.seed + ")";
+  var tail = state.over
+    ? (state.won ? "Ending: honored retirement. Grade " + grade(state).letter +
+        ", score " + grade(state).score + ". " + grade(state).text
+      : "Ending: fell in year " + state.year + " (" + LABELS[state.cause] +
+        " reached zero). Score " + grade(state).score + ". " + grade(state).text)
+    : "Still governing: year " + state.year + " of 20.";
+  return [head].concat(state.log).concat([tail]).join("\n");
+}
+/* One year: the chosen decision, then annual consumption. */
+function applyChoice(state, idx) {
+  if (state.over) return state;
+  var card = state.deck[state.year - 1];
+  if (!card || !card[2][idx]) throw new Error("bad choice index: " + idx);
+  var choice = card[2][idx], year = state.year;
+  applyFx(state.res, choice[2]);
+  applyFx(state.res, UPKEEP);
+  state.log.push("Year " + year + ": " + card[0] + " — chose " +
+    "ABC"[idx] + " \u201C" + choice[0] + ".\u201D " + choice[1] +
+    " (" + fxText(choice[2]) + "; yearly upkeep " + fxText(UPKEEP) + ".)");
+  var dead = deadMeter(state.res);
+  if (dead) { state.over = true; state.won = false; state.cause = dead; }
+  else if (year >= TOTAL_YEARS) { state.over = true; state.won = true; }
+  else state.year = year + 1;
+  return state;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { METERS: METERS, CARDS: CARDS, TOTAL_YEARS: TOTAL_YEARS,
+    createGame: createGame, applyChoice: applyChoice, grade: grade,
+    chronicle: chronicle, deckFor: deckFor, fxText: fxText, hintText: hintText };
+}
+
+/* ---- DOM wiring (browser only) ---- */
+if (typeof document !== "undefined") {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = createGame(44);
+
+  function render(lastLine) {
+    $("yearNow").textContent = Math.min(state.year, TOTAL_YEARS);
+    $("meters").innerHTML = METERS.map(function (k) {
+      var v = state.res[k];
+      return '<div class="pillar"><span>' + LABELS[k] + '</span><b>' + v + ' / 100</b>' +
+        '<div class="track" role="img" aria-label="' + LABELS[k] + ' ' + v + ' of 100">' +
+        '<div class="fill' + (v <= 20 ? " low" : "") + '" style="width:' + v + '%"></div></div></div>';
+    }).join("");
+    var banner = $("banner");
+    if (state.over) {
+      var g = grade(state);
+      banner.innerHTML = '<div class="alert ' + (state.won ? "ok" : "bad") + '">' +
+        (state.won ? "Honored retirement. Grade " + g.letter + " · score " + g.score + ". "
+                   : "Your governorship ends in year " + state.year + ". Score " + g.score + ". ") +
+        g.text + " Restart, or try a new seed.</div>";
+      $("petition").innerHTML = "<p>No more petitioners. The chronicle below is your record.</p>";
+    } else {
+      banner.innerHTML = "";
+      var card = state.deck[state.year - 1];
+      $("petition").innerHTML =
+        '<p class="petitioner"><strong>' + card[0] + '</strong> — ' + card[1] + "</p>" +
+        '<div class="choices">' + card[2].map(function (c, i) {
+          return '<button type="button" class="choice" data-choice="' + i + '"><strong>' +
+            "ABC"[i] + ". " + c[0] + '</strong><small>' + hintText(c[2]) + "</small></button>";
+        }).join("") + "</div>";
+      Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"), function (b) {
+        b.addEventListener("click", function () { pick(parseInt(b.getAttribute("data-choice"), 10)); });
+      });
+    }
+    $("chronicle").value = chronicle(state);
+    if (lastLine) $("live").textContent = lastLine;
+  }
+  function pick(idx) {
+    if (state.over) return;
+    applyChoice(state, idx);
+    render(state.log[state.log.length - 1] +
+      (state.over ? " " + grade(state).text : " Now year " + state.year + "."));
+    var first = document.querySelector("[data-choice]");
+    if (first) first.focus(); else $("restartBtn").focus();
+  }
+  function restart(seed) {
+    state = createGame(seed);
+    $("seed").value = seed;
+    $("copyStatus").textContent = "";
+    render("New governorship. Seed " + seed + ". Year 1 of 20.");
+  }
+  $("restartBtn").addEventListener("click", function () {
+    var s = parseInt($("seed").value, 10);
+    restart(isFinite(s) && s > 0 ? s : 44);
+  });
+  $("newSeedBtn").addEventListener("click", function () {
+    restart(1 + Math.floor(Math.random() * 999999));
+  });
+  $("copyBtn").addEventListener("click", function () {
+    var box = $("chronicle"); box.focus(); box.select();
+    function done(ok) {
+      $("copyStatus").textContent = ok ? "Chronicle copied."
+        : "Copy blocked by the browser — the text is selected, copy it manually.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(box.value).then(function () { done(true); },
+        function () { done(false); });
+    } else done(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    var k = e.key.toLowerCase(), idx = "abc".indexOf(k);
+    if (idx < 0 && k >= "1" && k <= "3") idx = parseInt(k, 10) - 1;
+    if (idx >= 0) pick(idx);
+  });
+  $("themeBtn").addEventListener("click", function () {
+    var dark = document.documentElement.getAttribute("data-theme") !== "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    this.setAttribute("aria-pressed", String(dark));
+    this.textContent = dark ? "Light theme" : "Dark theme";
+  });
+  render("Year 1 of 20. A petitioner waits.");
+}
+</script>
+</body>
+</html>

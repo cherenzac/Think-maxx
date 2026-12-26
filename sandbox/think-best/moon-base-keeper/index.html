@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A fictional single-file game: keep a three-dome moon base alive for 14 sols.">
+<title>Moon Base Keeper — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/moon-base-keeper/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Moon Base Keeper — Think Best">
+<meta property="og:description" content="A fictional single-file game: keep a three-dome moon base alive for 14 sols.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/moon-base-keeper/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Moon Base Keeper — Think Best">
+<meta name="twitter:description" content="A fictional single-file game: keep a three-dome moon base alive for 14 sols.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;--sky:#1e3a5f;--dome:#cfe3f5;--dome-line:#1e3a5f;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;--sky:#0b1220;--dome:#334155;--dome-line:#93c5fd;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;--sky:#0b1220;--dome:#334155;--dome-line:#93c5fd;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  .lede{font-size:1.1rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  /* CSS domes: decoration only; every fact they hint at is also in text below. */
+  .scene{background:var(--sky);border-radius:12px;padding:26px 12px 0;overflow:hidden}
+  .domes{display:flex;align-items:flex-end;justify-content:center;gap:4%}
+  .dome{border:3px solid var(--dome-line);border-bottom:0;background:var(--dome);border-radius:999px 999px 0 0;position:relative}
+  .dome.habitat{width:34%;height:96px}.dome.greenhouse{width:28%;height:74px}.dome.power{width:24%;height:60px}
+  .dome::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:20px;height:30px;border:3px solid var(--dome-line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--card)}
+  .ground{height:16px;background:var(--muted);border-radius:50% 50% 0 0/100% 100% 0 0;margin-top:-2px}
+  .meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+  .meter{border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .meter b{display:block;font-size:1.35rem}.meter span{color:var(--muted);font-size:.92rem}
+  .track{height:12px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden;margin-top:6px;background:var(--paper)}
+  .fill{height:100%;background:var(--green);transition:width .25s ease}
+  .fill.low{background:var(--rust)}
+  .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .choice{text-align:left;border-radius:12px;padding:14px;color:var(--ink);border-color:var(--muted);height:100%}
+  .choice strong{display:block;font-size:1.05rem;color:var(--rust)}
+  .choice small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+  .choice .fx{display:block;margin-top:8px;font-size:.92rem}
+  .alert{border-radius:11px;padding:14px 16px;margin:14px 0;font-weight:700}
+  .alert.ok{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
+  .alert.bad{background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  input{font:inherit;min-height:44px;padding:8px 10px;border:1.5px solid var(--muted);border-radius:9px;background:var(--card);color:var(--ink);width:130px}
+  label{font-weight:700}
+  ol.log{margin:8px 0;padding-left:22px}.small{color:var(--muted);font-size:.95rem}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}.choice{flex:none}}
+  @media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Moon Base Keeper</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best · Game 19</p>
+  <h1>Moon Base Keeper</h1>
+  <p class="lede">Keep a fictional three-dome moon base alive for <strong>14 sols</strong>,
+  until the supply ship arrives. Pick one job each sol. If oxygen, water, power,
+  food, or morale reaches zero, the run ends. Crew: Fern the botanist, Bolt the
+  engineer, Sable the medic — all invented, as is the base.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark theme</button>
+    <span class="spacer"></span>
+    <label for="seed">Seed</label>
+    <input id="seed" type="number" min="1" max="999999" value="1407" inputmode="numeric">
+    <button type="button" id="restartBtn" class="primary">Restart run</button>
+    <button type="button" id="newSeedBtn">New seed</button>
+  </div>
+  <p class="small">Same seed, same event order — replay a run and try a different plan.
+  Keys <strong>1–5</strong> pick a job. Nothing is saved or sent anywhere.</p>
+
+  <section class="card" aria-labelledby="statusH">
+    <h2 id="statusH">Sol <span id="solNow">1</span> of 14</h2>
+    <div class="scene" aria-hidden="true">
+      <div class="domes"><div class="dome habitat"></div><div class="dome greenhouse"></div><div class="dome power"></div></div>
+      <div class="ground"></div>
+    </div>
+    <p id="domeText"></p>
+    <div class="meters" id="meters"></div>
+    <p class="small">Each sol the base itself uses oxygen −4, water −3, power −3,
+    food −4, morale −2, before your job and the sol's event. Meters cap at 100.</p>
+    <div id="banner" aria-live="polite"></div>
+    <p id="crewNote"></p>
+  </section>
+
+  <section class="card" aria-labelledby="choiceH">
+    <h2 id="choiceH">Choose today's job</h2>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <section class="card" aria-labelledby="logH">
+    <h2 id="logH">Base log</h2>
+    <p id="live" aria-live="polite"></p>
+    <ol class="log" id="log"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example</h2>
+    <p>Sol 1 starts at oxygen 62, water 58, power 60, food 55, morale 58.
+    Before you choose anything, the base itself eats oxygen −4, water −3,
+    power −3, food −4, morale −2. Suppose you pick
+    <strong>Repair systems</strong>:</p>
+    <ul>
+      <li>Repair adds power +10, oxygen +6, water +4 — and costs food −2 and
+      morale −3, because Bolt works through meals.</li>
+      <li>Before the sol's event lands, the meters read oxygen 64, water 59,
+      power 67, food 49, morale 53.</li>
+      <li>Then the seeded event hits, and the log shows the final numbers.
+      Same seed, same event order — so a failed run can be replayed with a
+      different plan.</li>
+    </ul>
+    <p class="small">The pattern to learn: every job trades one meter against
+    another, and oxygen drains fastest. Repair early, ration before food is
+    desperate, and never let one meter sit near zero while you polish another.</p>
+  </section>
+
+  <footer>Honest limits: a small fictional game, not a life-support model. Numbers are
+  tuned for tension, not realism. Single file, no network, no storage, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+<script>
+"use strict";
+/* Pure game logic first (testable in Node), DOM wiring at the end. */
+var RESOURCES = ["oxygen", "water", "power", "food", "morale"];
+var LABELS = { oxygen: "Oxygen", water: "Water", power: "Power", food: "Food", morale: "Morale" };
+var START = { oxygen: 62, water: 58, power: 60, food: 55, morale: 58 };
+var UPKEEP = { oxygen: -4, water: -3, power: -3, food: -4, morale: -2 };
+var TOTAL_SOLS = 14;
+
+var CHOICES = [
+  { id: "repair", name: "Repair systems", who: "Bolt leads. Seals, filters, panels.",
+    fx: { power: 10, oxygen: 6, water: 4, food: -2, morale: -3 } },
+  { id: "ration", name: "Ration & recycle", who: "Sable sets smaller portions, tighter loops.",
+    fx: { food: 10, water: 6, oxygen: -2, morale: -8 } },
+  { id: "explore", name: "Explore for ice", who: "You and Fern haul shadowed ice back.",
+    fx: { water: 11, food: 4, morale: 5, power: -8, oxygen: -6 } },
+  { id: "rest", name: "Rest & reset", who: "Lights low. Sleep, stretch, breathe slow.",
+    fx: { morale: 12, power: 3, oxygen: 2, food: -3 } },
+  { id: "message", name: "Message home", who: "A fictional call window. Voices from Earth.",
+    fx: { morale: 9, power: -6 } }
+];
+
+var EVENTS = [
+  { name: "Dust storm", text: "Grey dust coats the panels.", fx: { power: -8 } },
+  { name: "Solar flare", text: "Bright sky, shielded domes, frayed nerves.", fx: { power: 10, morale: -2 } },
+  { name: "Slow leak", text: "A habitat seal sighs until Bolt patches it.", fx: { oxygen: -9 } },
+  { name: "Good harvest", text: "Fern's greens come in heavy.", fx: { food: 9 } },
+  { name: "Ice seam", text: "A clean seam of ice near the crater rim.", fx: { water: 9 } },
+  { name: "Quiet sol", text: "Nothing breaks. Tea tastes almost right.", fx: { morale: 4 } },
+  { name: "Clogged filter", text: "The recycler coughs and slows.", fx: { oxygen: -5, water: -4 } },
+  { name: "Bright panels", text: "A clear sky and a full charge.", fx: { power: 8 } },
+  { name: "Homesick hour", text: "Earth hangs in the window, very far away.", fx: { morale: -7 } },
+  { name: "Comet pass", text: "The whole crew watches from the greenhouse.", fx: { morale: 6 } },
+  { name: "Pump fault", text: "The water pump needs a long, cold fix.", fx: { water: -7 } },
+  { name: "New sprouts", text: "Seed trays green up ahead of schedule.", fx: { food: 6, oxygen: 4 } },
+  { name: "Static burst", text: "Radios crackle; the message queue garbles.", fx: { power: -4, morale: -3 } },
+  { name: "Supply ping", text: "The ship confirms its approach burn.", fx: { morale: 5 } }
+];
+
+var CREW_NOTES = [
+  "Fern: \u201CGreens are honest. People should try it.\u201D",
+  "Bolt: \u201CIf it hums, it lives. If it stops, call me.\u201D",
+  "Sable: \u201CSleep is a supply. Budget it like one.\u201D",
+  "Fern: \u201CThe greenhouse smells like rain that never fell.\u201D",
+  "Bolt: \u201CDuct tape is a plan. A short one.\u201D",
+  "Sable: \u201CEat before you are empty. Same for hope.\u201D",
+  "Fern: \u201CEvery leaf here is a small green argument.\u201D"
+];
+
+function mulberry32(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffledEvents(seed) {
+  var rnd = mulberry32(seed), deck = EVENTS.slice(), i, j, tmp;
+  for (i = deck.length - 1; i > 0; i--) {
+    j = Math.floor(rnd() * (i + 1)); tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+  }
+  return deck;
+}
+function clamp(v) { return Math.max(0, Math.min(100, v)); }
+function createGame(seed) {
+  return { seed: seed, sol: 1, res: Object.assign({}, START),
+    deck: shuffledEvents(seed), log: [], over: false, won: false, cause: null };
+}
+function applyFx(res, fx) {
+  RESOURCES.forEach(function (k) { if (fx[k]) res[k] = clamp(res[k] + fx[k]); });
+}
+function fxText(fx) {
+  return RESOURCES.filter(function (k) { return fx[k]; }).map(function (k) {
+    return LABELS[k] + " " + (fx[k] > 0 ? "+" : "") + fx[k];
+  }).join(", ");
+}
+function deadResource(res) {
+  for (var i = 0; i < RESOURCES.length; i++) if (res[RESOURCES[i]] <= 0) return RESOURCES[i];
+  return null;
+}
+function grade(state) {
+  if (!state.won) return { letter: "—", score: (state.sol - 1) * 10,
+    text: "The base went dark on sol " + state.sol + " (" + LABELS[state.cause] + " ran out)." };
+  var vals = RESOURCES.map(function (k) { return state.res[k]; });
+  var avg = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+  var min = Math.min.apply(null, vals);
+  var score = Math.round(140 + avg * 2 + min);
+  var letter = score >= 320 ? "S" : score >= 285 ? "A" : score >= 245 ? "B" : score >= 205 ? "C" : "D";
+  return { letter: letter, score: score,
+    text: "The supply ship docks. Average meter " + Math.round(avg) +
+      ", weakest " + Math.round(min) + "." };
+}
+/* One sol: upkeep, then the chosen job, then the seeded event. */
+function applyChoice(state, choiceId) {
+  if (state.over) return state;
+  var choice = null;
+  CHOICES.forEach(function (c) { if (c.id === choiceId) choice = c; });
+  if (!choice) throw new Error("unknown choice: " + choiceId);
+  var sol = state.sol;
+  applyFx(state.res, UPKEEP);
+  applyFx(state.res, choice.fx);
+  var ev = state.deck[sol - 1];
+  applyFx(state.res, ev.fx);
+  state.log.push("Sol " + sol + ": " + choice.name + " (" + fxText(choice.fx) +
+    "). Event — " + ev.name + ": " + ev.text + " (" + fxText(ev.fx) + ").");
+  var dead = deadResource(state.res);
+  if (dead) { state.over = true; state.won = false; state.cause = dead; }
+  else if (sol >= TOTAL_SOLS) { state.over = true; state.won = true; }
+  else state.sol = sol + 1;
+  return state;
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { RESOURCES: RESOURCES, CHOICES: CHOICES, EVENTS: EVENTS,
+    TOTAL_SOLS: TOTAL_SOLS, createGame: createGame, applyChoice: applyChoice,
+    grade: grade, shuffledEvents: shuffledEvents, fxText: fxText };
+}
+
+/* ---- DOM wiring (browser only) ---- */
+if (typeof document !== "undefined") {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = createGame(1407);
+
+  function domeStatus() {
+    function word(v) { return v <= 15 ? "critical" : v <= 35 ? "strained" : "steady"; }
+    return "Domes in text: habitat (oxygen " + state.res.oxygen + ", " + word(state.res.oxygen) +
+      "), greenhouse (food " + state.res.food + ", water " + state.res.water + ", " +
+      word(Math.min(state.res.food, state.res.water)) + "), power dome (power " +
+      state.res.power + ", " + word(state.res.power) + "). Morale " + state.res.morale + ".";
+  }
+  function render(lastLine) {
+    $("solNow").textContent = Math.min(state.sol, TOTAL_SOLS);
+    $("domeText").textContent = domeStatus();
+    $("meters").innerHTML = RESOURCES.map(function (k) {
+      var v = state.res[k];
+      return '<div class="meter"><span>' + LABELS[k] + '</span><b>' + v + ' / 100</b>' +
+        '<div class="track" role="img" aria-label="' + LABELS[k] + ' ' + v + ' of 100">' +
+        '<div class="fill' + (v <= 20 ? " low" : "") + '" style="width:' + v + '%"></div></div></div>';
+    }).join("");
+    $("crewNote").textContent = state.over ? "" :
+      CREW_NOTES[(state.sol - 1) % CREW_NOTES.length];
+    var banner = $("banner");
+    if (state.over) {
+      var g = grade(state);
+      banner.innerHTML = '<div class="alert ' + (state.won ? "ok" : "bad") + '">' +
+        (state.won ? "You kept the base alive. Grade " + g.letter + " · score " + g.score + ". "
+                   : "Run over. Score " + g.score + ". ") + g.text +
+        " Restart, or try a new seed.</div>";
+    } else banner.innerHTML = "";
+    $("choices").innerHTML = CHOICES.map(function (c, i) {
+      return '<button type="button" class="choice" data-choice="' + c.id + '"' +
+        (state.over ? " disabled" : "") + '><strong>' + (i + 1) + ". " + c.name +
+        '</strong><small>' + c.who + '</small><span class="fx">' + fxText(c.fx) + "</span></button>";
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"), function (b) {
+      b.addEventListener("click", function () { pick(b.getAttribute("data-choice")); });
+    });
+    $("log").innerHTML = state.log.map(function (l) { return "<li>" + l + "</li>"; }).join("");
+    if (lastLine) $("live").textContent = lastLine;
+  }
+  function pick(id) {
+    if (state.over) return;
+    applyChoice(state, id);
+    render(state.log[state.log.length - 1] +
+      (state.over ? " " + grade(state).text : " Now sol " + state.sol + "."));
+    var first = document.querySelector("[data-choice]:not([disabled])");
+    if (first) first.focus(); else $("restartBtn").focus();
+  }
+  function restart(seed) {
+    state = createGame(seed);
+    $("seed").value = seed;
+    render("New run. Seed " + seed + ". Sol 1 of 14. " + domeStatus());
+  }
+  $("restartBtn").addEventListener("click", function () {
+    var s = parseInt($("seed").value, 10);
+    restart(isFinite(s) && s > 0 ? s : 1407);
+  });
+  $("newSeedBtn").addEventListener("click", function () {
+    restart(1 + Math.floor(Math.random() * 999999));
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= CHOICES.length) pick(CHOICES[n - 1].id);
+  });
+  $("themeBtn").addEventListener("click", function () {
+    var dark = document.documentElement.getAttribute("data-theme") !== "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    this.setAttribute("aria-pressed", String(dark));
+    this.textContent = dark ? "Light theme" : "Dark theme";
+  });
+  render("Sol 1 of 14. " + domeStatus());
+}
+</script>
+</body>
+</html>

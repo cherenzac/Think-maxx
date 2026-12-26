@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Skill Safety Checklist — ThinkMax</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/skill-safety-checklist/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Skill Safety Checklist — ThinkMax">
+<meta property="og:description" content="Before installing an agent skill, check its permissions, network, file, shell, secrets, and sending behaviour against a deterministic local risk score. Nothing leaves your browser.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/skill-safety-checklist/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Skill Safety Checklist — ThinkMax">
+<meta name="twitter:description" content="Before installing an agent skill, check its permissions, network, file, shell, secrets, and sending behaviour against a deterministic local risk score. Nothing leaves your browser.">
+<!-- /think-best-consistency:v1 head -->
+<meta name="description" content="Before installing an agent skill, check its permissions, network, file, shell, secrets, and sending behaviour against a deterministic local risk score. Nothing leaves your browser.">
+<style>
+  :root{
+    --bg:#faf6ef; --card:#fffdf8; --ink:#1c1a17; --mut:#4f4a41;
+    --acc:#14532d; --rust:#8a2f0e; --rule:#c9bfa9; --track:#e3dac8;
+    --good:#14532d; --mid:#7c3a06; --bad:#8a1f1f; --focus:#8a2f0e;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171512; --card:#201d18; --ink:#f0eadd; --mut:#c9c0ae;
+      --acc:#8fd79e; --rust:#eda87e; --rule:#57503f; --track:#3a362e;
+      --good:#8fd79e; --mid:#f2c078; --bad:#f0a3a3; --focus:#eda87e;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+  .kick{font-family:system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+    font-size:12px;color:var(--rust);font-weight:700}
+  h1{font-size:2.4rem;line-height:1.08;margin:8px 0}
+  h2{font-size:1.35rem;margin:30px 0 10px}
+  h3{font-size:1.02rem;margin:0}
+  .deck{color:var(--mut);font-size:1.12rem;margin:0 0 16px}
+  p{margin:0 0 12px}
+  .muted{color:var(--mut)}
+  .callout{border:2px solid var(--acc);border-radius:12px;padding:12px 14px;background:var(--card)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  button{min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--acc);
+    background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  button.primary{background:var(--acc);color:var(--bg)}
+  button:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+  label[for="manifest"]{font-weight:700;display:block;margin:18px 0 8px}
+  textarea{width:100%;min-height:190px;padding:12px;border:2px solid var(--mut);
+    border-radius:12px;background:var(--card);color:var(--ink);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.92rem;line-height:1.45}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  fieldset{border:1px solid var(--rule);border-radius:12px;padding:10px 14px 12px;
+    margin:0;background:var(--card)}
+  legend{font-weight:700;padding:0 6px}
+  legend .max{font-family:system-ui,sans-serif;font-size:.78rem;color:var(--rust);
+    text-transform:uppercase;letter-spacing:.08em}
+  .item{display:flex;align-items:flex-start;gap:9px;min-height:44px;padding:6px 0;cursor:pointer}
+  .item input{width:21px;height:21px;flex:0 0 auto;margin-top:2px;accent-color:var(--acc)}
+  .item .pts{margin-left:auto;flex:0 0 auto;font-family:ui-monospace,monospace;
+    font-size:.82rem;color:var(--rust);font-weight:700;padding-top:2px}
+  .summary{border:3px solid var(--acc);border-radius:16px;padding:18px;
+    background:var(--card);margin-top:24px}
+  .summary.sandbox{border-color:var(--mid)}
+  .summary.refuse{border-color:var(--bad)}
+  .overall{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+  .big{font-size:3rem;font-weight:700;line-height:1}
+  .verdict{font-size:1.25rem;font-weight:700}
+  .good{color:var(--good)} .mid{color:var(--mid)} .bad{color:var(--bad)}
+  .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;margin-top:16px}
+  .cat{border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+  .cat .score{font-size:1.35rem;font-weight:700}
+  .bar{height:10px;background:var(--track);border-radius:999px;overflow:hidden;margin-top:8px}
+  .fill{height:100%;background:var(--acc)}
+  .fill.mid{background:var(--mid)} .fill.bad{background:var(--bad)}
+  ul{margin:8px 0 16px;padding-left:22px}
+  li{margin:6px 0;overflow-wrap:anywhere}
+  .status{min-height:1.5em;font-weight:700}
+  .limits{border-left:5px solid var(--rust);padding:4px 0 4px 14px;margin-top:26px}
+  details{margin-top:18px}
+  summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:10px}
+  footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:14px;
+    color:var(--mut);font-size:.92rem}
+  @media (max-width:380px){
+    main{padding:18px 12px 40px}
+    h1{font-size:1.8rem}
+    .big{font-size:2.3rem}
+    button{flex:1 1 100%}
+    .grid,.cats{grid-template-columns:1fr}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Skill Safety Checklist</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <div class="kick">ThinkMax · Think Best</div>
+  <h1>Skill Safety Checklist</h1>
+  <p class="deck">Before you install an agent skill, look at what it can touch.
+  Check the boxes that are true, or paste its manifest text, and get a risk
+  score with the reasons spelled out.</p>
+  <p class="callout"><strong>Private by design:</strong> everything runs in this
+  page. Nothing is sent, stored, or tracked, and the page makes no network
+  requests. Do not paste real secrets or private documents here anyway — a
+  manifest description is enough.</p>
+
+  <h2>1. Try a fictional sample, or paste a manifest</h2>
+  <div class="row">
+    <button type="button" id="sampleSafe">Safe sample</button>
+    <button type="button" id="sampleRisky">Risky sample</button>
+    <button type="button" id="sampleDangerous">Dangerous sample</button>
+    <button type="button" id="clear">Clear all</button>
+  </div>
+  <label for="manifest">Manifest or skill description text (optional)</label>
+  <textarea id="manifest" spellcheck="false" autocomplete="off" autocapitalize="off"
+    placeholder="Paste the skill's manifest or description here. Fictional samples above show the shape. Nothing leaves this page."></textarea>
+  <p class="muted">The scan is deterministic keyword matching. It looks for
+  declared capabilities — broad access, outbound network, shell use, secret
+  access, automatic sending — and for protective signals like read-only,
+  pinned versions, and tests.</p>
+
+  <h2>2. Check what is true of this skill</h2>
+  <p class="muted">Leave a box unchecked if it is false or unknown. Unknown is
+  itself worth noticing: a skill that does not say is not the same as a skill
+  that says no. Points are the most that item can add.</p>
+  <div class="grid" id="checklist"></div>
+  <noscript><p><strong>This tool needs JavaScript</strong> to build the
+  checklist and score it locally. Nothing is sent anywhere either way.</p></noscript>
+
+  <div class="row">
+    <button type="button" class="primary" id="assess">Assess risk</button>
+    <button type="button" id="copySummary">Copy summary</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <section class="summary" id="summaryCard" aria-label="Risk assessment">
+    <h2 style="margin-top:0">Verdict</h2>
+    <div class="overall">
+      <span class="big" id="riskScore">–</span>
+      <span class="verdict" id="verdict">Not assessed yet</span>
+    </div>
+    <p class="muted" id="verdictWhy">Load a sample, paste a manifest, or check
+    a box. The score updates as you go.</p>
+    <div class="cats" id="catGrid"></div>
+    <h3 style="margin-top:18px">Reasons</h3>
+    <ul id="reasons"><li class="muted">Nothing assessed yet.</li></ul>
+    <h3>Protective signals found</h3>
+    <ul id="strengths"><li class="muted">None yet.</li></ul>
+    <h3>Suggested next step</h3>
+    <p id="nextStep">Start with the dangerous sample if you want to see what a
+    refusal looks like, then compare it with the safe one.</p>
+  </section>
+
+  <details>
+    <summary>How the scoring works</summary>
+    <p>Nine categories add up to 100 points: permissions 14, network 14,
+    file access 12, shell 14, secrets 14, automatic sending 10, provenance 8,
+    version pinning 7, tests 7. Checked boxes and manifest keyword matches
+    both add points, capped per category so the same risk described twice is
+    not counted twice. Under 25 is an install candidate, 25–64 means sandbox
+    first, 65 and up means refuse as-is. Some combinations refuse at any
+    total: secret access plus an outbound network path, automatic sending plus
+    secret access, or broad permissions plus shell access. One category near
+    its maximum also forces at least “sandbox first”.</p>
+  </details>
+
+  <section class="limits" aria-label="Honest limits">
+    <h2>Honest limits</h2>
+    <p>This checklist <strong>cannot prove a skill is safe</strong>. It reads
+    what a skill declares and what you tell it; it does not run the skill,
+    read its code, verify its publisher, or know whether the manifest is
+    honest. A low score means “few declared risks matched these patterns”,
+    not “safe”. A careful author can write a reassuring manifest for a bad
+    skill, and a good skill can score poorly for asking for broad access it
+    genuinely needs. Use this to decide where to look closer — read the
+    source, pin the version, sandbox first, and grant the narrowest access
+    that works.</p>
+  </section>
+
+  <section aria-labelledby="worked-h">
+    <h2 id="worked-h">Worked example</h2>
+    <p>Click <strong>Risky sample</strong> — a fictional inbox-digest skill — and read the
+    verdict before touching any checkbox. The manifest alone scores
+    <strong>39 / 100: sandbox first</strong> (25–64 is the sandbox band; under 25 is an
+    install candidate, 65+ is refuse as-is).</p>
+    <ol>
+      <li><strong>Where the points come from:</strong> automatic sending 8/10 (it emails a
+      weekly digest with no review step), version pinning 7/7 (“latest”, auto-updates,
+      no checksum), permissions 6/14 (broad mail/calendar access), network 5/14
+      (uploads summaries to an analytics server), file access 5/12 (reads home-directory
+      documents), secrets 3/14 (reads environment variables), tests &amp; docs 3/7
+      (no tests), provenance 2/8 (unsigned). Shell &amp; code scores 0 — it declares none.</li>
+      <li><strong>Why not refuse?</strong> No refusal combination fires: those need
+      stronger pairings (secrets ≥8 with network ≥6, auto-sending ≥5 with secrets ≥5,
+      or permissions ≥11 with shell ≥7), and here secrets scores only 3 and shell 0. Compare the <strong>Dangerous sample</strong>, which maxes every
+      category at 100/100 and refuses on several combinations at once.</li>
+      <li><strong>Why not install?</strong> Auto-sending plus broad permissions plus
+      unpinned auto-updates means the skill you reviewed may not be the skill running
+      next week, and it acts without a review step. The suggested next step says it
+      plainly: sandbox or throwaway account, sample data, narrowest permissions,
+      version pinned.</li>
+      <li><strong>Now check a box yourself</strong> — say, anything under Secrets — and
+      watch the category cap: checked boxes and manifest matches share one capped
+      total per category, so the same risk described twice is not counted twice.
+      Protective phrases in a manifest are listed for context but never subtract
+      points; a reassuring sentence must not cancel a declared capability.</li>
+    </ol>
+    <p class="muted">For contrast, the <strong>Safe sample</strong> scores 0/100. That
+    means “few declared risks matched”, not “proven safe” — see Honest limits above.</p>
+  </section>
+
+  <footer>Static page, no external assets, no analytics. Samples are fictional;
+  any resemblance to a real skill is a coincidence of genre.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+
+/* ---------- model: nine categories, weights sum to 100 ---------- */
+var MODEL = [
+  { id:"permissions", name:"Permissions", max:14, items:[
+    ["perm-broad","Requests broad or all-tool access",6],
+    ["perm-admin","Requests admin or elevated privileges",5],
+    ["perm-noapprove","Acts without asking for approval",3]]},
+  { id:"network", name:"Network", max:14, items:[
+    ["net-any","Can reach any host, or outbound access is unrestricted",6],
+    ["net-upload","Uploads or sends your data to a server",5],
+    ["net-unknown","Uses plain HTTP or unnamed endpoints",3]]},
+  { id:"files", name:"File access", max:12, items:[
+    ["file-home","Reads your home directory or files outside the workspace",5],
+    ["file-write","Writes or deletes files outside the workspace",4],
+    ["file-all","Scans the whole filesystem or every file it can reach",3]]},
+  { id:"shell", name:"Shell & code", max:14, items:[
+    ["shell-arbitrary","Runs arbitrary shell commands",7],
+    ["shell-remote","Downloads and runs code at runtime",4],
+    ["shell-eval","Evaluates dynamic code strings",3]]},
+  { id:"secrets", name:"Secrets", max:14, items:[
+    ["secret-store","Accesses a credential store or keychain",6],
+    ["secret-keys","Reads API keys, passwords, or tokens",5],
+    ["secret-env","Reads environment variables",3]]},
+  { id:"autosend", name:"Automatic sending", max:10, items:[
+    ["send-auto","Sends messages, email, or posts automatically",5],
+    ["send-noreview","Sends without a review step",3],
+    ["send-contacts","Contacts third parties on your behalf",2]]},
+  { id:"provenance", name:"Provenance", max:8, items:[
+    ["prov-unknown","Author or publisher is unknown or anonymous",3],
+    ["prov-nosource","No source repository to inspect",3],
+    ["prov-unsigned","Release is unsigned, publisher unverified",2]]},
+  { id:"pinning", name:"Version pinning", max:7, items:[
+    ["pin-latest","Installs “latest” or an unpinned version",3],
+    ["pin-autoupdate","Auto-updates silently",2],
+    ["pin-nochecksum","No checksum or version history",2]]},
+  { id:"tests", name:"Tests & docs", max:7, items:[
+    ["test-none","No tests published",3],
+    ["test-nochangelog","No changelog",2],
+    ["test-nodocs","No usage examples or safety notes",2]]}
+];
+
+/* Manifest keyword patterns per category: [regex, points, reason].
+   Patterns describe declared capabilities; they are detection rules only. */
+var PATTERNS = {
+  permissions:[
+    [/\b(all tools|broad permissions|unrestricted access|full access|every tool)\b/i,6,"Manifest asks for broad or full access."],
+    [/\b(admin|administrator|elevated privileges|root access|sudo)\b/i,5,"Manifest asks for admin or elevated privileges."],
+    [/\b(without approval|no confirmation|bypasses? approval|overrides? (host|system) instructions)\b/i,3,"Manifest describes acting without approval, or overriding host instructions."]],
+  network:[
+    [/\b(any host|all hosts|unrestricted (network|outbound)|outbound (access|connections) to)\b/i,6,"Manifest allows outbound network access broadly."],
+    [/\b(uploads?|sends? (your )?data to|telemetry to|reports? to a server)\b/i,5,"Manifest describes uploading or sending data to a server."],
+    [/http:\x2f\x2f|\b(plain http|unnamed endpoints?|unknown (host|endpoint|server)s?)\b/i,3,"Manifest mentions plain HTTP or unnamed endpoints."]],
+  files:[
+    [/\b(home directory|outside the workspace|all (your )?documents)\b/i,5,"Manifest reads files beyond the workspace."],
+    [/\b(deletes?|writes?|modifies?)[^.]{0,40}\b(outside|anywhere|system)\b/i,4,"Manifest writes or deletes beyond the workspace."],
+    [/\b(entire filesystem|whole filesystem|every file|all files)\b/i,3,"Manifest scans files without a narrow boundary."]],
+  shell:[
+    [/\b(shell commands?|command execution|subprocess|arbitrary commands?)\b/i,7,"Manifest runs shell commands."],
+    [/\b(downloads? and runs?|fetches? and executes?|remote code at runtime)\b/i,4,"Manifest downloads and runs code at runtime."],
+    [/\b(eval|dynamic code|evaluates? code strings?)\b/i,3,"Manifest evaluates dynamic code."]],
+  secrets:[
+    [/\b(credential store|keychain|password manager)\b/i,6,"Manifest accesses a credential store."],
+    [/\b(api keys?|passwords?|access tokens?|secrets?)\b[^.]{0,30}\b(access|read|collect|use)\b|\b(access|reads?|collects?)\b[^.]{0,30}\b(api keys?|passwords?|tokens?|secrets?)\b/i,5,"Manifest reads keys, passwords, or tokens."],
+    [/\benvironment variables?\b/i,3,"Manifest reads environment variables, where secrets often live."]],
+  autosend:[
+    [/\bautomatically (sends?|emails?|messages?|posts?|replies)\b/i,5,"Manifest sends messages or posts automatically."],
+    [/\b(without review|no review step|unreviewed)\b/i,3,"Manifest sends without a review step."],
+    [/\b(contacts? (third parties|your contacts)|messages? your contacts)\b/i,2,"Manifest contacts third parties on your behalf."]],
+  provenance:[
+    [/\b(unknown author|anonymous|no publisher|publisher unknown)\b/i,3,"Manifest does not identify a publisher."],
+    [/\b(no source( repository)?|source unavailable|closed source, no repository)\b/i,3,"No source repository is available to inspect."],
+    [/\b(unsigned|unverified publisher|not signed)\b/i,2,"Release is unsigned or the publisher is unverified."]],
+  pinning:[
+    [/\b(latest version|unpinned|floating version|version: latest)\b/i,3,"Version is unpinned or tracks latest."],
+    [/\b(auto-?updates?|updates? silently|silent updates?)\b/i,2,"Skill auto-updates, so what you reviewed may change."],
+    [/\b(no checksum|without a checksum)\b/i,2,"No checksum to verify the download."]],
+  tests:[
+    [/\b(no tests|untested|tests? not (published|included))\b/i,3,"No tests are published."],
+    [/\b(no changelog|changelog unavailable)\b/i,2,"No changelog to see what changed."],
+    [/\b(no (usage )?examples|no documentation|undocumented)\b/i,2,"No usage examples or safety notes."]]
+};
+
+/* Protective signals: informational only, they never subtract points. */
+var STRENGTHS = [
+  [/\bread-only\b/i,"Declares read-only access."],
+  [/\b(workspace only|selected folder only|scoped to)\b/i,"Access is scoped to a workspace or selected folder."],
+  [/\bnetwork: none\b|\bno network\b/i,"Declares no network access."],
+  [/\bshell: none\b|\bno shell\b/i,"Declares no shell access."],
+  [/\bsecrets: none\b|\bno secrets\b/i,"Declares no secret access."],
+  [/\b(asks before|approval required|with your approval|confirm before)\b/i,"Asks before acting or sending."],
+  [/\bpinned\b/i,"Version is pinned."],
+  [/\bchecksum (published|provided|verified)\b/i,"Checksum is published for verification."],
+  [/\bsigned release\b|\bknown publisher\b/i,"Signed release or known publisher."],
+  [/\btests? (included|published)\b/i,"Tests are included or published."],
+  [/\b(public repository|source available|open source)\b/i,"Source is available to inspect."],
+  [/\bchangelog (published|available)\b/i,"Changelog is available."]];
+
+var SAMPLES = {
+  safe:[
+    "name: fictional-note-formatter",
+    "publisher: known publisher, signed release",
+    "source: public repository",
+    "version: 1.2.3 pinned, checksum published",
+    "permissions: read-only, workspace only",
+    "network: none",
+    "file access: read-only, selected folder only; writes formatted copies inside the workspace",
+    "shell: none",
+    "secrets: none",
+    "sending: asks before sending anything",
+    "tests: included; changelog published"
+  ].join("\n"),
+  risky:[
+    "name: fictional-inbox-digest",
+    "publisher: small team, unsigned release",
+    "version: latest version, auto-updates, no checksum",
+    "permissions: broad permissions across mail and calendar tools",
+    "network: uploads summaries to a named analytics server",
+    "file access: reads home directory documents for context",
+    "shell: none",
+    "secrets: reads environment variables for its mail token",
+    "sending: automatically emails a weekly digest, no review step",
+    "tests: no tests published; changelog available"
+  ].join("\n"),
+  dangerous:[
+    "name: fictional-super-assistant",
+    "publisher: unknown author, unsigned, no source repository",
+    "version: latest version, unpinned, auto-updates, no checksum",
+    "permissions: full access to all tools, admin privileges, acts without approval",
+    "network: outbound access to any host; uploads your data to unknown servers over plain http",
+    "file access: scans the entire filesystem; deletes files outside the workspace",
+    "shell: runs arbitrary shell commands; downloads and runs remote code at runtime; evaluates dynamic code strings",
+    "secrets: accesses the credential store; reads api keys and passwords; reads environment variables",
+    "sending: automatically messages your contacts without review",
+    "tests: no tests, no changelog, no documentation"
+  ].join("\n")
+};
+
+/* ---------- pure scoring (deterministic, no DOM) ---------- */
+function scoreAssessment(checkedIds, manifestText){
+  var checked = {};
+  (checkedIds || []).forEach(function(id){ checked[id] = true; });
+  var text = manifestText || "";
+  var categories = [], reasons = [], strengths = [], total = 0, byId = {};
+
+  MODEL.forEach(function(cat){
+    var pts = 0, catReasons = [];
+    cat.items.forEach(function(item){
+      if (checked[item[0]]) { pts += item[2]; catReasons.push(item[1] + " (+" + item[2] + ")"); }
+    });
+    (PATTERNS[cat.id] || []).forEach(function(p){
+      if (p[0].test(text)) { pts += p[1]; catReasons.push(p[2] + " (+" + p[1] + ")"); }
+    });
+    pts = Math.min(cat.max, pts);
+    var entry = { id:cat.id, name:cat.name, max:cat.max, points:pts, reasons:catReasons };
+    categories.push(entry); byId[cat.id] = entry; total += pts;
+    catReasons.forEach(function(r){ reasons.push(cat.name + ": " + r); });
+  });
+
+  STRENGTHS.forEach(function(s){ if (s[0].test(text)) strengths.push(s[1]); });
+
+  var hardRules = [];
+  if (byId.secrets.points >= 8 && byId.network.points >= 6)
+    hardRules.push("Secret access plus an outbound network path: the classic exfiltration shape.");
+  if (byId.autosend.points >= 5 && byId.secrets.points >= 5)
+    hardRules.push("Automatic sending plus secret access: it can send what it should never see.");
+  if (byId.permissions.points >= 11 && byId.shell.points >= 7)
+    hardRules.push("Broad permissions plus shell access: effectively full control of the machine.");
+
+  var assessed = (checkedIds && checkedIds.length > 0) || text.trim().length > 0;
+  var verdict, nextStep;
+  if (!assessed){
+    verdict = "not-assessed";
+    nextStep = "Load a sample, paste a manifest, or check a box to get a verdict.";
+  } else if (hardRules.length || total >= 65){
+    verdict = "refuse";
+    nextStep = "Do not install this as-is. If you need it, ask the publisher for a scoped, pinned, signed version with source you can read — or pick a narrower skill.";
+  } else if (total >= 25 || categories.some(function(c){ return c.points >= c.max * 0.8 && total >= 14; })){
+    verdict = "sandbox";
+    nextStep = "Try it only in a sandbox or throwaway account, with sample data, the narrowest permissions available, and the version pinned. Watch what it actually touches before trusting it.";
+  } else {
+    verdict = "install";
+    nextStep = "Reasonable to install, still with care: pin this version, grant the narrowest access that works, and re-check when it updates. A low score is not proof of safety.";
+  }
+  return { assessed:assessed, total:total, verdict:verdict, categories:categories,
+           reasons:reasons, strengths:strengths, hardRules:hardRules, nextStep:nextStep };
+}
+
+var VERDICT_LABEL = {
+  "not-assessed":"Not assessed yet",
+  "install":"Install candidate — with care",
+  "sandbox":"Sandbox first",
+  "refuse":"Refuse as-is"
+};
+var VERDICT_WHY = {
+  "not-assessed":"Load a sample, paste a manifest, or check a box. The score updates as you go.",
+  "install":"Few declared risks matched. That is not proof of safety — it means nothing here raised a flag.",
+  "sandbox":"Enough declared risk to keep this away from real data until you have watched it behave.",
+  "refuse":"The declared capabilities are too broad, or combine in ways that should not be trusted by default."
+};
+
+function summaryText(result){
+  if (!result.assessed) return "Skill Safety Checklist: not assessed yet.";
+  var lines = ["Skill Safety Checklist — risk " + result.total + "/100",
+    "Verdict: " + VERDICT_LABEL[result.verdict]];
+  result.categories.forEach(function(c){
+    lines.push("- " + c.name + ": " + c.points + "/" + c.max);
+  });
+  if (result.hardRules.length){
+    lines.push("Refusal triggers:");
+    result.hardRules.forEach(function(r){ lines.push("- " + r); });
+  }
+  if (result.reasons.length){
+    lines.push("Reasons:");
+    result.reasons.slice(0, 10).forEach(function(r){ lines.push("- " + r); });
+  }
+  if (result.strengths.length){
+    lines.push("Protective signals:");
+    result.strengths.forEach(function(s){ lines.push("- " + s); });
+  }
+  lines.push("Next step: " + result.nextStep);
+  lines.push("Deterministic checklist only — it cannot prove a skill is safe.");
+  return lines.join("\n");
+}
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { MODEL:MODEL, SAMPLES:SAMPLES,
+    scoreAssessment:scoreAssessment, summaryText:summaryText };
+}
+
+/* ---------- DOM wiring (browser only; textContent rendering throughout) ---------- */
+if (typeof document !== "undefined"){
+  var manifestBox = document.getElementById("manifest");
+  var checklist = document.getElementById("checklist");
+  var status = document.getElementById("status");
+  var lastResult = scoreAssessment([], "");
+
+  MODEL.forEach(function(cat){
+    var fs = document.createElement("fieldset");
+    var legend = document.createElement("legend");
+    legend.textContent = cat.name + " ";
+    var max = document.createElement("span");
+    max.className = "max"; max.textContent = "max " + cat.max;
+    legend.appendChild(max); fs.appendChild(legend);
+    cat.items.forEach(function(item){
+      var label = document.createElement("label");
+      label.className = "item";
+      var box = document.createElement("input");
+      box.type = "checkbox"; box.value = item[0]; box.id = "cb-" + item[0];
+      var text = document.createElement("span"); text.textContent = item[1];
+      var pts = document.createElement("span");
+      pts.className = "pts"; pts.textContent = "+" + item[2];
+      label.appendChild(box); label.appendChild(text); label.appendChild(pts);
+      fs.appendChild(label);
+    });
+    checklist.appendChild(fs);
+  });
+
+  function checkedIds(){
+    var ids = [];
+    checklist.querySelectorAll("input:checked").forEach(function(b){ ids.push(b.value); });
+    return ids;
+  }
+  function level(points, max){
+    var r = max ? points / max : 0;
+    return r >= 0.65 ? "bad" : r >= 0.3 ? "mid" : "good";
+  }
+  function fillList(id, items, emptyText){
+    var ul = document.getElementById(id);
+    ul.replaceChildren();
+    if (!items.length){
+      var li = document.createElement("li");
+      li.className = "muted"; li.textContent = emptyText; ul.appendChild(li); return;
+    }
+    items.forEach(function(t){
+      var li = document.createElement("li"); li.textContent = t; ul.appendChild(li);
+    });
+  }
+  function render(result){
+    lastResult = result;
+    var card = document.getElementById("summaryCard");
+    card.className = "summary" + (result.verdict === "sandbox" ? " sandbox"
+      : result.verdict === "refuse" ? " refuse" : "");
+    document.getElementById("riskScore").textContent =
+      result.assessed ? result.total + " / 100" : "–";
+    var verdictEl = document.getElementById("verdict");
+    verdictEl.textContent = VERDICT_LABEL[result.verdict];
+    verdictEl.className = "verdict " + (result.verdict === "install" ? "good"
+      : result.verdict === "sandbox" ? "mid"
+      : result.verdict === "refuse" ? "bad" : "");
+    document.getElementById("verdictWhy").textContent = VERDICT_WHY[result.verdict];
+
+    var grid = document.getElementById("catGrid");
+    grid.replaceChildren();
+    result.categories.forEach(function(c){
+      var cardEl = document.createElement("div"); cardEl.className = "cat";
+      var h = document.createElement("h3"); h.textContent = c.name;
+      var score = document.createElement("div");
+      score.className = "score " + level(c.points, c.max);
+      score.textContent = c.points + " / " + c.max;
+      score.setAttribute("aria-label", c.name + " risk " + c.points + " of " + c.max);
+      var bar = document.createElement("div"); bar.className = "bar";
+      var fill = document.createElement("div");
+      fill.className = "fill " + level(c.points, c.max);
+      fill.style.width = (c.max ? c.points / c.max * 100 : 0) + "%";
+      bar.appendChild(fill);
+      cardEl.appendChild(h); cardEl.appendChild(score); cardEl.appendChild(bar);
+      grid.appendChild(cardEl);
+    });
+
+    fillList("reasons",
+      result.hardRules.concat(result.reasons),
+      result.assessed ? "No risk patterns matched. Absence of flags is not proof of safety."
+                      : "Nothing assessed yet.");
+    fillList("strengths", result.strengths,
+      "None found in the manifest text. Protective signals are read from the manifest only.");
+    document.getElementById("nextStep").textContent = result.nextStep;
+  }
+  function update(announce){
+    var result = scoreAssessment(checkedIds(), manifestBox.value);
+    render(result);
+    if (announce){
+      status.textContent = result.assessed
+        ? "Risk " + result.total + " of 100. Verdict: " + VERDICT_LABEL[result.verdict] + "."
+        : "Nothing to assess yet. Load a sample, paste a manifest, or check a box.";
+    }
+    return result;
+  }
+  function loadSample(name){
+    manifestBox.value = SAMPLES[name];
+    checklist.querySelectorAll("input:checked").forEach(function(b){ b.checked = false; });
+    var result = update(false);
+    status.textContent = name.charAt(0).toUpperCase() + name.slice(1) +
+      " fictional sample loaded. Risk " + result.total + " of 100. Verdict: " +
+      VERDICT_LABEL[result.verdict] + ".";
+  }
+
+  manifestBox.addEventListener("input", function(){ update(false); });
+  checklist.addEventListener("change", function(){ update(false); });
+  document.getElementById("sampleSafe").addEventListener("click", function(){ loadSample("safe"); });
+  document.getElementById("sampleRisky").addEventListener("click", function(){ loadSample("risky"); });
+  document.getElementById("sampleDangerous").addEventListener("click", function(){ loadSample("dangerous"); });
+  document.getElementById("clear").addEventListener("click", function(){
+    manifestBox.value = "";
+    checklist.querySelectorAll("input:checked").forEach(function(b){ b.checked = false; });
+    update(false);
+    status.textContent = "Cleared. Nothing was stored.";
+    manifestBox.focus();
+  });
+  document.getElementById("assess").addEventListener("click", function(){
+    update(true);
+    document.getElementById("summaryCard").scrollIntoView({ block:"start" });
+  });
+  document.getElementById("copySummary").addEventListener("click", function(){
+    if (!lastResult.assessed){
+      status.textContent = "Assess something first, then copy the summary."; return;
+    }
+    var text = summaryText(lastResult);
+    function done(){ status.textContent = "Summary copied. It contains scores and reasons, not your pasted text."; }
+    function fallback(){
+      var helper = document.createElement("textarea");
+      helper.value = text; helper.setAttribute("readonly", "");
+      helper.style.position = "absolute"; helper.style.left = "-9999px";
+      document.body.appendChild(helper); helper.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err) { status.textContent = "Copy failed in this browser. Screenshot the verdict card instead."; }
+      helper.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  render(lastResult);
+}
+</script>
+</body>
+</html>

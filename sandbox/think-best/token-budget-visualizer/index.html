@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="An approximate, private, single-file visualizer for how a context window budget is spent.">
+<title>Token Budget Visualizer — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/token-budget-visualizer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Token Budget Visualizer — Think Best">
+<meta property="og:description" content="An approximate, private, single-file visualizer for how a context window budget is spent.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/token-budget-visualizer/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Token Budget Visualizer — Think Best">
+<meta name="twitter:description" content="An approximate, private, single-file visualizer for how a context window budget is spent.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{
+    --paper:#faf5ea; --card:#fffdf7; --ink:#2b2118; --muted:#5c4a38;
+    --rust:#8f2f0e; --rust-soft:#f3ddcf; --green:#14532d; --green-soft:#dcead9;
+    --line:#d8c9ae; --focus:#7c2d12;
+    --c-system:#8f2f0e; --c-history:#b45309; --c-docs:#14532d;
+    --c-tools:#155e75; --c-output:#6d28d9; --c-free:#e7dcc4;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --paper:#1c1917; --card:#292524; --ink:#f7f0e3; --muted:#d6c7b2;
+    --rust:#fdba74; --rust-soft:#431407; --green:#86efac; --green-soft:#052e16;
+    --line:#57534e; --focus:#fdba74;
+    --c-system:#f97316; --c-history:#fbbf24; --c-docs:#4ade80;
+    --c-tools:#38bdf8; --c-output:#c4b5fd; --c-free:#44403c;
+    color-scheme:dark;
+  }
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]){
+      --paper:#1c1917; --card:#292524; --ink:#f7f0e3; --muted:#d6c7b2;
+      --rust:#fdba74; --rust-soft:#431407; --green:#86efac; --green-soft:#052e16;
+      --line:#57534e; --focus:#fdba74;
+      --c-system:#f97316; --c-history:#fbbf24; --c-docs:#4ade80;
+      --c-tools:#38bdf8; --c-output:#c4b5fd; --c-free:#44403c;
+      color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.35rem;margin:0 0 10px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;padding:10px 16px;border-radius:999px;
+    border:1.5px solid var(--rust);background:transparent;color:var(--rust);
+    cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]) button.primary{color:#052e16}
+  }
+  button[aria-pressed="true"]{background:var(--rust);color:#fff}
+  html[data-theme="dark"] button[aria-pressed="true"]{color:#431407}
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]) button[aria-pressed="true"]{color:#431407}
+  }
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  fieldset{border:0;padding:0;margin:0}
+  legend{font-weight:700;font-size:1.1rem;margin-bottom:8px}
+  .field{display:grid;grid-template-columns:1fr 132px;gap:6px 14px;
+    padding:14px 0;border-top:1px solid var(--line);align-items:center}
+  .field label{font-weight:700}
+  .hint{grid-column:1/-1;color:var(--muted);font-size:.94rem;margin:0}
+  input[type="range"]{width:100%;min-height:44px;accent-color:var(--rust);cursor:pointer}
+  input[type="number"]{font:inherit;width:100%;min-height:44px;padding:8px 10px;
+    border:1.5px solid var(--muted);border-radius:9px;background:var(--card);color:var(--ink)}
+  .unit{color:var(--muted);font-size:.9rem}
+  .bar-wrap{margin:16px 0 6px}
+  .bar{position:relative;display:flex;height:44px;border:1.5px solid var(--ink);
+    border-radius:9px;overflow:hidden;background:var(--c-free)}
+  .seg{min-width:0;transition:width .25s ease}
+  .seg.system{background:var(--c-system)} .seg.history{background:var(--c-history)}
+  .seg.docs{background:var(--c-docs)} .seg.tools{background:var(--c-tools)}
+  .seg.output{background:repeating-linear-gradient(45deg,var(--c-output) 0 8px,transparent 8px 16px),var(--c-output)}
+  .limit{position:absolute;top:0;bottom:0;width:3px;background:var(--ink);display:none}
+  .limit span{position:absolute;top:-2px;left:5px;background:var(--ink);color:var(--paper);
+    font-size:.72rem;padding:1px 6px;border-radius:4px;white-space:nowrap}
+  .bar-scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem}
+  .legend{list-style:none;padding:0;margin:14px 0 0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 18px}
+  .legend li{display:flex;gap:9px;align-items:baseline}
+  .swatch{flex:0 0 14px;width:14px;height:14px;border-radius:3px;border:1px solid var(--ink);transform:translateY(2px)}
+  .sw-system{background:var(--c-system)} .sw-history{background:var(--c-history)}
+  .sw-docs{background:var(--c-docs)} .sw-tools{background:var(--c-tools)}
+  .sw-output{background:var(--c-output)} .sw-free{background:var(--c-free)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.45rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700}
+  .alert.ok{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
+  .alert.warn{background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.over{background:var(--rust-soft);color:var(--rust);border:2.5px solid var(--rust)}
+  ul.tips{margin:8px 0 0;padding-left:22px}
+  .small{color:var(--muted);font-size:.95rem}
+  textarea{width:100%;min-height:110px;font:inherit;padding:12px;border-radius:10px;
+    border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){
+    main{padding:18px 12px 44px} .card{padding:16px 14px}
+    .field{grid-template-columns:1fr 112px}
+    button{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion:reduce){.seg{transition:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Token Budget Visualizer</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Token Budget Visualizer</h1>
+  <p class="lede">See where a context window goes before you send the request.
+  Move a slider, watch the budget fill, and catch overflow early.
+  <strong>Approximate by design</strong> — real token counts depend on the model and tokenizer.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or tracked.</span>
+  </div>
+
+  <section class="card" aria-labelledby="presets-h">
+    <h2 id="presets-h">Start from a fictional preset</h2>
+    <p class="small">Invented examples for intuition. They are not vendor specifications or prices.</p>
+    <div class="row" role="group" aria-label="Presets">
+      <button type="button" data-preset="chat">Chat</button>
+      <button type="button" data-preset="rag">RAG</button>
+      <button type="button" data-preset="agent">Agent loop</button>
+      <button type="button" data-preset="code">Code review</button>
+      <button type="button" id="resetBtn">Reset</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="budget-h">
+    <h2 id="budget-h">Your budget</h2>
+    <div id="status" class="alert ok" role="status" aria-live="polite"></div>
+
+    <div class="bar-wrap">
+      <div class="bar" id="bar" role="img" aria-label="Stacked bar of token budget"></div>
+      <div class="bar-scale"><span>0</span><span id="barScaleEnd"></span></div>
+    </div>
+    <ul class="legend" id="legend"></ul>
+
+    <div class="stats">
+      <div class="stat"><b id="statUsed">—</b><span>tokens allocated</span></div>
+      <div class="stat"><b id="statFree">—</b><span>tokens remaining</span></div>
+      <div class="stat"><b id="statPct">—</b><span>of window used</span></div>
+      <div class="stat"><b id="statCost">—</b><span>est. cost / request</span></div>
+      <div class="stat"><b id="statCost1k">—</b><span>est. cost / 1,000 requests</span></div>
+    </div>
+
+    <div id="tipsBox" hidden>
+      <h2 style="margin-top:20px">Ways back under budget</h2>
+      <ul class="tips" id="tips"></ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <form id="controls" novalidate>
+      <fieldset>
+        <legend>Window and parts (tokens)</legend>
+        <p class="small">Use the slider for feel, or type an exact number.
+        Sliders top out below the number fields; typed values up to 2,000,000 are honoured.</p>
+        <div id="fields"></div>
+      </fieldset>
+      <fieldset style="margin-top:10px">
+        <legend>Cost estimate</legend>
+        <div class="field">
+          <label for="priceNum">Price per 1M tokens</label>
+          <span><input type="number" id="priceNum" min="0" max="10000" step="0.01" value="5" inputmode="decimal">
+          <span class="unit">currency units</span></span>
+          <input type="range" id="priceRange" min="0" max="50" step="0.25" value="5"
+                 aria-label="Price per 1M tokens slider">
+          <p class="hint">One blended price for simplicity. Real pricing often splits
+          input, output, cache reads, and batch tiers — edit this to your own rate.</p>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="copy-h">
+    <h2 id="copy-h">Copy the summary</h2>
+    <label for="summary" class="small">Plain-text summary of the current budget</label>
+    <textarea id="summary" readonly></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy summary</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul class="tips">
+      <li>This is arithmetic on numbers you enter. It does not tokenize text.</li>
+      <li>Token counts vary by model, tokenizer, language, formatting, and hidden
+      system or tool scaffolding you may not see.</li>
+      <li>Output reserve is space you hold back. Unused reserve may not be billed;
+      actual output length is not known in advance.</li>
+      <li>Cost uses one editable blended price. Caching, batching, and separate
+      input/output rates can change the real bill a lot.</li>
+      <li>A bigger window is not free: it can add cost, latency, and distraction
+      from irrelevant context. Fit is not the same as quality.</li>
+      <li>Presets and the default price are fictional teaching examples.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="worked-h">
+    <h2 id="worked-h">Worked example</h2>
+    <p>Start from the fictional <strong>RAG</strong> preset and push it over the edge:</p>
+    <ol>
+      <li><strong>Load the RAG preset.</strong> Window 128,000; system 1,200 + history
+      3,000 + retrieved docs 40,000 + tools 500 + output reserve 3,000 =
+      <strong>47,700 tokens used (37.3%)</strong>, 80,300 to spare. At the preset's
+      fictional $5 per 1M tokens that is about $0.24 per request, $238.50 per 1,000.</li>
+      <li><strong>Raise Retrieved docs to 110,000.</strong> Used climbs to 117,700
+      (92.0%): the status flips to the “close to the limit” warning — one long tool
+      result or document chunk could push you over, even though nothing has failed yet.</li>
+      <li><strong>Raise docs to 125,000.</strong> Used is now 132,700 against a 128,000
+      window: <strong>overflow of 4,700 tokens</strong>. The bar rescales past the window
+      and the limit marker shows where the window actually ends; in a real system
+      something would be truncated, rejected, or silently dropped.</li>
+      <li><strong>Read the trim tips.</strong> They aim at the largest parts first —
+      here, retrieve fewer, better chunks (lower top-k, rerank, deduplicate) beats
+      shaving the 500-token tools segment. Cutting docs back by 30,000 (to 95,000) restores a
+      comfortable fit at 102,700 used (80.2%) without touching anything else.</li>
+    </ol>
+    <p class="small">The numbers are arithmetic on what you enter, at one blended
+    fictional price — real token counts, caching, and split input/output rates will
+    differ. See Honest limits above.</p>
+  </section>
+
+  <footer>Think Best · Token Budget Visualizer · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var PARTS = [
+  {id:"system",  label:"System prompt",   hint:"Instructions, persona, guardrails.", max:32000},
+  {id:"history", label:"History",         hint:"Prior turns you resend each request.", max:128000},
+  {id:"docs",    label:"Retrieved docs",  hint:"Search results, files, pasted context.", max:256000},
+  {id:"tools",   label:"Tools",           hint:"Tool schemas plus tool results.", max:64000},
+  {id:"output",  label:"Output reserve",  hint:"Room held back for the reply. Striped in the bar.", max:64000}
+];
+var PRESETS = {
+  chat:  {context:128000, system:800,  history:6000,  docs:0,     tools:0,     output:2000, price:5},
+  rag:   {context:128000, system:1200, history:3000,  docs:40000, tools:500,   output:3000, price:5},
+  agent: {context:200000, system:4000, history:30000, docs:20000, tools:15000, output:8000, price:5},
+  code:  {context:200000, system:2000, history:5000,  docs:90000, tools:3000,  output:6000, price:5}
+};
+function clamp(n, lo, hi){ n = Number(n); if(!isFinite(n)) return lo; return Math.min(hi, Math.max(lo, n)); }
+function computeBudget(v){
+  var used = PARTS.reduce(function(s,p){ return s + clamp(v[p.id],0,2000000); }, 0);
+  var context = Math.max(1, clamp(v.context,1,2000000));
+  var price = clamp(v.price,0,10000);
+  return {
+    context:context, used:used, free:context-used,
+    pct: used/context*100, over: used>context, overflow: Math.max(0,used-context),
+    cost: used/1000000*price, cost1k: used/1000000*price*1000
+  };
+}
+function tipsFor(v, b){
+  if(!b.over && b.pct < 85) return [];
+  var sorted = PARTS.slice().sort(function(a,c){ return v[c.id]-v[a.id]; });
+  var tips = [];
+  var advice = {
+    system:"Shorten the system prompt: move rare rules into retrieved docs loaded only when needed.",
+    history:"Summarize or drop old turns instead of resending full history every request.",
+    docs:"Retrieve fewer, better chunks: lower top-k, rerank, deduplicate, trim boilerplate.",
+    tools:"Trim tool schemas and cap tool-result size; return summaries, not raw dumps.",
+    output:"Reduce the output reserve if replies are usually short, and ask for concise answers."
+  };
+  sorted.slice(0,3).forEach(function(p){ if(v[p.id]>0) tips.push(advice[p.id]); });
+  tips.push("Or use a larger window — weighing the extra cost, latency, and irrelevant-context risk.");
+  return tips;
+}
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function money(n){ return n < 0.01 && n > 0 ? n.toFixed(4) : n.toFixed(2); }
+
+/* DOM wiring */
+var state = Object.assign({}, PRESETS.chat);
+var fieldsEl = document.getElementById("fields");
+var FIELDS = [{id:"context",label:"Context window",hint:"Total tokens the model can hold at once.",max:512000}].concat(PARTS);
+
+FIELDS.forEach(function(f){
+  var wrap = document.createElement("div"); wrap.className = "field";
+  wrap.innerHTML =
+    '<label for="'+f.id+'Num">'+f.label+'</label>' +
+    '<input type="number" id="'+f.id+'Num" min="0" max="2000000" step="100" inputmode="numeric">' +
+    '<input type="range" id="'+f.id+'Range" min="0" max="'+f.max+'" step="100" aria-label="'+f.label+' slider">' +
+    '<p class="hint">'+f.hint+'</p>';
+  fieldsEl.appendChild(wrap);
+});
+
+function syncInputs(){
+  FIELDS.forEach(function(f){
+    document.getElementById(f.id+"Num").value = state[f.id];
+    document.getElementById(f.id+"Range").value = Math.min(state[f.id], f.max);
+  });
+  document.getElementById("priceNum").value = state.price;
+  document.getElementById("priceRange").value = Math.min(state.price, 50);
+}
+
+function render(){
+  var b = computeBudget(state);
+  var scale = Math.max(b.context, b.used); /* overflow stays visible; limit line marks the window */
+  var bar = document.getElementById("bar");
+  bar.innerHTML = "";
+  PARTS.forEach(function(p){
+    var seg = document.createElement("div");
+    seg.className = "seg " + p.id;
+    seg.style.width = (clamp(state[p.id],0,2000000)/scale*100) + "%";
+    seg.title = p.label + ": " + fmt(state[p.id]) + " tokens";
+    bar.appendChild(seg);
+  });
+  if(b.over){
+    var limit = document.createElement("div");
+    limit.className = "limit"; limit.style.display = "block";
+    limit.style.left = (b.context/scale*100) + "%";
+    limit.innerHTML = "<span>window limit</span>";
+    bar.appendChild(limit);
+  }
+  bar.setAttribute("aria-label",
+    "Stacked bar: " + fmt(b.used) + " of " + fmt(b.context) + " tokens allocated (" +
+    b.pct.toFixed(1) + "%). " + (b.over ? "Overflow of " + fmt(b.overflow) + " tokens." :
+    fmt(b.free) + " tokens remaining."));
+  document.getElementById("barScaleEnd").textContent =
+    fmt(scale) + " tokens" + (b.over ? " (bar scaled past the window)" : "");
+
+  var legend = document.getElementById("legend"); legend.innerHTML = "";
+  PARTS.concat([{id:"free",label:"Remaining"}]).forEach(function(p){
+    var val = p.id === "free" ? Math.max(0,b.free) : state[p.id];
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="swatch sw-'+p.id+'" aria-hidden="true"></span>' +
+      "<span><strong>"+p.label+"</strong> — "+fmt(val)+" ("+(val/b.context*100).toFixed(1)+"%)</span>";
+    legend.appendChild(li);
+  });
+
+  var status = document.getElementById("status");
+  if(b.over){
+    status.className = "alert over";
+    status.textContent = "⚠ Overflow: " + fmt(b.overflow) + " tokens over a " +
+      fmt(b.context) + "-token window. Something will be truncated, rejected, or silently dropped.";
+  } else if(b.pct >= 85){
+    status.className = "alert warn";
+    status.textContent = "Close to the limit: " + b.pct.toFixed(1) +
+      "% used, " + fmt(b.free) + " tokens left. One long tool result could push you over.";
+  } else {
+    status.className = "alert ok";
+    status.textContent = "✓ Fits: " + fmt(b.free) + " tokens to spare (" +
+      (100-b.pct).toFixed(1) + "% of the window).";
+  }
+
+  document.getElementById("statUsed").textContent = fmt(b.used);
+  document.getElementById("statFree").textContent = b.over ? "−"+fmt(b.overflow) : fmt(b.free);
+  document.getElementById("statPct").textContent = b.pct.toFixed(1) + "%";
+  document.getElementById("statCost").textContent = money(b.cost);
+  document.getElementById("statCost1k").textContent = money(b.cost1k);
+
+  var tips = tipsFor(state, b);
+  document.getElementById("tipsBox").hidden = tips.length === 0;
+  document.getElementById("tips").innerHTML =
+    tips.map(function(t){ return "<li>"+t+"</li>"; }).join("");
+
+  document.getElementById("summary").value =
+    "Token budget (approximate)\n" +
+    "Window: " + fmt(b.context) + " tokens\n" +
+    PARTS.map(function(p){ return p.label + ": " + fmt(state[p.id]); }).join("\n") + "\n" +
+    "Allocated: " + fmt(b.used) + " (" + b.pct.toFixed(1) + "%)\n" +
+    (b.over ? "OVERFLOW by " + fmt(b.overflow) + " tokens\n"
+            : "Remaining: " + fmt(b.free) + " tokens\n") +
+    "Est. cost at " + state.price + " per 1M tokens: " + money(b.cost) +
+    " / request, " + money(b.cost1k) + " / 1,000 requests.\n" +
+    "Approximate only; real counts and prices vary by model and provider.";
+}
+
+FIELDS.forEach(function(f){
+  document.getElementById(f.id+"Range").addEventListener("input", function(e){
+    state[f.id] = clamp(e.target.value,0,2000000);
+    document.getElementById(f.id+"Num").value = state[f.id]; render();
+  });
+  document.getElementById(f.id+"Num").addEventListener("input", function(e){
+    state[f.id] = clamp(e.target.value,0,2000000);
+    document.getElementById(f.id+"Range").value = Math.min(state[f.id], f.max); render();
+  });
+});
+document.getElementById("priceRange").addEventListener("input", function(e){
+  state.price = clamp(e.target.value,0,10000);
+  document.getElementById("priceNum").value = state.price; render();
+});
+document.getElementById("priceNum").addEventListener("input", function(e){
+  state.price = clamp(e.target.value,0,10000);
+  document.getElementById("priceRange").value = Math.min(state.price,50); render();
+});
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state = Object.assign({}, PRESETS[btn.getAttribute("data-preset")]);
+    syncInputs(); render();
+  });
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  state = Object.assign({}, PRESETS.chat); syncInputs(); render();
+});
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var box = document.getElementById("summary");
+  var done = function(msg){ document.getElementById("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+document.getElementById("themeBtn").addEventListener("click", function(e){
+  /* first click: go opposite of the OS preference */
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+document.getElementById("controls").addEventListener("submit", function(e){ e.preventDefault(); });
+
+syncInputs(); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private, single-file freshness auditor for pages and docs with review cadences.">
+<title>Freshness Auditor — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/freshness-auditor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Freshness Auditor — Think Best">
+<meta property="og:description" content="A private, single-file freshness auditor for pages and docs with review cadences.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/freshness-auditor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Freshness Auditor — Think Best">
+<meta name="twitter:description" content="A private, single-file freshness auditor for pages and docs with review cadences.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+:root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+.kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+h2{font-size:1.35rem;margin:0 0 10px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+button{font:inherit;min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+button:hover{background:var(--rust-soft)}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="dark"] button.primary{color:#052e16}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+label{font-weight:700;display:block;margin:12px 0 6px}
+textarea,input[type="date"],select{width:100%;font:inherit;padding:12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:190px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem}
+.small{color:var(--muted);font-size:.95rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:1.6rem;line-height:1.15}.stat span{color:var(--muted);font-size:.92rem}
+.alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700}
+.alert.ok{background:var(--green-soft);color:var(--green);border:1.5px solid var(--green)}
+.alert.warn{background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;background:var(--paper)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:.88rem;white-space:nowrap}
+.pill.fresh{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.pill.due{background:var(--paper);color:var(--ink)}
+.pill.stale,.pill.overdue{background:var(--rust-soft);color:var(--rust);border-color:var(--rust)}
+.pill.overdue{border-width:2.5px}
+ul.tips,ol.actions{margin:8px 0;padding-left:22px}ol.actions li{margin:8px 0}
+footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+@media (max-width:560px){main{padding:18px 12px 44px}.card{padding:16px 14px}.grid2{grid-template-columns:1fr}button{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Freshness Auditor</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+<p class="kicker">Think Best</p>
+<h1>Freshness Auditor</h1>
+<p class="lede">Which pages and docs are quietly going stale? List each item with the
+date it was last verified and how often it should be re-checked. This tool ages
+them against a reference date and ranks what to fix first.
+<strong>Dates are user-entered — nothing is fetched or verified for you.</strong></p>
+
+<div class="row">
+<button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+<span class="spacer"></span><span class="small">Runs locally. Your list never leaves this page.</span>
+</div>
+
+<section class="card" aria-labelledby="input-h">
+<h2 id="input-h">1. Your inventory</h2>
+<p class="small">One item per line, simple CSV:
+<code>name, last-verified (YYYY-MM-DD), cadence-days, owner (optional)</code>.
+Names cannot contain commas in this simple format. Blank lines and lines
+starting with <code>#</code> are ignored.</p>
+<div class="row" role="group" aria-label="Inventory actions">
+<button type="button" id="sampleBtn">Load fictional sample</button>
+<button type="button" id="clearBtn">Clear</button>
+</div>
+<label for="inventory">Inventory (CSV lines)</label>
+<textarea id="inventory" spellcheck="false"></textarea>
+<div class="grid2">
+<div><label for="refDate">Reference date (“today”)</label>
+<input type="date" id="refDate" value="2026-12-26"></div>
+<div><label for="sortBy">Sort results by</label>
+<select id="sortBy">
+<option value="urgency">Urgency (most overdue first)</option>
+<option value="due">Next due date</option>
+<option value="name">Name</option>
+<option value="age">Age (oldest first)</option>
+</select></div>
+</div>
+<div class="row" style="margin-top:14px">
+<button type="button" class="primary" id="auditBtn">Audit freshness</button>
+<span id="auditStatus" role="status" aria-live="polite" class="small"></span>
+</div>
+<div id="parseErrors"></div>
+</section>
+
+<section class="card" aria-labelledby="results-h">
+<h2 id="results-h">2. Results</h2>
+<div id="verdict" class="alert ok" role="status" aria-live="polite"></div>
+<div class="stats">
+<div class="stat"><b id="statTotal">—</b><span>items</span></div>
+<div class="stat"><b id="statFresh">—</b><span>fresh</span></div>
+<div class="stat"><b id="statDue">—</b><span>due soon</span></div>
+<div class="stat"><b id="statStale">—</b><span>stale</span></div>
+<div class="stat"><b id="statOverdue">—</b><span>overdue</span></div>
+</div>
+<p class="small">Status bands, as a share of each item's cadence:
+<strong>fresh</strong> under 75% elapsed · <strong>due</strong> 75–100% ·
+<strong>stale</strong> past due up to 150% · <strong>overdue</strong> beyond 150%.
+Future-dated items count as fresh and are flagged.</p>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th scope="col">Item</th><th scope="col">Owner</th><th scope="col">Last verified</th>
+<th scope="col">Age</th><th scope="col">Cadence</th><th scope="col">Next due</th>
+<th scope="col">Status</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</section>
+
+<section class="card" aria-labelledby="actions-h">
+<h2 id="actions-h">3. Next actions</h2>
+<ol class="actions" id="actions"></ol>
+<p class="small" id="actionsEmpty" hidden>Nothing needs action at this reference date. Re-audit after the next due date.</p>
+</section>
+
+<section class="card" aria-labelledby="copy-h">
+<h2 id="copy-h">4. Copy as Markdown</h2>
+<label for="report" class="small">Markdown table plus summary, ready to paste into notes or an issue</label>
+<textarea id="report" readonly style="min-height:170px"></textarea>
+<div class="row" style="margin-top:12px">
+<button type="button" class="primary" id="copyBtn">Copy Markdown</button>
+<span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+</div>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<h2 id="limits-h">Honest limits</h2>
+<ul class="tips">
+<li>Dates and cadences are whatever you type. The tool does not fetch pages,
+check links, or confirm anything was actually verified on that date.</li>
+<li>“Fresh” only means “inside its review cadence” — content can be wrong the
+day after verification, and a stale page can still be accurate.</li>
+<li>Cadence is a judgment call. Fast-moving pages need short cadences; stable
+reference pages can go long. The 75% / 150% status bands are this tool's convention.</li>
+<li>Simple CSV only: no quoted fields, so names and owners cannot contain commas.</li>
+<li>Ages are whole days between calendar dates, ignoring time of day and time zones.</li>
+<li>The sample inventory is fictional.</li>
+</ul>
+</section>
+<section class="card" aria-labelledby="example-h">
+<h2 id="example-h">Worked example (fictional)</h2>
+<p>The fictional sample inventory, audited at reference date 2026-12-26, gives
+8 items: <strong>2 fresh, 2 due, 1 stale, 3 overdue</strong>.</p>
+<ol>
+<li><strong>Overdue first:</strong> “Vendor comparison” (last verified 2026-08-01, 90-day
+cadence, 57 days past due), “Community FAQ” (47 days past), and “Status page runbook”
+(25 days old on a 14-day cadence — beyond 150% of cadence, so overdue, not merely stale).
+Urgency sorting puts these at the top; they are the fix-first list.</li>
+<li><strong>Stale:</strong> “API quickstart” is 72 days into a 60-day cadence (120%),
+past due but inside the 150% band.</li>
+<li><strong>Due soon:</strong> “Accessibility statement” looks old (179 days) but its
+cadence is 180 days, so it is due 2026-12-27 — age alone is not staleness, cadence is.
+“Onboarding checklist” is due 2026-12-28.</li>
+<li><strong>Fresh:</strong> “Pricing guide” (6 of 30 days) and “Release notes archive”
+(2 of 7 days) need nothing yet.</li>
+</ol>
+<p>Copy the Markdown export to see the same ranking as a table plus next actions.
+“Fresh” only means inside its cadence — it never proves the content is correct.</p>
+</section>
+<footer>Think Best · Freshness Auditor · 2026-12-26.
+Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness in Node) */
+var DAY_MS = 86400000;
+function parseDate(s){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||"").trim());
+  if(!m) return null;
+  var y=Number(m[1]), mo=Number(m[2]), d=Number(m[3]);
+  var t = Date.UTC(y, mo-1, d);
+  var dt = new Date(t);
+  if(dt.getUTCFullYear()!==y || dt.getUTCMonth()!==mo-1 || dt.getUTCDate()!==d) return null;
+  return t;
+}
+function fmtDate(t){
+  var d=new Date(t);
+  function p(n){ return (n<10?"0":"")+n; }
+  return d.getUTCFullYear()+"-"+p(d.getUTCMonth()+1)+"-"+p(d.getUTCDate());
+}
+function parseInventory(text){
+  var items=[], errors=[];
+  String(text==null?"":text).split(/\r?\n/).forEach(function(raw, i){
+    var line=raw.trim(), lineNo=i+1;
+    if(!line || line.charAt(0)==="#") return;
+    var parts=line.split(",").map(function(p){return p.trim();});
+    if(parts.length<3){ errors.push({line:lineNo,message:"needs name, date, cadence-days"}); return; }
+    if(parts[0].toLowerCase()==="name" && parseDate(parts[1])===null) return; /* header row */
+    if(!parts[0]){ errors.push({line:lineNo,message:"name is empty"}); return; }
+    var verified=parseDate(parts[1]);
+    if(verified===null){ errors.push({line:lineNo,message:"date \""+parts[1]+"\" is not a valid YYYY-MM-DD date"}); return; }
+    var cadence=Number(parts[2]);
+    if(!isFinite(cadence) || cadence<=0 || Math.floor(cadence)!==cadence){
+      errors.push({line:lineNo,message:"cadence \""+parts[2]+"\" must be a positive whole number of days"}); return; }
+    items.push({name:parts[0], verified:verified, verifiedText:fmtDate(verified),
+      cadence:cadence, owner:parts.slice(3).join(", ") || "—", line:lineNo});
+  });
+  return {items:items, errors:errors};
+}
+function statusFor(ageDays, cadence){
+  if(ageDays < 0) return "fresh";
+  var share = ageDays / cadence;
+  if(share < 0.75) return "fresh";
+  if(share <= 1) return "due";
+  if(share <= 1.5) return "stale";
+  return "overdue";
+}
+function auditFreshness(items, refText){
+  var ref = parseDate(refText);
+  if(ref===null) return null;
+  var rows = items.map(function(it){
+    var ageDays = Math.round((ref - it.verified)/DAY_MS);
+    var nextDue = it.verified + it.cadence*DAY_MS;
+    return {name:it.name, owner:it.owner, verifiedText:it.verifiedText,
+      cadence:it.cadence, ageDays:ageDays, nextDue:nextDue,
+      nextDueText:fmtDate(nextDue), daysUntilDue:Math.round((nextDue-ref)/DAY_MS),
+      futureDated:ageDays<0, status:statusFor(ageDays,it.cadence)};
+  });
+  var counts={total:rows.length,fresh:0,due:0,stale:0,overdue:0};
+  rows.forEach(function(r){ counts[r.status]++; });
+  return {rows:rows, counts:counts, refText:fmtDate(ref)};
+}
+function sortRows(rows, mode){
+  var rank={overdue:0,stale:1,due:2,fresh:3};
+  var out=rows.slice();
+  if(mode==="name") out.sort(function(a,b){return a.name.localeCompare(b.name);});
+  else if(mode==="due") out.sort(function(a,b){return a.nextDue-b.nextDue || a.name.localeCompare(b.name);});
+  else if(mode==="age") out.sort(function(a,b){return b.ageDays-a.ageDays || a.name.localeCompare(b.name);});
+  else out.sort(function(a,b){
+    return rank[a.status]-rank[b.status] ||
+      (b.ageDays-b.cadence)-(a.ageDays-a.cadence) || a.name.localeCompare(b.name);
+  });
+  return out;
+}
+function nextActions(rows){
+  return sortRows(rows,"urgency")
+    .filter(function(r){ return r.status!=="fresh" || r.futureDated; })
+    .map(function(r){
+      if(r.futureDated) return "Check the date on \""+r.name+"\" ("+r.owner+
+        "): last-verified "+r.verifiedText+" is in the future at the reference date.";
+      if(r.status==="due") return "Schedule verification of \""+r.name+"\" ("+r.owner+
+        ") by "+r.nextDueText+" ("+r.daysUntilDue+" day(s) left).";
+      return "Re-verify \""+r.name+"\" ("+r.owner+") now: "+Math.abs(r.daysUntilDue)+
+        " day(s) past its "+r.cadence+"-day cadence, last verified "+r.verifiedText+".";
+    });
+}
+function mdCell(s){ return String(s).replace(/\|/g,"\\|").replace(/\r?\n/g," "); }
+function toMarkdown(audit, rows){
+  var c=audit.counts;
+  var lines=[
+    "## Freshness audit — reference date "+audit.refText,"",
+    c.total+" item(s): "+c.fresh+" fresh, "+c.due+" due, "+c.stale+" stale, "+c.overdue+" overdue.","",
+    "| Item | Owner | Last verified | Age (days) | Cadence (days) | Next due | Status |",
+    "| --- | --- | --- | ---: | ---: | --- | --- |"
+  ];
+  rows.forEach(function(r){
+    lines.push("| "+mdCell(r.name)+" | "+mdCell(r.owner)+" | "+r.verifiedText+" | "+
+      r.ageDays+" | "+r.cadence+" | "+r.nextDueText+" | "+r.status+
+      (r.futureDated?" (future-dated)":"")+" |");
+  });
+  var actions=nextActions(rows);
+  if(actions.length){
+    lines.push("","### Next actions","");
+    actions.forEach(function(a,i){ lines.push((i+1)+". "+a); });
+  }
+  lines.push("","_Dates are user-entered; nothing was fetched or verified by the tool._");
+  return lines.join("\n");
+}
+var SAMPLE = [
+"# Fictional sample inventory — name, last-verified, cadence-days, owner",
+"Pricing guide, 2026-12-20, 30, Product",
+"Onboarding checklist, 2026-11-28, 30, Support",
+"API quickstart, 2026-10-15, 60, Docs",
+"Status page runbook, 2026-12-01, 14, Operations",
+"Accessibility statement, 2026-06-30, 180, Docs",
+"Community FAQ, 2026-09-10, 60, Support",
+"Release notes archive, 2026-12-24, 7, Product",
+"Vendor comparison, 2026-08-01, 90, Operations"
+].join("\n");
+
+if(typeof module!=="undefined" && module.exports){
+  module.exports={parseDate:parseDate,fmtDate:fmtDate,parseInventory:parseInventory,
+    statusFor:statusFor,auditFreshness:auditFreshness,sortRows:sortRows,
+    nextActions:nextActions,toMarkdown:toMarkdown,SAMPLE:SAMPLE};
+}
+
+/* DOM wiring */
+if(typeof document!=="undefined"){
+function el(id){return document.getElementById(id);}
+function runAudit(){
+  var parsed=parseInventory(el("inventory").value);
+  var audit=auditFreshness(parsed.items, el("refDate").value);
+  var errBox=el("parseErrors"); errBox.replaceChildren();
+  if(parsed.errors.length){
+    var p=document.createElement("p"); p.className="alert warn";
+    p.textContent="Skipped "+parsed.errors.length+" line(s): "+
+      parsed.errors.map(function(e){return "line "+e.line+" ("+e.message+")";}).join("; ")+".";
+    errBox.appendChild(p);
+  }
+  if(!audit){
+    el("verdict").className="alert warn";
+    el("verdict").textContent="Pick a valid reference date to audit against.";
+    return;
+  }
+  var rows=sortRows(audit.rows, el("sortBy").value);
+  var c=audit.counts;
+  el("statTotal").textContent=c.total;
+  el("statFresh").textContent=c.fresh;
+  el("statDue").textContent=c.due;
+  el("statStale").textContent=c.stale;
+  el("statOverdue").textContent=c.overdue;
+  var verdict=el("verdict");
+  if(!c.total){
+    verdict.className="alert warn";
+    verdict.textContent="No valid items yet. Add CSV lines or load the fictional sample.";
+  } else if(c.overdue||c.stale){
+    verdict.className="alert warn";
+    verdict.textContent="⚠ "+(c.stale+c.overdue)+" of "+c.total+
+      " item(s) are past their cadence at "+audit.refText+". Start with the next actions below.";
+  } else if(c.due){
+    verdict.className="alert warn";
+    verdict.textContent=c.due+" item(s) come due within their cadence window. Nothing is past due yet.";
+  } else {
+    verdict.className="alert ok";
+    verdict.textContent="✓ All "+c.total+" item(s) are fresh at "+audit.refText+".";
+  }
+  var tbody=el("rows"); tbody.replaceChildren();
+  rows.forEach(function(r){
+    var tr=document.createElement("tr");
+    [r.name, r.owner, r.verifiedText,
+     r.ageDays+(r.futureDated?" (future)":""), String(r.cadence), r.nextDueText
+    ].forEach(function(text){
+      var td=document.createElement("td"); td.textContent=text; tr.appendChild(td);
+    });
+    var td=document.createElement("td");
+    var pill=document.createElement("span");
+    pill.className="pill "+r.status; pill.textContent=r.status;
+    td.appendChild(pill); tr.appendChild(td);
+    tbody.appendChild(tr);
+  });
+  var actions=nextActions(audit.rows);
+  var list=el("actions"); list.replaceChildren();
+  actions.forEach(function(a){
+    var li=document.createElement("li"); li.textContent=a; list.appendChild(li);
+  });
+  el("actionsEmpty").hidden=actions.length>0;
+  el("report").value=toMarkdown(audit, rows);
+  el("auditStatus").textContent="Audited "+c.total+" item(s) at "+audit.refText+
+    (parsed.errors.length?"; "+parsed.errors.length+" line(s) skipped.":".");
+}
+el("sampleBtn").addEventListener("click",function(){ el("inventory").value=SAMPLE; runAudit(); });
+el("clearBtn").addEventListener("click",function(){ el("inventory").value=""; runAudit(); el("inventory").focus(); });
+el("auditBtn").addEventListener("click",runAudit);
+el("refDate").addEventListener("change",runAudit);
+el("sortBy").addEventListener("change",runAudit);
+el("inventory").addEventListener("input",runAudit);
+el("copyBtn").addEventListener("click",function(){
+  var box=el("report");
+  var done=function(msg){ el("copyStatus").textContent=msg; };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){done("Copied.");},
+      function(){box.select();done("Copy blocked — text selected, press Ctrl/Cmd+C.");});
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("themeBtn").addEventListener("click",function(e){
+  var osDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current=document.documentElement.getAttribute("data-theme")||(osDark?"dark":"light");
+  var next=current==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  e.currentTarget.setAttribute("aria-pressed",String(next==="dark"));
+  e.currentTarget.textContent=next==="dark"?"Light mode":"Dark mode";
+});
+el("inventory").value=SAMPLE;
+runAudit();
+}
+</script>
+</body>
+</html>

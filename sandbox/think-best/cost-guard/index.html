@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file estimator for agent run costs with budget guardrails and stop thresholds. All prices are fictional and editable.">
+<title>Cost Guard — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/cost-guard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Cost Guard — Think Best">
+<meta property="og:description" content="A private single-file estimator for agent run costs with budget guardrails and stop thresholds. All prices are fictional and editable.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/cost-guard/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cost Guard — Think Best">
+<meta name="twitter:description" content="A private single-file estimator for agent run costs with budget guardrails and stop thresholds. All prices are fictional and editable.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  button[aria-pressed="true"]{background:var(--rust);color:var(--card)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  label{display:block;font-weight:700;margin:12px 0 4px}
+  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink);min-height:44px}
+  #export{min-height:170px;font-family:ui-monospace,Menlo,monospace;font-size:.92rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:1.45rem;line-height:1.15;overflow-wrap:anywhere}.stat span{color:var(--muted);font-size:.92rem}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .meter{height:18px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--rust-soft)}
+  .meter>div{height:100%;background:var(--green);width:0;transition:width .2s ease}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;margin:14px 0}
+  table{border-collapse:collapse;width:100%;min-width:420px}
+  th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line)}
+  th{border-top:none}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:560px){main{padding:18px 12px 44px}.card{padding:16px 14px}.grid{grid-template-columns:1fr}button{flex:1 1 auto}}
+  @media (prefers-reduced-motion:reduce){.meter>div{transition:none}}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Cost Guard</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best · Tool 26</p>
+  <h1>Cost Guard</h1>
+  <p class="lede">Estimate what an agent workload costs <em>before</em> the loop runs all night,
+  and set the thresholds that would stop it. <strong>Every price here is fictional and
+  editable</strong> — presets are invented round numbers, not any provider's pricing.
+  Type in your own rates from your own bill.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="workload-h">
+    <h2 id="workload-h">1. The workload</h2>
+    <div class="grid">
+      <div><label for="runs">Runs</label><input id="runs" type="number" min="0" step="1" value="100"></div>
+      <div><label for="steps">Steps per run</label><input id="steps" type="number" min="0" step="1" value="8"></div>
+      <div><label for="inTok">Input tokens per step</label><input id="inTok" type="number" min="0" step="100" value="4000"></div>
+      <div><label for="outTok">Output tokens per step</label><input id="outTok" type="number" min="0" step="100" value="800"></div>
+      <div><label for="toolCalls">Tool calls per run</label><input id="toolCalls" type="number" min="0" step="1" value="3"></div>
+      <div><label for="retry">Retry / waste overhead (%)</label><input id="retry" type="number" min="0" step="1" value="10">
+        <p class="small">Retries, failed runs, and re-prompts, as a percentage on top.</p></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="prices-h">
+    <h2 id="prices-h">2. Prices (fictional — edit them)</h2>
+    <p class="small">Presets are invented for arithmetic practice. They are not quotes,
+    not current, and not tied to any model or provider.</p>
+    <div class="row" role="group" aria-label="Fictional price presets">
+      <button type="button" class="preset" data-in="0.5" data-out="1.5" data-tool="0.001">Fictional small tier</button>
+      <button type="button" class="preset" data-in="3" data-out="15" data-tool="0.01" aria-pressed="true">Fictional mid tier</button>
+      <button type="button" class="preset" data-in="15" data-out="75" data-tool="0.05">Fictional large tier</button>
+    </div>
+    <div class="grid">
+      <div><label for="inPrice">Input price ($ per 1M tokens, fictional)</label><input id="inPrice" type="number" min="0" step="0.1" value="3"></div>
+      <div><label for="outPrice">Output price ($ per 1M tokens, fictional)</label><input id="outPrice" type="number" min="0" step="0.1" value="15"></div>
+      <div><label for="toolPrice">Tool call price ($ each, fictional)</label><input id="toolPrice" type="number" min="0" step="0.001" value="0.01"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="guard-h">
+    <h2 id="guard-h">3. Budget guardrails</h2>
+    <div class="grid">
+      <div><label for="budget">Budget cap ($)</label><input id="budget" type="number" min="0" step="1" value="50"></div>
+      <div><label for="warnPct">Warn at (% of budget)</label><input id="warnPct" type="number" min="0" max="1000" step="1" value="70"></div>
+      <div><label for="stopPct">Stop at (% of budget)</label><input id="stopPct" type="number" min="0" max="1000" step="1" value="100"></div>
+      <div><label for="maxSteps">Hard cap: steps per run</label><input id="maxSteps" type="number" min="0" step="1" value="20"></div>
+      <div><label for="maxPerRun">Hard cap: cost per run ($)</label><input id="maxPerRun" type="number" min="0" step="0.1" value="1"></div>
+    </div>
+    <p class="small">This page enforces nothing — it shows what your guardrails <em>would</em> do.
+    Wire the same thresholds into your runner: warn a human at the warn line, stop the
+    workload at the stop line, and cap steps and per-run cost inside every run.</p>
+  </section>
+
+  <section class="card" aria-labelledby="result-h">
+    <h2 id="result-h">4. Estimate</h2>
+    <div id="verdict" class="alert" role="status" aria-live="polite"></div>
+    <div class="stats">
+      <div class="stat"><b id="statPerRun">—</b><span>cost per run</span></div>
+      <div class="stat"><b id="statTotal">—</b><span>total cost</span></div>
+      <div class="stat"><b id="statBudgetPct">—</b><span>of budget</span></div>
+      <div class="stat"><b id="statTokens">—</b><span>total tokens (in + out)</span></div>
+      <div class="stat"><b id="statMaxRuns">—</b><span>max runs inside stop line</span></div>
+      <div class="stat"><b id="statWarnRuns">—</b><span>runs until warn line</span></div>
+    </div>
+    <div class="meter" role="img" id="meter" aria-label="Budget used meter"><div id="meterFill"></div></div>
+    <p class="small" id="breakdown"></p>
+    <div class="tablewrap">
+      <table>
+        <caption class="small" style="text-align:left;padding:10px 12px">Same workload, scaled. Guardrail state at each scale.</caption>
+        <thead><tr><th scope="col">Scale</th><th scope="col">Runs</th><th scope="col">Total</th><th scope="col">Of budget</th><th scope="col">Guardrail</th></tr></thead>
+        <tbody id="scenarios"></tbody>
+      </table>
+    </div>
+    <label for="export">Guardrail summary (Markdown, fictional prices)</label>
+    <textarea id="export" readonly spellcheck="false"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy summary</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example (fictional)</h2>
+    <p>The defaults loaded above are the worked example. 100 runs × 8 steps, 4,000 input and
+    800 output tokens per step, 3 tool calls per run, 10% retry overhead, at the fictional
+    mid tier ($3 / $15 per 1M tokens, $0.01 per tool call):</p>
+    <ul>
+      <li>Per run: 32,000 input + 6,400 output tokens → $0.096 + $0.096, plus $0.03 of tool
+      calls = $0.222, plus 10% overhead = <strong>$0.2442 per run</strong>.</li>
+      <li>100 runs = <strong>$24.42</strong>, which is 48.8% of the $50 budget — inside the
+      70% warn line, so the guardrail says proceed.</li>
+      <li>The stop line ($50) allows at most <strong>204 runs</strong> at this shape;
+      the warn line ($35) is crossed at 144 runs.</li>
+      <li>Scale it 5× in the table (500 runs, $122.10) and the guardrail flips to STOP —
+      that is the runaway-loop bill the thresholds exist to prevent.</li>
+    </ul>
+    <p>Try it: raise steps per run to 25. The hard step cap (20) trips the STOP verdict
+    even though the budget still fits — one guardrail per failure shape.</p>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>All prices are fictional. Real pricing varies by provider, model, caching,
+      batching, and date — none of that is modeled here.</li>
+      <li>Token counts are your estimates. Real runs vary step to step; long-tail runs
+      (retries, loops) are exactly what averages hide, so set the overhead honestly.</li>
+      <li>Not modeled: prompt caching discounts, embeddings, storage, human review time,
+      or the cost of a wrong answer.</li>
+      <li>This page enforces nothing. A threshold in a calculator stops no loop;
+      the same numbers must live in your runner.</li>
+    </ul>
+    <div class="row">
+      <button type="button" id="testBtn">Run self-tests</button>
+      <span id="testStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+    <ul id="testList" class="small"></ul>
+  </section>
+
+  <footer>Think Best · Cost Guard · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the self-tests / test harness).
+   All prices are fictional inputs supplied by the user. */
+function num(v){ var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
+function estimate(w){
+  var runs=num(w.runs), steps=num(w.steps);
+  var inPerRun = steps * num(w.inTok), outPerRun = steps * num(w.outTok);
+  var inCost = inPerRun / 1e6 * num(w.inPrice);
+  var outCost = outPerRun / 1e6 * num(w.outPrice);
+  var toolCost = num(w.toolCalls) * num(w.toolPrice);
+  var overhead = 1 + num(w.retry) / 100;
+  var perRun = (inCost + outCost + toolCost) * overhead;
+  return {
+    runs:runs, steps:steps, inPerRun:inPerRun, outPerRun:outPerRun,
+    inCost:inCost, outCost:outCost, toolCost:toolCost, overhead:overhead,
+    perRun:perRun, total:perRun * runs,
+    totalTokens:(inPerRun + outPerRun) * runs
+  };
+}
+/* state: ok | warn | stop, with human-readable reasons for every trip */
+function guardState(est, g){
+  var budget=num(g.budget), warnAt=budget*num(g.warnPct)/100, stopAt=budget*num(g.stopPct)/100;
+  var reasons=[], state="ok";
+  if(budget > 0 && est.total >= stopAt && stopAt > 0){
+    state="stop";
+    reasons.push("total " + money(est.total) + " reaches the stop line " + money(stopAt) +
+      " (" + num(g.stopPct) + "% of budget)");
+  } else if(budget > 0 && est.total >= warnAt && warnAt > 0){
+    state="warn";
+    reasons.push("total " + money(est.total) + " crosses the warn line " + money(warnAt) +
+      " (" + num(g.warnPct) + "% of budget)");
+  }
+  if(num(g.maxSteps) > 0 && est.steps > num(g.maxSteps)){
+    state="stop";
+    reasons.push(est.steps + " steps per run exceeds the hard cap of " + num(g.maxSteps));
+  }
+  if(num(g.maxPerRun) > 0 && est.perRun > num(g.maxPerRun)){
+    state="stop";
+    reasons.push("cost per run " + money(est.perRun) + " exceeds the hard cap " + money(num(g.maxPerRun)));
+  }
+  return {state:state, reasons:reasons, warnAt:warnAt, stopAt:stopAt,
+    budgetPct: budget > 0 ? est.total / budget * 100 : null};
+}
+function maxRuns(perRun, capAmount){
+  if(!(perRun > 0) || !(capAmount > 0)) return null;
+  return Math.floor(capAmount / perRun);
+}
+function money(v){
+  if(!isFinite(v)) return "$—";
+  return "$" + v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function moneyFine(v){
+  if(!isFinite(v)) return "$—";
+  return "$" + v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:4});
+}
+var DEFAULTS = {runs:100,steps:8,inTok:4000,outTok:800,toolCalls:3,retry:10,
+  inPrice:3,outPrice:15,toolPrice:0.01};
+var DEFAULT_GUARD = {budget:50,warnPct:70,stopPct:100,maxSteps:20,maxPerRun:1};
+function toMarkdown(w, g){
+  var est = estimate(w), guard = guardState(est, g);
+  var lines = ["## Cost guard summary (fictional prices — replace with your own rates)","",
+    "- Workload: " + est.runs + " runs × " + est.steps + " steps, " +
+      num(w.inTok) + " in / " + num(w.outTok) + " out tokens per step, " +
+      num(w.toolCalls) + " tool calls per run, " + num(w.retry) + "% retry overhead",
+    "- Fictional prices: $" + num(w.inPrice) + " / $" + num(w.outPrice) +
+      " per 1M in/out tokens, $" + num(w.toolPrice) + " per tool call",
+    "- Cost per run: " + moneyFine(est.perRun) + " · Total: " + money(est.total) +
+      (guard.budgetPct===null ? "" : " (" + guard.budgetPct.toFixed(1) + "% of " + money(num(g.budget)) + " budget)"),
+    "- Guardrails: warn at " + num(g.warnPct) + "% (" + money(guard.warnAt) + "), stop at " +
+      num(g.stopPct) + "% (" + money(guard.stopAt) + "), max " + num(g.maxSteps) +
+      " steps/run, max " + money(num(g.maxPerRun)) + "/run",
+    "- Verdict: " + guard.state.toUpperCase() +
+      (guard.reasons.length ? " — " + guard.reasons.join("; ") : " — inside all thresholds")];
+  var mr = maxRuns(est.perRun, guard.stopAt);
+  if(mr !== null) lines.push("- Max runs inside the stop line: " + mr);
+  return lines.join("\n") + "\n";
+}
+function near(a,b){ return Math.abs(a-b) < 0.0001; }
+function runSelfTests(){
+  var out=[];
+  function check(name, ok){ out.push({name:name, ok:!!ok}); }
+  var est = estimate(DEFAULTS);
+  check("worked example: $0.2442 per run", near(est.perRun, 0.2442));
+  check("worked example: $24.42 total for 100 runs", near(est.total, 24.42));
+  check("worked example: 3,840,000 total tokens", est.totalTokens === 3840000);
+  var g = guardState(est, DEFAULT_GUARD);
+  check("worked example: guardrail ok at 48.8% of budget",
+    g.state==="ok" && near(g.budgetPct, 48.84));
+  check("max runs inside $50 stop line is 204", maxRuns(est.perRun, 50) === 204);
+  check("runs until $35 warn line is 143 full runs", maxRuns(est.perRun, 35) === 143);
+  var big = estimate(Object.assign({}, DEFAULTS, {runs:500}));
+  check("5x scale trips STOP", guardState(big, DEFAULT_GUARD).state === "stop");
+  var loopy = estimate(Object.assign({}, DEFAULTS, {steps:25}));
+  check("step cap trips STOP even inside budget",
+    guardState(loopy, DEFAULT_GUARD).state === "stop");
+  var warn = estimate(Object.assign({}, DEFAULTS, {runs:160}));
+  check("160 runs ($39.07) warns but does not stop",
+    guardState(warn, DEFAULT_GUARD).state === "warn");
+  check("zero workload costs zero and stays ok",
+    estimate({}).total === 0 && guardState(estimate({}), DEFAULT_GUARD).state === "ok");
+  check("negative and junk inputs clamp to zero",
+    estimate({runs:-5,steps:"x",inTok:NaN}).total === 0);
+  check("markdown labels prices fictional",
+    toMarkdown(DEFAULTS, DEFAULT_GUARD).indexOf("fictional prices") !== -1);
+  return out;
+}
+if(typeof module!=="undefined" && module.exports){
+  module.exports={estimate:estimate,guardState:guardState,maxRuns:maxRuns,money:money,
+    toMarkdown:toMarkdown,DEFAULTS:DEFAULTS,DEFAULT_GUARD:DEFAULT_GUARD,runSelfTests:runSelfTests};
+}
+
+/* DOM wiring */
+if(typeof document!=="undefined"){
+function el(id){ return document.getElementById(id); }
+var FIELDS = ["runs","steps","inTok","outTok","toolCalls","retry","inPrice","outPrice","toolPrice"];
+var GUARDS = ["budget","warnPct","stopPct","maxSteps","maxPerRun"];
+function read(ids){
+  var o={};
+  ids.forEach(function(id){ o[id] = Number(el(id).value); });
+  return o;
+}
+function render(){
+  var w = read(FIELDS), g = read(GUARDS);
+  var est = estimate(w), guard = guardState(est, g);
+  var verdict = el("verdict");
+  if(guard.state === "stop"){
+    verdict.className = "alert";
+    verdict.textContent = "STOP — " + guard.reasons.join("; ") +
+      ". Cut runs, steps, or tokens, or raise the budget on purpose, not by drift.";
+  } else if(guard.state === "warn"){
+    verdict.className = "alert";
+    verdict.textContent = "WARN — " + guard.reasons.join("; ") +
+      ". A human should look before this scales further.";
+  } else {
+    verdict.className = "alert good";
+    verdict.textContent = "Inside all guardrails: " + money(est.total) + " total" +
+      (guard.budgetPct===null ? "." : ", " + guard.budgetPct.toFixed(1) +
+        "% of the " + money(num(g.budget)) + " budget (warn at " + money(guard.warnAt) +
+        ", stop at " + money(guard.stopAt) + ").");
+  }
+  el("statPerRun").textContent = moneyFine(est.perRun);
+  el("statTotal").textContent = money(est.total);
+  el("statBudgetPct").textContent = guard.budgetPct===null ? "—" : guard.budgetPct.toFixed(1) + "%";
+  el("statTokens").textContent = est.totalTokens.toLocaleString("en-US");
+  var mr = maxRuns(est.perRun, guard.stopAt);
+  var wr = maxRuns(est.perRun, guard.warnAt);
+  el("statMaxRuns").textContent = mr===null ? "—" : String(mr);
+  el("statWarnRuns").textContent = wr===null ? "—" : String(wr + 1) + "th run crosses";
+  var pct = guard.budgetPct===null ? 0 : Math.min(100, guard.budgetPct);
+  el("meterFill").style.width = pct + "%";
+  el("meter").setAttribute("aria-label", "Budget used: " +
+    (guard.budgetPct===null ? "no budget set" : guard.budgetPct.toFixed(1) + "%"));
+  el("breakdown").textContent = "Per run before overhead: input " + moneyFine(est.inCost) +
+    " (" + est.inPerRun.toLocaleString("en-US") + " tokens) + output " + moneyFine(est.outCost) +
+    " (" + est.outPerRun.toLocaleString("en-US") + " tokens) + tool calls " + moneyFine(est.toolCost) +
+    ", then × " + est.overhead.toFixed(2) + " for retry overhead. All prices fictional.";
+  var tbody = el("scenarios");
+  tbody.textContent = "";
+  [0.5,1,2,5].forEach(function(scale){
+    var w2 = Object.assign({}, w, {runs: Math.round(num(w.runs)*scale)});
+    var e2 = estimate(w2), g2 = guardState(e2, g);
+    var tr = document.createElement("tr");
+    [scale + "×", String(e2.runs), money(e2.total),
+     g2.budgetPct===null ? "—" : g2.budgetPct.toFixed(1) + "%",
+     g2.state.toUpperCase()].forEach(function(text){
+      var td = document.createElement("td"); td.textContent = text; tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  el("export").value = toMarkdown(w, g);
+}
+FIELDS.concat(GUARDS).forEach(function(id){
+  el(id).addEventListener("input", function(){
+    if(["inPrice","outPrice","toolPrice"].indexOf(id) !== -1){
+      document.querySelectorAll(".preset").forEach(function(b){
+        b.setAttribute("aria-pressed","false");
+      });
+    }
+    render();
+  });
+});
+document.querySelectorAll(".preset").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    el("inPrice").value = btn.getAttribute("data-in");
+    el("outPrice").value = btn.getAttribute("data-out");
+    el("toolPrice").value = btn.getAttribute("data-tool");
+    document.querySelectorAll(".preset").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    render();
+  });
+});
+el("copyBtn").addEventListener("click", function(){
+  var box = el("export");
+  var done = function(m){ el("copyStatus").textContent = m; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("testBtn").addEventListener("click", function(){
+  var results = runSelfTests();
+  var passed = results.filter(function(r){return r.ok;}).length;
+  el("testStatus").textContent = passed + " of " + results.length + " self-tests passed.";
+  var ul = el("testList"); ul.textContent = "";
+  results.forEach(function(r){
+    var li = document.createElement("li");
+    li.textContent = (r.ok ? "✓ " : "✗ ") + r.name;
+    ul.appendChild(li);
+  });
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+render();
+}
+</script>
+</body>
+</html>

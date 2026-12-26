@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Educational only: learn how to read stock-index concentration using fictional company archetypes and clearly illustrative numbers. Not financial advice.">
+<title>Index Concentration, Explained — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/sp500-insights/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Index Concentration, Explained — Think Best">
+<meta property="og:description" content="Educational only: learn how to read stock-index concentration using fictional company archetypes and clearly illustrative numbers. Not financial advice.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/sp500-insights/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Index Concentration, Explained — Think Best">
+<meta name="twitter:description" content="Educational only: learn how to read stock-index concentration using fictional company archetypes and clearly illustrative numbers. Not financial advice.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  h3{font-size:1.08rem;margin:18px 0 6px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  input[type="range"]{width:100%;min-height:44px;accent-color:var(--green);cursor:pointer}
+  input[type="number"]{font:inherit;width:7.5em;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  input[type="checkbox"]{width:24px;height:24px;accent-color:var(--green);cursor:pointer;flex:0 0 24px}
+  label{font-weight:700}
+  .field{margin:16px 0}
+  .field .row label{flex:1 1 220px}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.45rem;line-height:1.15;overflow-wrap:anywhere}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  table{width:100%;border-collapse:collapse;margin:12px 0}
+  th,td{text-align:left;padding:8px 8px;border-top:1px solid var(--line);vertical-align:middle}
+  th{border-top:none}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .barcell{min-width:90px}
+  .bar{height:14px;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--rust-soft)}
+  .bar>div{height:100%;background:var(--green)}
+  .tablewrap{overflow-x:auto}
+  ol.steps li,ul.tight li{margin:8px 0}
+  .eq{border-left:4px solid var(--green);background:var(--green-soft);padding:12px 16px;border-radius:0 10px 10px 0;overflow-wrap:anywhere}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}th,td{padding:7px 5px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Index Concentration, Explained</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best · Educational only</p>
+  <h1>Index Concentration, Explained</h1>
+  <p class="lede">A big-company stock index (the S&amp;P 500 is the famous example) can hold
+  hundreds of companies and still move mostly with a handful of giants. This page teaches
+  how to <strong>read</strong> that concentration — with fictional company archetypes and
+  clearly illustrative numbers.</p>
+
+  <div class="alert" role="note">Not financial advice. Nothing here is a real price, a real
+  index weight, or a real monthly change, and nothing here says what to buy or sell.
+  Every number on this page is invented for teaching and labelled illustrative.
+  For real figures, use the index provider's own dated factsheet.</div>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="idea-h">
+    <h2 id="idea-h">The one idea: weight, not headcount</h2>
+    <p>In a <strong>capitalization-weighted</strong> index, each company's influence is its
+    share of the index's total market value — its <em>weight</em>. A company with a 7%
+    weight moves the index about 35 times as much as a company with a 0.2% weight, for the
+    same percentage move in each. So "500 companies" describes the headcount, not how
+    spread out the influence is.</p>
+    <p>Three questions unlock most index charts:</p>
+    <ol class="steps">
+      <li><strong>What share do the top 10 hold?</strong> That is the concentration headline.</li>
+      <li><strong>Cap-weighted or equal-weighted?</strong> Equal weighting gives every company
+      the same weight (100% ÷ number of companies), which is a different index with
+      different behaviour — not a "fairer" version of the same thing.</li>
+      <li><strong>Price return or total return?</strong> Total return includes reinvested
+      dividends; price return does not. Comparing one against the other misleads.</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="arch-h">
+    <h2 id="arch-h">Fictional archetypes (illustrative snapshot)</h2>
+    <p class="small">Ten invented archetypes with invented weights, plus "the other 490"
+    sharing the rest equally in this toy model. These are <strong>not</strong> real
+    companies and <strong>not</strong> real index weights — the shape (a steep head, a long
+    tail) is the lesson, not the digits.</p>
+    <div class="row">
+      <label for="equalToggle" style="display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer">
+        <input type="checkbox" id="equalToggle">
+        <span>Compare with equal weight (0.20% each)</span>
+      </label>
+    </div>
+    <div class="tablewrap">
+    <table>
+      <caption class="small" style="text-align:left;padding:6px 0">Illustrative weights only — invented for teaching.</caption>
+      <thead><tr><th scope="col">Fictional archetype</th><th scope="col" class="num">Illustrative weight</th><th scope="col" class="num" id="equalHead" hidden>Equal weight</th><th scope="col">Share bar</th></tr></thead>
+      <tbody id="archBody"></tbody>
+    </table>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTop10">—</b><span>top-10 share (illustrative)</span></div>
+      <div class="stat"><b id="statRest">—</b><span>other 490, combined</span></div>
+      <div class="stat"><b id="statAvgRest">—</b><span>average weight in the tail</span></div>
+      <div class="stat"><b id="statEffective">—</b><span>“effective holdings” of this toy model</span></div>
+    </div>
+    <p class="small"><strong>Effective holdings</strong> (1 ÷ sum of squared weights) answers:
+    "this lopsided list behaves, concentration-wise, like how many equal-sized holdings?"
+    In this toy model the answer is far below 500 — that gap <em>is</em> concentration.
+    The tail is modelled as perfectly equal, which real indexes are not, so treat the
+    number as a teaching device, not a measurement.</p>
+  </section>
+
+  <section class="card" aria-labelledby="explore-h">
+    <h2 id="explore-h">Concentration explorer</h2>
+    <p class="small">Move the sliders. The arithmetic is exact; the inputs are yours and
+    hypothetical. Nothing here forecasts anything.</p>
+
+    <div class="field">
+      <div class="row"><label for="shareRange">Top-10 share of the index</label>
+      <input type="number" id="shareNum" min="1" max="90" step="1" value="35" aria-label="Top-10 share, percent"> <span>%</span></div>
+      <input type="range" id="shareRange" min="1" max="90" step="1" value="35">
+    </div>
+    <div class="field">
+      <div class="row"><label for="countRange">Number of companies in the index</label>
+      <input type="number" id="countNum" min="20" max="2000" step="10" value="500" aria-label="Number of companies"></div>
+      <input type="range" id="countRange" min="20" max="2000" step="10" value="500">
+    </div>
+    <div class="field">
+      <div class="row"><label for="topMoveRange">Hypothetical move: top-10 group</label>
+      <input type="number" id="topMoveNum" min="-30" max="30" step="1" value="10" aria-label="Hypothetical top-10 move, percent"> <span>%</span></div>
+      <input type="range" id="topMoveRange" min="-30" max="30" step="1" value="10">
+    </div>
+    <div class="field">
+      <div class="row"><label for="restMoveRange">Hypothetical move: everyone else</label>
+      <input type="number" id="restMoveNum" min="-30" max="30" step="1" value="-2" aria-label="Hypothetical rest move, percent"> <span>%</span></div>
+      <input type="range" id="restMoveRange" min="-30" max="30" step="1" value="-2">
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="statAvgTop">—</b><span>average top-10 weight</span></div>
+      <div class="stat"><b id="statAvgTail">—</b><span>average weight, rest</span></div>
+      <div class="stat"><b id="statRatio">—</b><span>top average ÷ tail average</span></div>
+      <div class="stat"><b id="statEqualTop">—</b><span>top-10 share if equal-weighted</span></div>
+      <div class="stat"><b id="statMove">—</b><span>index move from your hypothetical</span></div>
+    </div>
+    <p class="eq" id="moveEquation"></p>
+    <div id="status" class="alert good" role="status" aria-live="polite"></div>
+    <div class="row">
+      <button type="button" id="resetBtn">Reset to the worked example</button>
+      <button type="button" class="primary" id="copyBtn">Copy plain-text summary</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="worked-h">
+    <h2 id="worked-h">Worked example</h2>
+    <p>Read the illustrative snapshot above like an analyst would read a real factsheet —
+    the steps are the same, only the digits here are invented:</p>
+    <ol class="steps">
+      <li><strong>Find the top-10 share.</strong> The ten archetypes sum to
+      7.0 + 6.0 + 5.5 + 4.0 + 3.0 + 2.5 + 2.0 + 2.0 + 1.5 + 1.5 = <strong>35%</strong>.
+      So in this toy index, 2% of the companies (10 of 500) carry 35% of the weight.</li>
+      <li><strong>Size the tail.</strong> The other 490 share 65%, averaging
+      65 ÷ 490 ≈ <strong>0.13%</strong> each. The average top-10 company (3.5%) therefore
+      counts about <strong>26 times</strong> as much as the average tail company.</li>
+      <li><strong>Compare with equal weight.</strong> Equal weighting would give each
+      company 100 ÷ 500 = 0.20%, and the top 10 just 2% combined. The gap between 35%
+      and 2% is the concentration, stated in one line.</li>
+      <li><strong>Run a hypothetical, labelled as one.</strong> Suppose — purely as
+      arithmetic, not a prediction — the top-10 group rose 10% while the rest fell 2%.
+      Index move ≈ 0.35 × 10% + 0.65 × (−2%) = 3.5% − 1.3% = <strong>+2.2%</strong>.
+      The index rose even though 490 of 500 companies fell. That is what concentration
+      feels like from inside a headline.</li>
+      <li><strong>Check the label before quoting any real number:</strong> which index,
+      cap- or equal-weighted, price or total return, and as of what date? Weights drift
+      daily as prices move, and membership changes at reconstitutions — an undated
+      weight is already stale.</li>
+    </ol>
+    <p class="small">Try it: the explorer above starts at exactly these settings
+    (35%, 500 companies, +10%, −2%). Drag the top-10 share down to 2% — the
+    equal-weight level — and watch the same hypothetical flip sign.</p>
+  </section>
+
+  <section class="card" aria-labelledby="read-h">
+    <h2 id="read-h">How to read a real index chart</h2>
+    <ul class="tight">
+      <li><strong>Date first.</strong> Weights, membership, and sector shares are snapshots.
+      A chart without an "as of" date cannot be checked.</li>
+      <li><strong>Sector concentration hides inside company concentration.</strong> If the
+      top 10 are mostly one sector, the index is partly a sector bet whatever its name says.</li>
+      <li><strong>Survivorship flatters history.</strong> Indexes drop failing companies and
+      add rising ones; a backtest on today's members overstates what a past investor held.</li>
+      <li><strong>Contribution ≠ return.</strong> A company's contribution to an index move
+      is roughly its starting weight × its return. Small companies can soar and barely
+      register; giants can drift and dominate.</li>
+      <li><strong>Past concentration is not a forecast.</strong> High concentration has
+      preceded both continued leadership and sharp reversals. This page takes no view.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul class="tight">
+      <li><strong>Educational only — not financial advice,</strong> not a recommendation,
+      and not a description of any real index's current composition.</li>
+      <li>All archetypes, weights, and moves are fictional/illustrative. No real prices,
+      weights, or monthly changes are shown or implied.</li>
+      <li>The toy model treats the tail as equal-sized and ignores dividends, fees, taxes,
+      rebalancing, corporate actions, and float adjustment — all of which real index
+      methodology includes.</li>
+      <li>Contribution arithmetic (weight × return) is an approximation that ignores
+      intra-period weight drift.</li>
+      <li>"Effective holdings" summarises concentration in one number; it says nothing
+      about risk, correlation, or expected return.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="tests-h">
+    <h2 id="tests-h">Self-tests</h2>
+    <p class="small">Pure-logic checks run on load, in this page. They verify the
+    arithmetic above — not any market claim.</p>
+    <div id="testStatus" role="status" aria-live="polite" class="alert good">Running…</div>
+    <ul class="tight" id="testList"></ul>
+  </section>
+
+  <footer>Think Best · Index Concentration, Explained · 2026-12-26.
+  Educational only, fictional archetypes, illustrative numbers.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/*PURE-START*/
+/* Fictional archetypes, illustrative weights (percent). Sum of top 10 = 35. */
+var ARCHETYPES = [
+  {name:"A · Mega platform (fictional)", weight:7.0},
+  {name:"B · Chip maker (fictional)", weight:6.0},
+  {name:"C · Software giant (fictional)", weight:5.5},
+  {name:"D · Online retailer (fictional)", weight:4.0},
+  {name:"E · Social platform (fictional)", weight:3.0},
+  {name:"F · Payment network (fictional)", weight:2.5},
+  {name:"G · Healthcare leader (fictional)", weight:2.0},
+  {name:"H · Bank leader (fictional)", weight:2.0},
+  {name:"I · Energy leader (fictional)", weight:1.5},
+  {name:"J · Consumer staples (fictional)", weight:1.5}
+];
+var TAIL_COUNT = 490;
+function clamp(n, lo, hi){ n = Number(n); if(!isFinite(n)) return lo; return Math.min(hi, Math.max(lo, n)); }
+function topShare(archetypes){ return archetypes.reduce(function(s,a){ return s + a.weight; }, 0); }
+function equalWeight(count){ return count > 0 ? 100 / count : 0; }
+/* sharePct: top-k share in percent; k: group size; count: total companies. */
+function concentration(sharePct, k, count){
+  var share = clamp(sharePct, 0, 100);
+  var restCount = Math.max(0, count - k);
+  var avgTop = k > 0 ? share / k : 0;
+  var avgRest = restCount > 0 ? (100 - share) / restCount : 0;
+  return {
+    share: share, restShare: 100 - share, restCount: restCount,
+    avgTop: avgTop, avgRest: avgRest,
+    ratio: avgRest > 0 ? avgTop / avgRest : Infinity,
+    equalTopShare: count > 0 ? (k / count) * 100 : 0
+  };
+}
+/* Hypothetical index move (percent) from group moves. Arithmetic, not a forecast. */
+function indexMove(sharePct, topMovePct, restMovePct){
+  var w = clamp(sharePct, 0, 100) / 100;
+  var topContribution = w * topMovePct;
+  var restContribution = (1 - w) * restMovePct;
+  return { total: topContribution + restContribution,
+           topContribution: topContribution, restContribution: restContribution };
+}
+/* weightsPct: array of weights in percent. Returns 1 / sum(w^2), w as fractions. */
+function effectiveHoldings(weightsPct){
+  var sumSq = weightsPct.reduce(function(s,w){ var f = w / 100; return s + f * f; }, 0);
+  return sumSq > 0 ? 1 / sumSq : 0;
+}
+function toyWeights(){
+  var top = topShare(ARCHETYPES);
+  var tailEach = (100 - top) / TAIL_COUNT;
+  return ARCHETYPES.map(function(a){ return a.weight; })
+    .concat(Array.from({length: TAIL_COUNT}, function(){ return tailEach; }));
+}
+function runSelfTests(){
+  var checks = [];
+  function check(name, ok){ checks.push({name:name, ok:!!ok}); }
+  function near(a,b,eps){ return Math.abs(a-b) <= (eps || 1e-9); }
+  check("archetype top-10 weights sum to 35%", near(topShare(ARCHETYPES), 35));
+  check("toy weights sum to 100%", near(toyWeights().reduce(function(s,w){return s+w;},0), 100, 1e-6));
+  check("equal weight of 500 is 0.20%", near(equalWeight(500), 0.2));
+  var c = concentration(35, 10, 500);
+  check("average top-10 weight is 3.5%", near(c.avgTop, 3.5));
+  check("average tail weight is 65/490", near(c.avgRest, 65/490));
+  check("top/tail ratio is about 26.4", near(c.ratio, 3.5/(65/490), 1e-9));
+  check("equal-weighted top-10 share is 2%", near(c.equalTopShare, 2));
+  var m = indexMove(35, 10, -2);
+  check("worked-example move is +2.2%", near(m.total, 2.2));
+  check("contributions split 3.5 and -1.3", near(m.topContribution,3.5) && near(m.restContribution,-1.3));
+  check("equal-weight hypothetical flips sign", indexMove(2, 10, -2).total < 0);
+  check("effective holdings of toy model is about 60, far below 500",
+        effectiveHoldings(toyWeights()) > 55 && effectiveHoldings(toyWeights()) < 65);
+  check("effective holdings of 500 equal weights is 500",
+        near(effectiveHoldings(Array.from({length:500},function(){return 0.2;})), 500, 1e-6));
+  check("clamp rejects nonsense", clamp("x", 1, 90) === 1 && clamp(999, 1, 90) === 90);
+  return { passed: checks.filter(function(x){return x.ok;}).length,
+           total: checks.length, checks: checks };
+}
+/*PURE-END*/
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { ARCHETYPES:ARCHETYPES, TAIL_COUNT:TAIL_COUNT, clamp:clamp,
+    topShare:topShare, equalWeight:equalWeight, concentration:concentration,
+    indexMove:indexMove, effectiveHoldings:effectiveHoldings,
+    toyWeights:toyWeights, runSelfTests:runSelfTests };
+}
+
+/* DOM wiring (browser only; textContent rendering throughout) */
+if (typeof document !== "undefined"){
+  function el(id){ return document.getElementById(id); }
+  function fmt(n, digits){ return n.toFixed(digits === undefined ? 2 : digits); }
+  function signed(n){ return (n > 0 ? "+" : "") + fmt(n) + "%"; }
+
+  function renderArchetypes(){
+    var showEqual = el("equalToggle").checked;
+    el("equalHead").hidden = !showEqual;
+    var body = el("archBody");
+    body.textContent = "";
+    var rows = ARCHETYPES.concat([{name:"Other 490 companies (toy tail, equal in this model)",
+                                   weight:(100 - topShare(ARCHETYPES)) / TAIL_COUNT * TAIL_COUNT,
+                                   tail:true}]);
+    rows.forEach(function(a){
+      var tr = document.createElement("tr");
+      var name = document.createElement("td"); name.textContent = a.name;
+      var w = document.createElement("td"); w.className = "num";
+      w.textContent = a.tail ? fmt(a.weight, 1) + "% combined" : fmt(a.weight, 1) + "%";
+      tr.appendChild(name); tr.appendChild(w);
+      if(showEqual){
+        var eq = document.createElement("td"); eq.className = "num";
+        eq.textContent = a.tail ? fmt(TAIL_COUNT * equalWeight(500), 1) + "% combined"
+                                : fmt(equalWeight(500), 2) + "%";
+        tr.appendChild(eq);
+      }
+      var barCell = document.createElement("td"); barCell.className = "barcell";
+      var bar = document.createElement("div"); bar.className = "bar";
+      bar.setAttribute("role","img");
+      bar.setAttribute("aria-label", a.name + ": " + fmt(a.weight,1) + " percent illustrative weight");
+      var fill = document.createElement("div");
+      fill.style.width = Math.min(100, a.weight) + "%"; /* bar length = share of index */
+      bar.appendChild(fill); barCell.appendChild(bar); tr.appendChild(barCell);
+      body.appendChild(tr);
+    });
+    var top = topShare(ARCHETYPES);
+    el("statTop10").textContent = fmt(top, 1) + "%";
+    el("statRest").textContent = fmt(100 - top, 1) + "%";
+    el("statAvgRest").textContent = fmt((100 - top) / TAIL_COUNT, 3) + "%";
+    el("statEffective").textContent = "≈" + Math.round(effectiveHoldings(toyWeights()));
+  }
+
+  var FIELDS = [
+    {range:"shareRange", num:"shareNum", lo:1, hi:90, def:35},
+    {range:"countRange", num:"countNum", lo:20, hi:2000, def:500},
+    {range:"topMoveRange", num:"topMoveNum", lo:-30, hi:30, def:10},
+    {range:"restMoveRange", num:"restMoveNum", lo:-30, hi:30, def:-2}
+  ];
+  function values(){
+    return {
+      share: clamp(el("shareNum").value, 1, 90),
+      count: Math.round(clamp(el("countNum").value, 20, 2000)),
+      topMove: clamp(el("topMoveNum").value, -30, 30),
+      restMove: clamp(el("restMoveNum").value, -30, 30)
+    };
+  }
+  function render(){
+    var v = values();
+    var c = concentration(v.share, 10, v.count);
+    var m = indexMove(v.share, v.topMove, v.restMove);
+    el("statAvgTop").textContent = fmt(c.avgTop) + "%";
+    el("statAvgTail").textContent = fmt(c.avgRest, 3) + "%";
+    el("statRatio").textContent = isFinite(c.ratio) ? fmt(c.ratio, 1) + "×" : "—";
+    el("statEqualTop").textContent = fmt(c.equalTopShare, 1) + "%";
+    el("statMove").textContent = signed(m.total);
+    el("moveEquation").textContent =
+      "Index move ≈ " + fmt(v.share/100) + " × " + signed(v.topMove) + " + " +
+      fmt((100-v.share)/100) + " × " + signed(v.restMove) + " = " +
+      signed(m.topContribution) + " " + (m.restContribution < 0 ? "− " : "+ ") +
+      fmt(Math.abs(m.restContribution)) + "% = " + signed(m.total) +
+      ". Hypothetical arithmetic only — not a forecast.";
+    var status = el("status");
+    status.textContent = "Top 10 hold " + fmt(v.share,0) + "% of a " + v.count +
+      "-company index (equal weighting would give them " + fmt(c.equalTopShare,1) +
+      "%). Your hypothetical moves the index " + signed(m.total) + ".";
+    status.className = "alert" + (m.total >= 0 ? " good" : "");
+  }
+  FIELDS.forEach(function(f){
+    el(f.range).addEventListener("input", function(){ el(f.num).value = el(f.range).value; render(); });
+    el(f.num).addEventListener("input", function(){
+      el(f.range).value = clamp(el(f.num).value, f.lo, f.hi); render();
+    });
+  });
+  el("equalToggle").addEventListener("change", renderArchetypes);
+  el("resetBtn").addEventListener("click", function(){
+    FIELDS.forEach(function(f){ el(f.range).value = f.def; el(f.num).value = f.def; });
+    el("copyStatus").textContent = "";
+    render();
+  });
+  el("copyBtn").addEventListener("click", function(){
+    var v = values();
+    var c = concentration(v.share, 10, v.count);
+    var m = indexMove(v.share, v.topMove, v.restMove);
+    var text = [
+      "Index concentration — educational summary (illustrative numbers, not financial advice)",
+      "Top-10 share: " + fmt(v.share,0) + "% of " + v.count + " companies",
+      "Average top-10 weight: " + fmt(c.avgTop) + "%; average tail weight: " + fmt(c.avgRest,3) + "%",
+      "Equal-weighted top-10 share would be: " + fmt(c.equalTopShare,1) + "%",
+      "Hypothetical: top-10 " + signed(v.topMove) + ", rest " + signed(v.restMove) +
+        " -> index " + signed(m.total) + " (arithmetic only, not a forecast)"
+    ].join("\n");
+    var done = function(msg){ el("copyStatus").textContent = msg; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        function(){ done("Copied."); },
+        function(){ done("Copy blocked by the browser."); });
+    } else { done("Clipboard unavailable in this browser."); }
+  });
+  el("themeBtn").addEventListener("click", function(e){
+    var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+    e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+  });
+
+  var tests = runSelfTests();
+  var ts = el("testStatus");
+  ts.textContent = "Self-tests: " + tests.passed + " of " + tests.total + " passed.";
+  ts.className = "alert" + (tests.passed === tests.total ? " good" : "");
+  var list = el("testList");
+  tests.checks.forEach(function(c){
+    var li = document.createElement("li");
+    li.textContent = (c.ok ? "✓ " : "✗ ") + c.name;
+    list.appendChild(li);
+  });
+
+  renderArchetypes();
+  render();
+}
+</script>
+</body>
+</html>

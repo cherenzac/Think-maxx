@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file monthly trending-teardown template and demo: pick fictional repo entries, extract recurring patterns, and draft a dated teardown outline.">
+<title>Trending Teardown — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/trending-teardown/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Trending Teardown — Think Best">
+<meta property="og:description" content="A private single-file monthly trending-teardown template and demo: pick fictional repo entries, extract recurring patterns, and draft a dated teardown outline.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/trending-teardown/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Trending Teardown — Think Best">
+<meta name="twitter:description" content="A private single-file monthly trending-teardown template and demo: pick fictional repo entries, extract recurring patterns, and draft a dated teardown outline.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  h3{font-size:1.05rem;margin:0 0 6px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  label{font-weight:700;display:block;margin:14px 0 6px}
+  input[type="text"],input[type="date"],input[type="number"],select,textarea{width:100%;font:inherit;min-height:44px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  textarea{min-height:76px}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.5rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  ul.repos{list-style:none;padding:0;margin:0}
+  ul.repos li{border-top:1px solid var(--line);padding:10px 0}
+  ul.repos label{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer;padding:6px 0;margin:0;font-weight:400}
+  input[type="checkbox"]{width:24px;height:24px;flex:0 0 24px;accent-color:var(--green);margin-top:2px;cursor:pointer}
+  .tag{display:inline-block;border:1.5px solid var(--rust);color:var(--rust);border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:700;margin:0 6px 6px 0}
+  .tag.green{border-color:var(--green);color:var(--green)}
+  .bar-row{display:grid;grid-template-columns:minmax(120px,1fr) 2fr auto;gap:10px;align-items:center;margin:8px 0}
+  .bar{height:16px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--rust-soft)}
+  .bar>div{height:100%;background:var(--green);width:0;transition:width .2s ease}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .expected{border-left:4px solid var(--green);background:var(--green-soft);padding:12px 16px;border-radius:0 10px 10px 0}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:11px;padding:14px 16px;background:var(--card);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.5}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}button{flex:1 1 auto}.bar-row{grid-template-columns:1fr auto}.bar{grid-column:1/-1;order:3}}
+  @media (prefers-reduced-motion:reduce){.bar>div{transition:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Trending Teardown</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Trending Teardown</h1>
+  <p class="lede">A monthly ritual, as a template you can run: take one dated snapshot
+  of what is trending, extract the <strong>patterns</strong> (never the code), and write
+  down what to borrow, what to skip, and when to look again. The demo entries below are
+  fictional repos with invented numbers.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="snapshot-h">
+    <h2 id="snapshot-h">1 · Date the snapshot</h2>
+    <label for="snapshotDate">Snapshot date</label>
+    <input type="date" id="snapshotDate" value="2026-12-01">
+    <div class="alert" id="snapshotWarning" role="status" aria-live="polite"></div>
+    <p class="small">Monthly cadence: one teardown per month is enough to see patterns
+    without chasing noise. Star counts, rankings, and “trending” labels decay within
+    weeks, so every number in a teardown carries its snapshot date or it does not
+    get cited.</p>
+  </section>
+
+  <section class="card" aria-labelledby="repos-h">
+    <h2 id="repos-h">2 · Pick the entries to tear down</h2>
+    <p class="small">Fictional repos, invented star gains, no links. Tick the entries
+    this month’s teardown covers; pattern counts update as you choose. Aim for a
+    handful you actually looked at, not the whole list.</p>
+    <div class="stats">
+      <div class="stat"><b id="statEntries">—</b><span>entries in the demo set</span></div>
+      <div class="stat"><b id="statSelected">—</b><span>selected for teardown</span></div>
+      <div class="stat"><b id="statPatterns">—</b><span>distinct patterns seen</span></div>
+      <div class="stat"><b id="statTop">—</b><span>top pattern count</span></div>
+    </div>
+    <ul class="repos" id="repoList"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="patterns-h">
+    <h2 id="patterns-h">3 · Extract the patterns</h2>
+    <p class="small">A pattern counts once per selected entry that shows it. Counts say
+    “recurring”, not “caused the growth” — a pattern in 4 of 6 entries is a hypothesis
+    to test, not a recipe.</p>
+    <div id="patternBars"></div>
+    <p class="small" id="patternLine" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="add-h">
+    <h2 id="add-h">Add your own entry (demo)</h2>
+    <p class="small">Rehearse next month: add a repo you noticed, tag the patterns you
+    saw, and watch the counts move. Demo set is capped at 12 entries; additions live
+    only in this page visit. Use a made-up name here — this page stores nothing.</p>
+    <label for="newName">Repo name (lowercase, hyphens, 3–40 characters)</label>
+    <input type="text" id="newName" autocomplete="off" maxlength="40" placeholder="Example: inbox-triage-bot">
+    <label for="newHook">One-line hook (12–110 characters)</label>
+    <textarea id="newHook" maxlength="160" placeholder="Example: Sorts a shared inbox into reply, file, and ignore, with reasons shown."></textarea>
+    <label for="newPatterns">Patterns it shows (pick 1–3; Ctrl/Cmd-click for several)</label>
+    <select id="newPatterns" multiple size="4"></select>
+    <div class="row" style="margin-top:16px">
+      <button type="button" class="primary" id="addBtn">Add entry (demo)</button>
+      <button type="button" id="resetBtn">Reset demo</button>
+    </div>
+    <div id="addStatus" class="alert good" role="status" aria-live="polite">Demo set loaded: 9 fictional entries, 6 selected.</div>
+  </section>
+
+  <section class="card" aria-labelledby="outline-h">
+    <h2 id="outline-h">4 · Draft the teardown outline</h2>
+    <label for="note">Your one-line takeaway for this month (optional)</label>
+    <input type="text" id="note" autocomplete="off" maxlength="140"
+      placeholder="Example: Small scope plus a one-command demo keeps winning.">
+    <p class="small">The outline regenerates as you change the date, selection, or
+    takeaway. Copy it into your notes and fill in the borrow / skip lines by hand.</p>
+    <pre id="outline" aria-live="polite"></pre>
+    <div class="row">
+      <button type="button" class="primary" id="copyBtn">Copy outline</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="worked-h">
+    <h2 id="worked-h">Worked example</h2>
+    <p><strong>Scenario (fictional).</strong> Sam runs a small tools newsletter and does
+    one trending teardown a month. On 1 December 2026 Sam snapshots the demo set,
+    picks the six pre-selected fictional repos, and wants patterns worth borrowing for
+    January’s projects — without copying anyone’s code or branding.</p>
+    <ol>
+      <li>Sam leaves the snapshot date at 2026-12-01 and reads the warning: numbers are
+      as of that date, next check 2027-01-01.</li>
+      <li>With the six default entries ticked, Sam reads the pattern bars: which
+      patterns recur across entries, and in which ones.</li>
+      <li>Sam unticks “spreadsheet-sorcerer” (a one-off Sam did not actually try) so
+      the counts only cover entries Sam inspected.</li>
+      <li>Sam writes the takeaway “Receipts and one-command demos keep recurring” and
+      copies the generated outline into the newsletter draft.</li>
+      <li>In the draft, Sam fills the borrow line with one pattern to test in January
+      and the skip line with one pattern that does not fit, each in Sam’s own words.</li>
+    </ol>
+    <div class="expected">
+      <p style="margin-top:0"><strong>Expected output.</strong> The outline is headed
+      “Trending teardown — December 2026 (snapshot 2026-12-01)”, carries the dated
+      warning and “Next check: 2027-01-01”, lists the 5 selected entries, and ranks
+      patterns by count (for example “receipts / provenance — 3 of 5” and
+      “one-command demo — 2 of 5”), followed by empty borrow / skip prompts and
+      the line “Patterns only: no code, text, or branding copied.” If Sam later cites
+      a star number from this teardown, the snapshot date travels with it.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>Every repo, hook, and star number here is fictional. The template is real;
+      the data is a rehearsal.</li>
+      <li>Pattern counts show recurrence, not causation. Trending lists reward timing,
+      existing audiences, and luck — survivorship bias is built in.</li>
+      <li>Tags are judgement calls. Two people tagging the same repo will disagree;
+      the teardown should say who tagged and when.</li>
+      <li>A monthly snapshot misses short spikes and slow growers alike. That is the
+      trade for a cadence a person can actually keep.</li>
+      <li>Borrow patterns, not code, text, names, or branding. If a pattern is worth
+      using, reimplement it in your own way and say where the idea came from.</li>
+      <li>Selections and added entries live only in this page visit.</li>
+    </ul>
+  </section>
+
+  <footer>Think Best · Trending Teardown · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var MAX_ENTRIES = 12;
+var PATTERNS = ["one-command demo", "receipts / provenance", "local-first",
+  "eval harness", "template gallery", "small scope", "docs with examples",
+  "plugin surface"];
+var REPOS = [
+  {id:"loop-and-ledger",name:"loop-and-ledger",hook:"Agent runs that print a receipt for every tool call they make.",stars:4200,patterns:["receipts / provenance","small scope","docs with examples"]},
+  {id:"tiny-eval-harness",name:"tiny-eval-harness",hook:"Fifty-line eval runner with a one-command demo suite included.",stars:3800,patterns:["one-command demo","eval harness","small scope"]},
+  {id:"prompt-postman",name:"prompt-postman",hook:"Sends one prompt to many models and diffs the replies side by side.",stars:3100,patterns:["one-command demo","template gallery"]},
+  {id:"context-compactor",name:"context-compactor",hook:"Shrinks long chats locally and shows exactly what was dropped.",stars:2900,patterns:["local-first","receipts / provenance"]},
+  {id:"skill-sandbox-kit",name:"skill-sandbox-kit",hook:"Runs third-party agent skills in a sandbox with a permission receipt.",stars:2600,patterns:["receipts / provenance","plugin surface","eval harness"]},
+  {id:"voice-note-garden",name:"voice-note-garden",hook:"Turns voice notes into a searchable local garden of linked cards.",stars:2100,patterns:["local-first","small scope"]},
+  {id:"spreadsheet-sorcerer",name:"spreadsheet-sorcerer",hook:"Natural-language formulas with a template gallery of worked sheets.",stars:1900,patterns:["template gallery","docs with examples","plugin surface"]},
+  {id:"offline-first-notes",name:"offline-first-notes",hook:"Notes that sync later, demoable offline with one command.",stars:1700,patterns:["local-first","one-command demo"]},
+  {id:"receipts-for-agents",name:"receipts-for-agents",hook:"Cite-or-flag workflow for agent output, with an eval harness attached.",stars:1500,patterns:["receipts / provenance","eval harness","docs with examples"]}
+];
+var DEFAULT_SELECTED = ["loop-and-ledger","tiny-eval-harness","prompt-postman",
+  "context-compactor","skill-sandbox-kit","spreadsheet-sorcerer"];
+
+function parseDate(text){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(text || ""));
+  if(!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  return {year: y, month: mo, day: d};
+}
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function daysInMonth(year, month){
+  return [31, (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 29 : 28,
+    31,30,31,30,31,31,30,31,30,31][month - 1];
+}
+/* Same day next month, clamped to that month's length. Null on bad input. */
+function nextMonth(text){
+  var p = parseDate(text);
+  if(!p) return null;
+  var month = p.month === 12 ? 1 : p.month + 1;
+  var year = p.month === 12 ? p.year + 1 : p.year;
+  var day = Math.min(p.day, daysInMonth(year, month));
+  return year + "-" + pad(month) + "-" + pad(day);
+}
+var MONTH_NAMES = ["January","February","March","April","May","June","July",
+  "August","September","October","November","December"];
+function monthLabel(text){
+  var p = parseDate(text);
+  return p ? MONTH_NAMES[p.month - 1] + " " + p.year : "undated snapshot";
+}
+/* Counts each pattern once per selected entry; ties break alphabetically. */
+function extractPatterns(repos, selectedIds){
+  var selected = repos.filter(function(r){ return selectedIds.indexOf(r.id) !== -1; });
+  var byTag = {};
+  selected.forEach(function(repo){
+    repo.patterns.forEach(function(tag){
+      if(!byTag[tag]) byTag[tag] = {tag: tag, count: 0, examples: []};
+      byTag[tag].count += 1;
+      byTag[tag].examples.push(repo.name);
+    });
+  });
+  return Object.keys(byTag).map(function(tag){ return byTag[tag]; })
+    .sort(function(a, b){ return b.count - a.count || a.tag.localeCompare(b.tag); });
+}
+function validateEntry(repos, entry){
+  var errors = [];
+  var name = String(entry.name || "").trim();
+  var hook = String(entry.hook || "").trim();
+  if(!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(name)){
+    errors.push("Repo name must be 3–40 characters: lowercase letters, numbers, and hyphens.");
+  }
+  if(repos.some(function(r){ return r.name === name; })){
+    errors.push("“" + name + "” is already in the set.");
+  }
+  if(hook.length < 12 || hook.length > 110) errors.push("Hook must be 12–110 characters: one honest line.");
+  var tags = (entry.patterns || []).filter(function(t){ return PATTERNS.indexOf(t) !== -1; });
+  if(tags.length < 1 || tags.length > 3) errors.push("Pick 1–3 patterns from the list.");
+  if(repos.length >= MAX_ENTRIES) errors.push("Demo set is capped at " + MAX_ENTRIES + " entries. Reset to start over.");
+  return errors;
+}
+function buildOutline(repos, selectedIds, snapshotDate, note){
+  var selected = repos.filter(function(r){ return selectedIds.indexOf(r.id) !== -1; });
+  var patterns = extractPatterns(repos, selectedIds);
+  var next = nextMonth(snapshotDate);
+  var lines = [];
+  lines.push("Trending teardown — " + monthLabel(snapshotDate) +
+    " (snapshot " + (parseDate(snapshotDate) ? snapshotDate : "undated") + ")");
+  lines.push("Dated snapshot warning: star counts and rankings are as of the snapshot" +
+    " date and decay fast. Re-check before citing any number.");
+  lines.push("Next check: " + (next || "one month after the snapshot"));
+  lines.push("");
+  lines.push("Entries torn down (" + selected.length + "):");
+  if(selected.length === 0) lines.push("- none selected yet");
+  selected.forEach(function(r){
+    lines.push("- " + r.name + " — " + r.hook + " (fictional demo entry)");
+  });
+  lines.push("");
+  lines.push("Patterns, by recurrence:");
+  if(patterns.length === 0) lines.push("- none yet: select entries to extract patterns");
+  patterns.forEach(function(p){
+    lines.push("- " + p.tag + " — " + p.count + " of " + selected.length +
+      " (" + p.examples.join(", ") + ")");
+  });
+  lines.push("");
+  lines.push("Takeaway: " + (String(note || "").trim() || "(write one line)"));
+  lines.push("Borrow (pattern to test next month, in my own implementation): ");
+  lines.push("Skip (pattern that does not fit, and why): ");
+  lines.push("Patterns only: no code, text, or branding copied.");
+  return lines.join("\n");
+}
+
+/* DOM wiring */
+var repos = REPOS.slice();
+var selected = DEFAULT_SELECTED.slice();
+
+function el(id){ return document.getElementById(id); }
+function renderRepos(){
+  var list = el("repoList");
+  list.textContent = "";
+  repos.forEach(function(repo){
+    var li = document.createElement("li");
+    var label = document.createElement("label");
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = selected.indexOf(repo.id) !== -1;
+    box.setAttribute("aria-label", "Include " + repo.name + " in this teardown");
+    box.addEventListener("change", function(){
+      if(box.checked && selected.indexOf(repo.id) === -1) selected.push(repo.id);
+      if(!box.checked) selected = selected.filter(function(id){ return id !== repo.id; });
+      render();
+    });
+    var text = document.createElement("span");
+    var head = document.createElement("strong");
+    head.textContent = repo.name + " ";
+    var stars = document.createElement("span");
+    stars.className = "small";
+    stars.textContent = "(fictional: +" + repo.stars.toLocaleString("en-US") + " stars in the snapshot month)";
+    var hook = document.createElement("span");
+    hook.textContent = repo.hook;
+    hook.style.display = "block";
+    var tags = document.createElement("span");
+    repo.patterns.forEach(function(tag){
+      var chip = document.createElement("span");
+      chip.className = "tag green";
+      chip.textContent = tag;
+      tags.appendChild(chip);
+    });
+    text.appendChild(head); text.appendChild(stars);
+    text.appendChild(hook); text.appendChild(tags);
+    label.appendChild(box); label.appendChild(text);
+    li.appendChild(label);
+    list.appendChild(li);
+  });
+}
+function render(){
+  var date = el("snapshotDate").value;
+  var next = nextMonth(date);
+  el("snapshotWarning").textContent = parseDate(date)
+    ? "Dated snapshot warning: every number below is as of " + date +
+      " and decays fast. Next monthly check: " + next +
+      ". Re-check before citing any figure from this teardown."
+    : "Pick a snapshot date. An undated teardown number should not be cited at all.";
+
+  var patterns = extractPatterns(repos, selected);
+  el("statEntries").textContent = String(repos.length);
+  el("statSelected").textContent = String(selected.length);
+  el("statPatterns").textContent = String(patterns.length);
+  el("statTop").textContent = patterns.length ? String(patterns[0].count) : "0";
+
+  var bars = el("patternBars");
+  bars.textContent = "";
+  patterns.forEach(function(p){
+    var row = document.createElement("div");
+    row.className = "bar-row";
+    var name = document.createElement("span");
+    name.textContent = p.tag;
+    var bar = document.createElement("div");
+    bar.className = "bar";
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", p.tag + ": in " + p.count + " of " + selected.length + " selected entries");
+    var fill = document.createElement("div");
+    fill.style.width = (selected.length ? p.count / selected.length * 100 : 0) + "%";
+    bar.appendChild(fill);
+    var count = document.createElement("span");
+    count.textContent = p.count + " of " + selected.length;
+    row.appendChild(name); row.appendChild(bar); row.appendChild(count);
+    bars.appendChild(row);
+  });
+  el("patternLine").textContent = patterns.length
+    ? "Top pattern: " + patterns[0].tag + " (" + patterns[0].count + " of " +
+      selected.length + " selected). Recurrence is a hypothesis, not proof."
+    : "No patterns yet. Tick at least one entry above.";
+
+  el("outline").textContent = buildOutline(repos, selected, date, el("note").value);
+  renderRepos();
+}
+function showAddStatus(message, good){
+  var box = el("addStatus");
+  box.textContent = message;
+  box.className = "alert" + (good ? " good" : "");
+}
+
+var patternSelect = el("newPatterns");
+PATTERNS.forEach(function(tag){
+  var opt = document.createElement("option");
+  opt.value = tag;
+  opt.textContent = tag;
+  patternSelect.appendChild(opt);
+});
+
+el("snapshotDate").addEventListener("input", render);
+el("snapshotDate").addEventListener("change", render);
+el("note").addEventListener("input", render);
+el("addBtn").addEventListener("click", function(){
+  var tags = Array.prototype.map.call(patternSelect.selectedOptions,
+    function(o){ return o.value; });
+  var entry = {name: el("newName").value.trim(), hook: el("newHook").value,
+    patterns: tags};
+  var errors = validateEntry(repos, entry);
+  if(errors.length){ showAddStatus(errors.join(" "), false); return; }
+  repos.push({id: entry.name, name: entry.name, hook: entry.hook.trim(),
+    stars: 0, patterns: tags});
+  selected.push(entry.name);
+  el("newName").value = "";
+  el("newHook").value = "";
+  patternSelect.selectedIndex = -1;
+  render();
+  showAddStatus("Added (demo only): “" + entry.name + "” is in the set and selected. " +
+    repos.length + " of " + MAX_ENTRIES + " entries. Reload to restore the original set.", true);
+});
+el("resetBtn").addEventListener("click", function(){
+  repos = REPOS.slice();
+  selected = DEFAULT_SELECTED.slice();
+  el("snapshotDate").value = "2026-12-01";
+  el("note").value = "";
+  render();
+  showAddStatus("Demo reset: " + repos.length + " fictional entries, " +
+    selected.length + " selected.", true);
+});
+el("copyBtn").addEventListener("click", function(){
+  var text = el("outline").textContent;
+  var done = function(msg){ el("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(
+      function(){ done("Copied."); },
+      function(){ done("Copy blocked — select the outline text and press Ctrl/Cmd+C."); });
+  } else { done("Select the outline text and press Ctrl/Cmd+C to copy."); }
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+
+render();
+</script>
+</body>
+</html>

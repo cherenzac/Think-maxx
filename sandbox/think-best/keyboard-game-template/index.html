@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A playable keyboard-first mini grid game and a template for building your own: arrows or WASD, touch D-pad, deterministic seeds, no external assets.">
+<title>Keyboard Game Template — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/keyboard-game-template/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Keyboard Game Template — Think Best">
+<meta property="og:description" content="A playable keyboard-first mini grid game and a template for building your own: arrows or WASD, touch D-pad, deterministic seeds, no external assets.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/keyboard-game-template/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Keyboard Game Template — Think Best">
+<meta name="twitter:description" content="A playable keyboard-first mini grid game and a template for building your own: arrows or WASD, touch D-pad, deterministic seeds, no external assets.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  select,input[type="number"]{font:inherit;min-height:44px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  input[type="number"]{width:7em}
+  input[type="checkbox"]{width:24px;height:24px;accent-color:var(--green);cursor:pointer;flex:0 0 24px}
+  label{font-weight:700}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.45rem;line-height:1.15}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .play{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+  .boardwrap{flex:1 1 280px;max-width:440px;min-width:min(280px,100%)}
+  .board{display:grid;gap:4px;background:var(--line);border:2px solid var(--ink);border-radius:12px;padding:6px}
+  .board:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:6px;font-size:clamp(1rem,5vw,1.5rem);line-height:1;min-width:0}
+  .cell.wall{background:var(--muted);color:var(--card)}
+  .cell.gem{color:var(--rust);font-weight:700}
+  .cell.player{background:var(--green-soft);color:var(--green);font-weight:700;box-shadow:inset 0 0 0 2.5px var(--green)}
+  .dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(3,56px);gap:6px;justify-content:center;margin:6px 0}
+  .dpad button{border-radius:14px;padding:0;font-size:1.25rem;min-width:56px;min-height:56px}
+  .dpad .blank{visibility:hidden}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:14px 0}
+  .controls .field{display:flex;flex-direction:column;gap:6px}
+  kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--rust-soft);border:1px solid var(--line);border-bottom-width:2.5px;border-radius:6px;padding:1px 7px;font-size:.92em}
+  ol.steps li,ul.tight li{margin:8px 0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){main{padding:18px 12px 44px}.card{padding:16px 14px}.row button{flex:1 1 auto}.dpad button{flex:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Keyboard Game Template</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Keyboard Game Template</h1>
+  <p class="lede">A playable mini grid game — collect every gem, mind the walls — built
+  keyboard-first, with touch buttons for everyone else. It doubles as a template:
+  the controls below are the knobs you would turn to make your own version.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="play-h">
+    <h2 id="play-h">Play: Gem Collector</h2>
+    <p class="small">Click or tap the board, or Tab to it, then move with
+    <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>.
+    Walls block you and blocked moves do not count as steps. Collect all gems in as
+    few steps as you can. Same seed + same settings = same board, every time.</p>
+
+    <div class="play">
+      <div class="boardwrap">
+        <div class="board" id="board" tabindex="0" role="application"
+             aria-label="Game board. Use arrow keys or W A S D to move."></div>
+        <p class="small" id="boardDesc"></p>
+      </div>
+      <div>
+        <div class="dpad" role="group" aria-label="Touch direction buttons">
+          <span class="blank"></span>
+          <button type="button" data-dir="up" aria-label="Move up">↑</button>
+          <span class="blank"></span>
+          <button type="button" data-dir="left" aria-label="Move left">←</button>
+          <button type="button" data-dir="down" aria-label="Move down">↓</button>
+          <button type="button" data-dir="right" aria-label="Move right">→</button>
+          <span class="blank"></span><span class="blank"></span><span class="blank"></span>
+        </div>
+        <p class="small" style="text-align:center;margin:0">Touch / mouse D-pad</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="statSteps">0</b><span>steps</span></div>
+      <div class="stat"><b id="statGems">—</b><span>gems collected</span></div>
+      <div class="stat"><b id="statPos">—</b><span>position (column, row)</span></div>
+      <div class="stat"><b id="statBest">—</b><span>best win, this visit</span></div>
+    </div>
+    <div id="status" class="alert good" role="status" aria-live="polite"></div>
+    <div class="row">
+      <button type="button" id="restartBtn">Restart this board</button>
+      <button type="button" class="primary" id="newBtn">New board (next seed)</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="template-h">
+    <h2 id="template-h">Template controls</h2>
+    <p class="small">These are the settings a template user edits. Changing any of them
+    deals a fresh board. Copy the config to paste the same setup into your own copy
+    of the file.</p>
+    <div class="controls">
+      <div class="field">
+        <label for="sizeSel">Grid size</label>
+        <select id="sizeSel">
+          <option value="6">6 × 6 (cosy)</option>
+          <option value="8" selected>8 × 8 (default)</option>
+          <option value="10">10 × 10 (roomy)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="gemsSel">Gems to collect</label>
+        <select id="gemsSel">
+          <option value="3">3 gems</option>
+          <option value="5" selected>5 gems</option>
+          <option value="8">8 gems</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="seedNum">Board seed</label>
+        <input type="number" id="seedNum" min="1" max="999999" step="1" value="7">
+      </div>
+      <div class="field">
+        <label for="wrapChk" style="display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer">
+          <input type="checkbox" id="wrapChk">
+          <span>Wrap around edges</span>
+        </label>
+        <span class="small">Off: edges block you. On: you exit one side, enter the other.</span>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" id="applyBtn" class="primary">Apply settings</button>
+      <button type="button" id="copyBtn">Copy template config</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+
+    <h3 style="margin:20px 0 6px">Make it yours (template notes)</h3>
+    <ul class="tight">
+      <li><strong>Reskin:</strong> the glyphs live in one place in the render code
+      (player <code>●</code>, gem <code>◆</code>, wall <code>▦</code>). Swap them for
+      emoji-free text glyphs or CSS shapes; keep a text label for screen readers.</li>
+      <li><strong>Rules:</strong> movement is a pure function, <code>move(state, dir)</code>.
+      Add a timer, a step budget, or moving hazards there — the board rendering and
+      keyboard handling do not need to change.</li>
+      <li><strong>Levels:</strong> a level is just a config (size, gems, seed, wrap).
+      Ship a list of configs and advance on win.</li>
+      <li><strong>Fair boards:</strong> generation retries seeds until a flood-fill proves
+      every gem is reachable. Keep that check if you change wall density.</li>
+      <li><strong>Accessibility contract:</strong> keyboard first, 44px+ touch targets,
+      visible focus, an <code>aria-live</code> status line, and a text description of the
+      board. Do not ship a version that drops any of these.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="worked-h">
+    <h2 id="worked-h">Worked example</h2>
+    <p>A first game, start to finish, on the default board (8 × 8, 5 gems, seed 7,
+    wrap off):</p>
+    <ol class="steps">
+      <li><strong>Focus the board.</strong> Tab until the board shows its focus ring, or
+      click/tap it once. Arrow keys now move the player instead of scrolling the page —
+      that only happens while the board has focus, so the rest of the page still
+      scrolls normally.</li>
+      <li><strong>Move once.</strong> Press <kbd>→</kbd> (or <kbd>D</kbd>, or the D-pad's
+      right button). The status line announces your new column and row, and the step
+      counter goes to 1. Every move is announced the same way, so the game is playable
+      without looking at the grid.</li>
+      <li><strong>Bump a wall.</strong> Steer into a <code>▦</code> cell or off the edge.
+      The status line says the way is blocked and the step counter does <em>not</em>
+      increase — exploring is free, only successful moves cost.</li>
+      <li><strong>Collect a gem.</strong> Step onto a <code>◆</code>. The gem counter
+      ticks up and the announcement calls it out. Plan a route that sweeps gems in one
+      loop instead of backtracking; walls make the shortest path non-obvious.</li>
+      <li><strong>Win and compare.</strong> The fifth gem ends the game: the status line
+      reports your step total, and "best win, this visit" remembers it (in memory only —
+      reload and it is gone). Press <strong>Restart this board</strong> to replay the
+      identical seed and beat your route, or <strong>New board</strong> to advance the
+      seed by one.</li>
+      <li><strong>Change the template.</strong> Set grid 6 × 6, gems 3, wrap on, then
+      <strong>Apply settings</strong>. Edges now teleport you to the opposite side —
+      notice how that changes route planning. <strong>Copy template config</strong>
+      puts those settings on the clipboard as JSON.</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul class="tight">
+      <li>This is a template demo, not a full game: no enemies, timer, sound, levels,
+      or saved progress. Best score lives only in this page visit.</li>
+      <li>Boards are generated from a seed with a reachability check, but "reachable"
+      is not "well-designed" — some seeds make dull or awkward routes.</li>
+      <li>The board is announced as position and counts, not as a full spoken map.
+      That is playable, but a richer audio/tactile description would be better.</li>
+      <li>Arrow-key capture applies only while the board is focused, by design.
+      If focus moves to a button, arrows scroll again — Tab back to the board.</li>
+      <li>All content is fictional and local: no accounts, no network, no storage.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="tests-h">
+    <h2 id="tests-h">Self-tests</h2>
+    <p class="small">Pure-logic checks run on load: deterministic boards, wall and edge
+    blocking, wrap mode, gem collection, winning, and gem reachability.</p>
+    <div id="testStatus" role="status" aria-live="polite" class="alert good">Running…</div>
+    <ul class="tight" id="testList"></ul>
+  </section>
+
+  <footer>Think Best · Keyboard Game Template · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/*PURE-START*/
+var DIRS = { up:{dx:0,dy:-1}, down:{dx:0,dy:1}, left:{dx:-1,dy:0}, right:{dx:1,dy:0} };
+function clampInt(n, lo, hi){ n = Math.round(Number(n)); if(!isFinite(n)) return lo;
+  return Math.min(hi, Math.max(lo, n)); }
+/* Deterministic PRNG so a seed always deals the same board. */
+function rng(seed){
+  var a = (seed >>> 0) || 1;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function key(x, y){ return x + "," + y; }
+/* Flood fill from the player; true if every gem cell is reachable. */
+function allReachable(size, walls, start, gems, wrap){
+  var wallSet = {}; walls.forEach(function(w){ wallSet[key(w.x,w.y)] = true; });
+  var seen = {}, queue = [start]; seen[key(start.x,start.y)] = true;
+  while(queue.length){
+    var cur = queue.shift();
+    for(var name in DIRS){
+      var nx = cur.x + DIRS[name].dx, ny = cur.y + DIRS[name].dy;
+      if(wrap){ nx = (nx + size) % size; ny = (ny + size) % size; }
+      if(nx < 0 || ny < 0 || nx >= size || ny >= size) continue;
+      var k = key(nx,ny);
+      if(seen[k] || wallSet[k]) continue;
+      seen[k] = true; queue.push({x:nx,y:ny});
+    }
+  }
+  return gems.every(function(g){ return seen[key(g.x,g.y)]; });
+}
+function dealBoard(size, gemCount, seed, wrap){
+  var rand = rng(seed);
+  var start = {x:0, y:size-1};
+  var taken = {}; taken[key(start.x,start.y)] = true;
+  function freeCell(){
+    for(var tries = 0; tries < 500; tries++){
+      var x = Math.floor(rand()*size), y = Math.floor(rand()*size);
+      if(!taken[key(x,y)]){ taken[key(x,y)] = true; return {x:x,y:y}; }
+    }
+    return null;
+  }
+  var gems = [], i, cell;
+  for(i = 0; i < gemCount; i++){ cell = freeCell(); if(cell) gems.push(cell); }
+  var wallCount = Math.floor(size*size*0.12), walls = [];
+  for(i = 0; i < wallCount; i++){ cell = freeCell(); if(cell) walls.push(cell); }
+  return { start:start, gems:gems, walls:walls };
+}
+/* Retries nearby seeds until every gem is provably reachable. */
+function createGame(config){
+  var size = clampInt(config.size, 4, 16);
+  var gemCount = clampInt(config.gems, 1, 20);
+  var seed = clampInt(config.seed, 1, 999999);
+  var wrap = !!config.wrap;
+  var board = null, usedSeed = seed;
+  for(var attempt = 0; attempt < 200; attempt++){
+    usedSeed = seed + attempt;
+    board = dealBoard(size, gemCount, usedSeed, wrap);
+    if(board.gems.length === gemCount &&
+       allReachable(size, board.walls, board.start, board.gems, wrap)) break;
+  }
+  return { size:size, seed:usedSeed, requestedSeed:seed, wrap:wrap,
+           player:{x:board.start.x, y:board.start.y},
+           gems:board.gems, walls:board.walls,
+           collected:0, totalGems:board.gems.length, steps:0, won:false };
+}
+/* Pure move: returns {state, moved, blocked, collectedGem}. Input state is not mutated. */
+function move(state, dirName){
+  var d = DIRS[dirName];
+  if(!d || state.won) return {state:state, moved:false, blocked:true, collectedGem:false};
+  var nx = state.player.x + d.dx, ny = state.player.y + d.dy;
+  if(state.wrap){
+    nx = (nx + state.size) % state.size;
+    ny = (ny + state.size) % state.size;
+  }
+  var blocked = nx < 0 || ny < 0 || nx >= state.size || ny >= state.size ||
+    state.walls.some(function(w){ return w.x === nx && w.y === ny; });
+  if(blocked) return {state:state, moved:false, blocked:true, collectedGem:false};
+  var gemsLeft = state.gems.filter(function(g){ return !(g.x === nx && g.y === ny); });
+  var collectedGem = gemsLeft.length < state.gems.length;
+  var collected = state.collected + (collectedGem ? 1 : 0);
+  var next = { size:state.size, seed:state.seed, requestedSeed:state.requestedSeed,
+    wrap:state.wrap, player:{x:nx,y:ny}, gems:gemsLeft, walls:state.walls,
+    collected:collected, totalGems:state.totalGems, steps:state.steps + 1,
+    won: collected >= state.totalGems };
+  return {state:next, moved:true, blocked:false, collectedGem:collectedGem};
+}
+function runSelfTests(){
+  var checks = [];
+  function check(name, ok){ checks.push({name:name, ok:!!ok}); }
+  var a = createGame({size:8, gems:5, seed:7, wrap:false});
+  var b = createGame({size:8, gems:5, seed:7, wrap:false});
+  check("same seed deals the same board",
+    JSON.stringify(a.gems) === JSON.stringify(b.gems) &&
+    JSON.stringify(a.walls) === JSON.stringify(b.walls));
+  check("board has 5 gems and a corner start",
+    a.totalGems === 5 && a.player.x === 0 && a.player.y === 7);
+  check("every gem is reachable on the default board",
+    allReachable(a.size, a.walls, a.player, a.gems, a.wrap));
+  check("moving off the edge is blocked and free",
+    (function(){ var r = move(a, "left"); return r.blocked && r.state.steps === 0; })());
+  var wrapGame = createGame({size:8, gems:5, seed:7, wrap:true});
+  check("wrap mode exits one edge and enters the other",
+    (function(){ var r = move(wrapGame, "left");
+      return r.moved && r.state.player.x === 7 && r.state.steps === 1; })());
+  check("walls block movement",
+    (function(){
+      var g = {size:4, seed:1, requestedSeed:1, wrap:false, player:{x:0,y:0},
+               gems:[{x:3,y:3}], walls:[{x:1,y:0}], collected:0, totalGems:1,
+               steps:0, won:false};
+      var r = move(g, "right"); return r.blocked && r.state.player.x === 0;
+    })());
+  check("stepping on a gem collects it; collecting all wins",
+    (function(){
+      var g = {size:4, seed:1, requestedSeed:1, wrap:false, player:{x:0,y:0},
+               gems:[{x:1,y:0}], walls:[], collected:0, totalGems:1, steps:0, won:false};
+      var r = move(g, "right");
+      return r.collectedGem && r.state.won && r.state.collected === 1 && r.state.steps === 1;
+    })());
+  check("move does not mutate the input state",
+    (function(){ var before = JSON.stringify(a); move(a, "up");
+      return JSON.stringify(a) === before; })());
+  check("unknown direction is a blocked no-op", move(a, "sideways").blocked);
+  check("many seeds all deal reachable boards",
+    [1,2,3,42,99,12345].every(function(s){
+      var g = createGame({size:8, gems:5, seed:s, wrap:false});
+      return g.totalGems === 5 && allReachable(g.size, g.walls, g.player, g.gems, g.wrap);
+    }));
+  return { passed: checks.filter(function(x){return x.ok;}).length,
+           total: checks.length, checks: checks };
+}
+/*PURE-END*/
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { DIRS:DIRS, createGame:createGame, move:move,
+    allReachable:allReachable, runSelfTests:runSelfTests };
+}
+
+/* DOM wiring (browser only; textContent rendering throughout) */
+if (typeof document !== "undefined"){
+  function el(id){ return document.getElementById(id); }
+  var config = { size:8, gems:5, seed:7, wrap:false };
+  var game = createGame(config);
+  var bestWin = null;
+  var lastEvent = "New board. Collect all " + game.totalGems + " gems.";
+
+  function render(){
+    var board = el("board");
+    board.textContent = "";
+    board.style.gridTemplateColumns = "repeat(" + game.size + ", minmax(0,1fr))";
+    var wallSet = {}, gemSet = {};
+    game.walls.forEach(function(w){ wallSet[w.x+","+w.y] = true; });
+    game.gems.forEach(function(g){ gemSet[g.x+","+g.y] = true; });
+    for(var y = 0; y < game.size; y++){
+      for(var x = 0; x < game.size; x++){
+        var cell = document.createElement("div");
+        cell.className = "cell";
+        cell.setAttribute("aria-hidden", "true");
+        if(game.player.x === x && game.player.y === y){
+          cell.className += " player"; cell.textContent = "●";
+        } else if(wallSet[x+","+y]){
+          cell.className += " wall"; cell.textContent = "▦";
+        } else if(gemSet[x+","+y]){
+          cell.className += " gem"; cell.textContent = "◆";
+        } else {
+          cell.textContent = "·";
+        }
+        board.appendChild(cell);
+      }
+    }
+    board.setAttribute("aria-label",
+      "Game board, " + game.size + " by " + game.size + ". Player at column " +
+      (game.player.x+1) + ", row " + (game.player.y+1) + ". " +
+      game.gems.length + " gems remaining. Use arrow keys or W A S D to move.");
+    el("boardDesc").textContent =
+      "● you · ◆ gem (" + game.gems.length + " left) · ▦ wall · seed " + game.seed +
+      (game.wrap ? " · wrap on" : " · wrap off");
+    el("statSteps").textContent = String(game.steps);
+    el("statGems").textContent = game.collected + " / " + game.totalGems;
+    el("statPos").textContent = (game.player.x+1) + ", " + (game.player.y+1);
+    el("statBest").textContent = bestWin === null ? "—" : bestWin + " steps";
+    var status = el("status");
+    status.textContent = lastEvent;
+    status.className = "alert" + (game.won || lastEvent.indexOf("Blocked") !== 0 ? " good" : "");
+  }
+
+  function doMove(dir){
+    var r = move(game, dir);
+    if(r.blocked && !game.won){
+      lastEvent = "Blocked — wall or edge. Steps unchanged at " + game.steps + ".";
+    } else if(r.moved){
+      game = r.state;
+      if(game.won){
+        if(bestWin === null || game.steps < bestWin) bestWin = game.steps;
+        lastEvent = "You win! All " + game.totalGems + " gems in " + game.steps +
+          " steps. Restart this board to beat your route, or deal a new one.";
+      } else if(r.collectedGem){
+        lastEvent = "Gem collected (" + game.collected + " of " + game.totalGems +
+          "). Column " + (game.player.x+1) + ", row " + (game.player.y+1) +
+          ", step " + game.steps + ".";
+      } else {
+        lastEvent = "Column " + (game.player.x+1) + ", row " + (game.player.y+1) +
+          ", step " + game.steps + ". " + game.gems.length + " gems left.";
+      }
+    }
+    render();
+  }
+
+  var KEYMAP = { ArrowUp:"up", ArrowDown:"down", ArrowLeft:"left", ArrowRight:"right",
+                 w:"up", s:"down", a:"left", d:"right",
+                 W:"up", S:"down", A:"left", D:"right" };
+  el("board").addEventListener("keydown", function(e){
+    var dir = KEYMAP[e.key];
+    if(dir){ e.preventDefault(); doMove(dir); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".dpad button"), function(btn){
+    btn.addEventListener("click", function(){ doMove(btn.getAttribute("data-dir")); });
+  });
+
+  function readConfig(){
+    return { size: clampInt(el("sizeSel").value, 4, 16),
+             gems: clampInt(el("gemsSel").value, 1, 20),
+             seed: clampInt(el("seedNum").value, 1, 999999),
+             wrap: el("wrapChk").checked };
+  }
+  function deal(cfg, message){
+    config = cfg;
+    game = createGame(config);
+    lastEvent = message + " Collect all " + game.totalGems + " gems. You start at column 1, row " + game.size + ".";
+    render();
+  }
+  el("applyBtn").addEventListener("click", function(){ deal(readConfig(), "Settings applied."); });
+  el("restartBtn").addEventListener("click", function(){ deal(config, "Board restarted."); });
+  el("newBtn").addEventListener("click", function(){
+    var cfg = readConfig();
+    cfg.seed = clampInt(cfg.seed + 1, 1, 999999);
+    el("seedNum").value = cfg.seed;
+    deal(cfg, "New board, seed " + cfg.seed + ".");
+  });
+  el("copyBtn").addEventListener("click", function(){
+    var text = JSON.stringify(readConfig(), null, 2);
+    var done = function(msg){ el("copyStatus").textContent = msg; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        function(){ done("Config copied."); },
+        function(){ done("Copy blocked by the browser."); });
+    } else { done("Clipboard unavailable in this browser."); }
+  });
+  el("themeBtn").addEventListener("click", function(e){
+    var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+    e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+  });
+
+  var tests = runSelfTests();
+  var ts = el("testStatus");
+  ts.textContent = "Self-tests: " + tests.passed + " of " + tests.total + " passed.";
+  ts.className = "alert" + (tests.passed === tests.total ? " good" : "");
+  var list = el("testList");
+  tests.checks.forEach(function(c){
+    var li = document.createElement("li");
+    li.textContent = (c.ok ? "✓ " : "✗ ") + c.name;
+    list.appendChild(li);
+  });
+
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="An educational map of generic free-tier archetypes, with questions to check before you rely on one.">
+<title>Free-Tier Map — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/free-tier-map/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Free-Tier Map — Think Best">
+<meta property="og:description" content="An educational map of generic free-tier archetypes, with questions to check before you rely on one.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/free-tier-map/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free-Tier Map — Think Best">
+<meta name="twitter:description" content="An educational map of generic free-tier archetypes, with questions to check before you rely on one.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{
+    --paper:#faf5ea; --card:#fffdf7; --ink:#2b2118; --muted:#5c4a38;
+    --rust:#8f2f0e; --rust-soft:#f3ddcf; --green:#14532d; --green-soft:#dcead9;
+    --line:#d8c9ae; --focus:#7c2d12; color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --paper:#1c1917; --card:#292524; --ink:#f7f0e3; --muted:#d6c7b2;
+    --rust:#fdba74; --rust-soft:#431407; --green:#86efac; --green-soft:#052e16;
+    --line:#57534e; --focus:#fdba74; color-scheme:dark;
+  }
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]){
+      --paper:#1c1917; --card:#292524; --ink:#f7f0e3; --muted:#d6c7b2;
+      --rust:#fdba74; --rust-soft:#431407; --green:#86efac; --green-soft:#052e16;
+      --line:#57534e; --focus:#fdba74; color-scheme:dark;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:920px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.35rem;margin:0 0 10px}
+  h3{font-size:1.12rem;margin:16px 0 6px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:64ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;
+    border:1.5px solid var(--rust);background:transparent;color:var(--rust);
+    cursor:pointer;font-weight:700;text-align:left}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]) button.primary{color:#052e16}
+  }
+  button[aria-pressed="true"]{background:var(--rust);color:#fff}
+  html[data-theme="dark"] button[aria-pressed="true"]{color:#431407}
+  @media (prefers-color-scheme:dark){
+    html:not([data-theme="light"]) button[aria-pressed="true"]{color:#431407}
+  }
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;
+    background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.ok{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .small{color:var(--muted);font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .archetype{border:1.5px solid var(--line);border-radius:13px;padding:16px;background:var(--card)}
+  .archetype h3{margin-top:0;font-size:1.25rem}
+  .tag{display:inline-block;border:1px solid var(--muted);color:var(--muted);
+    border-radius:999px;padding:2px 10px;font-size:.85rem;margin:0 6px 6px 0}
+  ul.tight{margin:6px 0 10px;padding-left:22px}
+  ul.tight li{margin:3px 0}
+  .checkrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+  .checkrow input{width:26px;height:26px;flex:0 0 26px;margin-top:2px;accent-color:var(--green);cursor:pointer}
+  .checkrow label{cursor:pointer;min-height:44px}
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .field label{font-weight:700;display:block;margin-bottom:6px}
+  input[type="number"]{font:inherit;width:100%;min-height:44px;padding:8px 10px;
+    border:1.5px solid var(--muted);border-radius:9px;background:var(--card);color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:16px}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .stat b{display:block;font-size:1.4rem;line-height:1.15;overflow-wrap:anywhere}
+  .stat span{color:var(--muted);font-size:.92rem}
+  textarea{width:100%;min-height:170px;font:inherit;padding:12px;border-radius:10px;
+    border:1.5px solid var(--muted);background:var(--card);color:var(--ink)}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:520px){
+    main{padding:18px 12px 44px} .card{padding:16px 14px}
+    .grid{grid-template-columns:1fr} button{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none}}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Free-Tier Map</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best</p>
+  <h1>Free-Tier Map</h1>
+  <p class="lede">Free tiers are a shape, not a price list. This map shows six
+  <strong>generic, fictional archetypes</strong> and the questions each one
+  tends to hide, so you can check a real offer with your eyes open.</p>
+
+  <div class="alert" role="note">
+    Generic archetypes only. No vendor names, prices, or claims appear here,
+    and nothing here is financial advice. Limits and terms change often —
+    verify the current terms yourself, on the provider's own pages, before
+    you build on any free tier.
+  </div>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded, stored, or tracked.</span>
+  </div>
+
+  <section class="card" aria-labelledby="filter-h">
+    <h2 id="filter-h">1 · Filter by what you need</h2>
+    <p class="small">Pick a need. Cards that do not serve it step aside.
+    A card can serve more than one need.</p>
+    <div class="row" role="group" aria-label="Filter archetypes by need" id="filters"></div>
+    <p id="filterStatus" role="status" aria-live="polite" class="small"></p>
+  </section>
+
+  <section aria-labelledby="cards-h">
+    <h2 id="cards-h" style="margin-top:24px">2 · The six archetypes</h2>
+    <p class="small">For each one: limits to check, expiry traps, data-use
+    questions, and the upgrade trigger that usually ends the free ride.
+    Add the ones you are considering to your checklist.</p>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="card" aria-labelledby="checklist-h">
+    <h2 id="checklist-h">3 · Build your checklist</h2>
+    <p class="small">Tick the universal questions that apply, keep the
+    archetypes you added above, then copy the list and work through it
+    against a real provider's current terms.</p>
+    <div id="universalChecks"></div>
+    <h3>Your copyable checklist</h3>
+    <label for="checklistOut" class="small">Generated from your picks. Edit freely after copying.</label>
+    <textarea id="checklistOut" readonly></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy checklist</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="trap-h">
+    <h2 id="trap-h">4 · Cost-trap calculator</h2>
+    <p class="small">The classic trap: free covers your first users, then
+    every extra request bills at the unit rate. Enter your own fictional or
+    verified numbers. This is arithmetic, not a quote and not financial advice.</p>
+    <form id="trapForm" novalidate>
+      <div class="fields">
+        <div class="field">
+          <label for="usersNum">Users</label>
+          <input type="number" id="usersNum" min="0" max="100000000" step="1" value="100" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="reqNum">Requests per user / month</label>
+          <input type="number" id="reqNum" min="0" max="1000000" step="1" value="50" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="unitNum">Unit cost per request</label>
+          <input type="number" id="unitNum" min="0" max="1000" step="0.001" value="0.01" inputmode="decimal">
+          <span class="small">Currency units, past the free allowance.</span>
+        </div>
+        <div class="field">
+          <label for="freeNum">Free requests / month</label>
+          <input type="number" id="freeNum" min="0" max="1000000000" step="1" value="3000" inputmode="numeric">
+        </div>
+      </div>
+    </form>
+    <div id="trapStatus" class="alert ok" role="status" aria-live="polite"></div>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">—</b><span>total requests / month</span></div>
+      <div class="stat"><b id="statBillable">—</b><span>billable past free allowance</span></div>
+      <div class="stat"><b id="statCost">—</b><span>estimated cost / month</span></div>
+      <div class="stat"><b id="statCover">—</b><span>of usage the free tier covers</span></div>
+      <div class="stat"><b id="statBreak">—</b><span>users where free runs out</span></div>
+      <div class="stat"><b id="statTen">—</b><span>cost / month at 10× users</span></div>
+    </div>
+    <p class="small">Watch the 10× line. If success makes the bill scary,
+    decide your spending cap, alerts, and kill switch before you launch,
+    not after the invoice.</p>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul class="tight">
+      <li>Every archetype here is generic and fictional. Real offers differ
+      in every detail, and their terms change without asking you.</li>
+      <li>No vendor data, prices, or availability are shown or implied.
+      Verify current terms yourself before relying on any free tier.</li>
+      <li>The calculator multiplies numbers you type. It knows nothing
+      about tiers, minimums, taxes, egress, support plans, or overage rules.</li>
+      <li>This is education, not financial, legal, or procurement advice.</li>
+      <li>Free can still cost you: migration effort, lock-in, data exposure,
+      and the week you lose when a limit bites mid-launch.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example</h2>
+    <p>Say a fictional side project expects <strong>200 users</strong>, each making
+    <strong>50 requests a month</strong>, on a free allowance of <strong>8,000
+    requests</strong>, with overage at <strong>0.01 per request</strong>. Type those
+    four numbers into the cost-trap calculator above:</p>
+    <ul class="tight">
+      <li>Total demand is 200 × 50 = <strong>10,000 requests</strong>, so
+      <strong>2,000</strong> spill past the free allowance.</li>
+      <li>Estimated cost: 2,000 × 0.01 = <strong>20 a month</strong>, and the free
+      tier still covers <strong>80%</strong> of usage. That looks harmless.</li>
+      <li>Free runs out at <strong>160 users</strong> (8,000 ÷ 50) — before the
+      200 you planned for.</li>
+      <li>At 10× users the bill is (100,000 − 8,000) × 0.01 =
+      <strong>920 a month</strong>. Success, not failure, is the expensive case.</li>
+    </ul>
+    <p class="small">The lesson the numbers teach: decide the spending cap, alert,
+    and kill switch while the bill is still 20, and check the API-credits card's
+    expiry traps before building on the allowance. All figures here are invented;
+    real terms must be verified with the provider.</p>
+  </section>
+
+  <footer>Think Best · Free-Tier Map · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the test harness) */
+var NEEDS = [
+  {id:"all", label:"Show all"},
+  {id:"try", label:"Try ideas"},
+  {id:"prototype", label:"Build a prototype"},
+  {id:"run", label:"Run a small app"},
+  {id:"data", label:"Store & search data"},
+  {id:"compute", label:"Heavy compute"}
+];
+var ARCHETYPES = [
+  {id:"chat", name:"Chat seat", needs:["try","prototype"],
+   blurb:"A hosted chat assistant you talk to in a browser or app.",
+   limits:["Messages or model access per day or month","Which models and features are included","Attachment, file, and context-size caps","Rate limits at busy times"],
+   expiry:["Trial seats that convert to paid on a date","Feature previews that end or move behind a plan","History or files deleted after inactivity"],
+   data:["Are chats used to train models, and can you opt out?","How long are conversations and files retained?","Can you export or delete everything?"],
+   upgrade:["You hit daily caps mid-task, need a stronger model, team seats, or admin controls."]},
+  {id:"api", name:"API credits", needs:["prototype","run"],
+   blurb:"A pool of credits or a monthly allowance for calling a model API.",
+   limits:["Credit amount and what one request really costs","Requests and tokens per minute","Which models the credits cover","Whether a payment card is required up front"],
+   expiry:["Credits that expire 30–90 days after signup","Promotional credits with a hard end date","Auto-recharge or auto-upgrade switched on by default"],
+   data:["Are prompts and outputs logged or trained on?","Where is data processed and stored?","What retention applies to abuse monitoring?"],
+   upgrade:["Credits run out, rate limits throttle real users, or you need reliability guarantees."]},
+  {id:"gpu", name:"GPU notebook", needs:["try","compute","prototype"],
+   blurb:"A browser notebook with a borrowed graphics processor for experiments.",
+   limits:["Session length and idle timeouts","GPU type, memory, and weekly quota","Disk space that resets between sessions","Queue times when everyone else is training"],
+   expiry:["Compute units that expire monthly","Notebooks or files wiped after inactivity","Free queue access that shrinks over time"],
+   data:["Who can see notebooks and uploaded data?","Is uploaded data used for anything else?","How do you get data and checkpoints out?"],
+   upgrade:["Training runs outgrow session caps, you need a bigger GPU, or jobs must run unattended."]},
+  {id:"hosting", name:"App hosting", needs:["prototype","run"],
+   blurb:"A platform that deploys your web app or API from a repo or upload.",
+   limits:["Compute hours, bandwidth, and build minutes","Sleep or cold-start behaviour when idle","Custom domains, TLS, and region choice","Concurrent builds and deploy rollbacks"],
+   expiry:["Free apps deleted after inactivity","Trial databases attached to the app expiring first","Bandwidth overages billed instead of blocked"],
+   data:["Where do logs and environment secrets live?","Who at the provider can access your app data?","How do you export the app and its data?"],
+   upgrade:["Cold starts hurt users, traffic passes bandwidth caps, or you need uptime guarantees."]},
+  {id:"storage", name:"Object & file storage", needs:["run","data","prototype"],
+   blurb:"Buckets or drives for files, media, backups, and datasets.",
+   limits:["Total gigabytes stored","Download and egress allowances (often the real cap)","Requests per month and file-size caps","Versioning and lifecycle rules included"],
+   expiry:["Trial storage that deletes files at the end","Inactive-account cleanup policies","Free egress that ends with a promotion"],
+   data:["Is stored data encrypted, and who holds the keys?","Can files be shared or indexed by accident?","What does full export actually cost in time and egress?"],
+   upgrade:["Egress bills appear, storage passes the cap, or you need durability and access controls."]},
+  {id:"vector", name:"Vector database", needs:["prototype","run","data"],
+   blurb:"A store for embeddings that powers search and retrieval features.",
+   limits:["Vectors, dimensions, and index count","Queries per month and latency class","Metadata filtering and hybrid search support","Backup, restore, and region options"],
+   expiry:["Free clusters paused or deleted when idle","Trial indexes removed at the end date","Read-only mode when you pass a cap"],
+   data:["Are embeddings and source text retained or trained on?","Can you export vectors and rebuild elsewhere?","What isolation exists between tenants?"],
+   upgrade:["Index size or query volume passes the cap, or you need backups and support."]}
+];
+var UNIVERSAL = [
+  {id:"card", label:"Is a payment card required, and what gets charged automatically?"},
+  {id:"cap", label:"Can I set a hard spending cap, billing alerts, and a kill switch?"},
+  {id:"expiry", label:"What expires, on what date, and what happens the day after?"},
+  {id:"overage", label:"Past the limit: blocked, throttled, read-only, or billed?"},
+  {id:"data", label:"How is my data used, retained, exported, and deleted?"},
+  {id:"exit", label:"What is my exit plan if terms change or the tier disappears?"},
+  {id:"support", label:"What support exists on free, and what response time is realistic?"},
+  {id:"terms", label:"Have I read the current terms myself, today, on the provider's site?"}
+];
+function clamp(n, lo, hi){ n = Number(n); if(!isFinite(n)) return lo; return Math.min(hi, Math.max(lo, n)); }
+function filterArchetypes(need){
+  if(need === "all") return ARCHETYPES.slice();
+  return ARCHETYPES.filter(function(a){ return a.needs.indexOf(need) !== -1; });
+}
+function computeTrap(v){
+  var users = clamp(v.users, 0, 100000000);
+  var perUser = clamp(v.perUser, 0, 1000000);
+  var unit = clamp(v.unit, 0, 1000);
+  var free = clamp(v.free, 0, 1000000000);
+  var total = users * perUser;
+  var billable = Math.max(0, total - free);
+  var cost = billable * unit;
+  var cover = total > 0 ? Math.min(100, free / total * 100) : 100;
+  var breakEven = perUser > 0 ? Math.floor(free / perUser) : Infinity;
+  var tenTotal = total * 10;
+  var tenCost = Math.max(0, tenTotal - free) * unit;
+  return {users:users, perUser:perUser, unit:unit, free:free, total:total,
+    billable:billable, cost:cost, cover:cover, breakEven:breakEven,
+    tenCost:tenCost, over: billable > 0};
+}
+function buildChecklist(selectedIds, universalIds){
+  var lines = ["Free-tier checklist (generic archetypes — verify current terms yourself)", ""];
+  var chosen = ARCHETYPES.filter(function(a){ return selectedIds.indexOf(a.id) !== -1; });
+  if(chosen.length === 0){
+    lines.push("No archetype selected yet. Add at least one card above.", "");
+  }
+  chosen.forEach(function(a){
+    lines.push("## " + a.name);
+    lines.push("Limits to check:");
+    a.limits.forEach(function(x){ lines.push("[ ] " + x); });
+    lines.push("Expiry traps:");
+    a.expiry.forEach(function(x){ lines.push("[ ] " + x); });
+    lines.push("Data-use questions:");
+    a.data.forEach(function(x){ lines.push("[ ] " + x); });
+    lines.push("Upgrade trigger: " + a.upgrade[0], "");
+  });
+  var uni = UNIVERSAL.filter(function(u){ return universalIds.indexOf(u.id) !== -1; });
+  if(uni.length){
+    lines.push("## Universal questions");
+    uni.forEach(function(u){ lines.push("[ ] " + u.label); });
+    lines.push("");
+  }
+  lines.push("Reminder: generic education only, no vendor data, not financial advice.");
+  return lines.join("\n");
+}
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function money(n){ return n > 0 && n < 0.01 ? n.toFixed(4) : n.toFixed(2); }
+
+/* DOM wiring — textContent only, no markup injection */
+var state = {need:"all", selected:{}, universal:{}};
+UNIVERSAL.forEach(function(u){ state.universal[u.id] = true; });
+
+function el(tag, text, className){
+  var node = document.createElement(tag);
+  if(text != null) node.textContent = text;
+  if(className) node.className = className;
+  return node;
+}
+function listBlock(parent, heading, items){
+  parent.appendChild(el("h3", heading));
+  var ul = el("ul", null, "tight");
+  items.forEach(function(item){ ul.appendChild(el("li", item)); });
+  parent.appendChild(ul);
+}
+
+var filtersEl = document.getElementById("filters");
+NEEDS.forEach(function(n){
+  var btn = el("button", n.label);
+  btn.type = "button";
+  btn.setAttribute("aria-pressed", String(state.need === n.id));
+  btn.addEventListener("click", function(){
+    state.need = n.id;
+    Array.prototype.forEach.call(filtersEl.children, function(b, i){
+      b.setAttribute("aria-pressed", String(NEEDS[i].id === n.id));
+    });
+    renderCards();
+  });
+  filtersEl.appendChild(btn);
+});
+
+function renderCards(){
+  var shown = filterArchetypes(state.need);
+  var wrap = document.getElementById("cards");
+  wrap.textContent = "";
+  shown.forEach(function(a){
+    var card = el("article", null, "archetype");
+    card.appendChild(el("h3", a.name));
+    card.appendChild(el("p", a.blurb, "small"));
+    var tags = el("p");
+    a.needs.forEach(function(id){
+      var need = NEEDS.filter(function(n){ return n.id === id; })[0];
+      tags.appendChild(el("span", need ? need.label : id, "tag"));
+    });
+    card.appendChild(tags);
+    listBlock(card, "Limits to check", a.limits);
+    listBlock(card, "Expiry traps", a.expiry);
+    listBlock(card, "Data-use questions", a.data);
+    card.appendChild(el("h3", "Upgrade trigger"));
+    card.appendChild(el("p", a.upgrade[0]));
+    var toggle = el("button", state.selected[a.id] ? "✓ In my checklist" : "Add to checklist");
+    toggle.type = "button";
+    toggle.setAttribute("aria-pressed", String(!!state.selected[a.id]));
+    toggle.setAttribute("aria-label", "Add " + a.name + " to checklist");
+    toggle.addEventListener("click", function(){
+      state.selected[a.id] = !state.selected[a.id];
+      toggle.textContent = state.selected[a.id] ? "✓ In my checklist" : "Add to checklist";
+      toggle.setAttribute("aria-pressed", String(!!state.selected[a.id]));
+      renderChecklist();
+    });
+    card.appendChild(toggle);
+    wrap.appendChild(card);
+  });
+  document.getElementById("filterStatus").textContent =
+    "Showing " + shown.length + " of " + ARCHETYPES.length + " archetypes.";
+}
+
+var universalEl = document.getElementById("universalChecks");
+UNIVERSAL.forEach(function(u){
+  var row = el("div", null, "checkrow");
+  var box = document.createElement("input");
+  box.type = "checkbox"; box.id = "uni-" + u.id; box.checked = true;
+  box.addEventListener("change", function(){
+    state.universal[u.id] = box.checked;
+    renderChecklist();
+  });
+  var label = el("label", u.label);
+  label.htmlFor = box.id;
+  row.appendChild(box); row.appendChild(label);
+  universalEl.appendChild(row);
+});
+
+function renderChecklist(){
+  var selectedIds = ARCHETYPES.filter(function(a){ return state.selected[a.id]; })
+    .map(function(a){ return a.id; });
+  var universalIds = UNIVERSAL.filter(function(u){ return state.universal[u.id]; })
+    .map(function(u){ return u.id; });
+  document.getElementById("checklistOut").value = buildChecklist(selectedIds, universalIds);
+}
+
+function trapInputs(){
+  return {
+    users: document.getElementById("usersNum").value,
+    perUser: document.getElementById("reqNum").value,
+    unit: document.getElementById("unitNum").value,
+    free: document.getElementById("freeNum").value
+  };
+}
+function renderTrap(){
+  var t = computeTrap(trapInputs());
+  document.getElementById("statTotal").textContent = fmt(t.total);
+  document.getElementById("statBillable").textContent = fmt(t.billable);
+  document.getElementById("statCost").textContent = money(t.cost);
+  document.getElementById("statCover").textContent = t.cover.toFixed(1) + "%";
+  document.getElementById("statBreak").textContent =
+    isFinite(t.breakEven) ? fmt(t.breakEven) : "—";
+  document.getElementById("statTen").textContent = money(t.tenCost);
+  var status = document.getElementById("trapStatus");
+  if(t.total === 0){
+    status.className = "alert ok";
+    status.textContent = "No usage entered yet. Add users and requests to see where free runs out.";
+  } else if(t.over){
+    status.className = "alert";
+    status.textContent = "⚠ Past the free allowance: " + fmt(t.billable) +
+      " billable requests, about " + money(t.cost) + " per month at your unit cost. " +
+      "Free covers " + t.cover.toFixed(1) + "% of this usage.";
+  } else {
+    status.className = "alert ok";
+    status.textContent = "✓ Inside the free allowance at this size — " +
+      fmt(t.free - t.total) + " free requests to spare. Check the 10× line before you celebrate.";
+  }
+}
+["usersNum","reqNum","unitNum","freeNum"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", renderTrap);
+});
+document.getElementById("trapForm").addEventListener("submit", function(e){ e.preventDefault(); });
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var box = document.getElementById("checklistOut");
+  var done = function(msg){ document.getElementById("copyStatus").textContent = msg; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+document.getElementById("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+
+renderCards(); renderChecklist(); renderTrap();
+</script>
+</body>
+</html>

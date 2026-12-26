@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="description" content="A private, client-side playground that approximates how text breaks into tokens and what those tokens might cost.">
+<title>Tokenizer Playground — ThinkMax private staging</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/tokenizer-playground/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Tokenizer Playground — ThinkMax private staging">
+<meta property="og:description" content="A private, client-side playground that approximates how text breaks into tokens and what those tokens might cost.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/tokenizer-playground/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tokenizer Playground — ThinkMax private staging">
+<meta name="twitter:description" content="A private, client-side playground that approximates how text breaks into tokens and what those tokens might cost.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#f6f4ee; --surface:#fffdf8; --surface-2:#efeadf; --text:#191c20; --muted:#454b54;
+    --border:#8a8172; --accent:#0a4d8c; --accent-text:#ffffff; --focus:#b34700;
+    --word:#dcebfd; --word-text:#12365e; --sub:#f3dfba; --sub-text:#5c3a00;
+    --num:#d9efd8; --num-text:#174d1e; --sym:#f5d7dc; --sym-text:#671c2a;
+    --space:#e6e2d8; --space-text:#3f3a30; --uni:#e7dcf7; --uni-text:#43246e;
+    --shadow:0 10px 30px rgba(25,28,32,.10); --radius:16px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#111418; --surface:#1a1e24; --surface-2:#232932; --text:#f2f3f5; --muted:#c3c9d2;
+      --border:#7d8794; --accent:#8ec5ff; --accent-text:#0b1c30; --focus:#ffb26b;
+      --word:#17365c; --word-text:#d9ebff; --sub:#5a3d0d; --sub-text:#ffe3ae;
+      --num:#1d4a24; --num-text:#d8f5d8; --sym:#5e2230; --sym-text:#ffdbe1;
+      --space:#33302a; --space-text:#f0eadc; --uni:#402a68; --uni-text:#eadfff;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#111418; --surface:#1a1e24; --surface-2:#232932; --text:#f2f3f5; --muted:#c3c9d2;
+    --border:#7d8794; --accent:#8ec5ff; --accent-text:#0b1c30; --focus:#ffb26b;
+    --word:#17365c; --word-text:#d9ebff; --sub:#5a3d0d; --sub-text:#ffe3ae;
+    --num:#1d4a24; --num-text:#d8f5d8; --sym:#5e2230; --sym-text:#ffdbe1;
+    --space:#33302a; --space-text:#f0eadc; --uni:#402a68; --uni-text:#eadfff;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .wrap{width:min(1120px,100% - 32px);margin:0 auto;padding:28px 0 48px}
+  header{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+  .eyebrow{margin:0 0 6px;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+  h1{margin:0;font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+  .lede{max-width:68ch;margin:12px 0 0;color:var(--muted);font-size:1.06rem}
+  .badge{display:inline-block;margin-top:14px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-weight:700;font-size:.9rem}
+  button,input,textarea{font:inherit;color:inherit}
+  button{min-height:44px;padding:9px 14px;border:1px solid var(--border);border-radius:999px;background:var(--surface);cursor:pointer;font-weight:650}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px;min-width:0}
+  h2{margin:0 0 8px;font-size:1.35rem;line-height:1.2}
+  h3{margin:0 0 6px;font-size:1.05rem}
+  .hint,.small{color:var(--muted);font-size:.94rem}
+  .hint{margin:0 0 14px}
+  label{font-weight:700;display:block;margin-bottom:7px}
+  textarea{width:100%;min-height:150px;resize:vertical;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--bg);line-height:1.5}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .presets button{font-size:.92rem}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+  .stat{background:var(--surface-2);border-radius:12px;padding:12px 10px;text-align:center;min-width:0}
+  .stat strong{display:block;font-size:1.45rem;line-height:1.15;overflow-wrap:anywhere}
+  .stat span{color:var(--muted);font-size:.82rem;font-weight:650}
+  .cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+  .cost-grid label{font-size:.92rem}
+  input[type="number"]{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}
+  .cost-out{margin:14px 0 0;padding:13px;background:var(--surface-2);border-radius:12px}
+  .cost-out p{margin:4px 0}
+  .tokens{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-height:150px;padding:14px;border:1px dashed var(--border);border-radius:12px;background:var(--bg)}
+  .chip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;line-height:1.25;padding:5px 8px;border-radius:8px;border:1px solid var(--border);overflow-wrap:anywhere;white-space:pre-wrap}
+  .chip.cont{border-style:dashed}
+  .t-word{background:var(--word);color:var(--word-text)}
+  .t-subword{background:var(--sub);color:var(--sub-text)}
+  .t-number{background:var(--num);color:var(--num-text)}
+  .t-symbol{background:var(--sym);color:var(--sym-text)}
+  .t-space{background:var(--space);color:var(--space-text)}
+  .t-unicode{background:var(--uni);color:var(--uni-text)}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin:13px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.9rem}
+  .legend li{display:flex;align-items:center;gap:6px}
+  .swatch{width:16px;height:16px;border:1px solid var(--border);border-radius:4px;display:inline-block}
+  .compare{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .compare textarea{min-height:118px}
+  .compare .result{margin:10px 0 0;font-weight:700}
+  .cheapest{outline:3px solid var(--accent);outline-offset:3px;border-radius:12px}
+  .why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .card{background:var(--surface-2);border-radius:12px;padding:16px}
+  .card p{margin:0 0 12px;color:var(--muted)}
+  .card code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:750;min-height:44px;padding:10px 0}
+  footer{color:var(--muted);font-size:.94rem}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (max-width:820px){
+    .grid,.compare,.why{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    header{display:block}
+    header button{margin-top:16px}
+  }
+  @media (max-width:420px){
+    .wrap{width:calc(100% - 20px);padding-top:18px}
+    .panel{padding:16px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cost-grid{grid-template-columns:1fr}
+    .presets button{flex:1 1 42%}
+  }
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+  <!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Tokenizer playground</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+<header>
+    <div>
+      <p class="eyebrow">ThinkMax · private staging · 26 Dec 2026</p>
+      <h1>Tokenizer playground</h1>
+      <p class="lede">Type or paste text. See how it might break into tokens, why some text costs more than other text, and what a shorter phrasing saves.</p>
+      <span class="badge">Approximate simulation — not a real model tokenizer</span>
+    </div>
+    <button id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main id="main">
+    <div class="grid">
+      <section class="panel" aria-labelledby="inputHeading">
+        <h2 id="inputHeading">Your text</h2>
+        <p class="hint">Everything runs in this page. Nothing is sent, saved, or tracked. Refreshing clears it.</p>
+        <label for="inputText">Text to tokenize</label>
+        <textarea id="inputText" rows="7" spellcheck="false" aria-describedby="inputHelp">The quick brown fox jumps over the lazy dog. Tokens are pieces of text that a model reads.</textarea>
+        <p id="inputHelp" class="small">A single space before a word is shown attached to that word, as many real tokenizers do. Dashed chips are continuation pieces.</p>
+
+        <div class="presets" role="group" aria-label="Preset examples">
+          <button type="button" data-preset="plain">Plain English</button>
+          <button type="button" data-preset="verbose">Verbose request</button>
+          <button type="button" data-preset="code">Code</button>
+          <button type="button" data-preset="json">JSON</button>
+          <button type="button" data-preset="emoji">Emoji</button>
+          <button type="button" data-preset="rare">Rare words</button>
+          <button type="button" data-preset="numbers">IDs &amp; numbers</button>
+          <button type="button" id="clearBtn">Clear</button>
+        </div>
+
+        <div class="stats" aria-label="Text statistics">
+          <div class="stat"><strong id="statTokens">0</strong><span>tokens (approx.)</span></div>
+          <div class="stat"><strong id="statChars">0</strong><span>characters</span></div>
+          <div class="stat"><strong id="statRatio">—</strong><span>chars / token</span></div>
+          <div class="stat"><strong id="statWords">0</strong><span>words</span></div>
+          <div class="stat"><strong id="statBytes">0</strong><span>UTF-8 bytes</span></div>
+        </div>
+        <p id="liveSummary" class="sr-only" aria-live="polite"></p>
+
+        <h3>Estimated cost</h3>
+        <p class="small">Prices are examples you can edit. Check your provider's current price list before budgeting. This counts input text only.</p>
+        <div class="cost-grid">
+          <div>
+            <label for="priceA">Price A, $ per 1M tokens</label>
+            <input id="priceA" type="number" min="0" step="0.01" value="2.50" inputmode="decimal">
+          </div>
+          <div>
+            <label for="priceB">Price B, $ per 1M tokens</label>
+            <input id="priceB" type="number" min="0" step="0.01" value="0.50" inputmode="decimal">
+          </div>
+          <div>
+            <label for="copies">Copies / requests</label>
+            <input id="copies" type="number" min="1" step="1" value="1000" inputmode="numeric">
+          </div>
+        </div>
+        <div class="cost-out" aria-label="Cost estimate">
+          <p id="costOnce">Once: —</p>
+          <p id="costMany">For all copies: —</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="breakdownHeading">
+        <h2 id="breakdownHeading">Approximate breakdown</h2>
+        <p class="hint">Common words stay whole. Longer or rarer words split into smaller pieces, the way byte-pair encoding (BPE) tends to behave. Exact splits differ by model.</p>
+        <div id="tokens" class="tokens" aria-label="Token chips"></div>
+        <p id="tokenNote" class="small"></p>
+        <ul class="legend" aria-label="Token type legend">
+          <li><span class="swatch t-word"></span>Common word</li>
+          <li><span class="swatch t-subword"></span>Subword piece</li>
+          <li><span class="swatch t-number"></span>Number</li>
+          <li><span class="swatch t-symbol"></span>Punctuation / symbol</li>
+          <li><span class="swatch t-space"></span>Space / line break</li>
+          <li><span class="swatch t-unicode"></span>Emoji / Unicode</li>
+        </ul>
+        <details>
+          <summary>How this estimate works, and its limits</summary>
+          <p>This page uses a small hand-written heuristic, not a trained vocabulary. It keeps a list of common English words whole, splits other words into familiar-looking chunks of roughly 3–4 letters, splits numbers into groups of up to three digits, and treats most punctuation, symbols, and emoji code points as their own tokens.</p>
+          <p>Real tokenizers learn their pieces from training data, so they merge whatever was frequent there — including some code, names, and non-English text this page will over-split, and some odd strings this page will under-split. Use the counts to build intuition and compare phrasings, not to predict an invoice. For an exact count, use the tokenizer for the model you will actually call.</p>
+        </details>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="compareHeading">
+      <h2 id="compareHeading">Same meaning, different phrasing</h2>
+      <p class="hint">Edit any version. Shorter is not always better: tone, clarity, and missing detail are real costs too. The cheapest version is outlined.</p>
+      <div class="compare">
+        <div id="compareBox0">
+          <label for="compare0">A · Verbose and polite</label>
+          <textarea id="compare0" rows="5">I would really appreciate it if you could please take a moment to review the attached document and let me know your thoughts at your earliest convenience.</textarea>
+          <p class="result" id="compareResult0"></p>
+        </div>
+        <div id="compareBox1">
+          <label for="compare1">B · Plain and direct</label>
+          <textarea id="compare1" rows="5">Please review the attached document and share your thoughts.</textarea>
+          <p class="result" id="compareResult1"></p>
+        </div>
+        <div id="compareBox2">
+          <label for="compare2">C · Terse</label>
+          <textarea id="compare2" rows="5">Please review and comment.</textarea>
+          <p class="result" id="compareResult2"></p>
+        </div>
+      </div>
+      <p id="compareSummary" class="cost-out"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="whyHeading">
+      <h2 id="whyHeading">Why some text costs more</h2>
+      <p class="hint">A tokenizer spends its vocabulary on what it saw often. Anything unusual gets chopped into smaller pieces, and every piece is a token you pay for and the model must process.</p>
+      <div class="why">
+        <article class="card">
+          <h3>Code</h3>
+          <p>Brackets, operators, indentation, and names like <code>calculateTotalPrice</code> rarely appear in plain prose, so they split apart. Pretty-printed code also pays for its spaces and line breaks.</p>
+          <button type="button" data-preset="code">Try the code example</button>
+        </article>
+        <article class="card">
+          <h3>JSON</h3>
+          <p>Every quote, colon, comma, and brace can be its own token, and keys repeat in every record. Sending 1,000 records means sending <code>"user_id"</code> 1,000 times.</p>
+          <button type="button" data-preset="json">Try the JSON example</button>
+        </article>
+        <article class="card">
+          <h3>Emoji</h3>
+          <p>One visible emoji can be several Unicode code points: a base character plus skin tone, variation selector, or joined family members. Each part may cost a token.</p>
+          <button type="button" data-preset="emoji">Try the emoji example</button>
+        </article>
+        <article class="card">
+          <h3>Rare words, names &amp; IDs</h3>
+          <p>Unusual spellings, place names, random IDs, and long numbers have no ready-made piece, so they fragment into 2–4 character chunks. That is also why models miscount letters.</p>
+          <button type="button" data-preset="rare">Try the rare-words example</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="workedHeading">
+      <h2 id="workedHeading">Worked example</h2>
+      <p><strong>Scenario (fictional).</strong> A support team sends the same
+      templated prompt with every ticket — roughly 10,000 copies a month — and
+      wonders whether the polite preamble is worth what it costs. One engineer
+      rehearses the trim here before touching the real template.</p>
+      <ol>
+        <li>She pastes the current template into <em>Your text</em> and reads the
+        approximate breakdown: token count, characters per token, and which
+        chips are subword pieces rather than whole common words.</li>
+        <li>She sets the copies/requests count to 10,000 and the price fields to
+        her provider’s per-million-token rates, so the estimate shows one copy
+        and the monthly volume side by side.</li>
+        <li>In <em>Same meaning, different phrasing</em>, she puts the current
+        wording in the verbose box, a plain rewrite in the middle box, and the
+        tersest version she would still send to a customer in the third.</li>
+        <li>She picks the plain version if the saving is real but the terse one
+        drops tone or a needed detail — shorter is not automatically better.</li>
+      </ol>
+      <p><strong>Expected output.</strong> Three token counts with the cheapest
+      version outlined and the percentage saving against the longest, plus a
+      monthly cost estimate at her prices and volume. The numbers are this
+      page’s heuristic, not her model’s tokenizer, so she treats them as a
+      comparison between phrasings — “plain costs roughly X% less than verbose”
+      — and confirms the exact count with the real tokenizer before changing
+      the production template.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>26 Dec 2026. Single file, no external assets, no network calls, no storage. Counts are approximate and will not match any specific model's tokenizer.</p>
+  <!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</div>
+
+<script>
+"use strict";
+
+/* ---------- Approximate BPE-style heuristic (not a real tokenizer) ---------- */
+
+var COMMON = new Set(("the of and a an in is it you that he was for on are as with his they i at be this have from or one had by word but not what all were we when your can said there use each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live me back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home us move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world high every near add food between own below country plant last school father keep tree never start city earth eye light thought head under story saw left few while along might close something seem next hard open example begin life always those both paper together got group often run please review attached document share your thoughts comment token tokens text model reads quick brown fox jumps lazy dog pieces price cost total items user status pending family dinner tonight really appreciate moment earliest convenience function return reduce quantity tracking order calculate").split(" "));
+
+var PIECES = ["tion","sion","ness","ment","able","ible","ously","ing","est","ers","ied","ies","ous","ive","ity","ally","ful","less","and","the","ent","ion","for","her","ter","hat","tha","ere","ate","his","con","res","ver","all","ons","nce","men","ith","ted","pro","thi","wit","are","ess","not","was","ect","rea","com","per","int","sta","cti","ica","ist","ear","ain","one","our","iti","rat","pre","sub","over","under","out","re","un","dis","ly","ed","er","es","s"];
+PIECES.sort(function(a,b){ return b.length - a.length; });
+
+function splitWord(word){
+  /* camelCase identifiers break at the capital, as code-aware tokenizers tend to. */
+  var camel = word.match(/[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[A-Z]/g);
+  if (camel && camel.length > 1 && /[a-z][A-Z]/.test(word)){
+    var joined = [];
+    camel.forEach(function(part){ joined = joined.concat(splitWord(part)); });
+    return joined;
+  }
+  var lower = word.toLowerCase();
+  if (COMMON.has(lower) || word.length <= 4) return [word];
+  var allCaps = word === word.toUpperCase() && /[A-Z]/.test(word);
+  var rareLetters = /[qxzj]/i.test(word);
+  var chunkSize = (allCaps || rareLetters || word.length >= 11) ? 3 : 4;
+  var out = [], i = 0;
+  while (i < word.length){
+    var rest = word.slice(i), restLower = lower.slice(i), matched = null;
+    if (i > 0 || word.length > 7){
+      for (var p = 0; p < PIECES.length; p++){
+        var piece = PIECES[p];
+        if (piece.length >= 3 && restLower.indexOf(piece) === 0 && rest.length - piece.length !== 1){
+          matched = rest.slice(0, piece.length); break;
+        }
+      }
+    }
+    if (matched){ out.push(matched); i += matched.length; continue; }
+    var take = Math.min(chunkSize, rest.length);
+    if (rest.length - take === 1) take += 1; /* avoid a stranded single letter */
+    out.push(rest.slice(0, take)); i += take;
+  }
+  return out;
+}
+
+function isEmojiChar(ch){
+  var cp = ch.codePointAt(0);
+  return cp >= 0x1F000 || (cp >= 0x2600 && cp <= 0x27BF) || cp === 0xFE0F || cp === 0x200D ||
+         (cp >= 0x1F3FB && cp <= 0x1F3FF) || cp === 0x2764;
+}
+
+/* Returns [{text, type, cont}]. Concatenating every text reproduces the input. */
+function tokenize(text){
+  var chunks = [];
+  var re = /\s+|[A-Za-z]+|[0-9]+|./gsu, m;
+  while ((m = re.exec(text)) !== null) chunks.push(m[0]);
+
+  var tokens = [], pendingSpace = false;
+  function push(piece, type, cont){
+    if (pendingSpace){ piece = " " + piece; pendingSpace = false; }
+    tokens.push({ text: piece, type: type, cont: !!cont });
+  }
+
+  for (var i = 0; i < chunks.length; i++){
+    var chunk = chunks[i], next = chunks[i + 1];
+    if (/^\s+$/.test(chunk)){
+      if (chunk === " " && next && /^[A-Za-z0-9]/.test(next)){ pendingSpace = true; continue; }
+      /* Runs of spaces merge in groups of up to four; tabs/newlines stand alone. */
+      var j = 0;
+      while (j < chunk.length){
+        if (chunk[j] === " "){
+          var run = 0;
+          while (j + run < chunk.length && chunk[j + run] === " " && run < 4) run++;
+          push(chunk.slice(j, j + run), "space", false); j += run;
+        } else {
+          push(chunk[j], "space", false); j++;
+        }
+      }
+    } else if (/^[A-Za-z]+$/.test(chunk)){
+      var parts = splitWord(chunk);
+      for (var k = 0; k < parts.length; k++){
+        push(parts[k], parts.length === 1 ? "word" : "subword", k > 0);
+      }
+    } else if (/^[0-9]+$/.test(chunk)){
+      for (var n = 0; n < chunk.length; n += 3){
+        push(chunk.slice(n, n + 3), "number", n > 0);
+      }
+    } else if (isEmojiChar(chunk) || chunk.codePointAt(0) > 127){
+      push(chunk, "unicode", false);
+    } else {
+      push(chunk, "symbol", false);
+    }
+  }
+  if (pendingSpace) tokens.push({ text: " ", type: "space", cont: false });
+  return tokens;
+}
+
+function statsFor(text){
+  var tokens = tokenize(text);
+  var chars = Array.from(text).length;
+  var words = (text.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+  var bytes = 0;
+  for (var i = 0; i < text.length; i++){
+    var cp = text.codePointAt(i);
+    bytes += cp < 0x80 ? 1 : cp < 0x800 ? 2 : cp < 0x10000 ? 3 : 4;
+    if (cp > 0xFFFF) i++;
+  }
+  return { tokens: tokens, tokenCount: tokens.length, chars: chars, words: words, bytes: bytes,
+           ratio: tokens.length ? chars / tokens.length : 0 };
+}
+
+function money(v){
+  if (!isFinite(v) || v <= 0) return "$0.00";
+  var digits = v < 0.01 ? 6 : v < 1 ? 4 : 2;
+  return "$" + v.toFixed(digits);
+}
+
+/* ---------- Page wiring (browser only; skipped when tested under Node) ---------- */
+
+var PRESETS = {
+  plain: "The quick brown fox jumps over the lazy dog. Tokens are pieces of text that a model reads.",
+  verbose: "I would really appreciate it if you could please take a moment to review the attached document and let me know your thoughts at your earliest convenience.",
+  code: "function calculateTotal(items) {\n  return items.reduce((sum, item) => sum + item.price * item.quantity, 0);\n}",
+  json: '{"user_id": 48291037, "status": "pending_review", "items": [{"sku": "AX-991-QZ", "qty": 2}, {"sku": "BK-104-MN", "qty": 1}]}',
+  emoji: "Family dinner tonight 👨‍👩‍👧‍👦🎉🍜✨ See you at 7! ❤️",
+  rare: "Xylophonic quizzical zephyrs bewildered Dr. Featherstonehaugh in Llanfairpwllgwyngyll.",
+  numbers: "Order 884102937465, tracking 1Z999AA10123456784, total $1,248.99 on 2026-12-26."
+};
+
+if (typeof document !== "undefined"){
+  var $ = function(id){ return document.getElementById(id); };
+  var input = $("inputText"), liveTimer = null;
+  var MAX_CHIPS = 2000;
+
+  function displayText(t){
+    return t.replace(/ /g, "␣").replace(/\n/g, "↵").replace(/\t/g, "⇥").replace(/\r/g, "␍");
+  }
+  function spokenText(t){
+    if (/^\s+$/.test(t)) return t.replace(/ /g, "space ").replace(/\n/g, "line break ").replace(/\t/g, "tab ").trim();
+    return t.replace(/^ /, "space ");
+  }
+
+  function render(){
+    var text = input.value, s = statsFor(text);
+    $("statTokens").textContent = s.tokenCount.toLocaleString();
+    $("statChars").textContent = s.chars.toLocaleString();
+    $("statRatio").textContent = s.tokenCount ? s.ratio.toFixed(2) : "—";
+    $("statWords").textContent = s.words.toLocaleString();
+    $("statBytes").textContent = s.bytes.toLocaleString();
+
+    var box = $("tokens");
+    while (box.firstChild) box.removeChild(box.firstChild);
+    if (!s.tokenCount){
+      var empty = document.createElement("p");
+      empty.className = "hint"; empty.textContent = "Type something above, or pick a preset.";
+      box.appendChild(empty);
+    }
+    var shown = Math.min(s.tokenCount, MAX_CHIPS);
+    for (var i = 0; i < shown; i++){
+      var tok = s.tokens[i], chip = document.createElement("span");
+      chip.className = "chip t-" + tok.type + (tok.cont ? " cont" : "");
+      chip.textContent = displayText(tok.text); /* textContent only: input is never parsed as HTML */
+      chip.title = "Token " + (i + 1) + " · " + tok.type + (tok.cont ? " · continuation" : "");
+      chip.setAttribute("aria-label", "Token " + (i + 1) + ", " + tok.type + ": " + spokenText(tok.text));
+      box.appendChild(chip);
+    }
+    $("tokenNote").textContent = s.tokenCount > MAX_CHIPS
+      ? "Showing the first " + MAX_CHIPS.toLocaleString() + " of " + s.tokenCount.toLocaleString() + " tokens. Counts and cost still cover the full text."
+      : (s.tokenCount ? "␣ marks a space, ↵ a line break, ⇥ a tab." : "");
+
+    var priceA = Math.max(0, parseFloat($("priceA").value) || 0);
+    var priceB = Math.max(0, parseFloat($("priceB").value) || 0);
+    var copies = Math.max(1, Math.floor(parseFloat($("copies").value) || 1));
+    var onceA = s.tokenCount / 1e6 * priceA, onceB = s.tokenCount / 1e6 * priceB;
+    $("costOnce").textContent = "Once (" + s.tokenCount.toLocaleString() + " tokens): " +
+      money(onceA) + " at price A · " + money(onceB) + " at price B";
+    $("costMany").textContent = copies.toLocaleString() + " copies (" +
+      (s.tokenCount * copies).toLocaleString() + " tokens): " +
+      money(onceA * copies) + " at price A · " + money(onceB * copies) + " at price B";
+
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function(){
+      $("liveSummary").textContent = s.tokenCount + " approximate tokens, " + s.chars +
+        " characters, " + (s.tokenCount ? s.ratio.toFixed(2) : "0") + " characters per token.";
+    }, 600);
+  }
+
+  function renderCompare(){
+    var counts = [], i, s;
+    for (i = 0; i < 3; i++){
+      s = statsFor($("compare" + i).value);
+      counts.push(s.tokenCount);
+      $("compareResult" + i).textContent = s.tokenCount.toLocaleString() + " tokens · " +
+        s.chars.toLocaleString() + " characters · " +
+        (s.tokenCount ? s.ratio.toFixed(2) : "—") + " chars/token";
+    }
+    var min = Math.min.apply(null, counts), max = Math.max.apply(null, counts);
+    for (i = 0; i < 3; i++){
+      $("compareBox" + i).className = counts[i] === min && max > min ? "cheapest" : "";
+    }
+    var names = ["A", "B", "C"], cheapest = names[counts.indexOf(min)];
+    $("compareSummary").textContent = max === min
+      ? "All three versions cost the same under this estimate."
+      : "Cheapest: " + cheapest + " at " + min.toLocaleString() + " tokens — " +
+        Math.round((1 - min / max) * 100) + "% fewer than the longest version (" +
+        max.toLocaleString() + " tokens). At scale, that gap is the whole bill difference.";
+  }
+
+  input.addEventListener("input", render);
+  ["priceA", "priceB", "copies"].forEach(function(id){ $(id).addEventListener("input", render); });
+  [0, 1, 2].forEach(function(i){ $("compare" + i).addEventListener("input", renderCompare); });
+
+  document.querySelectorAll("[data-preset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      input.value = PRESETS[btn.getAttribute("data-preset")] || "";
+      render();
+      input.focus();
+      input.scrollIntoView({ block: "nearest" });
+    });
+  });
+  $("clearBtn").addEventListener("click", function(){ input.value = ""; render(); input.focus(); });
+
+  $("themeToggle").addEventListener("click", function(){
+    var root = document.documentElement;
+    var darkNow = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", darkNow ? "light" : "dark");
+    this.setAttribute("aria-pressed", String(!darkNow));
+    this.textContent = darkNow ? "Dark mode" : "Light mode";
+  });
+
+  render();
+  renderCompare();
+}
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { tokenize: tokenize, statsFor: statsFor, splitWord: splitWord, money: money, PRESETS: PRESETS };
+}
+</script>
+</body>
+</html>

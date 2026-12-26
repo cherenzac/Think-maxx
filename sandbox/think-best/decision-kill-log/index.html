@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A private single-file log for decide, kill, and park calls, with criteria, review dates, and Markdown export. Fictional sample entries.">
+<title>Decision Kill Log — Think Best</title>
+<!-- think-best-consistency:v1 head -->
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/decision-kill-log/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Decision Kill Log — Think Best">
+<meta property="og:description" content="A private single-file log for decide, kill, and park calls, with criteria, review dates, and Markdown export. Fictional sample entries.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/decision-kill-log/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Decision Kill Log — Think Best">
+<meta name="twitter:description" content="A private single-file log for decide, kill, and park calls, with criteria, review dates, and Markdown export. Fictional sample entries.">
+<!-- /think-best-consistency:v1 head -->
+<style>
+  :root{--paper:#faf5ea;--card:#fffdf7;--ink:#2b2118;--muted:#5c4a38;--rust:#8f2f0e;--rust-soft:#f3ddcf;--green:#14532d;--green-soft:#dcead9;--line:#d8c9ae;--focus:#7c2d12;color-scheme:light}
+  html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+  main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
+  h2{font-size:1.3rem;margin:0 0 10px} h3{margin:0 0 6px}
+  .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(60,40,10,.08)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.spacer{flex:1}
+  button{font:inherit;min-height:44px;min-width:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--rust);background:transparent;color:var(--rust);cursor:pointer;font-weight:700}
+  button:hover{background:var(--rust-soft)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] button.primary{color:#052e16}
+  @media (prefers-color-scheme:dark){html:not([data-theme="light"]) button.primary{color:#052e16}}
+  button[aria-pressed="true"]{background:var(--rust);color:var(--card)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  label{display:block;font-weight:700;margin:12px 0 4px}
+  input,select,textarea{width:100%;font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--muted);background:var(--card);color:var(--ink);min-height:44px}
+  textarea{min-height:84px} #export{min-height:180px;font-family:ui-monospace,Menlo,monospace;font-size:.92rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .small{color:var(--muted);font-size:.95rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:16px 0}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}.stat b{display:block;font-size:1.6rem;line-height:1.15}.stat span{color:var(--muted);font-size:.92rem}
+  .alert{border-radius:11px;padding:14px 16px;margin:16px 0;font-weight:700;background:var(--rust-soft);color:var(--rust);border:1.5px solid var(--rust)}
+  .alert.good{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .entry{border:1px solid var(--line);border-left:6px solid var(--muted);border-radius:11px;padding:16px;margin:14px 0;overflow-wrap:anywhere}
+  .entry.decide{border-left-color:var(--green)} .entry.kill{border-left-color:var(--rust)} .entry.park{border-left-color:var(--muted)}
+  .pill{display:inline-block;border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.88rem;text-transform:uppercase;letter-spacing:.05em}
+  .pill.decide{color:var(--green)} .pill.kill{color:var(--rust)} .pill.park{color:var(--muted)}
+  ul.criteria{list-style:none;padding:0;margin:8px 0}
+  ul.criteria label{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer;font-weight:400;margin:0;padding:6px 0}
+  input[type="checkbox"]{width:24px;height:24px;flex:0 0 24px;accent-color:var(--green);margin-top:2px;cursor:pointer}
+  code{overflow-wrap:anywhere}
+  footer{color:var(--muted);font-size:.92rem;margin-top:28px}
+  @media (max-width:560px){main{padding:18px 12px 44px}.card{padding:16px 14px}.grid{grid-template-columns:1fr}button{flex:1 1 auto}}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<main id="main">
+<!-- think-best-consistency:v1 top -->
+<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Decision Kill Log</span></nav>
+<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 top -->
+  <p class="kicker">Think Best · Tool 25</p>
+  <h1>Decision Kill Log</h1>
+  <p class="lede">Write the call down before momentum writes it for you. Every entry is a
+  <strong>decide</strong> (go), <strong>kill</strong> (stop), or <strong>park</strong> (wait) —
+  with the criteria that would change your mind and a date to look again.
+  Sample entries are fictional. Nothing is stored; export the Markdown to keep it.</p>
+
+  <div class="row">
+    <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
+    <span class="spacer"></span>
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+  </div>
+
+  <section class="card" aria-labelledby="add-h">
+    <h2 id="add-h">1. Add an entry</h2>
+    <div class="grid">
+      <div><label for="fTitle">Title</label><input id="fTitle" type="text" maxlength="120" placeholder="e.g. Fictional: launch the beta"></div>
+      <div><label for="fVerdict">Verdict</label>
+        <select id="fVerdict">
+          <option value="decide">Decide — go</option>
+          <option value="kill">Kill — stop</option>
+          <option value="park">Park — wait</option>
+        </select></div>
+      <div><label for="fReview">Review date</label><input id="fReview" type="date">
+        <p class="small">Required for decide and park. Optional for kill (a kill with no
+        review date is closed; with one, it can be revived).</p></div>
+      <div><label for="fOwner">Owner role (optional)</label><input id="fOwner" type="text" maxlength="60" placeholder="e.g. Product lead"></div>
+    </div>
+    <label for="fWhy">Why — the reasoning in two sentences</label>
+    <textarea id="fWhy" maxlength="600" placeholder="What evidence, cost, or constraint drives this call?"></textarea>
+    <label for="fCriteria">Criteria — one per line</label>
+    <textarea id="fCriteria" maxlength="1200" placeholder="Fictional example:&#10;At least 20 pilot users finish onboarding&#10;Support tickets stay under 5 per week"></textarea>
+    <p class="small">For decide: criteria that must hold to keep going. For kill: criteria that
+    would justify reviving it. For park: criteria that would un-park it. At least one required.</p>
+    <label for="fTrigger">Reversal trigger (optional)</label>
+    <input id="fTrigger" type="text" maxlength="200" placeholder="e.g. Revisit early if a competitor ships the same thing">
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="primary" id="addBtn">Add entry</button>
+      <button type="button" id="sampleBtn">Restore fictional samples</button>
+      <button type="button" id="clearBtn">Clear all entries</button>
+    </div>
+    <div id="formStatus" class="alert" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="log-h">
+    <h2 id="log-h">2. The log</h2>
+    <div class="grid">
+      <div><label for="refDate">Reference date (“today”)</label><input id="refDate" type="date" value="2026-12-26"></div>
+      <div><label for="filter">Show</label>
+        <select id="filter">
+          <option value="all">All verdicts</option><option value="decide">Decide only</option>
+          <option value="kill">Kill only</option><option value="park">Park only</option>
+          <option value="due">Review due or overdue</option>
+        </select></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">—</b><span>entries</span></div>
+      <div class="stat"><b id="statDecide">—</b><span>decide</span></div>
+      <div class="stat"><b id="statKill">—</b><span>kill</span></div>
+      <div class="stat"><b id="statPark">—</b><span>park</span></div>
+      <div class="stat"><b id="statDue">—</b><span>review due / overdue</span></div>
+    </div>
+    <div id="logStatus" class="alert" role="status" aria-live="polite"></div>
+    <div id="entries"></div>
+  </section>
+
+  <section class="card" aria-labelledby="export-h">
+    <h2 id="export-h">3. Export as Markdown</h2>
+    <p class="small">This page stores nothing. Copy this into your notes or repo to keep the log.
+    Criteria ticked in the log export as <code>[x]</code>.</p>
+    <label for="export">Markdown export</label>
+    <textarea id="export" readonly spellcheck="false"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="primary" id="copyBtn">Copy Markdown</button>
+      <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="example-h">
+    <h2 id="example-h">Worked example (fictional)</h2>
+    <p>The three sample entries loaded above are the worked example, at reference date
+    2026-12-26:</p>
+    <ol>
+      <li><strong>Decide — “Ship the fictional beta to 50 pilot users.”</strong> Review 2027-01-15,
+      so it is not due yet. One of its two criteria is ticked met; the other is the thing to
+      watch at review.</li>
+      <li><strong>Kill — “Fictional chat widget rebuild.”</strong> No review date, so it is closed.
+      Its criteria are revival conditions, not a to-do list: it only comes back if users ask
+      for it unprompted.</li>
+      <li><strong>Park — “Fictional offline mode.”</strong> Review 2026-12-20, which is before the
+      reference date, so it counts as the 1 overdue review in the stats. Parking without a
+      date would be a slow kill; the date forces the conversation.</li>
+    </ol>
+    <p>Try it: set the filter to “Review due or overdue” — only the parked entry remains.
+    Then tick its criterion and copy the Markdown; the tick exports as <code>[x]</code>.</p>
+  </section>
+
+  <section class="card" aria-labelledby="limits-h">
+    <h2 id="limits-h">Honest limits</h2>
+    <ul>
+      <li>A log records a call; it does not make the call right. Criteria quality is yours.</li>
+      <li>Nothing is saved. Refresh and your entries are gone unless you copied the Markdown.</li>
+      <li>Review dates only flag against the reference date you set — no reminders are sent.</li>
+      <li>Ticking a criterion met is an assertion, not evidence. Link proof in the “why” if it matters.</li>
+      <li>Sample entries, dates, and numbers are fictional.</li>
+    </ul>
+    <div class="row">
+      <button type="button" id="testBtn">Run self-tests</button>
+      <span id="testStatus" role="status" aria-live="polite" class="small"></span>
+    </div>
+    <ul id="testList" class="small"></ul>
+  </section>
+
+  <footer>Think Best · Decision Kill Log · 2026-12-26.
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<!-- /think-best-consistency:v1 footer -->
+</footer>
+</main>
+
+<script>
+"use strict";
+/* Pure logic (also exercised by the self-tests / test harness) */
+var VERDICTS = ["decide","kill","park"];
+var DAY_MS = 86400000;
+function parseDate(text){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(text||""))) return null;
+  var p = String(text).split("-").map(Number);
+  var ms = Date.UTC(p[0], p[1]-1, p[2]);
+  var d = new Date(ms);
+  if(d.getUTCFullYear()!==p[0] || d.getUTCMonth()!==p[1]-1 || d.getUTCDate()!==p[2]) return null;
+  return ms;
+}
+function parseCriteria(text){
+  return String(text||"").split(/\r?\n/).map(function(s){return s.trim();})
+    .filter(Boolean).slice(0,20).map(function(s){return {text:s.slice(0,200), met:false};});
+}
+function validateEntry(e){
+  var errors = [];
+  if(!e.title || !e.title.trim()) errors.push("Give the entry a title.");
+  if(VERDICTS.indexOf(e.verdict) === -1) errors.push("Pick decide, kill, or park.");
+  if(!e.criteria || e.criteria.length === 0)
+    errors.push("Add at least one criterion — a call with no criteria cannot be revisited honestly.");
+  if(e.verdict !== "kill" && !e.review) errors.push("Decide and park entries need a review date.");
+  if(e.review && parseDate(e.review) === null) errors.push("Review date must be a real YYYY-MM-DD date.");
+  return errors;
+}
+/* state: closed (kill, no date) | scheduled | due-today | overdue | no-date */
+function reviewState(entry, refText){
+  if(!entry.review) return entry.verdict === "kill" ? "closed" : "no-date";
+  var ref = parseDate(refText), rev = parseDate(entry.review);
+  if(ref === null || rev === null) return "no-date";
+  var days = Math.round((rev - ref) / DAY_MS);
+  if(days < 0) return "overdue";
+  if(days === 0) return "due-today";
+  return "scheduled";
+}
+function daysUntilReview(entry, refText){
+  var ref = parseDate(refText), rev = parseDate(entry.review||"");
+  if(ref === null || rev === null) return null;
+  return Math.round((rev - ref) / DAY_MS);
+}
+function summarize(entries, refText){
+  var s = {total:entries.length, decide:0, kill:0, park:0, due:0, closed:0};
+  entries.forEach(function(e){
+    s[e.verdict]++;
+    var st = reviewState(e, refText);
+    if(st === "overdue" || st === "due-today") s.due++;
+    if(st === "closed") s.closed++;
+  });
+  return s;
+}
+function mdText(s){ return String(s||"").replace(/\r?\n/g," ").trim(); }
+function toMarkdown(entries, refText){
+  var s = summarize(entries, refText);
+  var lines = ["## Decision kill log — reference date " + refText, "",
+    s.total + " entr" + (s.total===1?"y":"ies") + ": " + s.decide + " decide, " +
+    s.kill + " kill, " + s.park + " park; " + s.due + " review(s) due or overdue.", ""];
+  entries.forEach(function(e){
+    lines.push("### [" + e.verdict.toUpperCase() + "] " + mdText(e.title));
+    lines.push("- Review: " + (e.review || "none (closed)") +
+      " (" + reviewState(e, refText) + ")" + (e.owner ? " · Owner: " + mdText(e.owner) : ""));
+    if(e.why) lines.push("- Why: " + mdText(e.why));
+    if(e.trigger) lines.push("- Reversal trigger: " + mdText(e.trigger));
+    lines.push("- Criteria:");
+    e.criteria.forEach(function(c){
+      lines.push("  - [" + (c.met ? "x" : " ") + "] " + mdText(c.text));
+    });
+    lines.push("");
+  });
+  return lines.join("\n").trimEnd() + "\n";
+}
+var SAMPLES = [
+  {title:"Ship the fictional beta to 50 pilot users", verdict:"decide", review:"2027-01-15",
+   owner:"Product lead", why:"Fictional pilot interviews show the core flow works; a small cohort bounds the blast radius.",
+   trigger:"Revisit early if pilot churn exceeds 20% in week one.",
+   criteria:[{text:"At least 20 pilot users finish onboarding",met:true},
+             {text:"Support tickets stay under 5 per week",met:false}]},
+  {title:"Fictional chat widget rebuild", verdict:"kill", review:"", owner:"",
+   why:"Fictional usage data: under 1% of sessions open it, and it blocks the accessibility pass.",
+   trigger:"", criteria:[{text:"Users ask for it unprompted in 10+ interviews",met:false}]},
+  {title:"Fictional offline mode", verdict:"park", review:"2026-12-20", owner:"Engineering lead",
+   why:"Valuable but not blocking the fictional beta; sync conflicts are unsolved.",
+   trigger:"Un-park if a pilot customer requires it to renew.",
+   criteria:[{text:"A conflict-resolution approach is prototyped",met:false},
+             {text:"Beta retention holds for 4 weeks",met:false}]}
+];
+function cloneSamples(){ return JSON.parse(JSON.stringify(SAMPLES)); }
+
+function runSelfTests(){
+  var out = [];
+  function check(name, ok){ out.push({name:name, ok:!!ok}); }
+  check("validate: decide without review date fails",
+    validateEntry({title:"x",verdict:"decide",review:"",criteria:[{text:"c"}]}).length > 0);
+  check("validate: kill without review date passes",
+    validateEntry({title:"x",verdict:"kill",review:"",criteria:[{text:"c"}]}).length === 0);
+  check("validate: no criteria fails",
+    validateEntry({title:"x",verdict:"park",review:"2027-01-01",criteria:[]}).length > 0);
+  check("validate: fake date 2026-02-30 fails",
+    validateEntry({title:"x",verdict:"park",review:"2026-02-30",criteria:[{text:"c"}]}).length > 0);
+  check("reviewState: past date is overdue",
+    reviewState({verdict:"park",review:"2026-12-20"}, "2026-12-26") === "overdue");
+  check("reviewState: kill with no date is closed",
+    reviewState({verdict:"kill",review:""}, "2026-12-26") === "closed");
+  check("daysUntilReview: 2026-12-26 to 2027-01-15 is 20",
+    daysUntilReview({review:"2027-01-15"}, "2026-12-26") === 20);
+  var s = summarize(cloneSamples(), "2026-12-26");
+  check("samples summarize to 1/1/1 with 1 due",
+    s.total===3 && s.decide===1 && s.kill===1 && s.park===1 && s.due===1 && s.closed===1);
+  var md = toMarkdown(cloneSamples(), "2026-12-26");
+  check("markdown has verdicts and ticked criterion",
+    md.indexOf("[DECIDE]")!==-1 && md.indexOf("[KILL]")!==-1 &&
+    md.indexOf("- [x] At least 20 pilot users")!==-1);
+  check("parseCriteria trims and drops blanks",
+    parseCriteria(" a \n\n b ").length === 2);
+  return out;
+}
+if(typeof module!=="undefined" && module.exports){
+  module.exports={VERDICTS:VERDICTS,parseDate:parseDate,parseCriteria:parseCriteria,
+    validateEntry:validateEntry,reviewState:reviewState,daysUntilReview:daysUntilReview,
+    summarize:summarize,toMarkdown:toMarkdown,SAMPLES:SAMPLES,runSelfTests:runSelfTests};
+}
+
+/* DOM wiring */
+if(typeof document!=="undefined"){
+var entries = cloneSamples();
+function el(id){ return document.getElementById(id); }
+function refText(){ return el("refDate").value || "2026-12-26"; }
+
+function render(){
+  var ref = refText();
+  var s = summarize(entries, ref);
+  el("statTotal").textContent = String(s.total);
+  el("statDecide").textContent = String(s.decide);
+  el("statKill").textContent = String(s.kill);
+  el("statPark").textContent = String(s.park);
+  el("statDue").textContent = String(s.due);
+  var status = el("logStatus");
+  if(s.total === 0){
+    status.className = "alert";
+    status.textContent = "No entries. Add one above, or restore the fictional samples.";
+  } else if(s.due > 0){
+    status.className = "alert";
+    status.textContent = s.due + " review(s) due or overdue at " + ref +
+      ". A parked or decided call past its date is a decision you are making by default.";
+  } else {
+    status.className = "alert good";
+    status.textContent = "No reviews due at " + ref + ". " + s.closed + " kill(s) closed with no review date.";
+  }
+  var filter = el("filter").value;
+  var box = el("entries");
+  box.textContent = "";
+  var shown = 0;
+  entries.forEach(function(e, i){
+    var state = reviewState(e, ref);
+    if(filter === "due" && state !== "overdue" && state !== "due-today") return;
+    if(filter !== "all" && filter !== "due" && e.verdict !== filter) return;
+    shown++;
+    var card = document.createElement("article");
+    card.className = "entry " + e.verdict;
+    var head = document.createElement("div"); head.className = "row";
+    var pill = document.createElement("span"); pill.className = "pill " + e.verdict;
+    pill.textContent = e.verdict;
+    var h = document.createElement("h3"); h.textContent = e.title;
+    head.appendChild(pill); head.appendChild(h);
+    card.appendChild(head);
+    var meta = document.createElement("p"); meta.className = "small";
+    var days = daysUntilReview(e, ref);
+    meta.textContent = "Review: " + (e.review || "none — closed") + " · " + state +
+      (days === null ? "" : days < 0 ? " (" + Math.abs(days) + " day(s) ago)" :
+        days === 0 ? " (today)" : " (in " + days + " day(s))") +
+      (e.owner ? " · Owner: " + e.owner : "");
+    card.appendChild(meta);
+    if(e.why){ var w = document.createElement("p"); w.textContent = e.why; card.appendChild(w); }
+    if(e.trigger){
+      var t = document.createElement("p"); t.className = "small";
+      t.textContent = "Reversal trigger: " + e.trigger; card.appendChild(t);
+    }
+    var ul = document.createElement("ul"); ul.className = "criteria";
+    e.criteria.forEach(function(c, j){
+      var li = document.createElement("li");
+      var label = document.createElement("label");
+      var boxEl = document.createElement("input");
+      boxEl.type = "checkbox"; boxEl.checked = c.met;
+      boxEl.setAttribute("aria-label", "Criterion met: " + c.text);
+      boxEl.addEventListener("change", function(){ entries[i].criteria[j].met = boxEl.checked; render(); });
+      var span = document.createElement("span");
+      span.textContent = c.text + (c.met ? " — met" : " — not met yet");
+      label.appendChild(boxEl); label.appendChild(span);
+      li.appendChild(label); ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    var del = document.createElement("button");
+    del.type = "button"; del.textContent = "Delete this entry";
+    del.setAttribute("aria-label", "Delete entry: " + e.title);
+    del.addEventListener("click", function(){ entries.splice(i,1); render(); });
+    card.appendChild(del);
+    box.appendChild(card);
+  });
+  if(shown === 0 && s.total > 0){
+    var none = document.createElement("p"); none.className = "small";
+    none.textContent = "No entries match this filter.";
+    box.appendChild(none);
+  }
+  el("export").value = toMarkdown(entries, ref);
+}
+
+el("addBtn").addEventListener("click", function(){
+  var entry = {
+    title: el("fTitle").value.trim(), verdict: el("fVerdict").value,
+    review: el("fReview").value, owner: el("fOwner").value.trim(),
+    why: el("fWhy").value.trim(), trigger: el("fTrigger").value.trim(),
+    criteria: parseCriteria(el("fCriteria").value)
+  };
+  var errors = validateEntry(entry);
+  var st = el("formStatus"); st.hidden = false;
+  if(errors.length){
+    st.className = "alert"; st.textContent = errors.join(" ");
+    return;
+  }
+  entries.unshift(entry);
+  st.className = "alert good";
+  st.textContent = "Added [" + entry.verdict + "] " + entry.title +
+    ". Copy the Markdown below to keep it — this page stores nothing.";
+  el("fTitle").value = ""; el("fWhy").value = ""; el("fCriteria").value = "";
+  el("fTrigger").value = ""; el("fOwner").value = "";
+  render();
+});
+el("sampleBtn").addEventListener("click", function(){ entries = cloneSamples(); render(); });
+el("clearBtn").addEventListener("click", function(){ entries = []; render(); });
+el("refDate").addEventListener("input", render);
+el("filter").addEventListener("change", render);
+el("copyBtn").addEventListener("click", function(){
+  var box = el("export");
+  var done = function(m){ el("copyStatus").textContent = m; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(box.value).then(
+      function(){ done("Copied."); },
+      function(){ box.select(); done("Copy blocked — text selected, press Ctrl/Cmd+C."); });
+  } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
+});
+el("testBtn").addEventListener("click", function(){
+  var results = runSelfTests();
+  var passed = results.filter(function(r){return r.ok;}).length;
+  el("testStatus").textContent = passed + " of " + results.length + " self-tests passed.";
+  var ul = el("testList"); ul.textContent = "";
+  results.forEach(function(r){
+    var li = document.createElement("li");
+    li.textContent = (r.ok ? "✓ " : "✗ ") + r.name;
+    ul.appendChild(li);
+  });
+});
+el("themeBtn").addEventListener("click", function(e){
+  var osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var current = document.documentElement.getAttribute("data-theme") || (osDark ? "dark" : "light");
+  var next = current === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  e.currentTarget.setAttribute("aria-pressed", String(next === "dark"));
+  e.currentTarget.textContent = next === "dark" ? "Light mode" : "Dark mode";
+});
+render();
+}
+</script>
+</body>
+</html>
