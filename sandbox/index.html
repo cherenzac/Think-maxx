@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>ThinkMax — Daily AI Experiments Built in the Open</title>
@@ -13,22 +14,467 @@
 <meta property="og:title" content="ThinkMax — Daily AI Experiments Built in the Open">
 <meta property="og:description" content="One small working thing a day, one AI leadership story a day, and a feed of top AI activity. Built in the open, mistakes included.">
 <meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/">
-<link rel="stylesheet" href="assets/site.css">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ThinkMax — Daily AI Experiments Built in the Open">
+<meta name="twitter:description" content="One small working thing a day, one AI leadership story a day, and a feed of top AI activity. Built in the open, mistakes included.">
+<meta name="theme-color" content="#0e5a63">
+<meta name="robots" content="index,follow">
+<style>
+/* Inlined from assets/site.css Dec 26, 2026 so single-file preview renders in full color. Shared source kept at assets/site.css for publish. */
+
+/* ThinkMax design system v2 — workshop by the sea.
+   Warm cream paper, teak, rattan, deep teal, ocean, lush green, hibiscus.
+   Abstract theme only: no people, no photos, no personal identity.
+   See DESIGN.md. Zero external assets. */
+:root{
+  color-scheme:light dark;
+  --paper:#fbf6ec; --paper-2:#f3ead8; --card:#fffdf7;
+  --ink:#22302c; --muted:#55645c; --line:#e2d5bd; --line-strong:#8a6b48;
+  --teal:#0e5a63; --teal-deep:#0a454d; --ocean:#1b7f9e; --leaf:#2e7d4f;
+  --hibiscus:#c22f4e; --teak:#8a5a33; --rattan:#c9a06a; --sand:#efe3cb;
+  --green:var(--teal); --rust:var(--hibiscus); --focus:#0e5a63;
+  --on-teal:#ffffff;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 10px 30px rgba(90,64,32,.14),0 2px 6px rgba(90,64,32,.10);
+  --space:1rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#14201d; --paper-2:#1b2a26; --card:#1e2f2a;
+    --ink:#f2ead8; --muted:#b9c4b4; --line:#33473f; --line-strong:#c9a06a;
+    --teal:#57c2c9; --teal-deep:#8fd8dc; --ocean:#6fc3dd; --leaf:#7fc98f;
+    --hibiscus:#ff8fa5; --teak:#d9a86c; --rattan:#c9a06a; --sand:#24362f;
+    --green:var(--teal); --rust:var(--hibiscus); --focus:#8fd8dc; --on-teal:#0b2422;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:1.0625rem;line-height:1.65;
+  background:
+    radial-gradient(60rem 22rem at 85% -6rem,rgba(27,127,158,.20),transparent 60%),
+    radial-gradient(44rem 18rem at -8rem 4rem,rgba(46,125,79,.16),transparent 60%),
+    linear-gradient(180deg,var(--paper),var(--sand) 140%);}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem 4rem}
+.wrap-wide{max-width:64rem}
+a{color:var(--teal);text-underline-offset:.15em}
+a:hover{color:var(--teal-deep);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+::selection{background:var(--sand)}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.015em;margin:.4rem 0 .8rem;font-weight:700}
+h2{font-size:1.55rem;line-height:1.2;margin:2rem 0 .6rem}
+h3{font-size:1.12rem;margin:.2rem 0}
+.kicker{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hibiscus);margin:0}
+.lede,.deck{font-style:italic;color:var(--muted)}
+.lede{font-size:1.22rem;line-height:1.55}
+
+/* Masthead / top nav */
+.masthead{position:sticky;top:0;z-index:20;margin:0 -1.25rem 2rem;padding:.9rem 1.25rem .8rem;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.masthead .name{font-size:1.7rem;font-weight:700;line-height:1;display:flex;align-items:center;gap:.55rem}
+.masthead .name a{color:var(--ink);text-decoration:none}
+.masthead .strap{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:.35rem 0 0}
+.masthead nav{font-family:var(--sans);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin-top:.7rem}
+.masthead nav a{color:var(--ink);text-decoration:none;padding:.35rem .1rem;border-bottom:2px solid transparent;min-height:44px;display:inline-flex;align-items:center}
+.masthead nav a:hover{border-bottom-color:var(--rattan)}
+.masthead nav a[aria-current="page"]{border-bottom-color:var(--teal);font-weight:700}
+.logo-mark{flex:none}
+
+/* Hero: CSS sea, sun, palms abstract — no photos */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:3rem 2rem 2.6rem;margin-bottom:2rem;
+  color:#12312e;box-shadow:var(--shadow);
+  background:
+    radial-gradient(9rem 9rem at 82% 18%,rgba(255,214,140,.95),rgba(255,214,140,0) 62%),
+    linear-gradient(180deg,#bfe6ef 0%,#8fd0dd 34%,#2e93ad 58%,#0e5a63 100%)}
+.hero::before{content:"";position:absolute;inset:auto -10% -38% -10%;height:55%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(46,125,79,.85),rgba(46,125,79,0));}
+.hero::after{content:"";position:absolute;right:-3rem;top:-3rem;width:13rem;height:13rem;border-radius:50%;
+  background:repeating-conic-gradient(from 200deg,rgba(23,90,52,.55) 0 7deg,transparent 7deg 22deg);
+  -webkit-mask:radial-gradient(circle,transparent 34%,#000 35%);mask:radial-gradient(circle,transparent 34%,#000 35%)}
+.hero>*{position:relative;z-index:1}
+.hero h1{color:#102b28;max-width:16ch}
+.hero .lede{color:#1d4038;max-width:52ch}
+.hero .kicker{color:#8f1f3a}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;
+  background:var(--teal);color:var(--on-teal);font-family:var(--sans);font-weight:700;text-decoration:none;border:0;cursor:pointer;
+  box-shadow:0 6px 18px rgba(14,90,99,.35);transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--teal-deep);color:var(--on-teal);transform:translateY(-1px)}
+.btn.secondary{background:transparent;color:var(--teal);border:2px solid var(--teal);box-shadow:none}
+.hero .btn{background:#0e5a63;color:#fff}
+
+/* Cards, rows, shelf */
+.featured,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.5rem;box-shadow:var(--shadow);margin:1.4rem 0}
+.cols{display:grid;grid-template-columns:1fr;gap:1.2rem}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
+ol.index,ul.index{list-style:none;padding:0;margin:0}
+ol.index li,ul.index li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:1rem 1.15rem;margin:.7rem 0;box-shadow:0 3px 12px rgba(90,64,32,.08)}
+.row-head{display:flex;gap:1rem;align-items:baseline}
+.num,.rank{font-family:var(--mono);color:var(--hibiscus);font-weight:700;flex:none}
+.grow{flex:1}
+.meta,.small,.note,.updated,.counts,.showing,.total{font-family:var(--sans);font-size:.88rem;color:var(--muted)}
+.badge,.chip{display:inline-block;font-family:var(--sans);font-size:.78rem;font-weight:700;padding:.2rem .65rem;
+  border-radius:999px;background:var(--sand);color:var(--teal-deep);border:1px solid var(--line)}
+.score{font-family:var(--mono);font-weight:700;color:var(--teal)}
+.monogram{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;
+  background:linear-gradient(145deg,var(--ocean),var(--teal));color:#fff;font-family:var(--sans);font-weight:800}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.9rem;padding:1rem;border-radius:var(--radius);
+  background:linear-gradient(180deg,var(--paper-2),var(--sand));border:1px solid var(--line);box-shadow:inset 0 -14px 0 rgba(138,90,51,.35)}
+.book{border-radius:10px 14px 14px 10px;padding:1.1rem;color:#fff;text-decoration:none;min-height:8.5rem;
+  display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);font-family:var(--sans)}
+.book strong{font-family:var(--serif);font-size:1.25rem}
+.book span{font-size:.85rem;opacity:.92}
+.book.teal{background:linear-gradient(160deg,#146b74,#0a454d)} .book.leaf{background:linear-gradient(160deg,#357a4e,#1d5233)}
+.book.clay{background:linear-gradient(160deg,#a85b36,#743c20)} .book.ocean{background:linear-gradient(160deg,#227b9c,#124f68)}
+.book.plum{background:linear-gradient(160deg,#6d5570,#46354b)} .book.sandb{background:linear-gradient(160deg,#b08b57,#7d5c33)}
+
+/* Controls, filters, forms — match style */
+.controls,.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0;font-family:var(--sans)}
+button,input,select,textarea{font:inherit}
+button,.chip-btn{min-height:44px;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid var(--teal);
+  background:transparent;color:var(--teal);font-family:var(--sans);font-weight:700;cursor:pointer}
+button:hover,.chip-btn:hover{background:var(--sand)}
+button[aria-pressed="true"],button.active,.filters .active{background:var(--teal);color:var(--on-teal)}
+label{font-family:var(--sans);font-weight:700;font-size:.92rem;display:block;margin:.9rem 0 .35rem}
+input[type="text"],input[type="search"],input[type="email"],select,textarea{width:100%;min-height:48px;
+  padding:.7rem 1rem;border:1.5px solid var(--line-strong);border-radius:var(--radius-sm);
+  background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-offset:2px;border-color:var(--teal)}
+::placeholder{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;font-family:var(--sans);font-weight:700}
+.axes,.how,.summary{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem}
+.empty{font-style:italic;color:var(--muted)}
+
+/* Modal / dialog pattern */
+dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);
+  padding:1.8rem;max-width:min(34rem,92vw);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(18,38,34,.55);backdrop-filter:blur(3px)}
+dialog h2{margin-top:0}
+.modal-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+
+.site-footer{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid var(--line);
+  font-family:var(--sans);font-size:.9rem;color:var(--muted)}
+.skip{position:absolute;left:-999px;top:0;background:var(--teal);color:var(--on-teal);padding:.7rem 1.1rem;border-radius:0 0 12px 0;z-index:50}
+.skip:focus{left:0}
+@media(max-width:560px){.hero{padding:2.1rem 1.3rem}.masthead .name{font-size:1.45rem}body{font-size:1rem}}
+
+/* Color-forward pass Dec 26: visible immediately, even single-file */
+.masthead nav{gap:.45rem}
+.masthead nav a{background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem}
+.masthead nav a:hover{background:var(--paper-2);border-color:var(--rattan)}
+.masthead nav a[aria-current="page"]{background:var(--teal);color:var(--on-teal);border-color:var(--teal)}
+h2{color:var(--teal-deep)}
+.featured{border-top:6px solid var(--hibiscus)}
+.card{border-top:6px solid var(--ocean)}
+ol.index li,ul.index li{border-left:6px solid var(--teal)}
+ol.index li:nth-child(3n+2),ul.index li:nth-child(3n+2){border-left-color:var(--hibiscus)}
+ol.index li:nth-child(3n),ul.index li:nth-child(3n){border-left-color:var(--leaf)}
+.hero{border:1px solid rgba(14,90,99,.35)}
+.site-footer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.4rem;box-shadow:var(--shadow)}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-weight:700}
+
+
+/* Beach scene home Dec 26 */
+.scene-wrap{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:1rem;background:#bfe6ef}
+.scene{display:block;width:100%;height:auto}
+.scene .hot{cursor:pointer}
+.scene .hot:hover rect,.scene .hot:focus-visible rect{stroke:#fff;stroke-width:3}
+.scene .hot:focus{outline:none}
+.scene .hot:focus-visible{outline:3px solid #c22f4e;outline-offset:2px}
+.svg-title{font-family:Georgia,serif;font-size:54px;font-weight:700;fill:#102b28}
+.svg-deck{font-family:Georgia,serif;font-style:italic;font-size:25px;fill:#1d4038}
+.svg-kicker{font-family:system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:4px;fill:#8f1f3a}
+.svg-label{font-family:system-ui,sans-serif;font-size:17px;font-weight:700;fill:#fff}
+.svg-shelf-label{font-family:system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;fill:#f3d9a4;text-transform:uppercase}
+.svg-spine{font-family:system-ui,sans-serif;font-size:10px;font-weight:700;fill:#fff;text-anchor:end}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
+.palm{transform-origin:120px 90px;animation:sway 7s ease-in-out infinite}
+.boat{animation:bob 5s ease-in-out infinite}
+.lamp-glow{animation:glow 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.palm,.boat,.lamp-glow{animation:none}}
+.scene-hint{font-family:var(--sans);font-size:.92rem;color:var(--muted);margin:.2rem 0 1.6rem}
+#scene-tip{position:fixed;z-index:60;pointer-events:none;background:#102b28;color:#fff;font-family:var(--sans);font-size:.88rem;font-weight:700;padding:.45rem .8rem;border-radius:999px;opacity:0;transition:opacity .12s}
+#scene-tip.show{opacity:1}
+.cupboard-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:1rem 0 2rem}
+.cup-group{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:var(--radius-sm);padding:1rem 1.1rem}
+.cup-group:nth-child(2){border-top-color:var(--hibiscus)}.cup-group:nth-child(3){border-top-color:var(--leaf)}
+.cup-group:nth-child(4){border-top-color:var(--rattan)}.cup-group:nth-child(5){border-top-color:var(--ocean)}
+.cup-group ul{margin:.4rem 0 0;padding-left:1.1rem}.cup-group li{margin:.3rem 0}
+dialog .modal-list{padding-left:1.2rem}dialog .modal-list li{margin:.35rem 0}
+/* First-visit flow Dec 26 */
+.crumbs{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin:0 0 1rem}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0}
+.crumbs li+li::before{content:"›";margin-right:.4rem;color:var(--muted)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+.hint-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin:.7rem 0 .4rem;font-family:var(--sans)}
+.hint-chips .hint-label{align-self:center;font-weight:700;font-size:.92rem}
+.hint-chip{min-height:48px;padding:.6rem 1.05rem;border-radius:999px;border:1.5px solid var(--teal);
+  background:var(--card);color:var(--teal-deep);font-family:var(--sans);font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.hint-chip:hover{background:var(--sand)}
+.hint-chip .dot{width:.65rem;height:.65rem;border-radius:50%;flex:none}
+.start-here{display:grid;grid-template-columns:1fr;gap:.9rem;margin:1rem 0 1.8rem}
+@media(min-width:760px){.start-here{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:var(--radius-sm);padding:1rem 1.1rem;box-shadow:0 3px 12px rgba(90,64,32,.08)}
+.step:nth-child(2){border-top-color:var(--hibiscus)}.step:nth-child(3){border-top-color:var(--leaf)}
+.step .n{font-family:var(--mono);font-weight:700;color:var(--hibiscus)}
+.step a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-family:var(--sans)}
+.shelf-legend{display:flex;flex-wrap:wrap;gap:.45rem .9rem;font-family:var(--sans);font-size:.9rem;margin:.6rem 0 0;padding:0;list-style:none}
+.shelf-legend li{display:flex;align-items:center;gap:.4rem}
+.shelf-legend .dot{width:.8rem;height:.8rem;border-radius:3px;flex:none}
+@keyframes cup-pulse{0%,100%{opacity:.25}50%{opacity:.95}}
+.cup-pulse{fill:none;stroke:#ffd66e;stroke-width:5;animation:cup-pulse 2.6s ease-in-out infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.cup-pulse{animation:none;opacity:.7}}
+.tool-controls{margin:1rem 0 .4rem}
+.tool-controls .filters button{min-height:48px}
+.tool-count{font-family:var(--sans);font-size:.92rem;color:var(--muted);margin:.3rem 0}
+.cup-group li a{display:flex;align-items:center;min-height:48px;padding:.25rem .2rem}
+.cup-group[hidden],.cup-group li[hidden]{display:none}
+.modal-back{display:inline-flex;align-items:center;min-height:48px;font-family:var(--sans);font-weight:700}
+dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
+@media(max-width:560px){.hint-chip{flex:1 1 42%;justify-content:center}}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="wrap wrap-wide">
   <header class="masthead">
-    <div class="name"><a href="index.html">ThinkMax</a></div>
+    <div class="name"><a href="index.html"><svg class="logo-mark" width="34" height="34" viewBox="0 0 48 48" role="img" aria-label="ThinkMax logo"><circle cx="24" cy="24" r="22" fill="#0e5a63"/><path d="M10 30c5-4 9-4 14 0s9 4 14 0" fill="none" stroke="#8fd0dd" stroke-width="3" stroke-linecap="round"/><path d="M24 10v14M24 14c-4-4-9-4-12-1 4 1 7 3 12 6 5-3 8-5 12-6-3-3-8-3-12 1z" fill="none" stroke="#f3d9a4" stroke-width="3" stroke-linejoin="round"/><circle cx="35" cy="13" r="3.2" fill="#e4577a"/></svg>ThinkMax</a></div>
     <p class="strap">Daily AI experiments, built in the open</p>
     <nav aria-label="Site">
       <a href="index.html" aria-current="page">Home</a>
       <a href="ai-leadership/">AI Leadership</a>
       <a href="ai-feed/">AI Feed</a>
       <a href="projects/">Projects</a>
+      <a href="think-best/">Think Best</a>
     </nav>
   </header>
 
-  <main>
+  <nav class="crumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="index.html" aria-current="page">ThinkMax home</a></li>
+      <li><a href="think-best/">Think Best tools</a></li>
+      <li><a href="projects/">Projects</a></li>
+    </ol></nav>
+  <main id="main">
+    <section aria-labelledby="scene-heading">
+<h2 id="scene-heading" class="kicker" style="margin-bottom:.6rem">A workshop by the sea — tap the room</h2>
+<div class="scene-wrap">
+<svg class="scene" viewBox="0 0 1200 675" role="img" aria-label="Illustrated tropical workshop overlooking the ocean. The laptop, globe, books, surfboard and project cupboard are clickable links.">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8dff2"/><stop offset=".55" stop-color="#d9f2f2"/><stop offset="1" stop-color="#fdeec9"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37a8c4"/><stop offset="1" stop-color="#0e5a63"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98d54"/><stop offset="1" stop-color="#8a5a33"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#sky)"/>
+<circle cx="980" cy="105" r="130" fill="url(#sun)"/><circle cx="980" cy="105" r="42" fill="#ffd66e"/>
+<g fill="#ffffff" opacity=".85"><ellipse cx="300" cy="90" rx="90" ry="22"/><ellipse cx="650" cy="65" rx="70" ry="17"/><ellipse cx="150" cy="150" rx="60" ry="15"/></g>
+<rect y="300" width="1200" height="190" fill="url(#sea)"/>
+<g stroke="#bfeef5" stroke-width="4" stroke-linecap="round" opacity=".7"><path d="M60 350h120M300 390h160M620 345h110M120 440h180M700 430h150"/></g>
+<path d="M430 302 Q560 215 700 285 T980 300 L980 330 L430 330Z" fill="#2e7d4f"/>
+<path d="M520 300 Q640 240 760 292 L760 322 L520 322Z" fill="#3f9e63"/>
+<g class="boat"><path d="M250 405 l55 0 l-12 18 h-34z" fill="#8a5a33"/><path d="M278 402 V360 l30 42z" fill="#fffdf7"/><path d="M274 402 V368 l-22 34z" fill="#f3d9a4"/></g>
+<!-- room frame -->
+<rect x="0" y="0" width="1200" height="46" fill="#6e4423"/><rect x="0" y="490" width="1200" height="185" fill="url(#floor)"/>
+<g stroke="#7a4a26" stroke-width="5" opacity=".55"><path d="M0 545h1200M0 600h1200M180 490v185M520 490v185M900 490v185"/></g>
+<rect x="28" y="46" width="34" height="500" fill="#7a4a26"/><rect x="1138" y="46" width="34" height="500" fill="#7a4a26"/>
+<g class="palm" stroke="#1d6b3c" stroke-width="10" fill="none" stroke-linecap="round"><path d="M120 95 Q60 40 8 70M120 95 Q110 25 55 8M120 95 Q165 30 225 35M120 95 Q190 70 235 105"/></g>
+<g stroke="#1d6b3c" stroke-width="9" fill="none" stroke-linecap="round"><path d="M1090 80 Q1145 30 1195 55M1090 80 Q1085 18 1035 5"/></g>
+<text x="90" y="150" class="svg-kicker">THINKMAX · A WORKSHOP BY THE SEA</text>
+<text x="88" y="212" class="svg-title">Ideas, work &amp; wonder.</text>
+<text x="90" y="252" class="svg-deck">One small working thing a day, built in the open.</text>
+<!-- desk -->
+<rect x="120" y="500" width="560" height="26" rx="8" fill="#7a4a26"/><rect x="160" y="526" width="26" height="105" fill="#5f3a1e"/><rect x="610" y="526" width="26" height="105" fill="#5f3a1e"/>
+<!-- laptop hotspot -->
+<a href="think-best/" class="hot" id="hot-laptop" data-name="Laptop — Think Best tools" data-desc="Thirty small working tools: evals, receipts, scorecards, games and more. Start here." aria-label="Laptop: open Think Best tools"><title>Laptop — Think Best tools</title>
+<rect x="300" y="392" width="190" height="118" rx="12" fill="#22302c"/><rect x="312" y="404" width="166" height="94" rx="7" fill="#0e5a63"/>
+<path d="M330 475 Q375 430 415 462 T465 440" stroke="#8fd0dd" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="448" cy="425" r="12" fill="#ffd66e"/>
+<rect x="285" y="508" width="220" height="14" rx="7" fill="#3a4a44"/><text x="395" y="490" text-anchor="middle" class="svg-label">Think Best</text></a>
+<!-- globe hotspot -->
+<a href="ai-feed/" class="hot" id="hot-globe" data-name="Globe — AI Feed" data-desc="Top AI activity from around the world, one line each, refreshed from public sources." aria-label="Globe: open AI Feed"><title>Globe — AI Feed</title>
+<circle cx="205" cy="445" r="52" fill="#227b9c"/><path d="M168 420 q30-18 52 2 q-18 22-48 14zM205 468 q34-8 44 16 q-28 16-48-2z" fill="#7fc98f"/>
+<path d="M205 497 v22 M172 524 h66" stroke="#7a4a26" stroke-width="9" stroke-linecap="round"/><text x="205" y="382" text-anchor="middle" class="svg-label" fill="#0e5a63" style="fill:#0e5a63">AI Feed</text></a>
+<!-- books stack hotspot -->
+<a href="ai-leadership/" class="hot" id="hot-books" data-name="Books — AI Leadership" data-desc="One AI leadership story a day. Bay Area transformation leaders, stack-ranked, sources linked." aria-label="Books: open AI Leadership stories"><title>Books — AI Leadership</title>
+<rect x="530" y="472" width="130" height="28" rx="5" fill="#0e5a63"/><rect x="540" y="444" width="118" height="28" rx="5" fill="#c22f4e"/><rect x="550" y="416" width="104" height="28" rx="5" fill="#2e7d4f"/>
+<text x="595" y="435" text-anchor="middle" class="svg-label" font-size="15">Leadership</text></a>
+<!-- surfboard hotspot -->
+<a href="think-best/moon-base-keeper/" class="hot" id="hot-surf" data-name="Surfboard — Games" data-desc="Moon Base Keeper, Rome in a Day, Guard the Assistant and Prompt Golf. Play in the browser." aria-label="Surfboard: play Think Best games"><title>Surfboard — Games</title>
+<path d="M735 300 Q775 420 748 560 Q742 600 728 560 Q705 420 735 300Z" fill="#f3d9a4" stroke="#9a5a24" stroke-width="5"/>
+<path d="M735 330 Q752 440 740 540" stroke="#c22f4e" stroke-width="8" fill="none"/><text x="738" y="285" text-anchor="middle" class="svg-label" style="fill:#8f1f3a">Games</text></a>
+<!-- lamp, chair, plant, hibiscus -->
+<g><circle class="lamp-glow" cx="150" cy="120" r="55" fill="url(#sun)"/><path d="M105 118 h90 l-16-52 h-58z" fill="#c9a06a"/><path d="M150 66 V46" stroke="#7a4a26" stroke-width="6"/></g>
+<g><rect x="430" y="540" width="120" height="20" rx="10" fill="#c9a06a"/><path d="M445 540 q10-70 45-72 q38 2 48 72" fill="none" stroke="#a87f4a" stroke-width="14"/><rect x="452" y="560" width="14" height="70" fill="#8a5a33"/><rect x="518" y="560" width="14" height="70" fill="#8a5a33"/></g>
+<g stroke="#2e7d4f" stroke-width="9" fill="none" stroke-linecap="round"><path d="M95 620 Q70 540 35 520M95 620 Q95 530 70 495M95 620 Q125 545 160 525"/></g>
+<path d="M68 620 h56 l-8 48 h-40z" fill="#a85b36"/>
+<g fill="#e4577a"><circle cx="1120" cy="610" r="17"/><circle cx="1092" cy="628" r="15"/><circle cx="1148" cy="630" r="15"/><circle cx="1120" cy="640" r="14"/></g><circle cx="1120" cy="626" r="8" fill="#ffd66e"/>
+<!-- project cupboard -->
+<rect x="848" y="72" width="330" height="540" rx="16" fill="#5f3a1e"/><rect class="cup-pulse" x="844" y="68" width="338" height="548" rx="18"/>
+<rect x="860" y="84" width="306" height="516" rx="10" fill="#7a4a26"/>
+<text x="872" y="106" class="svg-label" font-size="19">Project Cupboard · tap a book</text>
+<a href="think-best/code-scorecard/" class="hot" data-name="Code Scorecard" data-desc="Code &amp; Tools · Think Best tool. Open it and try the worked example." aria-label="Open Code Scorecard"><title>Code Scorecard</title><rect x="872" y="118" width="23" height="62" rx="4" fill="#0e5a63"/><rect x="876" y="126" width="15" height="3" fill="#f3d9a4" opacity=".8"/><text x="883.5" y="170" class="svg-spine" transform="rotate(-90 883.5 170)">Code Scorecard</text></a>
+<a href="think-best/csp-validator/" class="hot" data-name="CSP Validator" data-desc="Code &amp; Tools · Think Best tool. Open it and try the worked example." aria-label="Open CSP Validator"><title>CSP Validator</title><rect x="898" y="118" width="23" height="62" rx="4" fill="#c22f4e"/><rect x="902" y="126" width="15" height="3" fill="#f3d9a4" opacity=".8"/><text x="909.5" y="170" class="svg-spine" transform="rotate(-90 909.5 170)">CSP Validator</text></a>
+<a href="think-best/accessibility-audit-kit/" class="hot" data-name="Accessibility Audit Kit" data-desc="Code &amp; Tools · Think Best tool. Open it and try the worked example." aria-label="Open Accessibility Audit Kit"><title>Accessibility Audit Kit</title><rect x="924" y="118" width="23" height="62" rx="4" fill="#2e7d4f"/><rect x="928" y="126" width="15" height="3" fill="#f3d9a4" opacity=".8"/><text x="935.5" y="170" class="svg-spine" transform="rotate(-90 935.5 170)">Accessibility Audi</text></a>
+<a href="think-best/tokenizer-playground/" class="hot" data-name="Tokenizer Playground" data-desc="Code &amp; Tools · Think Best tool. Open it and try the worked example." aria-label="Open Tokenizer Playground"><title>Tokenizer Playground</title><rect x="950" y="118" width="23" height="62" rx="4" fill="#9a5a24"/><rect x="954" y="126" width="15" height="3" fill="#f3d9a4" opacity=".8"/><text x="961.5" y="170" class="svg-spine" transform="rotate(-90 961.5 170)">Tokenizer Playgrou</text></a>
+<a href="think-best/token-budget-visualizer/" class="hot" data-name="Token Budget Visualizer" data-desc="Code &amp; Tools · Think Best tool. Open it and try the worked example." aria-label="Open Token Budget Visualizer"><title>Token Budget Visualizer</title><rect x="976" y="118" width="23" height="62" rx="4" fill="#227b9c"/><rect x="980" y="126" width="15" height="3" fill="#f3d9a4" opacity=".8"/><text x="987.5" y="170" class="svg-spine" transform="rotate(-90 987.5 170)">Token Budget Visua</text></a>
+<a href="think-best/diff-narrator/" class="hot" data-name="Diff Narrator" data-desc="Code &amp; Tools · Think Best tool. Open it and try the worked example." aria-label="Open Diff Narrator"><title>Diff Narrator</title><rect x="1002" y="118" width="23" height="62" rx="4" fill="#6d5570"/><rect x="1006" y="126" width="15" height="3" fill="#f3d9a4" opacity=".8"/><text x="1013.5" y="170" class="svg-spine" transform="rotate(-90 1013.5 170)">Diff Narrator</text></a>
+<a href="think-best/keyboard-game-template/" class="hot" data-name="Keyboard Game Template" data-desc="Code &amp; Tools · Think Best tool. Open it and try the worked example." aria-label="Open Keyboard Game Template"><title>Keyboard Game Template</title><rect x="1028" y="118" width="23" height="62" rx="4" fill="#a85b36"/><rect x="1032" y="126" width="15" height="3" fill="#f3d9a4" opacity=".8"/><text x="1039.5" y="170" class="svg-spine" transform="rotate(-90 1039.5 170)">Keyboard Game Temp</text></a>
+<a href="think-best/tiny-tools-index/" class="hot" data-name="Tiny Tools Index" data-desc="Code &amp; Tools · Think Best tool. Open it and try the worked example." aria-label="Open Tiny Tools Index"><title>Tiny Tools Index</title><rect x="1054" y="118" width="23" height="62" rx="4" fill="#357a4e"/><rect x="1058" y="126" width="15" height="3" fill="#f3d9a4" opacity=".8"/><text x="1065.5" y="170" class="svg-spine" transform="rotate(-90 1065.5 170)">Tiny Tools Index</text></a>
+<rect x="862" y="180" width="300" height="10" rx="3" fill="#7a4a26"/>
+<text x="872" y="202" class="svg-shelf-label">Trust &amp; Safety</text>
+<a href="think-best/ai-evals-atlas/" class="hot" data-name="AI Evals Atlas" data-desc="Trust &amp; Safety · Think Best tool. Open it and try the worked example." aria-label="Open AI Evals Atlas"><title>AI Evals Atlas</title><rect x="872" y="210" width="31" height="62" rx="4" fill="#c22f4e"/><rect x="876" y="218" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="887.5" y="262" class="svg-spine" transform="rotate(-90 887.5 262)">AI Evals Atlas</text></a>
+<a href="think-best/skill-safety-checklist/" class="hot" data-name="Skill Safety Checklist" data-desc="Trust &amp; Safety · Think Best tool. Open it and try the worked example." aria-label="Open Skill Safety Checklist"><title>Skill Safety Checklist</title><rect x="906" y="210" width="31" height="62" rx="4" fill="#2e7d4f"/><rect x="910" y="218" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="921.5" y="262" class="svg-spine" transform="rotate(-90 921.5 262)">Skill Safety Check</text></a>
+<a href="think-best/safety-case-builder/" class="hot" data-name="Safety Case Builder" data-desc="Trust &amp; Safety · Think Best tool. Open it and try the worked example." aria-label="Open Safety Case Builder"><title>Safety Case Builder</title><rect x="940" y="210" width="31" height="62" rx="4" fill="#9a5a24"/><rect x="944" y="218" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="955.5" y="262" class="svg-spine" transform="rotate(-90 955.5 262)">Safety Case Builde</text></a>
+<a href="think-best/claim-checker/" class="hot" data-name="Claim Checker" data-desc="Trust &amp; Safety · Think Best tool. Open it and try the worked example." aria-label="Open Claim Checker"><title>Claim Checker</title><rect x="974" y="210" width="31" height="62" rx="4" fill="#227b9c"/><rect x="978" y="218" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="989.5" y="262" class="svg-spine" transform="rotate(-90 989.5 262)">Claim Checker</text></a>
+<a href="think-best/evidence-table/" class="hot" data-name="Evidence Table" data-desc="Trust &amp; Safety · Think Best tool. Open it and try the worked example." aria-label="Open Evidence Table"><title>Evidence Table</title><rect x="1008" y="210" width="31" height="62" rx="4" fill="#6d5570"/><rect x="1012" y="218" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="1023.5" y="262" class="svg-spine" transform="rotate(-90 1023.5 262)">Evidence Table</text></a>
+<a href="think-best/receipts-skill/" class="hot" data-name="Receipts Skill" data-desc="Trust &amp; Safety · Think Best tool. Open it and try the worked example." aria-label="Open Receipts Skill"><title>Receipts Skill</title><rect x="1042" y="210" width="31" height="62" rx="4" fill="#a85b36"/><rect x="1046" y="218" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="1057.5" y="262" class="svg-spine" transform="rotate(-90 1057.5 262)">Receipts Skill</text></a>
+<rect x="862" y="272" width="300" height="10" rx="3" fill="#7a4a26"/>
+<text x="872" y="294" class="svg-shelf-label">Agents at Work</text>
+<a href="think-best/agent-failure-museum/" class="hot" data-name="Agent Failure Museum" data-desc="Agents at Work · Think Best tool. Open it and try the worked example." aria-label="Open Agent Failure Museum"><title>Agent Failure Museum</title><rect x="872" y="302" width="31" height="62" rx="4" fill="#2e7d4f"/><rect x="876" y="310" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="887.5" y="354" class="svg-spine" transform="rotate(-90 887.5 354)">Agent Failure Muse</text></a>
+<a href="think-best/agent-intern-game/" class="hot" data-name="Agent Intern Game" data-desc="Agents at Work · Think Best tool. Open it and try the worked example." aria-label="Open Agent Intern Game"><title>Agent Intern Game</title><rect x="906" y="302" width="31" height="62" rx="4" fill="#9a5a24"/><rect x="910" y="310" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="921.5" y="354" class="svg-spine" transform="rotate(-90 921.5 354)">Agent Intern Game</text></a>
+<a href="think-best/handoff-skill/" class="hot" data-name="Handoff Skill" data-desc="Agents at Work · Think Best tool. Open it and try the worked example." aria-label="Open Handoff Skill"><title>Handoff Skill</title><rect x="940" y="302" width="31" height="62" rx="4" fill="#227b9c"/><rect x="944" y="310" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="955.5" y="354" class="svg-spine" transform="rotate(-90 955.5 354)">Handoff Skill</text></a>
+<a href="think-best/prompt-regression/" class="hot" data-name="Prompt Regression" data-desc="Agents at Work · Think Best tool. Open it and try the worked example." aria-label="Open Prompt Regression"><title>Prompt Regression</title><rect x="974" y="302" width="31" height="62" rx="4" fill="#6d5570"/><rect x="978" y="310" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="989.5" y="354" class="svg-spine" transform="rotate(-90 989.5 354)">Prompt Regression</text></a>
+<a href="think-best/cost-guard/" class="hot" data-name="Cost Guard" data-desc="Agents at Work · Think Best tool. Open it and try the worked example." aria-label="Open Cost Guard"><title>Cost Guard</title><rect x="1008" y="302" width="31" height="62" rx="4" fill="#a85b36"/><rect x="1012" y="310" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="1023.5" y="354" class="svg-spine" transform="rotate(-90 1023.5 354)">Cost Guard</text></a>
+<a href="think-best/freshness-auditor/" class="hot" data-name="Freshness Auditor" data-desc="Agents at Work · Think Best tool. Open it and try the worked example." aria-label="Open Freshness Auditor"><title>Freshness Auditor</title><rect x="1042" y="302" width="31" height="62" rx="4" fill="#357a4e"/><rect x="1046" y="310" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="1057.5" y="354" class="svg-spine" transform="rotate(-90 1057.5 354)">Freshness Auditor</text></a>
+<rect x="862" y="364" width="300" height="10" rx="3" fill="#7a4a26"/>
+<text x="872" y="386" class="svg-shelf-label">Games</text>
+<a href="think-best/prompt-injection-game/" class="hot" data-name="Guard the Assistant" data-desc="Games · Think Best tool. Open it and try the worked example." aria-label="Open Guard the Assistant"><title>Guard the Assistant</title><rect x="872" y="394" width="31" height="62" rx="4" fill="#9a5a24"/><rect x="876" y="402" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="887.5" y="446" class="svg-spine" transform="rotate(-90 887.5 446)">Guard the Assistan</text></a>
+<a href="think-best/moon-base-keeper/" class="hot" data-name="Moon Base Keeper" data-desc="Games · Think Best tool. Open it and try the worked example." aria-label="Open Moon Base Keeper"><title>Moon Base Keeper</title><rect x="906" y="394" width="31" height="62" rx="4" fill="#227b9c"/><rect x="910" y="402" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="921.5" y="446" class="svg-spine" transform="rotate(-90 921.5 446)">Moon Base Keeper</text></a>
+<a href="think-best/rome-in-a-day/" class="hot" data-name="Rome in a Day" data-desc="Games · Think Best tool. Open it and try the worked example." aria-label="Open Rome in a Day"><title>Rome in a Day</title><rect x="940" y="394" width="31" height="62" rx="4" fill="#6d5570"/><rect x="944" y="402" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="955.5" y="446" class="svg-spine" transform="rotate(-90 955.5 446)">Rome in a Day</text></a>
+<a href="think-best/prompt-golf/" class="hot" data-name="Prompt Golf" data-desc="Games · Think Best tool. Open it and try the worked example." aria-label="Open Prompt Golf"><title>Prompt Golf</title><rect x="974" y="394" width="31" height="62" rx="4" fill="#a85b36"/><rect x="978" y="402" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="989.5" y="446" class="svg-spine" transform="rotate(-90 989.5 446)">Prompt Golf</text></a>
+<rect x="862" y="456" width="300" height="10" rx="3" fill="#7a4a26"/>
+<text x="872" y="478" class="svg-shelf-label">Work &amp; Money</text>
+<a href="think-best/sp500-insights/" class="hot" data-name="Index Concentration" data-desc="Work &amp; Money · Think Best tool. Open it and try the worked example." aria-label="Open Index Concentration"><title>Index Concentration</title><rect x="872" y="486" width="31" height="62" rx="4" fill="#227b9c"/><rect x="876" y="494" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="887.5" y="538" class="svg-spine" transform="rotate(-90 887.5 538)">Index Concentratio</text></a>
+<a href="think-best/free-tier-map/" class="hot" data-name="Free-Tier Map" data-desc="Work &amp; Money · Think Best tool. Open it and try the worked example." aria-label="Open Free-Tier Map"><title>Free-Tier Map</title><rect x="906" y="486" width="31" height="62" rx="4" fill="#6d5570"/><rect x="910" y="494" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="921.5" y="538" class="svg-spine" transform="rotate(-90 921.5 538)">Free-Tier Map</text></a>
+<a href="think-best/build-in-public-ledger/" class="hot" data-name="Build-in-Public Ledger" data-desc="Work &amp; Money · Think Best tool. Open it and try the worked example." aria-label="Open Build-in-Public Ledger"><title>Build-in-Public Ledger</title><rect x="940" y="486" width="31" height="62" rx="4" fill="#a85b36"/><rect x="944" y="494" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="955.5" y="538" class="svg-spine" transform="rotate(-90 955.5 538)">Build-in-Public Le</text></a>
+<a href="think-best/last-7-days-brief/" class="hot" data-name="Last 7 Days Brief" data-desc="Work &amp; Money · Think Best tool. Open it and try the worked example." aria-label="Open Last 7 Days Brief"><title>Last 7 Days Brief</title><rect x="974" y="486" width="31" height="62" rx="4" fill="#357a4e"/><rect x="978" y="494" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="989.5" y="538" class="svg-spine" transform="rotate(-90 989.5 538)">Last 7 Days Brief</text></a>
+<a href="think-best/decision-kill-log/" class="hot" data-name="Decision Kill Log" data-desc="Work &amp; Money · Think Best tool. Open it and try the worked example." aria-label="Open Decision Kill Log"><title>Decision Kill Log</title><rect x="1008" y="486" width="31" height="62" rx="4" fill="#0e5a63"/><rect x="1012" y="494" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="1023.5" y="538" class="svg-spine" transform="rotate(-90 1023.5 538)">Decision Kill Log</text></a>
+<a href="think-best/trending-teardown/" class="hot" data-name="Trending Teardown" data-desc="Work &amp; Money · Think Best tool. Open it and try the worked example." aria-label="Open Trending Teardown"><title>Trending Teardown</title><rect x="1042" y="486" width="31" height="62" rx="4" fill="#c22f4e"/><rect x="1046" y="494" width="23" height="3" fill="#f3d9a4" opacity=".8"/><text x="1057.5" y="538" class="svg-spine" transform="rotate(-90 1057.5 538)">Trending Teardown</text></a>
+<rect x="862" y="548" width="300" height="10" rx="3" fill="#7a4a26"/>
+</svg>
+</div>
+<div class="hint-chips" role="group" aria-label="Ways into the room">
+<span class="hint-label">New here? Tap:</span>
+<button type="button" class="hint-chip" data-hot="hot-laptop"><span class="dot" style="background:#0e5a63"></span>💻 Laptop — tools</button>
+<button type="button" class="hint-chip" data-scroll="cupboard-heading"><span class="dot" style="background:#9a5a24"></span>🗄️ Cupboard — 30 tools</button>
+<button type="button" class="hint-chip" data-hot="hot-globe"><span class="dot" style="background:#227b9c"></span>🌐 Globe — AI feed</button>
+<button type="button" class="hint-chip" data-hot="hot-books"><span class="dot" style="background:#c22f4e"></span>📚 Books — leadership</button>
+<button type="button" class="hint-chip" data-hot="hot-surf"><span class="dot" style="background:#e4577a"></span>🏄 Surfboard — games</button>
+</div>
+<p class="scene-hint">Every object in the room is a real link and works with a keyboard (Tab, then Enter). On a phone the book spines are small, so use the chips above or the searchable list below — same 30 tools, no precision tapping required.</p>
+<h2 id="start-heading">Start here, in three steps</h2>
+<div class="start-here">
+<div class="step"><span class="n">Step 1 · 2 minutes</span><h3>Try one tool</h3><p class="deck">Score a piece of code, or pick any tool from the cupboard list below.</p><a href="think-best/code-scorecard/">Open Code Scorecard →</a></div>
+<div class="step"><span class="n">Step 2 · 3 minutes</span><h3>Read one story</h3><p class="deck">One AI leadership decision a day, sources linked, links verified.</p><a href="ai-leadership/">Read AI Leadership →</a></div>
+<div class="step"><span class="n">Step 3 · 1 minute</span><h3>Scan the feed</h3><p class="deck">Top AI activity from around the world, one line each.</p><a href="ai-feed/">Scan the AI Feed →</a></div>
+</div>
+</section>
+<section aria-labelledby="cupboard-heading">
+<h2 id="cupboard-heading">The project cupboard, as a list</h2>
+<p class="deck">Thirty Think Best tools in five shelves, plus <a href="projects/">23 shipped projects, scored and stack-ranked</a>.</p>
+<ul class="shelf-legend" aria-label="Cupboard shelf legend">
+<li><span class="dot" style="background:#0e5a63"></span>Code &amp; Tools (8)</li>
+<li><span class="dot" style="background:#c22f4e"></span>Trust &amp; Safety (6)</li>
+<li><span class="dot" style="background:#2e7d4f"></span>Agents at Work (6)</li>
+<li><span class="dot" style="background:#9a5a24"></span>Games (4)</li>
+<li><span class="dot" style="background:#227b9c"></span>Work &amp; Money (6)</li>
+</ul>
+<div class="tool-controls" id="tool-controls" hidden>
+<label for="tool-search">Search the 30 tools</label>
+<input type="search" id="tool-search" placeholder="Try: token, safety, game, cost…" autocomplete="off">
+<div class="filters" role="group" aria-label="Filter by shelf">
+<button type="button" data-cat="all" aria-pressed="true">All 30</button>
+<button type="button" data-cat="code" aria-pressed="false">Code &amp; Tools</button>
+<button type="button" data-cat="trust" aria-pressed="false">Trust &amp; Safety</button>
+<button type="button" data-cat="agents" aria-pressed="false">Agents at Work</button>
+<button type="button" data-cat="games" aria-pressed="false">Games</button>
+<button type="button" data-cat="money" aria-pressed="false">Work &amp; Money</button>
+</div>
+<p class="tool-count" id="tool-count" aria-live="polite">Showing all 30 tools.</p>
+</div>
+<noscript><p class="note">Search needs JavaScript; the full list of all 30 tools is below either way.</p></noscript>
+<div class="cupboard-list" id="cupboard-list"><div class="cup-group" data-cat="code"><h3>Code &amp; Tools</h3><ul><li data-name="code scorecard"><a href="think-best/code-scorecard/">Code Scorecard</a></li><li data-name="csp validator"><a href="think-best/csp-validator/">CSP Validator</a></li><li data-name="accessibility audit kit"><a href="think-best/accessibility-audit-kit/">Accessibility Audit Kit</a></li><li data-name="tokenizer playground"><a href="think-best/tokenizer-playground/">Tokenizer Playground</a></li><li data-name="token budget visualizer"><a href="think-best/token-budget-visualizer/">Token Budget Visualizer</a></li><li data-name="diff narrator"><a href="think-best/diff-narrator/">Diff Narrator</a></li><li data-name="keyboard game template"><a href="think-best/keyboard-game-template/">Keyboard Game Template</a></li><li data-name="tiny tools index"><a href="think-best/tiny-tools-index/">Tiny Tools Index</a></li></ul></div><div class="cup-group" data-cat="trust"><h3>Trust &amp; Safety</h3><ul><li data-name="ai evals atlas"><a href="think-best/ai-evals-atlas/">AI Evals Atlas</a></li><li data-name="skill safety checklist"><a href="think-best/skill-safety-checklist/">Skill Safety Checklist</a></li><li data-name="safety case builder"><a href="think-best/safety-case-builder/">Safety Case Builder</a></li><li data-name="claim checker"><a href="think-best/claim-checker/">Claim Checker</a></li><li data-name="evidence table"><a href="think-best/evidence-table/">Evidence Table</a></li><li data-name="receipts skill"><a href="think-best/receipts-skill/">Receipts Skill</a></li></ul></div><div class="cup-group" data-cat="agents"><h3>Agents at Work</h3><ul><li data-name="agent failure museum"><a href="think-best/agent-failure-museum/">Agent Failure Museum</a></li><li data-name="agent intern game"><a href="think-best/agent-intern-game/">Agent Intern Game</a></li><li data-name="handoff skill"><a href="think-best/handoff-skill/">Handoff Skill</a></li><li data-name="prompt regression"><a href="think-best/prompt-regression/">Prompt Regression</a></li><li data-name="cost guard"><a href="think-best/cost-guard/">Cost Guard</a></li><li data-name="freshness auditor"><a href="think-best/freshness-auditor/">Freshness Auditor</a></li></ul></div><div class="cup-group" data-cat="games"><h3>Games</h3><ul><li data-name="guard the assistant"><a href="think-best/prompt-injection-game/">Guard the Assistant</a></li><li data-name="moon base keeper"><a href="think-best/moon-base-keeper/">Moon Base Keeper</a></li><li data-name="rome in a day"><a href="think-best/rome-in-a-day/">Rome in a Day</a></li><li data-name="prompt golf"><a href="think-best/prompt-golf/">Prompt Golf</a></li></ul></div><div class="cup-group" data-cat="money"><h3>Work &amp; Money</h3><ul><li data-name="index concentration"><a href="think-best/sp500-insights/">Index Concentration</a></li><li data-name="free-tier map"><a href="think-best/free-tier-map/">Free-Tier Map</a></li><li data-name="build-in-public ledger"><a href="think-best/build-in-public-ledger/">Build-in-Public Ledger</a></li><li data-name="last 7 days brief"><a href="think-best/last-7-days-brief/">Last 7 Days Brief</a></li><li data-name="decision kill log"><a href="think-best/decision-kill-log/">Decision Kill Log</a></li><li data-name="trending teardown"><a href="think-best/trending-teardown/">Trending Teardown</a></li></ul></div></div>
+</section>
+<dialog id="scene-modal" aria-labelledby="modal-title" aria-describedby="modal-desc"><p class="kicker">ThinkMax</p><h2 id="modal-title"></h2><p id="modal-desc" class="deck"></p><div class="modal-actions"><a class="btn" id="modal-open" href="think-best/">Open it →</a><button type="button" id="modal-close">Stay in the room</button></div><p><a href="#scene-heading" class="modal-back" id="modal-back">← Back to the room</a> <span class="note">(or press Esc)</span></p></dialog>
+<div id="scene-tip" role="status"></div>
+<script>
+(function(){
+var modal=document.getElementById('scene-modal'),tip=document.getElementById('scene-tip');
+var title=document.getElementById('modal-title'),desc=document.getElementById('modal-desc'),open=document.getElementById('modal-open');
+var closeBtn=document.getElementById('modal-close'),back=document.getElementById('modal-back');
+var lastTrigger=null;
+function openModal(a,trigger){
+  if(!modal||typeof modal.showModal!=='function'){window.location.href=a.getAttribute('href');return;}
+  lastTrigger=trigger||a;
+  title.textContent=a.dataset.name;desc.textContent=a.dataset.desc;
+  open.href=a.getAttribute('href');open.textContent='Open '+a.dataset.name.split(' — ')[0]+' \u2192';
+  tip.classList.remove('show');modal.showModal();open.focus();
+}
+document.querySelectorAll('.scene .hot').forEach(function(a){
+ a.addEventListener('click',function(e){e.preventDefault();openModal(a,a);});
+ a.addEventListener('pointermove',function(e){tip.textContent=a.dataset.name;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';tip.classList.add('show');});
+ a.addEventListener('pointerleave',function(){tip.classList.remove('show');});
+ a.addEventListener('focus',function(){tip.textContent=a.dataset.name;var r=a.getBoundingClientRect();tip.style.left=r.left+'px';tip.style.top=(r.bottom+8)+'px';tip.classList.add('show');});
+ a.addEventListener('blur',function(){tip.classList.remove('show');});
+});
+document.querySelectorAll('.hint-chip').forEach(function(chip){
+ chip.addEventListener('click',function(){
+  if(chip.dataset.hot){var a=document.getElementById(chip.dataset.hot);if(a)openModal(a,chip);}
+  else if(chip.dataset.scroll){var t=document.getElementById(chip.dataset.scroll);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});var q=document.getElementById('tool-search');if(q)q.focus({preventScroll:true});}}
+ });
+});
+closeBtn.addEventListener('click',function(){modal.close();});
+back.addEventListener('click',function(e){e.preventDefault();modal.close();});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.close();});
+/* Esc is native to <dialog>; return focus to whatever opened it */
+modal.addEventListener('close',function(){if(lastTrigger&&lastTrigger.focus)lastTrigger.focus();});
+/* Focus trap-ish: keep Tab cycling inside the open dialog */
+modal.addEventListener('keydown',function(e){
+ if(e.key!=='Tab')return;
+ var f=[open,closeBtn,back].filter(function(el){return el.offsetParent!==null;});
+ if(!f.length)return;
+ var first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+});
+/* Tool search + shelf filter (progressive enhancement; list is complete without JS) */
+var controls=document.getElementById('tool-controls');
+if(controls){
+ controls.hidden=false;
+ var input=document.getElementById('tool-search'),count=document.getElementById('tool-count');
+ var groups=[].slice.call(document.querySelectorAll('.cup-group'));
+ var buttons=[].slice.call(controls.querySelectorAll('[data-cat]'));
+ var activeCat='all';
+ function apply(){
+  var q=input.value.trim().toLowerCase(),shown=0;
+  groups.forEach(function(g){
+   var inCat=(activeCat==='all'||g.dataset.cat===activeCat),gShown=0;
+   g.querySelectorAll('li[data-name]').forEach(function(li){
+    var hit=inCat&&(!q||li.dataset.name.indexOf(q)>-1);
+    li.hidden=!hit;if(hit){shown++;gShown++;}
+   });
+   g.hidden=(gShown===0);
+  });
+  count.textContent=shown===30?'Showing all 30 tools.':('Showing '+shown+' of 30 tools'+(shown===0?' — try a shorter search or tap All 30.':'.'));
+ }
+ input.addEventListener('input',apply);
+ buttons.forEach(function(b){b.addEventListener('click',function(){
+  activeCat=b.dataset.cat;
+  buttons.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  apply();
+ });});
+ apply();
+}
+})();
+</script>
     <p class="kicker">A public workshop</p>
     <h1>One small working thing a day.</h1>
     <p class="lede">ThinkMax is where daily AI experiments get built in the
@@ -149,7 +595,8 @@
       trackers. The design rules are public too:
       <a href="DESIGN.md">DESIGN.md</a>.</p>
     </section>
-  </main>
+  <section aria-labelledby="shelf-heading"><h2 id="shelf-heading">Choose a shelf to explore</h2><div class="shelf"><a class="book teal" href="projects/"><strong>Projects</strong><span>Every shipped experiment, ranked</span></a><a class="book leaf" href="think-best/"><strong>Think Best</strong><span>The strongest tools, curated</span></a><a class="book ocean" href="ai-leadership/"><strong>AI Leadership</strong><span>One story a day</span></a><a class="book clay" href="ai-feed/"><strong>AI Feed</strong><span>Top AI activity, one line each</span></a></div></section>
+    </main>
 
   <footer class="site-footer">
     <nav aria-label="Footer">
