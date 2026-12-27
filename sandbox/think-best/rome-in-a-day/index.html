@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A fictional single-file game: govern an invented Roman province for 20 years, one petitioner at a time.">
 <title>Rome in a Day — Think Best</title>
 <!-- think-best-consistency:v1 head -->
@@ -27,7 +27,7 @@
   html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
   @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;line-height:1.55}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;line-height:1.55}
   main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
   .kicker{font-size:.82rem;letter-spacing:.01em;color:var(--rust);margin:0 0 6px;font-weight:700}
   h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
@@ -162,7 +162,15 @@ h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
 p,li{max-width:68ch}
 .kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
 button,input,select,textarea{font:inherit}
-</style></head>
+</style><style>
+/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
+*{box-shadow:none!important}
+.deck,.tm-promise,.svg-deck{font-style:normal}
+.tm-hero,.scene-wrap,.hero{border-radius:14px}
+.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
+</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">

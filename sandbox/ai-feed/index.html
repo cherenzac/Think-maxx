@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>AI Feed — Top AI Activity, One Line Each</title>
 <meta name="description" content="The ThinkMax AI feed: top AI activity in one-line summaries with source, date, and a link to the original. Last updated Dec 14, 2026; not refreshed since.">
 <meta name="keywords" content="AI feed, top AI activity, AI news summaries, ThinkMax">
@@ -35,8 +35,8 @@
   --hibiscus:#c22f4e; --teak:#8a5a33; --rattan:#c9a06a; --sand:#efe3cb;
   --green:var(--teal); --rust:var(--hibiscus); --focus:#0e5a63;
   --on-teal:#ffffff;
-  --serif:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;
-  --sans:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;
+  --serif:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;
+  --sans:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --radius:18px; --radius-sm:12px;
   --shadow:0 10px 30px rgba(90,64,32,.14),0 2px 6px rgba(90,64,32,.10);
@@ -180,7 +180,7 @@ ol.index li:nth-child(3n),ul.index li:nth-child(3n){border-left-color:var(--leaf
 
 
 /* Breadcrumbs + Think Best search/filter (staged Dec 26, 2026) */
-.crumbs{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.9rem;margin:0 0 1.2rem}
+.crumbs{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.9rem;margin:0 0 1.2rem}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0;counter-reset:none}
 .crumbs li{border:0;padding:0}
 .crumbs li::before{content:none}
@@ -288,7 +288,15 @@ h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
 p,li{max-width:68ch}
 .kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
 button,input,select,textarea{font:inherit}
-</style></head>
+</style><style>
+/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
+*{box-shadow:none!important}
+.deck,.tm-promise,.svg-deck{font-style:normal}
+.tm-hero,.scene-wrap,.hero{border-radius:14px}
+.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
+</style>
+<link rel="stylesheet" href="../assets/fonts.css">
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">

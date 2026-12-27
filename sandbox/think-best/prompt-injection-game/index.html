@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="A simulated, educational game about spotting prompt-injection attempts and choosing a safe defense.">
 <title>Guard the Assistant — Prompt-Injection Defense Game</title>
 <!-- think-best-consistency:v1 head -->
@@ -61,7 +61,7 @@
   *{box-sizing:border-box}
   body{
     margin:0; background:var(--bg); color:var(--text);
-    font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;
+    font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;
     line-height:1.5; font-size:17px;
   }
   .wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}
@@ -239,11 +239,11 @@ main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
 
 /* Global nav + compact hero (Think Best pass) */
-.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;margin:0 0 .8rem}
+.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;margin:0 0 .8rem}
 .tm-global a{font-size:.95rem;font-weight:650;padding:.45rem .75rem;border:1.5px solid var(--rule,var(--line,#d8d0c0));border-radius:999px;text-decoration:none;color:inherit;background:transparent}
 .tm-global a:hover{text-decoration:underline;text-underline-offset:3px}
 .tm-global a[aria-current="page"]{background:var(--acc,#14532d);border-color:var(--acc,#14532d);color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.tm-crumb{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.9rem;margin:0 0 .6rem}
+.tm-crumb{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.9rem;margin:0 0 .6rem}
 .tm-hero{padding:1.1rem 1.3rem;margin:.6rem 0 .8rem}
 .tm-hero .tm-hero-title{font-size:clamp(1.7rem,5vw,2.4rem)}
 .tm-promise{margin-top:.45rem}
@@ -260,7 +260,15 @@ h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
 p,li{max-width:68ch}
 .kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
 button,input,select,textarea{font:inherit}
-</style></head>
+</style><style>
+/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
+*{box-shadow:none!important}
+.deck,.tm-promise,.svg-deck{font-style:normal}
+.tm-hero,.scene-wrap,.hero{border-radius:14px}
+.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
+</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">

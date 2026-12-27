@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Think Best — forty small tools for working with AI</title>
 <meta name="description" content="Forty self-contained tools for understanding, verifying, and defending AI work. No accounts, no tracking, nothing leaves your browser.">
 <link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/">
@@ -21,20 +21,20 @@
 <style>
 :root{--bg:#faf6ef;--ink:#1c1a17;--mut:#5c564c;--acc:#14532d;--rust:#9a3412;--rule:#d8d0c0;--card:#fffdf8}
 @media(prefers-color-scheme:dark){:root{--bg:#171512;--ink:#f0eadd;--mut:#b3ab9c;--acc:#7fc98f;--rust:#e8a37c;--rule:#3a362e;--card:#201d18}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;line-height:1.55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;line-height:1.55}
 main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
-.kick{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;letter-spacing:.01em;font-size:12px;color:var(--rust);font-weight:700}
+.kick{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;letter-spacing:.01em;font-size:12px;color:var(--rust);font-weight:700}
 h1{font-size:42px;line-height:1.05;margin:8px 0} .deck{color:var(--mut);font-size:18px}
 ol{list-style:none;padding:0;counter-reset:n}li{counter-increment:n;border-top:1px solid var(--rule);padding:18px 0}
 li::before{content:counter(n,decimal-leading-zero);font-family:ui-monospace,monospace;color:var(--rust);margin-right:12px}
 a{color:var(--acc);font-size:22px;text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-p{margin:6px 0 0 38px;color:var(--mut)} .tag{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:12px;color:var(--rust);letter-spacing:.01em}
+p{margin:6px 0 0 38px;color:var(--mut)} .tag{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:12px;color:var(--rust);letter-spacing:.01em}
 footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:14px;color:var(--mut);font-size:14px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
 
 /* Breadcrumbs + Think Best search/filter (staged Dec 26, 2026) */
-.crumbs{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.9rem;margin:0 0 1.2rem}
+.crumbs{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.9rem;margin:0 0 1.2rem}
 .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;padding:0;margin:0;counter-reset:none}
 .crumbs li{border:0;padding:0}
 .crumbs li::before{content:none}
@@ -42,7 +42,7 @@ footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:14px;color:v
 .crumbs a{font-size:.9rem}
 .crumbs [aria-current="page"]{font-weight:700}
 [hidden]{display:none!important}
-.tb-tools{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;margin:1.4rem 0 .4rem}
+.tb-tools{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;margin:1.4rem 0 .4rem}
 .tb-tools label{font-weight:700;display:block;margin-bottom:.35rem}
 .tb-search-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
 .tb-search-row input[type="search"]{flex:1 1 16rem;min-height:48px;padding:.6rem .9rem;border:1.5px solid var(--line-strong,var(--rule,#d8d0c0));border-radius:12px;background:var(--card,#fffdf8);color:var(--ink,#1c1a17);font:inherit}
@@ -51,15 +51,15 @@ footer{border-top:1px solid var(--rule);margin-top:30px;padding-top:14px;color:v
 .tb-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 .2rem}
 .tb-chip{min-height:44px;padding:.45rem 1rem;border-radius:999px;border:1.5px solid var(--teal,var(--acc,#14532d));background:transparent;color:var(--ink,#1c1a17);font:inherit;font-size:.92rem;cursor:pointer}
 .tb-chip[aria-pressed="true"]{background:var(--teal,var(--acc,#14532d));color:var(--on-teal,#fff);font-weight:700}
-.tb-count{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.92rem;color:var(--muted,var(--mut,#5c564c));margin:.6rem 0 0}
-.tb-empty{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;border:1px dashed var(--line-strong,var(--rule,#d8d0c0));border-radius:12px;padding:1rem 1.2rem;margin:1rem 0;color:var(--muted,var(--mut,#5c564c))}
+.tb-count{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.92rem;color:var(--muted,var(--mut,#5c564c));margin:.6rem 0 0}
+.tb-empty{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;border:1px dashed var(--line-strong,var(--rule,#d8d0c0));border-radius:12px;padding:1rem 1.2rem;margin:1rem 0;color:var(--muted,var(--mut,#5c564c))}
 /* Redesign Think Best list (scoped; standalone keeps its own list style) */
-.tb-main .kick{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;letter-spacing:.01em;font-size:.78rem;color:var(--hibiscus,#c22f4e);font-weight:700}
+.tb-main .kick{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;letter-spacing:.01em;font-size:.78rem;color:var(--hibiscus,#c22f4e);font-weight:700}
 .tb-main ol#tb-list{list-style:none;padding:0;counter-reset:n}
 .tb-main ol#tb-list>li{counter-increment:n;background:var(--card,#fffdf7);border:1px solid var(--line,#e2d5bd);border-radius:12px;padding:1rem 1.15rem;margin:.7rem 0;box-shadow:0 3px 12px rgba(90,64,32,.08)}
 .tb-main ol#tb-list>li::before{content:counter(n,decimal-leading-zero);font-family:ui-monospace,monospace;color:var(--hibiscus,#c22f4e);font-weight:700;margin-right:.7rem}
 .tb-main ol#tb-list a{font-size:1.25rem;font-weight:700}
-.tb-main .tag{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.75rem;color:var(--hibiscus,#c22f4e);letter-spacing:.01em;margin-left:.4rem}
+.tb-main .tag{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.75rem;color:var(--hibiscus,#c22f4e);letter-spacing:.01em;margin-left:.4rem}
 .tb-main ol#tb-list p{margin:.35rem 0 0;color:var(--muted,#55645c)}
 </style>
 <!-- tm-upgrade:v1:style -->
@@ -155,11 +155,11 @@ main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
 
 /* Global nav + compact hero (Think Best pass) */
-.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;margin:0 0 .8rem}
+.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;margin:0 0 .8rem}
 .tm-global a{font-size:.95rem;font-weight:650;padding:.45rem .75rem;border:1.5px solid var(--rule,var(--line,#d8d0c0));border-radius:999px;text-decoration:none;color:inherit;background:transparent}
 .tm-global a:hover{text-decoration:underline;text-underline-offset:3px}
 .tm-global a[aria-current="page"]{background:var(--acc,#14532d);border-color:var(--acc,#14532d);color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-.tm-crumb{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.9rem;margin:0 0 .6rem}
+.tm-crumb{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:.9rem;margin:0 0 .6rem}
 .tm-hero{padding:1.1rem 1.3rem;margin:.6rem 0 .8rem}
 .tm-hero .tm-hero-title{font-size:clamp(1.7rem,5vw,2.4rem)}
 .tm-promise{margin-top:.45rem}
@@ -190,6 +190,14 @@ button,input,select,textarea{font:inherit}
 .tb-main ol#tb-list a:focus-visible{outline:3px solid #c22f4e;outline-offset:2px}
 .tb-main .tag{display:block;margin:.2rem 0 0}
 </style>
+<style>
+/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
+*{box-shadow:none!important}
+.deck,.tm-promise,.svg-deck{font-style:normal}
+.tm-hero,.scene-wrap,.hero{border-radius:14px}
+.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
+</style>
+<link rel="stylesheet" href="../assets/fonts.css">
 </head><body>
 <a class="skip" href="#main">Skip to main content</a><main id="main">
 <nav class="tm-global" aria-label="Site"><a href="../index.html">Home</a><a href="./" aria-current="page">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../start/">Start here</a><a href="../whats-new/">What's new</a></nav>

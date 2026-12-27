@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="description" content="A private, client-side playground that approximates how text breaks into tokens and what those tokens might cost.">
 <title>Tokenizer Playground — ThinkMax private staging</title>
 <!-- think-best-consistency:v1 head -->
@@ -55,7 +55,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif}
   .wrap{width:min(1120px,100% - 32px);margin:0 auto;padding:28px 0 48px}
   header{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
   .eyebrow{margin:0 0 6px;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.01em;}
@@ -224,7 +224,15 @@ h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
 p,li{max-width:68ch}
 .kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
 button,input,select,textarea{font:inherit}
-</style></head>
+</style><style>
+/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
+*{box-shadow:none!important}
+.deck,.tm-promise,.svg-deck{font-style:normal}
+.tm-hero,.scene-wrap,.hero{border-radius:14px}
+.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
+</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+</head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Point of View — ThinkMax</title>
 <meta name="description" content="The ThinkMax point of view in five short essays: receipts over claims, small working things, honest limits, local-first privacy, and evals before vibes.">
 <link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/pov/">
@@ -36,8 +36,8 @@
   --hibiscus:#c22f4e; --teak:#8a5a33; --rattan:#c9a06a; --sand:#efe3cb;
   --green:var(--teal); --rust:var(--hibiscus); --focus:#0e5a63;
   --on-teal:#ffffff;
-  --serif:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;
-  --sans:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;
+  --serif:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;
+  --sans:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --radius:18px; --radius-sm:12px;
   --shadow:0 10px 30px rgba(90,64,32,.14),0 2px 6px rgba(90,64,32,.10);
@@ -187,12 +187,12 @@ ol.index li:nth-child(3n),ul.index li:nth-child(3n){border-left-color:var(--leaf
 .scene .hot:hover rect,.scene .hot:focus-visible rect{stroke:#fff;stroke-width:3}
 .scene .hot:focus{outline:none}
 .scene .hot:focus-visible{outline:3px solid #c22f4e;outline-offset:2px}
-.svg-title{font-family:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;font-size:54px;font-weight:700;fill:#102b28}
-.svg-deck{font-family:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;font-style:italic;font-size:25px;fill:#1d4038}
-.svg-kicker{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;fill:#8f1f3a}
-.svg-label{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:17px;font-weight:700;fill:#fff}
-.svg-shelf-label{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:15px;font-weight:700;letter-spacing:.3px;fill:#f3d9a4;}
-.svg-spine{font-family:Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:10px;font-weight:700;fill:#fff;text-anchor:end}
+.svg-title{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;font-size:54px;font-weight:700;fill:#102b28}
+.svg-deck{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;font-style:italic;font-size:25px;fill:#1d4038}
+.svg-kicker{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;fill:#8f1f3a}
+.svg-label{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:17px;font-weight:700;fill:#fff}
+.svg-shelf-label{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:15px;font-weight:700;letter-spacing:.3px;fill:#f3d9a4;}
+.svg-spine{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:10px;font-weight:700;fill:#fff;text-anchor:end}
 @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
@@ -358,7 +358,15 @@ h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
 p,li{max-width:68ch}
 .kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
 button,input,select,textarea{font:inherit}
-</style></head>
+</style><style>
+/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
+*{box-shadow:none!important}
+.deck,.tm-promise,.svg-deck{font-style:normal}
+.tm-hero,.scene-wrap,.hero{border-radius:14px}
+.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
+</style>
+<link rel="stylesheet" href="../assets/fonts.css">
+</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap wrap-wide">
