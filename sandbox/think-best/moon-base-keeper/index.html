@@ -264,6 +264,17 @@ html,body{overflow-x:clip}
 
   
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
+<p><button type="button" id="tm-copy-result">Copy my result</button> <span id="tm-copy-result-status" role="status" aria-live="polite"></span></p>
+<script>
+(function(){var b=document.getElementById('tm-copy-result'),st=document.getElementById('tm-copy-result-status');
+b.addEventListener('click',function(){
+ var line=('Moon Base Keeper: '+document.getElementById('statusH').textContent.replace(/\s+/g,' ').trim());
+ var text=line+' — Moon Base Keeper, ThinkMax: '+document.querySelector('link[rel="canonical"]').href;
+ function done(ok){st.textContent=ok?'Result copied. Paste it anywhere.':'Copy was blocked. Your result: '+line;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});}
+ else{var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();done(ok);}
+});})();
+</script>
 <section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#06302c" href="../number-provenance/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Number Provenance</span><span class="tm-next-promise">Highlights every number in pasted text and classifies it sourced, unsourced, derived, or date —…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../pr-risk-receipt/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">PR Risk Receipt</span><span class="tm-next-promise">Heuristic: paste a PR description and diff stats for a blast-radius estimate, risk score…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Honest limits: a small fictional game, not a life-support model. Numbers are

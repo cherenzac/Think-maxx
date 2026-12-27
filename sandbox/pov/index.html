@@ -377,6 +377,14 @@ html,body{overflow-x:clip}
 @media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
 @media print{nav,.tm-share,.tm-progress,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
 </style>
+<style data-design-state="2026-12-26">
+/* Motion with purpose: no reveal-hiding; state is visible without hover. */
+html.tm-js .tm-reveal,.tm-reveal{opacity:1!important;transform:none!important}
+[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:2px;font-weight:800}
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -421,6 +421,17 @@ html,body{overflow-x:clip}
 
   
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
+<p><button type="button" id="tm-copy-result">Copy my result</button> <span id="tm-copy-result-status" role="status" aria-live="polite"></span></p>
+<script>
+(function(){var b=document.getElementById('tm-copy-result'),st=document.getElementById('tm-copy-result-status');
+b.addEventListener('click',function(){
+ var line=('Guard report: grade '+(document.getElementById('gradeLetter').textContent.trim()||'not finished yet')+', score '+(document.getElementById('finalScore').textContent.trim()||'—')+', accuracy '+(document.getElementById('finalAccuracy').textContent.trim()||'—'));
+ var text=line+' — Guard the Assistant, ThinkMax: '+document.querySelector('link[rel="canonical"]').href;
+ function done(ok){st.textContent=ok?'Result copied. Paste it anywhere.':'Copy was blocked. Your result: '+line;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});}
+ else{var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();done(ok);}
+});})();
+</script>
 <section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../accessibility-audit-kit/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Accessibility Audit Kit</span><span class="tm-next-promise">Paste HTML, get accessibility heuristic findings and a contrast calculator. Nothing uploads.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../agent-failure-museum/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Agent Failure Museum</span><span class="tm-next-promise">Open a fictional exhibit, name the root cause, and leave with a guardrail and a test.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer class="muted small">

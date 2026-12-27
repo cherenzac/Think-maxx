@@ -157,6 +157,17 @@ html,body{overflow-x:clip}
 <a class="next-card" href="../tone-lock/"><b>Tone lock</b>Rewrite a message in a chosen tone without losing the facts.</a>
 </div>
 </section>
+<p><button type="button" id="tm-copy-result">Copy my result</button> <span id="tm-copy-result-status" role="status" aria-live="polite"></span></p>
+<script>
+(function(){var b=document.getElementById('tm-copy-result'),st=document.getElementById('tm-copy-result-status');
+b.addEventListener('click',function(){
+ var line=('Abstract Shrinker: '+document.getElementById('liveResult').textContent.replace(/\s+/g,' ').trim());
+ var text=line+' — Abstract Shrinker, ThinkMax: '+document.querySelector('link[rel="canonical"]').href;
+ function done(ok){st.textContent=ok?'Result copied. Paste it anywhere.':'Copy was blocked. Your result: '+line;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});}
+ else{var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();done(ok);}
+});})();
+</script>
 </main>
 
 <footer>
