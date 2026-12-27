@@ -176,7 +176,21 @@ h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
 p,li{max-width:68ch}
 .kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
 button,input,select,textarea{font:inherit}
-</style></head><body>
+</style>
+<style>
+/* Bookshelf readability Dec 26: whole card is the tap target */
+.tb-main ol#tb-list{display:grid;grid-template-columns:1fr;gap:.7rem}
+@media(min-width:760px){.tb-main ol#tb-list{grid-template-columns:1fr 1fr}}
+.tb-main ol#tb-list>li{position:relative;margin:0;padding:1rem 1.15rem 1rem 1.3rem;border-left:12px solid #0e5a63;min-height:64px}
+.tb-main ol#tb-list>li:nth-child(5n+2){border-left-color:#c22f4e}.tb-main ol#tb-list>li:nth-child(5n+3){border-left-color:#2e7d4f}
+.tb-main ol#tb-list>li:nth-child(5n+4){border-left-color:#9a5a24}.tb-main ol#tb-list>li:nth-child(5n){border-left-color:#227b9c}
+.tb-main ol#tb-list>li::before{content:none}
+.tb-main ol#tb-list a::after{content:"";position:absolute;inset:0}
+.tb-main ol#tb-list>li:hover{background:#fbf6ec}
+.tb-main ol#tb-list a:focus-visible{outline:3px solid #c22f4e;outline-offset:2px}
+.tb-main .tag{display:block;margin:.2rem 0 0}
+</style>
+</head><body>
 <a class="skip" href="#main">Skip to main content</a><main id="main">
 <nav class="tm-global" aria-label="Site"><a href="../index.html">Home</a><a href="./" aria-current="page">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../start/">Start here</a><a href="../whats-new/">What's new</a></nav>
 <div class="kick">ThinkMax · Think Best</div>
