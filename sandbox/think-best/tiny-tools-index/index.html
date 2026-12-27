@@ -166,6 +166,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <!-- think-best-consistency:v1 top -->
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Tiny Tools Index</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
@@ -178,10 +179,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Article &middot; Code &amp; Tools</p>
 <h1 class="tm-hero-title">Tiny Tools Index</h1>
 <p class="tm-promise">A curated tiny-tools index capped at 25 entries, with search, filters, and a swap check.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -200,10 +203,10 @@ main :is(.card,[class*="card"]):hover{transform:none}
   <div class="row">
     <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
     <span class="spacer"></span>
-    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+    
   </div>
 
-  <section class="card" aria-labelledby="shelf-h">
+  <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="card" aria-labelledby="shelf-h">
     <h2 id="shelf-h">The shelf (demo)</h2>
     <div class="stats">
       <div class="stat"><b id="statCount">—</b><span>entries on the shelf</span></div>
@@ -270,7 +273,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
     <select id="retire"></select>
     <div class="row" style="margin-top:16px">
       <button type="button" id="checkBtn">Check the swap</button>
-      <button type="button" class="primary" id="applyBtn">Apply swap (demo)</button>
+      <button type="button" class="primary" id="applyBtn">Apply swap (demo)</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: All entries are fictional; the cap is a counting rule.</span>
       <button type="button" id="resetBtn">Reset demo shelf</button>
     </div>
     <div id="status" class="alert" role="status" aria-live="polite">The shelf starts full at 25 of 25. A candidate needs a retiree.</div>
@@ -321,10 +324,10 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#052a3d" href="../token-budget-visualizer/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">Token Budget Visualizer</span><span class="tm-next-promise">See how a context-window budget gets spent, before the bill surprises you.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#33240a" href="../tone-lock/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">Tone Lock</span><span class="tm-next-promise">Paste a writing sample, set target tone sliders, and see crude tone metrics, a drift score, and…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Code &amp; Tools</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#052a3d" href="../keyboard-game-template/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Keyboard Game Template</span><span class="tm-next-promise">Start a keyboard-first game from a playable grid template, touch controls included.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../diff-narrator/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Diff Narrator</span><span class="tm-next-promise">Paste a diff, get a plain-language summary and heuristic risk flags.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Think Best · Tiny Tools Index · 2026-12-26.
-  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+  <!-- think-best-consistency:v1 footer -->
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

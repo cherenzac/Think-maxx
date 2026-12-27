@@ -158,6 +158,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <!-- think-best-consistency:v1 top -->
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Build-in-Public Ledger</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
@@ -170,10 +171,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Template &middot; Work &amp; Money</p>
 <h1 class="tm-hero-title">Build-in-Public Ledger</h1>
 <p class="tm-promise">Log what you shipped, in public. Entries live only in page memory; copy the markdown out.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -191,13 +194,13 @@ main :is(.card,[class*="card"]):hover{transform:none}
   <div class="row">
     <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
     <span class="spacer"></span>
-    <span class="small">Runs locally. Nothing is uploaded, stored, or tracked.</span>
+    
   </div>
 
   <div class="alert" role="note">⚠ Not persisted. Reloading or closing this page erases every
   entry, including the fictional seeds. Export and copy to keep your ledger.</div>
 
-  <section class="card" aria-labelledby="add-h">
+  <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="card" aria-labelledby="add-h">
     <h2 id="add-h">Add an entry</h2>
     <form id="addForm" novalidate>
       <div class="grid">
@@ -217,7 +220,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
       <label for="fEvidence">Evidence note</label>
       <textarea id="fEvidence" maxlength="600" placeholder="What proves it? A count, a link you keep elsewhere, a test result, a quote. Self-reported — this tool cannot verify it."></textarea>
       <div class="row" style="margin-top:14px">
-        <button type="submit" class="primary">Add entry</button>
+        <button type="submit" class="primary">Add entry</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Nothing is saved; copy the Markdown to keep entries.</span>
         <span id="addStatus" role="status" aria-live="polite" class="small"></span>
       </div>
     </form>
@@ -291,10 +294,10 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#06302c" href="../changelog-truth-checker/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Changelog Truth Checker</span><span class="tm-next-promise">Text-matches changelog entries against a pasted commit list and flags unbacked claims and…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#0f2f1e" href="../checklist-compiler/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Checklist Compiler</span><span class="tm-next-promise">Pick a domain and a risk level; get a generic starting checklist with owners and timing.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Work &amp; Money</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0f2f1e" href="../last-7-days-brief/"><span class="tm-next-cat">Work &amp; Money</span><span class="tm-next-name">Last 7 Days Brief</span><span class="tm-next-promise">Your dated notes, grouped into a week brief, with claims flagged when they carry no source.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#0f2f1e" href="../free-tier-map/"><span class="tm-next-cat">Work &amp; Money</span><span class="tm-next-name">Free-Tier Map</span><span class="tm-next-promise">Choose a free tier without the expiry trap: generic archetypes and questions to ask first.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Think Best · Build-in-Public Ledger · 2026-12-26.
-  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+  <!-- think-best-consistency:v1 footer -->
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

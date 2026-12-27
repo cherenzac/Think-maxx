@@ -160,6 +160,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <!-- think-best-consistency:v1 top -->
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Rome in a Day</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
@@ -172,10 +173,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Game &middot; Games</p>
 <h1 class="tm-hero-title">Rome in a Day</h1>
 <p class="tm-promise">Govern an invented Roman province for 20 years, one petition at a time.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the game &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -195,9 +198,9 @@ main :is(.card,[class*="card"]):hover{transform:none}
   <div class="row">
     <button type="button" id="themeBtn" aria-pressed="false">Dark theme</button>
     <span class="spacer"></span>
-    <label for="seed">Seed</label>
+    <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><label for="seed">Seed</label>
     <input id="seed" type="number" min="1" max="999999" value="44" inputmode="numeric">
-    <button type="button" id="restartBtn" class="primary">Restart reign</button>
+    <button type="button" id="restartBtn" class="primary">Restart reign</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Fictional game; numbers are tuned for tension, not accuracy.</span>
     <button type="button" id="newSeedBtn">New seed</button>
   </div>
   <p class="small">Same seed, same petitioners in the same order. Keys <strong>A / B / C</strong>
@@ -250,12 +253,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../safety-case-builder/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Safety Case Builder</span><span class="tm-next-promise">Guided safety-case builder: claim, hazards, controls, evidence, residual risk, and flagged gaps.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../skill-safety-checklist/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Skill Safety Checklist</span><span class="tm-next-promise">Before installing an agent skill, check its permissions, network, file, shell, secrets, and…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Games</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#4a1c07" href="../prompt-injection-game/"><span class="tm-next-cat">Games</span><span class="tm-next-name">Prompt Injection Game</span><span class="tm-next-promise">Learn to spot injection attacks by defending a fictional assistant against simulated ones.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#4a1c07" href="../prompt-golf/"><span class="tm-next-cat">Games</span><span class="tm-next-name">Prompt Golf</span><span class="tm-next-promise">Rewrite bloated prompts under par without dropping the parts that matter. No model is run.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Honest limits: a fictional decision game with Roman flavor. Systems like grain
   supply and patronage are real in outline; every person, place, and event here is invented
-  and the numbers are tuned for tension, not accuracy. Single file, no network, no storage.<!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+  and the numbers are tuned for tension, not accuracy. <!-- think-best-consistency:v1 footer -->
+
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

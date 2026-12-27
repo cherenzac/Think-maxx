@@ -233,10 +233,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Code &amp; Tools</p>
 <h1 class="tm-hero-title">Tokenizer playground</h1>
 <p class="tm-promise">Client-side playground that approximates how text breaks into tokens and what those tokens might cost.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -257,10 +259,11 @@ main :is(.card,[class*="card"]):hover{transform:none}
   </header>
 
   <main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
     <div class="grid">
-      <section class="panel" aria-labelledby="inputHeading">
+      <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="panel" aria-labelledby="inputHeading">
         <h2 id="inputHeading">Your text</h2>
-        <p class="hint">Everything runs in this page. Nothing is sent, saved, or tracked. Refreshing clears it.</p>
+        <p class="hint">Everything runs in this page. Refreshing clears it.</p>
         <label for="inputText">Text to tokenize</label>
         <textarea id="inputText" rows="7" spellcheck="false" aria-describedby="inputHelp">The quick brown fox jumps over the lazy dog. Tokens are pieces of text that a model reads.</textarea>
         <p id="inputHelp" class="small">A single space before a word is shown attached to that word, as many real tokenizers do. Dashed chips are continuation pieces.</p>
@@ -273,7 +276,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
           <button type="button" data-preset="emoji">Emoji</button>
           <button type="button" data-preset="rare">Rare words</button>
           <button type="button" data-preset="numbers">IDs &amp; numbers</button>
-          <button type="button" id="clearBtn">Clear</button>
+          <button type="button" id="clearBtn">Clear</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Approximate heuristic, not any model&#x27;s real tokenizer.</span>
         </div>
 
         <div class="stats" aria-label="Text statistics">
@@ -409,12 +412,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../prompt-injection-game/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Guard the Assistant</span><span class="tm-next-promise">Educational game about spotting prompt-injection attempts and choosing a safe defense.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../accessibility-audit-kit/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Accessibility Audit Kit</span><span class="tm-next-promise">Paste HTML, get accessibility heuristic findings and a contrast calculator. Nothing uploads.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Code &amp; Tools</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#052a3d" href="../csp-validator/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">CSP Validator</span><span class="tm-next-promise">Paste a page, find external assets, trackers, and weak policy, and get a strict policy you can review.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../token-budget-visualizer/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Token Budget Visualizer</span><span class="tm-next-promise">See system prompt, history, documents, tools, and output reserve compete for one context window, with cost.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
     <p>26 Dec 2026. Single file, no external assets, no network calls, no storage. Counts are approximate and will not match any specific model's tokenizer.</p>
   <!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

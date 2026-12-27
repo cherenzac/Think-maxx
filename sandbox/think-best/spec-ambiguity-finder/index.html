@@ -219,10 +219,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Code &amp; Tools</p>
 <h1 class="tm-hero-title">Spec Ambiguity Finder</h1>
-<p class="tm-promise">Keyword check for specs: ambiguous words, missing acceptance criteria, undefined actors, and untestable statements…</p>
+<p class="tm-promise">Flag ambiguous words, missing acceptance criteria, and untestable statements in a spec, as a questions list.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -254,7 +256,8 @@ main :is(.card,[class*="card"]):hover{transform:none}
   </div>
 
   <main id="main">
-    <section class="panel" aria-labelledby="inputTitle">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+    <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="panel" aria-labelledby="inputTitle">
       <h2 id="inputTitle">1. Paste a spec</h2>
       <label for="input">Spec text</label>
       <p class="hint" id="inputHint">Up to 30,000 characters. Headings, bullets, and
@@ -262,7 +265,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
       there is no upload, account, or tracking. Press Ctrl+Enter (or Cmd+Enter) to scan.</p>
       <textarea id="input" maxlength="30000" aria-describedby="inputHint" placeholder="Paste a product spec, ticket, or requirements list here…"></textarea>
       <div class="row">
-        <button type="button" class="primary" id="scanBtn">Find ambiguity</button>
+        <button type="button" class="primary" id="scanBtn">Find ambiguity</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Keyword heuristics only; a clean scan is not proof of clarity.</span>
         <button type="button" class="green" id="cleanBtn">Load clear sample (fictional)</button>
         <button type="button" id="messyBtn">Load vague sample (fictional)</button>
         <button type="button" id="clearBtn">Clear</button>
@@ -360,13 +363,13 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="../tiny-tools-index/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">Tiny Tools Index</span><span class="tm-next-promise">A curated tiny-tools index capped at 25 entries, with search, filters, and a swap check.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../token-budget-visualizer/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">Token Budget Visualizer</span><span class="tm-next-promise">See how a context-window budget gets spent, before the bill surprises you.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Code &amp; Tools</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#052a3d" href="../changelog-truth-checker/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Changelog Truth Checker</span><span class="tm-next-promise">Text-match changelog entries against a pasted commit list; unbacked claims and missing breaking changes flagged.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../review-strictness-dial/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Review Strictness Dial</span><span class="tm-next-promise">Turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings change rank.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
     <p>Bounded by design: keyword heuristics, no model, no verdicts. A clean scan
     means few flagged words — never that the spec is clear, complete, or right.</p>
   <!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

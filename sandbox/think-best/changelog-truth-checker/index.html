@@ -225,10 +225,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Code &amp; Tools</p>
 <h1 class="tm-hero-title">Changelog Truth Checker</h1>
 <p class="tm-promise">Text-matches changelog entries against a pasted commit list and flags unbacked claims and missing breaking changes.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -253,16 +255,17 @@ main :is(.card,[class*="card"]):hover{transform:none}
   </div>
 
   <main id="main">
-    <section class="panel" aria-labelledby="inputTitle">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+    <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="panel" aria-labelledby="inputTitle">
       <h2 id="inputTitle">1. Paste both lists</h2>
       <label for="changelog">Changelog entries (one per line)</label>
-      <p class="hint" id="changelogHint">Bullets and markdown headings are fine; headings are skipped. Up to 20,000 characters, 100 entries read. Nothing leaves this page; there is no upload, account, or tracking.</p>
+      <p class="hint" id="changelogHint">Bullets and markdown headings are fine; headings are skipped. Up to 20,000 characters, 100 entries read. </p>
       <textarea id="changelog" maxlength="20000" aria-describedby="changelogHint" placeholder="- Added CSV export for reports&#10;- Fixed login timeout on slow networks"></textarea>
       <label for="commits" style="margin-top:16px">Commit list (one subject per line)</label>
       <p class="hint" id="commitsHint">Paste <code>git log --oneline</code> output or plain subjects. Hashes and <code>feat:</code>-style prefixes are understood. Up to 20,000 characters, 200 commits read. Press Ctrl+Enter (or Cmd+Enter) in either box to check.</p>
       <textarea id="commits" maxlength="20000" aria-describedby="commitsHint" placeholder="a1b2c3d feat: add CSV export for reports&#10;b2c3d4e fix: fix login timeout on slow networks"></textarea>
       <div class="row">
-        <button type="button" class="primary" id="checkBtn">Check the match</button>
+        <button type="button" class="primary" id="checkBtn">Check the match</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Text matching only; it reads no code and verifies nothing.</span>
         <button type="button" class="green" id="sampleBtn">Load fictional sample</button>
         <button type="button" id="clearBtn">Clear</button>
         <span class="count" id="count" aria-hidden="true">0 / 20,000 + 0 / 20,000</span>
@@ -347,12 +350,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0f2f1e" href="../checklist-compiler/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Checklist Compiler</span><span class="tm-next-promise">Pick a domain and a risk level; get a generic starting checklist with owners and timing.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#06302c" href="../citation-auditor/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Citation Auditor</span><span class="tm-next-promise">Format check for citations: consistency, missing year or author, uncited claims, and orphan…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Code &amp; Tools</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#052a3d" href="../review-strictness-dial/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Review Strictness Dial</span><span class="tm-next-promise">Turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings change rank.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../code-scorecard/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Code Scorecard</span><span class="tm-next-promise">Paste code, get six honest scores and the specific lines behind them. Your code never leaves the page.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
     <p>Bounded by design: shared-word matching between two pasted lists, no repository access, no code reading, no truth verdicts. Treat every flag as a question to settle against the actual diff — not as proof a claim is false, and never treat a high score as proof a release is honest.</p>
   <!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

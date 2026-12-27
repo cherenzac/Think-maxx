@@ -166,6 +166,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <!-- think-best-consistency:v1 top -->
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Evidence Table</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
@@ -178,10 +179,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Trust &amp; Safety</p>
 <h1 class="tm-hero-title">Evidence Table</h1>
 <p class="tm-promise">Claims with source, date, and confidence, gaps flagged, markdown export.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -200,10 +203,10 @@ main :is(.card,[class*="card"]):hover{transform:none}
   <div class="row">
     <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
     <span class="spacer"></span>
-    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+    
   </div>
 
-  <section class="card" aria-labelledby="settings-h">
+  <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="card" aria-labelledby="settings-h">
     <h2 id="settings-h">1 · Freshness settings</h2>
     <div class="grid">
       <div>
@@ -236,7 +239,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
   <section class="card" aria-labelledby="review-h">
     <h2 id="review-h">3 · Review and export</h2>
     <div class="row">
-      <button type="button" class="primary" id="reviewBtn">Review gaps</button>
+      <button type="button" class="primary" id="reviewBtn">Review gaps</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Checks fields are present; it cannot verify a source supports a claim.</span>
       <button type="button" id="copyBtn">Copy markdown</button>
       <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
     </div>
@@ -302,10 +305,10 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="../free-tier-map/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">Free-Tier Map</span><span class="tm-next-promise">Map generic free-tier archetypes, with questions to check before you rely on one.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#06302c" href="../freshness-auditor/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Freshness Auditor</span><span class="tm-next-promise">Audit pages and docs for staleness, with review cadences that keep them honest.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Trust &amp; Safety</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../red-team/"><span class="tm-next-cat">Trust &amp; Safety</span><span class="tm-next-name">Red Team</span><span class="tm-next-promise">Describe a plan and run a structured pre-mortem: failure modes, severity dials, and a mitigations checklist.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../number-provenance/"><span class="tm-next-cat">Trust &amp; Safety</span><span class="tm-next-name">Number Provenance</span><span class="tm-next-promise">Every number in pasted text, highlighted and classified sourced, unsourced, derived, or date, with a score.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Think Best · Evidence Table · 2026-12-26.
-  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+  <!-- think-best-consistency:v1 footer -->
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

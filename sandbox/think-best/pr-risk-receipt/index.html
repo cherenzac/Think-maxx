@@ -233,10 +233,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Code &amp; Tools</p>
 <h1 class="tm-hero-title">PR Risk Receipt</h1>
-<p class="tm-promise">Heuristic: paste a PR description and diff stats for a blast-radius estimate, risk score, missing-safeguards…</p>
+<p class="tm-promise">Paste a PR description and diff stats for a blast-radius estimate, risk score, and a copyable merge receipt.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -271,17 +273,18 @@ main :is(.card,[class*="card"]):hover{transform:none}
   </div>
 
   <main id="main">
-    <section class="panel" aria-labelledby="inputTitle">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+    <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="panel" aria-labelledby="inputTitle">
       <h2 id="inputTitle">1. Paste the PR description</h2>
       <label for="input">PR description and diff summary stats</label>
       <p class="hint" id="inputHint">Include stats if you have them, e.g.
       “12 files changed, 340 insertions, 90 deletions”. Up to 20,000 characters.
-      Nothing leaves this page; there is no upload, account, or tracking. Do not
+      Do not
       paste secrets or private code you would not put in a screenshot. Press
       Ctrl+Enter (or Cmd+Enter) to score.</p>
       <textarea id="input" maxlength="20000" aria-describedby="inputHint" placeholder="Paste the PR title, description, and diff stats here…"></textarea>
       <div class="row">
-        <button type="button" class="primary" id="scoreBtn">Score the risk</button>
+        <button type="button" class="primary" id="scoreBtn">Score the risk</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Heuristic over your text; it cannot see your real code.</span>
         <button type="button" class="green" id="carefulBtn">Load careful sample (fictional)</button>
         <button type="button" id="riskyBtn">Load risky sample (fictional)</button>
         <button type="button" id="clearBtn">Clear</button>
@@ -391,14 +394,14 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#4a1c07" href="../prompt-golf/"><span class="tm-next-cat">Play &amp; games</span><span class="tm-next-name">Prompt Golf</span><span class="tm-next-promise">Rewrite bloated fictional prompts under par while keeping the required elements.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../prompt-regression/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">Prompt Regression</span><span class="tm-next-promise">Keep prompt test cases and check pasted outputs for expected and forbidden text.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Code &amp; Tools</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#052a3d" href="../spec-ambiguity-finder/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Spec Ambiguity Finder</span><span class="tm-next-promise">Flag ambiguous words, missing acceptance criteria, and untestable statements in a spec, as a questions list.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../changelog-truth-checker/"><span class="tm-next-cat">Code &amp; Tools</span><span class="tm-next-name">Changelog Truth Checker</span><span class="tm-next-promise">Text-match changelog entries against a pasted commit list; unbacked claims and missing breaking changes flagged.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
     <p>Bounded by design: a heuristic over a description, not a review. Treat
     every missing safeguard as a question for the author — and a clean receipt
     as a claim to verify in the code, not as permission to merge.</p>
   <!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

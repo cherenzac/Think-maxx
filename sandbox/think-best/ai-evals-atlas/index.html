@@ -187,15 +187,29 @@ main :is(.card,[class*="card"]){box-shadow:none}
 a,button{transition:background-color .15s ease,color .15s ease}
 main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
+
+/* Global nav + compact hero (Think Best pass) */
+.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:system-ui,sans-serif;margin:0 0 .8rem}
+.tm-global a{font-size:.95rem;font-weight:650;padding:.45rem .75rem;border:1.5px solid var(--rule,var(--line,#d8d0c0));border-radius:999px;text-decoration:none;color:inherit;background:transparent}
+.tm-global a:hover{text-decoration:underline;text-underline-offset:3px}
+.tm-global a[aria-current="page"]{background:var(--acc,#14532d);border-color:var(--acc,#14532d);color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tm-crumb{font-family:system-ui,sans-serif;font-size:.9rem;margin:0 0 .6rem}
+.tm-hero{padding:1.1rem 1.3rem;margin:.6rem 0 .8rem}
+.tm-hero .tm-hero-title{font-size:clamp(1.7rem,5vw,2.4rem)}
+.tm-promise{margin-top:.45rem}
+.tm-cta-row{margin-top:.85rem}
+.tm-hero-art{flex-basis:6rem;width:6rem}
+@media(max-width:640px){.tm-hero-art{display:none}}
+.tb-chip[aria-pressed="true"]{outline:3px solid var(--rust,#9a3412);outline-offset:2px;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.tb-chip[aria-pressed="true"]::before{content:"\2713 "}
+.tb-distinction{margin:.2rem 0 .4rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
-<!-- think-best-consistency:v1 top -->
-<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">AI Evals Atlas</span></nav>
-<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
-<!-- /think-best-consistency:v1 top -->
+<nav class="tm-global" aria-label="Site"><a href="../../">Home</a><a href="../">Think Best</a><a href="../../projects/">Projects</a><a href="../../ai-leadership/">AI Leadership</a><a href="../../ai-feed/">AI Feed</a><a href="../../start/">Start here</a><a href="../../whats-new/">What's new</a></nav>
+<p class="tm-crumb"><a href="../">Think Best</a> &rsaquo; <span aria-current="page">AI Evals Atlas</span></p>
 
 <!-- tm-upgrade:v1:hero -->
 <div class="tm-progress" aria-hidden="true"></div>
@@ -206,7 +220,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <h1 class="tm-hero-title">AI Evals Atlas</h1>
 <p class="tm-promise">Click-to-navigate explainer of capability and safety evaluation methods for frontier AI models.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#map">Explore the map</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -220,7 +234,6 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <header class="mast">
   
   <p class="lede">How frontier models are evaluated for capability and safety — what each method can show, what it cannot, and how to read a claim without being fooled by a score.</p>
-  <p class="meta">No invented numbers. Methods are described generically. Dated primary sources are listed at the end; check the original before quoting any result.</p>
 </header>
 
 <nav class="toc" aria-label="On this page">
@@ -228,6 +241,27 @@ main :is(.card,[class*="card"]):hover{transform:none}
 </nav>
 
 <main id="main">
+<section id="map" aria-labelledby="map-h">
+  <h2 id="map-h">The map: eight methods</h2>
+  <p>Select a card. The detail panel below updates. Every card works with keyboard alone: Tab to a card, then Enter or Space.</p>
+  <p class="meta">Limit: methods described generically, no current model scores and no invented numbers. Check the dated source in each panel before quoting a result.</p>
+  <div class="grid" id="cards" role="group" aria-label="Evaluation methods"></div>
+
+  <article class="panel" id="detail" aria-live="polite" aria-labelledby="detail-title">
+    
+    <h3 id="detail-title">Task suites &amp; benchmarks</h3>
+    <p id="detail-question"></p>
+    <dl class="dl">
+      <div><dt>Method</dt><dd id="detail-method"></dd></div>
+      <div><dt>Signal it gives</dt><dd id="detail-signal"></dd></div>
+      <div><dt>Blind spot</dt><dd id="detail-blind"></dd></div>
+      <div><dt>Dated source</dt><dd id="detail-source"></dd></div>
+    </dl>
+  </article>
+  <noscript><p class="note">JavaScript is off, so the cards cannot update the panel. The sections below still cover capability, safety, synthesis, and scenarios in full.</p></noscript>
+</section>
+
+<hr class="rule">
 <section id="how" aria-labelledby="how-h">
   <h2 id="how-h">How to read an eval claim</h2>
   <div class="cols">
@@ -244,26 +278,6 @@ main :is(.card,[class*="card"]):hover{transform:none}
       <li>Results dated after the model changed, with no version named.</li>
     </ul></div>
   </div>
-</section>
-
-<hr class="rule">
-<section id="map" aria-labelledby="map-h">
-  <h2 id="map-h">The map: eight methods</h2>
-  <p>Select a card. The detail panel below updates. Every card works with keyboard alone: Tab to a card, then Enter or Space.</p>
-  <div class="grid" id="cards" role="group" aria-label="Evaluation methods"></div>
-
-  <article class="panel" id="detail" aria-live="polite" aria-labelledby="detail-title">
-    
-    <h3 id="detail-title">Task suites &amp; benchmarks</h3>
-    <p id="detail-question"></p>
-    <dl class="dl">
-      <div><dt>Method</dt><dd id="detail-method"></dd></div>
-      <div><dt>Signal it gives</dt><dd id="detail-signal"></dd></div>
-      <div><dt>Blind spot</dt><dd id="detail-blind"></dd></div>
-      <div><dt>Dated source</dt><dd id="detail-source"></dd></div>
-    </dl>
-  </article>
-  <noscript><p class="note">JavaScript is off, so the cards cannot update the panel. The sections below still cover capability, safety, synthesis, and scenarios in full.</p></noscript>
 </section>
 
 <hr class="rule">
@@ -366,12 +380,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
 
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#06302c" href="../receipts-skill/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Receipts</span><span class="tm-next-promise">Cite-or-flag-unverified workflow with an interactive claim checker demo.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../code-scorecard/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">Code Scorecard</span><span class="tm-next-promise">Score pasted code 1 to 5 on readability, complexity, naming, error handling, testability, and…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Trust &amp; Safety</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#06302c" href="../receipts-skill/"><span class="tm-next-cat">Trust &amp; Safety &middot; Template</span><span class="tm-next-name">Receipts Skill</span><span class="tm-next-promise">Make agent answers cite a source for every claim, or flag it unverified.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#06302c" href="../claim-checker/"><span class="tm-next-cat">Trust &amp; Safety &middot; Tool</span><span class="tm-next-name">Claim Checker</span><span class="tm-next-promise">Pull claim-like sentences from a draft and flag what needs a source.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
   <p>AI Evals Atlas · 26 Dec 2026 · Single file, no external assets, no tracking.</p>
 <!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; All Think Best tools</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>
 </div>

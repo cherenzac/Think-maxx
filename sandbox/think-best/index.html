@@ -149,14 +149,30 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 .tm-next-card{box-shadow:none}
 main :is(.card,[class*="card"]){box-shadow:none}
 .badge,.tag{background:transparent;border:0;padding:0;font-weight:600}
-.hint-chip,.tb-chip,.tm-shelf-chip{box-shadow:none}
+.hint-chip,.tb-chip{box-shadow:none}
 a,button{transition:background-color .15s ease,color .15s ease}
 main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
+
+/* Global nav + compact hero (Think Best pass) */
+.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:system-ui,sans-serif;margin:0 0 .8rem}
+.tm-global a{font-size:.95rem;font-weight:650;padding:.45rem .75rem;border:1.5px solid var(--rule,var(--line,#d8d0c0));border-radius:999px;text-decoration:none;color:inherit;background:transparent}
+.tm-global a:hover{text-decoration:underline;text-underline-offset:3px}
+.tm-global a[aria-current="page"]{background:var(--acc,#14532d);border-color:var(--acc,#14532d);color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tm-crumb{font-family:system-ui,sans-serif;font-size:.9rem;margin:0 0 .6rem}
+.tm-hero{padding:1.1rem 1.3rem;margin:.6rem 0 .8rem}
+.tm-hero .tm-hero-title{font-size:clamp(1.7rem,5vw,2.4rem)}
+.tm-promise{margin-top:.45rem}
+.tm-cta-row{margin-top:.85rem}
+.tm-hero-art{flex-basis:6rem;width:6rem}
+@media(max-width:640px){.tm-hero-art{display:none}}
+.tb-chip[aria-pressed="true"]{outline:3px solid var(--rust,#9a3412);outline-offset:2px;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.tb-chip[aria-pressed="true"]::before{content:"\2713 "}
+.tb-distinction{margin:.2rem 0 .4rem}
 </style>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a><main id="main">
-<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Think Best</li></ol><a href="../start/">Start here</a> <a href="../whats-new/">What's new</a> <a href="../pov/">Point of view</a> </nav>
+<nav class="tm-global" aria-label="Site"><a href="../index.html">Home</a><a href="./" aria-current="page">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../start/">Start here</a><a href="../whats-new/">What's new</a></nav>
 <div class="kick">ThinkMax · Think Best</div>
 
 <!-- tm-upgrade:v1:hero -->
@@ -166,9 +182,9 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-copy">
 
 <h1 class="tm-hero-title">Forty small tools for working with AI.</h1>
-<p class="tm-promise">Forty self-contained tools for understanding, verifying, and defending AI work.</p>
+<p class="tm-promise">Pick a tool, use it in a minute, close the tab. Everything runs in your browser: no account, no tracking, no upload.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Browse 40 tools</a>
+<a class="tm-cta" href="#tb-tools">Search 40 tools</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -179,7 +195,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 </section>
 
 <!-- /tm-upgrade:v1:hero -->
-<p class="deck" style="margin-left:0">Each one runs entirely in your browser. No account, no tracking, no upload. Open one, use it in a minute, close the tab.</p>
+<p class="tb-distinction"><strong>Think Best</strong> is the curated set of 40 tools to use now. <a href="../projects/">Projects</a> is the full ranked archive of shipped experiments.</p>
 <div class="tb-tools" id="tb-tools" hidden>
 <label for="tb-search">Search tools</label>
 <div class="tb-search-row"><input id="tb-search" type="search" placeholder="Try: receipts, token, game" autocomplete="off" aria-describedby="tb-count">
@@ -191,51 +207,92 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <noscript><p class="tb-count">Search and category filters need JavaScript. All 40 tools are listed below.</p></noscript>
 
 <ol id="tb-list">
-<li data-category="Trust &amp; Safety"><a href="ai-evals-atlas/">AI Evals Atlas</a> <span class="tag">Understand</span><p>How frontier models are tested for capability and safety, and a hypothesis about what comes next, with the evidence that would prove it wrong.</p></li>
-<li data-category="Trust &amp; Safety"><a href="receipts-skill/">Receipts Skill</a> <span class="tag">Verify</span><p>Cite or flag. A pattern for agent answers where every claim carries a source, or is marked unverified.</p></li>
-<li data-category="Code &amp; Tools"><a href="code-scorecard/">Code Scorecard</a> <span class="tag">Review</span><p>Paste code, get six honest scores and the specific lines behind them. Your code never leaves the page.</p></li>
-<li data-category="Code &amp; Tools"><a href="tokenizer-playground/">Tokenizer Playground</a> <span class="tag">Count</span><p>See why some text costs more than other text, token by token, with prices you can edit.</p></li>
-<li data-category="Games"><a href="prompt-injection-game/">Prompt Injection Game</a> <span class="tag">Defend</span><p>Guard a fictional assistant through simulated attacks. Learn the patterns by playing the defender.</p></li>
-<li data-category="Trust &amp; Safety"><a href="skill-safety-checklist/">Skill Safety Checklist</a> <span class="tag">Install safely</span><p>Before you install an agent skill, score its permissions, network, shell, and secrets access. Install, sandbox, or refuse, with reasons.</p></li>
-<li data-category="Code &amp; Tools"><a href="csp-validator/">CSP Validator</a> <span class="tag">Harden</span><p>Paste a page, find external assets, trackers, and weak policy, and get a strict policy you can review.</p></li>
-<li data-category="Code &amp; Tools"><a href="token-budget-visualizer/">Token Budget Visualizer</a> <span class="tag">Plan</span><p>See system prompt, history, documents, tools, and output reserve compete for one context window, with cost.</p></li>
-<li data-category="Trust &amp; Safety"><a href="claim-checker/">Claim Checker</a> <span class="tag">Question</span><p>Pull claim-like sentences out of a draft and flag what needs a source. It checks receipts, not truth.</p></li>
-<li data-category="Agents at Work"><a href="agent-failure-museum/">Agent Failure Museum</a> <span class="tag">Learn</span><p>Eight fictional failure exhibits, each with root cause, guardrail, and the test that catches it.</p></li>
-<li data-category="Code &amp; Tools"><a href="accessibility-audit-kit/">Accessibility Audit Kit</a> <span class="tag">Include</span><p>Paste a page, check the basics, measure contrast, and work the manual checklist. Heuristics, not certification.</p></li>
-<li data-category="Agents at Work"><a href="freshness-auditor/">Freshness Auditor</a> <span class="tag">Maintain</span><p>Which pages are due, stale, or overdue for review, from dates you enter. Nothing is fetched.</p></li>
-<li data-category="Work &amp; Money"><a href="build-in-public-ledger/">Build-in-Public Ledger</a> <span class="tag">Record</span><p>Ships, kills, parks, fixes, lessons. A ledger you copy to keep, because nothing is stored.</p></li>
-<li data-category="Trust &amp; Safety"><a href="safety-case-builder/">Safety Case Builder</a> <span class="tag">Argue</span><p>Claim, hazards, controls, evidence, gaps flagged. A template, not a certification.</p></li>
-<li data-category="Games"><a href="prompt-golf/">Prompt Golf</a> <span class="tag">Shorten</span><p>Rewrite bloated prompts under par without dropping the parts that matter. No model is run.</p></li>
-<li data-category="Work &amp; Money"><a href="last-7-days-brief/">Last 7 Days Brief</a> <span class="tag">Summarize</span><p>Your dated notes, grouped into a week brief, with claims flagged when they carry no source.</p></li>
-<li data-category="Work &amp; Money"><a href="free-tier-map/">Free-Tier Map</a> <span class="tag">Choose</span><p>Generic free-tier archetypes, expiry traps, and the questions to ask before you build on one.</p></li>
-<li data-category="Agents at Work"><a href="agent-intern-game/">Agent Intern Game</a> <span class="tag">Delegate</span><p>Delegate eight fictional tasks, catch the intern's planted errors, calibrate your trust.</p></li>
-<li data-category="Games"><a href="moon-base-keeper/">Moon Base Keeper</a> <span class="tag">Survive</span><p>Keep a three-dome moon base alive for 14 sols. Oxygen is the hard part.</p></li>
-<li data-category="Games"><a href="rome-in-a-day/">Rome in a Day</a> <span class="tag">Govern</span><p>Twenty years, twenty petitioners, four meters. Fictional province, real tradeoffs.</p></li>
-<li data-category="Code &amp; Tools"><a href="tiny-tools-index/">Tiny Tools Index</a> <span class="tag">Curate</span><p>A shelf capped at 25. One in, one out, so a collection stays a recommendation.</p></li>
-<li data-category="Work &amp; Money"><a href="trending-teardown/">Trending Teardown</a> <span class="tag">Study</span><p>Monthly pattern extraction from trending repos, dated, with decay warnings. Patterns only.</p></li>
-<li data-category="Work &amp; Money"><a href="sp500-insights/">S&amp;P 500 Insights</a> <span class="tag">Understand</span><p>Index concentration explained with fictional archetypes. Educational only, not financial advice.</p></li>
-<li data-category="Code &amp; Tools"><a href="keyboard-game-template/">Keyboard Game Template</a> <span class="tag">Play</span><p>A playable grid game and a keyboard-first template with touch controls.</p></li>
-<li data-category="Work &amp; Money"><a href="decision-kill-log/">Decision &amp; Kill Log</a> <span class="tag">Decide</span><p>Decide, kill, or park, with criteria, reversal triggers, and review dates.</p></li>
-<li data-category="Agents at Work"><a href="cost-guard/">Cost Guard</a> <span class="tag">Budget</span><p>Estimate agent run cost and set warn and stop thresholds before the bill does.</p></li>
-<li data-category="Agents at Work"><a href="handoff-skill/">Handoff Skill</a> <span class="tag">Hand off</span><p>State, next steps, blockers, checksums. A packet the next agent can trust.</p></li>
-<li data-category="Code &amp; Tools"><a href="diff-narrator/">Diff Narrator</a> <span class="tag">Review</span><p>Paste a diff, get a plain-language summary and heuristic risk flags.</p></li>
-<li data-category="Agents at Work"><a href="prompt-regression/">Prompt Regression</a> <span class="tag">Test</span><p>Must-contain and must-not-contain checks for prompt outputs, pass or fail.</p></li>
-<li data-category="Trust &amp; Safety"><a href="evidence-table/">Evidence Table</a> <span class="tag">Cite</span><p>Claims with source, date, and confidence. Gaps flagged, never hidden.</p></li>
-<li data-category="Work &amp; Money"><a href="meeting-to-decisions/">Meeting to Decisions</a> <span class="tag">Extract</span><p>Paste meeting notes, get decisions, actions, owners, dates, and open questions as a copyable receipt.</p></li>
-<li data-category="Trust &amp; Safety"><a href="red-team/">Red Team</a> <span class="tag">Pre-mortem</span><p>Describe a plan and run a structured pre-mortem: failure modes, severity dials, and a mitigations checklist.</p></li>
-<li data-category="Work &amp; Money"><a href="checklist-compiler/">Checklist Compiler</a> <span class="tag">Compile</span><p>Pick a domain and a risk level; get a generic starting checklist with owners and timing.</p></li>
-<li data-category="Work &amp; Money"><a href="tone-lock/">Tone Lock</a> <span class="tag">Lock</span><p>Set target tone sliders against a writing sample and see crude tone metrics, drift, and rewrite hints.</p></li>
-<li data-category="Code &amp; Tools"><a href="pr-risk-receipt/">PR Risk Receipt</a> <span class="tag">Receipt</span><p>Paste a PR description and diff stats for a blast-radius estimate, risk score, and a copyable merge receipt.</p></li>
-<li data-category="Trust &amp; Safety"><a href="number-provenance/">Number Provenance</a> <span class="tag">Provenance</span><p>Every number in pasted text, highlighted and classified sourced, unsourced, derived, or date, with a score.</p></li>
-<li data-category="Trust &amp; Safety"><a href="citation-auditor/">Citation Auditor</a> <span class="tag">Audit</span><p>A format check for citations: consistency, missing year or author, uncited claims, and orphan references.</p></li>
-<li data-category="Code &amp; Tools"><a href="spec-ambiguity-finder/">Spec Ambiguity Finder</a> <span class="tag">Clarify</span><p>Flag ambiguous words, missing acceptance criteria, and untestable statements in a spec, as a questions list.</p></li>
-<li data-category="Code &amp; Tools"><a href="changelog-truth-checker/">Changelog Truth Checker</a> <span class="tag">Verify</span><p>Text-match changelog entries against a pasted commit list; unbacked claims and missing breaking changes flagged.</p></li>
-<li data-category="Code &amp; Tools"><a href="review-strictness-dial/">Review Strictness Dial</a> <span class="tag">Calibrate</span><p>Turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings change rank.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Article"><a href="ai-evals-atlas/">AI Evals Atlas</a> <span class="tag">Trust &amp; Safety &middot; Article</span><p>Know what an eval score actually proves, and what it cannot, before you trust a model claim.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Template"><a href="receipts-skill/">Receipts Skill</a> <span class="tag">Trust &amp; Safety &middot; Template</span><p>Make agent answers cite a source for every claim, or flag it unverified.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="code-scorecard/">Code Scorecard</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Paste code, get six honest scores and the specific lines behind them. Your code never leaves the page.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="tokenizer-playground/">Tokenizer Playground</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>See why some text costs more than other text, token by token, with prices you can edit.</p></li>
+<li data-category="Games" data-type="Game"><a href="prompt-injection-game/">Prompt Injection Game</a> <span class="tag">Games &middot; Game</span><p>Learn to spot injection attacks by defending a fictional assistant against simulated ones.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Template"><a href="skill-safety-checklist/">Skill Safety Checklist</a> <span class="tag">Trust &amp; Safety &middot; Template</span><p>Before you install an agent skill, score its permissions, network, shell, and secrets access. Install, sandbox, or refuse, with reasons.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="csp-validator/">CSP Validator</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Paste a page, find external assets, trackers, and weak policy, and get a strict policy you can review.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="token-budget-visualizer/">Token Budget Visualizer</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>See system prompt, history, documents, tools, and output reserve compete for one context window, with cost.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Tool"><a href="claim-checker/">Claim Checker</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>Pull claim-like sentences out of a draft and flag what needs a source. It checks receipts, not truth.</p></li>
+<li data-category="Agents at Work" data-type="Article"><a href="agent-failure-museum/">Agent Failure Museum</a> <span class="tag">Agents at Work &middot; Article</span><p>Learn from eight fictional agent failures: root cause, guardrail, and the test that catches each.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="accessibility-audit-kit/">Accessibility Audit Kit</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Paste a page, check the basics, measure contrast, and work the manual checklist. Heuristics, not certification.</p></li>
+<li data-category="Agents at Work" data-type="Tool"><a href="freshness-auditor/">Freshness Auditor</a> <span class="tag">Agents at Work &middot; Tool</span><p>Which pages are due, stale, or overdue for review, from dates you enter. Nothing is fetched.</p></li>
+<li data-category="Work &amp; Money" data-type="Template"><a href="build-in-public-ledger/">Build-in-Public Ledger</a> <span class="tag">Work &amp; Money &middot; Template</span><p>Ships, kills, parks, fixes, lessons. A ledger you copy to keep, because nothing is stored.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Template"><a href="safety-case-builder/">Safety Case Builder</a> <span class="tag">Trust &amp; Safety &middot; Template</span><p>Claim, hazards, controls, evidence, gaps flagged. A template, not a certification.</p></li>
+<li data-category="Games" data-type="Game"><a href="prompt-golf/">Prompt Golf</a> <span class="tag">Games &middot; Game</span><p>Rewrite bloated prompts under par without dropping the parts that matter. No model is run.</p></li>
+<li data-category="Work &amp; Money" data-type="Tool"><a href="last-7-days-brief/">Last 7 Days Brief</a> <span class="tag">Work &amp; Money &middot; Tool</span><p>Your dated notes, grouped into a week brief, with claims flagged when they carry no source.</p></li>
+<li data-category="Work &amp; Money" data-type="Article"><a href="free-tier-map/">Free-Tier Map</a> <span class="tag">Work &amp; Money &middot; Article</span><p>Choose a free tier without the expiry trap: generic archetypes and questions to ask first.</p></li>
+<li data-category="Agents at Work" data-type="Game"><a href="agent-intern-game/">Agent Intern Game</a> <span class="tag">Agents at Work &middot; Game</span><p>Delegate eight fictional tasks, catch the intern's planted errors, calibrate your trust.</p></li>
+<li data-category="Games" data-type="Game"><a href="moon-base-keeper/">Moon Base Keeper</a> <span class="tag">Games &middot; Game</span><p>Keep a three-dome moon base alive for 14 sols. Oxygen is the hard part.</p></li>
+<li data-category="Games" data-type="Game"><a href="rome-in-a-day/">Rome in a Day</a> <span class="tag">Games &middot; Game</span><p>Twenty years, twenty petitioners, four meters. Fictional province, real tradeoffs.</p></li>
+<li data-category="Code &amp; Tools" data-type="Article"><a href="tiny-tools-index/">Tiny Tools Index</a> <span class="tag">Code &amp; Tools &middot; Article</span><p>Keep a tool collection worth recommending: capped at 25, one in and one out.</p></li>
+<li data-category="Work &amp; Money" data-type="Article"><a href="trending-teardown/">Trending Teardown</a> <span class="tag">Work &amp; Money &middot; Article</span><p>Extract reusable patterns from trending repos each month, dated, with decay warnings. Patterns only.</p></li>
+<li data-category="Work &amp; Money" data-type="Article"><a href="sp500-insights/">S&amp;P 500 Insights</a> <span class="tag">Work &amp; Money &middot; Article</span><p>Understand index concentration with fictional archetypes. Educational only, not financial advice.</p></li>
+<li data-category="Code &amp; Tools" data-type="Template"><a href="keyboard-game-template/">Keyboard Game Template</a> <span class="tag">Code &amp; Tools &middot; Template</span><p>Start a keyboard-first game from a playable grid template, touch controls included.</p></li>
+<li data-category="Work &amp; Money" data-type="Template"><a href="decision-kill-log/">Decision &amp; Kill Log</a> <span class="tag">Work &amp; Money &middot; Template</span><p>Decide, kill, or park, with criteria, reversal triggers, and review dates.</p></li>
+<li data-category="Agents at Work" data-type="Tool"><a href="cost-guard/">Cost Guard</a> <span class="tag">Agents at Work &middot; Tool</span><p>Estimate agent run cost and set warn and stop thresholds before the bill does.</p></li>
+<li data-category="Agents at Work" data-type="Template"><a href="handoff-skill/">Handoff Skill</a> <span class="tag">Agents at Work &middot; Template</span><p>Hand work to the next agent as a packet it can trust: state, next steps, blockers, checksums.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="diff-narrator/">Diff Narrator</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Paste a diff, get a plain-language summary and heuristic risk flags.</p></li>
+<li data-category="Agents at Work" data-type="Tool"><a href="prompt-regression/">Prompt Regression</a> <span class="tag">Agents at Work &middot; Tool</span><p>Must-contain and must-not-contain checks for prompt outputs, pass or fail.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Tool"><a href="evidence-table/">Evidence Table</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>See every claim with its source, date, and confidence. Gaps flagged, never hidden.</p></li>
+<li data-category="Work &amp; Money" data-type="Tool"><a href="meeting-to-decisions/">Meeting to Decisions</a> <span class="tag">Work &amp; Money &middot; Tool</span><p>Paste meeting notes, get decisions, actions, owners, dates, and open questions as a copyable receipt.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Tool"><a href="red-team/">Red Team</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>Describe a plan and run a structured pre-mortem: failure modes, severity dials, and a mitigations checklist.</p></li>
+<li data-category="Work &amp; Money" data-type="Template"><a href="checklist-compiler/">Checklist Compiler</a> <span class="tag">Work &amp; Money &middot; Template</span><p>Pick a domain and a risk level; get a generic starting checklist with owners and timing.</p></li>
+<li data-category="Work &amp; Money" data-type="Tool"><a href="tone-lock/">Tone Lock</a> <span class="tag">Work &amp; Money &middot; Tool</span><p>Set target tone sliders against a writing sample and see crude tone metrics, drift, and rewrite hints.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="pr-risk-receipt/">PR Risk Receipt</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Paste a PR description and diff stats for a blast-radius estimate, risk score, and a copyable merge receipt.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Tool"><a href="number-provenance/">Number Provenance</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>Every number in pasted text, highlighted and classified sourced, unsourced, derived, or date, with a score.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Tool"><a href="citation-auditor/">Citation Auditor</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>A format check for citations: consistency, missing year or author, uncited claims, and orphan references.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="spec-ambiguity-finder/">Spec Ambiguity Finder</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Flag ambiguous words, missing acceptance criteria, and untestable statements in a spec, as a questions list.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="changelog-truth-checker/">Changelog Truth Checker</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Text-match changelog entries against a pasted commit list; unbacked claims and missing breaking changes flagged.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="review-strictness-dial/">Review Strictness Dial</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings change rank.</p></li>
 </ol>
 
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Start with these two</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="ai-evals-atlas/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">AI Evals Atlas</span><span class="tm-next-promise">Click-to-navigate explainer of capability and safety evaluation methods for frontier AI models.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#06302c" href="receipts-skill/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Receipts</span><span class="tm-next-promise">Cite-or-flag-unverified workflow with an interactive claim checker demo.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Start with these two</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="ai-evals-atlas/"><span class="tm-next-cat">Trust &amp; Safety &middot; Article</span><span class="tm-next-name">AI Evals Atlas</span><span class="tm-next-promise">Click-to-navigate explainer of capability and safety evaluation methods for frontier AI models.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#06302c" href="receipts-skill/"><span class="tm-next-cat">Trust &amp; Safety &middot; Template</span><span class="tm-next-name">Receipts Skill</span><span class="tm-next-promise">Cite-or-flag-unverified workflow with an interactive claim checker demo.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
+
+<style>
+.tm-related{margin:2.4rem 0 1.4rem}
+.tm-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+.tm-related-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
+ transition:transform .2s ease,box-shadow .2s ease}
+.tm-related-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
+.tm-related-card .cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.45rem}
+.tm-related-card .name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15}
+.tm-related-card .promise{display:block;margin-top:.5rem;line-height:1.45;font-size:.97rem}
+.tm-related-card .go{display:block;margin-top:.9rem;font-weight:800}
+.tm-follow{background:var(--card,#fffdf7);border:1px solid var(--line,#e2d5bd);border-top:6px solid var(--hibiscus,#c22f4e);
+ border-radius:18px;padding:1.2rem 1.4rem;margin:1.2rem 0;box-shadow:var(--shadow,0 10px 30px rgba(90,64,32,.14))}
+.tm-follow ul{margin:.5rem 0;padding-left:1.2rem}
+.tm-follow li{margin:.45rem 0}
+.tm-follow a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.tm-related-card{transition:none}.tm-related-card:hover{transform:none}}
+</style>
+<section class="tm-related" aria-labelledby="tm-related-h">
+<h2 id="tm-related-h">Next reads</h2>
+<div class="tm-related-grid">
+<a class="tm-related-card" style="background:#06302c" href="receipts-skill/">
+<span class="cat">Trust &amp; Safety &middot; Template</span><span class="name">Receipts Skill</span>
+<span class="promise">Cite it or flag it unverified: the working rule behind every tool here.</span>
+<span class="go">Open &rarr;</span></a>
+<a class="tm-related-card" style="background:#33240a" href="../pov/">
+<span class="cat">Article</span><span class="name">Receipts over claims</span>
+<span class="promise">Five short essays on how this workshop builds, each ending in a running tool.</span>
+<span class="go">Read &rarr;</span></a>
+</div>
+<div class="tm-follow">
+<h3>Keep up, lightly</h3>
+<p>No newsletter, no account, no tracking. If this page earned it:</p>
+<ul>
+<li><a href="https://github.com/cherenzac/Think-maxx" target="_blank" rel="noopener noreferrer">Star cherenzac/Think-maxx on GitHub</a> — only if a tool actually helped you. It helps other people find the workshop.</li>
+<li><a href="https://github.com/cherenzac/Think-maxx" target="_blank" rel="noopener noreferrer">Watch the repo</a> if you want a ping when new tools land. One small working thing at a time, no spam.</li>
+<li><a href="../ai-leadership/">AI Leadership</a> — one story a day, sources linked.</li>
+<li>Or just bookmark <a href="../whats-new/">What&rsquo;s new</a>, the dated build log. Newest first, receipts included.</li>
+</ul>
+</div>
+</section>
 <footer>Built in the open. Static pages, no external assets, no analytics. Limits are stated on every tool.</footer>
 </main>
 <script>
@@ -259,7 +316,7 @@ function apply(){
   });
   count.textContent=(shown===items.length&&!words.length&&category==="all")
     ?"Showing all "+items.length+" tools."
-    :"Showing "+shown+" of "+items.length+" tools.";
+    :"Showing "+shown+" of "+items.length+" tools"+(category==="all"?"":" in "+category)+".";
   empty.hidden=shown!==0;
   clear.hidden=!words.length&&category==="all";
 }
@@ -325,112 +382,8 @@ targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
 </script>
 <!-- /tm-upgrade:v1:script -->
 
-<style>
-.tm-shelves{margin:1.6rem 0}
-.tm-shelf-chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:.6rem 0}
-.tm-shelf-chip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.5rem 1rem;border-radius:999px;
- border:1.5px solid var(--teal,#0e5a63);background:var(--card,#fffdf7);color:var(--teal-deep,#0a454d);
- font-family:var(--sans,system-ui,sans-serif);font-weight:700;text-decoration:none}
-.tm-shelf-chip:hover{background:var(--sand,#efe3cb)}
-.tm-shelf-chip[aria-pressed="true"]{background:var(--teal,#0e5a63);color:var(--on-teal,#fff)}
-.tm-dot{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;flex:none;vertical-align:-.05em;margin-right:.4rem}
-.tm-shelf{background:var(--card,#fffdf7);border:1px solid var(--line,#e2d5bd);border-radius:18px;padding:1.1rem 1.3rem;margin:1rem 0}
-.tm-shelf-list{list-style:none;padding:0;margin:.4rem 0}
-.tm-shelf-list li{margin:.2rem 0}
-.tm-shelf-list a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-.tm-aud{font-family:var(--sans,system-ui,sans-serif);font-size:.82rem;color:var(--muted,#55645c)}
-.tm-shelf[hidden],.tm-shelf-list li[hidden]{display:none}
-@media(max-width:380px){.tm-shelf-chip{flex:1 1 42%;justify-content:center}}
-</style>
-<section class="tm-shelves" id="topic-shelves" aria-labelledby="topic-shelves-h">
-<h2 id="topic-shelves-h">Browse by shelf, or by who you are</h2>
-<p class="deck">Forty tools, six shelves. New here? The <a href="../start/">start paths</a> pick three for your audience.</p>
-<ul class="tm-shelf-chips" aria-label="Filter by shelf"><li><a class="tm-shelf-chip" href="?shelf=verify#shelf-verify" data-tm-filter="shelf:verify"><span class="tm-dot" style="background:#0e6b5e"></span>Verify (8)</a></li><li><a class="tm-shelf-chip" href="?shelf=safety#shelf-safety" data-tm-filter="shelf:safety"><span class="tm-dot" style="background:#93305c"></span>Safety (7)</a></li><li><a class="tm-shelf-chip" href="?shelf=code#shelf-code" data-tm-filter="shelf:code"><span class="tm-dot" style="background:#0f6584"></span>Code (7)</a></li><li><a class="tm-shelf-chip" href="?shelf=play#shelf-play" data-tm-filter="shelf:play"><span class="tm-dot" style="background:#9c4a12"></span>Play (5)</a></li><li><a class="tm-shelf-chip" href="?shelf=plan#shelf-plan" data-tm-filter="shelf:plan"><span class="tm-dot" style="background:#226b42"></span>Plan (7)</a></li><li><a class="tm-shelf-chip" href="?shelf=learn#shelf-learn" data-tm-filter="shelf:learn"><span class="tm-dot" style="background:#7a5718"></span>Learn (6)</a></li></ul>
-<ul class="tm-shelf-chips" aria-label="Filter by audience"><li><a class="tm-shelf-chip" href="?audience=pm#topic-shelves" data-tm-filter="audience:pm">AI PM / founder</a></li><li><a class="tm-shelf-chip" href="?audience=developer#topic-shelves" data-tm-filter="audience:developer">Developer</a></li><li><a class="tm-shelf-chip" href="?audience=agent#topic-shelves" data-tm-filter="audience:agent">Agent user</a></li><li><a class="tm-shelf-chip" href="?audience=learner#topic-shelves" data-tm-filter="audience:learner">Learner</a></li><li><a class="tm-shelf-chip" href="?audience=skeptic#topic-shelves" data-tm-filter="audience:skeptic">Skeptic</a></li></ul>
-<p class="note" id="tm-shelf-status" role="status" aria-live="polite"></p>
-<section class="tm-shelf" id="shelf-verify" aria-labelledby="shelf-verify-h"><h3 id="shelf-verify-h"><span class="tm-dot" style="background:#0e6b5e"></span>Verify</h3><p class="deck">Receipts, claims, citations, numbers.</p><ul class="tm-shelf-list"><li data-tm-shelf="verify" data-tm-audience="pm skeptic learner"><a href="claim-checker/">Claim Checker</a> <span class="tm-aud">AI · PM · skeptic · learner</span></li><li data-tm-shelf="verify" data-tm-audience="pm skeptic"><a href="citation-auditor/">Citation Auditor</a> <span class="tm-aud">AI · PM · skeptic</span></li><li data-tm-shelf="verify" data-tm-audience="pm skeptic developer"><a href="number-provenance/">Number Provenance</a> <span class="tm-aud">AI · PM · skeptic · developer</span></li><li data-tm-shelf="verify" data-tm-audience="pm skeptic"><a href="evidence-table/">Evidence Table</a> <span class="tm-aud">AI · PM · skeptic</span></li><li data-tm-shelf="verify" data-tm-audience="pm agent skeptic"><a href="receipts-skill/">Receipts Skill</a> <span class="tm-aud">AI · PM · agent · skeptic</span></li><li data-tm-shelf="verify" data-tm-audience="developer skeptic"><a href="changelog-truth-checker/">Changelog Truth Checker</a> <span class="tm-aud">developer · skeptic</span></li><li data-tm-shelf="verify" data-tm-audience="developer agent"><a href="freshness-auditor/">Freshness Auditor</a> <span class="tm-aud">developer · agent</span></li><li data-tm-shelf="verify" data-tm-audience="developer"><a href="diff-narrator/">Diff Narrator</a> <span class="tm-aud">developer</span></li></ul></section>
-<section class="tm-shelf" id="shelf-safety" aria-labelledby="shelf-safety-h"><h3 id="shelf-safety-h"><span class="tm-dot" style="background:#93305c"></span>Safety</h3><p class="deck">Injection defense, red teams, honest failure.</p><ul class="tm-shelf-list"><li data-tm-shelf="safety" data-tm-audience="agent learner skeptic"><a href="prompt-injection-game/">Guard the Assistant</a> <span class="tm-aud">agent · learner · skeptic</span></li><li data-tm-shelf="safety" data-tm-audience="developer pm skeptic"><a href="red-team/">Red Team</a> <span class="tm-aud">developer · AI · PM · skeptic</span></li><li data-tm-shelf="safety" data-tm-audience="pm skeptic"><a href="safety-case-builder/">Safety Case Builder</a> <span class="tm-aud">AI · PM · skeptic</span></li><li data-tm-shelf="safety" data-tm-audience="agent developer"><a href="skill-safety-checklist/">Skill Safety Checklist</a> <span class="tm-aud">agent · developer</span></li><li data-tm-shelf="safety" data-tm-audience="developer"><a href="csp-validator/">CSP Validator</a> <span class="tm-aud">developer</span></li><li data-tm-shelf="safety" data-tm-audience="developer pm"><a href="accessibility-audit-kit/">Accessibility Audit Kit</a> <span class="tm-aud">developer · AI · PM</span></li><li data-tm-shelf="safety" data-tm-audience="learner skeptic agent"><a href="agent-failure-museum/">Agent Failure Museum</a> <span class="tm-aud">learner · skeptic · agent</span></li></ul></section>
-<section class="tm-shelf" id="shelf-code" aria-labelledby="shelf-code-h"><h3 id="shelf-code-h"><span class="tm-dot" style="background:#0f6584"></span>Code</h3><p class="deck">Scorecards, tokens, reviews, specs.</p><ul class="tm-shelf-list"><li data-tm-shelf="code" data-tm-audience="developer pm"><a href="code-scorecard/">Code Scorecard</a> <span class="tm-aud">developer · AI · PM</span></li><li data-tm-shelf="code" data-tm-audience="developer"><a href="pr-risk-receipt/">PR Risk Receipt</a> <span class="tm-aud">developer</span></li><li data-tm-shelf="code" data-tm-audience="developer learner"><a href="tokenizer-playground/">Tokenizer Playground</a> <span class="tm-aud">developer · learner</span></li><li data-tm-shelf="code" data-tm-audience="developer agent"><a href="token-budget-visualizer/">Token Budget Visualizer</a> <span class="tm-aud">developer · agent</span></li><li data-tm-shelf="code" data-tm-audience="developer agent pm"><a href="prompt-regression/">Prompt Regression</a> <span class="tm-aud">developer · agent · AI · PM</span></li><li data-tm-shelf="code" data-tm-audience="developer pm"><a href="review-strictness-dial/">Review Strictness Dial</a> <span class="tm-aud">developer · AI · PM</span></li><li data-tm-shelf="code" data-tm-audience="pm developer"><a href="spec-ambiguity-finder/">Spec Ambiguity Finder</a> <span class="tm-aud">AI · PM · developer</span></li></ul></section>
-<section class="tm-shelf" id="shelf-play" aria-labelledby="shelf-play-h"><h3 id="shelf-play-h"><span class="tm-dot" style="background:#9c4a12"></span>Play</h3><p class="deck">Games that teach systems by losing safely.</p><ul class="tm-shelf-list"><li data-tm-shelf="play" data-tm-audience="learner agent"><a href="agent-intern-game/">Agent Intern Game</a> <span class="tm-aud">learner · agent</span></li><li data-tm-shelf="play" data-tm-audience="developer learner"><a href="keyboard-game-template/">Keyboard Game Template</a> <span class="tm-aud">developer · learner</span></li><li data-tm-shelf="play" data-tm-audience="learner"><a href="moon-base-keeper/">Moon Base Keeper</a> <span class="tm-aud">learner</span></li><li data-tm-shelf="play" data-tm-audience="learner agent"><a href="prompt-golf/">Prompt Golf</a> <span class="tm-aud">learner · agent</span></li><li data-tm-shelf="play" data-tm-audience="learner"><a href="rome-in-a-day/">Rome in a Day</a> <span class="tm-aud">learner</span></li></ul></section>
-<section class="tm-shelf" id="shelf-plan" aria-labelledby="shelf-plan-h"><h3 id="shelf-plan-h"><span class="tm-dot" style="background:#226b42"></span>Plan</h3><p class="deck">Decisions, checklists, handoffs, costs.</p><ul class="tm-shelf-list"><li data-tm-shelf="plan" data-tm-audience="pm agent"><a href="checklist-compiler/">Checklist Compiler</a> <span class="tm-aud">AI · PM · agent</span></li><li data-tm-shelf="plan" data-tm-audience="pm skeptic"><a href="decision-kill-log/">Decision Kill Log</a> <span class="tm-aud">AI · PM · skeptic</span></li><li data-tm-shelf="plan" data-tm-audience="pm"><a href="meeting-to-decisions/">Meeting to Decisions</a> <span class="tm-aud">AI · PM</span></li><li data-tm-shelf="plan" data-tm-audience="pm learner"><a href="last-7-days-brief/">Last 7 Days Brief</a> <span class="tm-aud">AI · PM · learner</span></li><li data-tm-shelf="plan" data-tm-audience="agent pm developer"><a href="handoff-skill/">Handoff Skill</a> <span class="tm-aud">agent · AI · PM · developer</span></li><li data-tm-shelf="plan" data-tm-audience="pm agent developer"><a href="cost-guard/">Cost Guard</a> <span class="tm-aud">AI · PM · agent · developer</span></li><li data-tm-shelf="plan" data-tm-audience="pm learner"><a href="build-in-public-ledger/">Build-in-Public Ledger</a> <span class="tm-aud">AI · PM · learner</span></li></ul></section>
-<section class="tm-shelf" id="shelf-learn" aria-labelledby="shelf-learn-h"><h3 id="shelf-learn-h"><span class="tm-dot" style="background:#7a5718"></span>Learn</h3><p class="deck">Maps and explainers, deep at your own pace.</p><ul class="tm-shelf-list"><li data-tm-shelf="learn" data-tm-audience="pm learner developer skeptic"><a href="ai-evals-atlas/">AI Evals Atlas</a> <span class="tm-aud">AI · PM · learner · developer · skeptic</span></li><li data-tm-shelf="learn" data-tm-audience="learner pm"><a href="free-tier-map/">Free-Tier Map</a> <span class="tm-aud">learner · AI · PM</span></li><li data-tm-shelf="learn" data-tm-audience="learner skeptic"><a href="sp500-insights/">Index Concentration</a> <span class="tm-aud">learner · skeptic</span></li><li data-tm-shelf="learn" data-tm-audience="learner developer"><a href="tiny-tools-index/">Tiny Tools Index</a> <span class="tm-aud">learner · developer</span></li><li data-tm-shelf="learn" data-tm-audience="pm learner skeptic"><a href="trending-teardown/">Trending Teardown</a> <span class="tm-aud">AI · PM · learner · skeptic</span></li><li data-tm-shelf="learn" data-tm-audience="agent pm"><a href="tone-lock/">Tone Lock</a> <span class="tm-aud">agent · AI · PM</span></li></ul></section>
-</section>
-<script>
-(function(){
- var chips=document.querySelectorAll('[data-tm-filter]');
- var items=document.querySelectorAll('[data-tm-shelf]');
- var status=document.getElementById('tm-shelf-status');
- if(!chips.length||!items.length)return;
- function apply(kind,val){
-  var shown=0;
-  items.forEach(function(li){
-   var ok=kind==='shelf'?li.getAttribute('data-tm-shelf')===val
-     :li.getAttribute('data-tm-audience').split(' ').indexOf(val)>-1;
-   li.hidden=!ok;if(ok)shown++;
-  });
-  document.querySelectorAll('.tm-shelf').forEach(function(sec){
-   sec.hidden=!sec.querySelector('li:not([hidden])');
-  });
-  chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-tm-filter')===kind+':'+val?'true':'false');});
-  if(status)status.textContent=shown+' tools shown. Tap the same chip again to show all 40.';
- }
- var active='';
- chips.forEach(function(c){
-  c.setAttribute('aria-pressed','false');
-  c.addEventListener('click',function(ev){
-   ev.preventDefault();
-   var f=c.getAttribute('data-tm-filter');
-   if(active===f){active='';items.forEach(function(li){li.hidden=false;});
-    document.querySelectorAll('.tm-shelf').forEach(function(s){s.hidden=false;});
-    chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
-    if(status)status.textContent='All 40 tools shown.';return;}
-   active=f;var p=f.split(':');apply(p[0],p[1]);
-  });
- });
-})();
-</script>
 
 
-<style>
-.tm-related{margin:2.4rem 0 1.4rem}
-.tm-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
-.tm-related-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
- transition:transform .2s ease,box-shadow .2s ease}
-.tm-related-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
-.tm-related-card .cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.45rem}
-.tm-related-card .name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15}
-.tm-related-card .promise{display:block;margin-top:.5rem;line-height:1.45;font-size:.97rem}
-.tm-related-card .go{display:block;margin-top:.9rem;font-weight:800}
-.tm-follow{background:var(--card,#fffdf7);border:1px solid var(--line,#e2d5bd);border-top:6px solid var(--hibiscus,#c22f4e);
- border-radius:18px;padding:1.2rem 1.4rem;margin:1.2rem 0;box-shadow:var(--shadow,0 10px 30px rgba(90,64,32,.14))}
-.tm-follow ul{margin:.5rem 0;padding-left:1.2rem}
-.tm-follow li{margin:.45rem 0}
-.tm-follow a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
-@media(prefers-reduced-motion:reduce){.tm-related-card{transition:none}.tm-related-card:hover{transform:none}}
-</style>
-<section class="tm-related" aria-labelledby="tm-related-h">
-<h2 id="tm-related-h">Next reads</h2>
-<div class="tm-related-grid">
-<a class="tm-related-card" style="background:#06302c" href="../receipts-skill/">
-<span class="cat">Verify &amp; receipts</span><span class="name">Receipts Skill</span>
-<span class="promise">Cite it or flag it unverified: the working rule behind every tool here.</span>
-<span class="go">Open &rarr;</span></a>
-<a class="tm-related-card" style="background:#33240a" href="../pov/">
-<span class="cat">Point of view</span><span class="name">Receipts over claims</span>
-<span class="promise">Five short essays on how this workshop builds, each ending in a running tool.</span>
-<span class="go">Read &rarr;</span></a>
-</div>
-<div class="tm-follow">
-<h3>Keep up, lightly</h3>
-<p>No newsletter, no account, no tracking. If this page earned it:</p>
-<ul>
-<li><a href="https://github.com/cherenzac/Think-maxx" target="_blank" rel="noopener noreferrer">Star cherenzac/Think-maxx on GitHub</a> — only if a tool actually helped you. It helps other people find the workshop.</li>
-<li><a href="https://github.com/cherenzac/Think-maxx" target="_blank" rel="noopener noreferrer">Watch the repo</a> if you want a ping when new tools land. One small working thing at a time, no spam.</li>
-<li><a href="../ai-leadership/feed.xml">RSS for AI Leadership</a> — one story a day, in your reader. (Integrator: feed.xml must exist before publish.)</li>
-<li>Or just bookmark <a href="../whats-new/">What&rsquo;s new</a>, the dated build log. Newest first, receipts included.</li>
-</ul>
-</div>
-</section>
 
 
 <script>
@@ -439,7 +392,7 @@ targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
  var q=new URLSearchParams(location.hash.slice(1));
  var input=document.querySelector('input[type="search"],input[id*="search" i]');
  var chips=[].slice.call(document.querySelectorAll('[data-category][aria-pressed]'));
- function applyFromUrl(){var s=q.get('q'),c=q.get('cat');
+ function applyFromUrl(){q=new URLSearchParams(location.hash.slice(1));var s=q.get('q'),c=q.get('cat');
   if(input&&s!==null&&input.value!==s){input.value=s;input.dispatchEvent(new Event('input',{bubbles:true}));}
   if(c){var b=chips.filter(function(x){return x.getAttribute('data-category')===c;})[0];
    if(b&&b.getAttribute('aria-pressed')!=='true')b.click();}}
@@ -450,7 +403,7 @@ targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
   var h=p.toString();history.replaceState(null,'',h?('#'+h):location.pathname+location.search);}
  if(input)input.addEventListener('input',function(){setTimeout(writeUrl,0);});
  chips.forEach(function(b){b.addEventListener('click',function(){setTimeout(writeUrl,0);});});
- applyFromUrl();
+ applyFromUrl();addEventListener('hashchange',applyFromUrl);
 }catch(e){}})();
 </script>
 </body></html>

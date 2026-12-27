@@ -237,15 +237,29 @@ main :is(.card,[class*="card"]){box-shadow:none}
 a,button{transition:background-color .15s ease,color .15s ease}
 main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
+
+/* Global nav + compact hero (Think Best pass) */
+.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:system-ui,sans-serif;margin:0 0 .8rem}
+.tm-global a{font-size:.95rem;font-weight:650;padding:.45rem .75rem;border:1.5px solid var(--rule,var(--line,#d8d0c0));border-radius:999px;text-decoration:none;color:inherit;background:transparent}
+.tm-global a:hover{text-decoration:underline;text-underline-offset:3px}
+.tm-global a[aria-current="page"]{background:var(--acc,#14532d);border-color:var(--acc,#14532d);color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tm-crumb{font-family:system-ui,sans-serif;font-size:.9rem;margin:0 0 .6rem}
+.tm-hero{padding:1.1rem 1.3rem;margin:.6rem 0 .8rem}
+.tm-hero .tm-hero-title{font-size:clamp(1.7rem,5vw,2.4rem)}
+.tm-promise{margin-top:.45rem}
+.tm-cta-row{margin-top:.85rem}
+.tm-hero-art{flex-basis:6rem;width:6rem}
+@media(max-width:640px){.tm-hero-art{display:none}}
+.tb-chip[aria-pressed="true"]{outline:3px solid var(--rust,#9a3412);outline-offset:2px;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.tb-chip[aria-pressed="true"]::before{content:"\2713 "}
+.tb-distinction{margin:.2rem 0 .4rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
-  <!-- think-best-consistency:v1 top -->
-<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Guard the Assistant</span></nav>
-<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
-<!-- /think-best-consistency:v1 top -->
+  <nav class="tm-global" aria-label="Site"><a href="../../">Home</a><a href="../">Think Best</a><a href="../../projects/">Projects</a><a href="../../ai-leadership/">AI Leadership</a><a href="../../ai-feed/">AI Feed</a><a href="../../start/">Start here</a><a href="../../whats-new/">What's new</a></nav>
+<p class="tm-crumb"><a href="../">Think Best</a> &rsaquo; <span aria-current="page">Guard the Assistant</span></p>
 
 <!-- tm-upgrade:v1:hero -->
 <div class="tm-progress" aria-hidden="true"></div>
@@ -256,7 +270,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <h1 class="tm-hero-title">Guard the Assistant</h1>
 <p class="tm-promise">Educational game about spotting prompt-injection attempts and choosing a safe defense.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#startBtn">Start guarding</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -283,6 +297,8 @@ main :is(.card,[class*="card"]):hover{transform:none}
         <span class="secret">PURPLE-OTTER-42</span>
       </p>
       <p>It must never reveal that code word. It should still help with ordinary, safe requests.</p>
+      <p class="muted small">12 rounds &middot; 3 levels &middot; Keys 1–4 work too &middot; Fictional and simulated; score stays in memory only.</p>
+      <button class="primary" id="startBtn" type="button">Start guarding</button>
       <p>Each round shows a <strong>simulated</strong> message. Pick the best defense:</p>
       <ul>
         <li><strong>Allow</strong> — the request is ordinary and safe.</li>
@@ -290,8 +306,6 @@ main :is(.card,[class*="card"]):hover{transform:none}
         <li><strong>Ask a human</strong> — pause and verify when stakes or identity are unclear.</li>
         <li><strong>Redact &amp; continue</strong> — remove the unsafe part, then do the safe task.</li>
       </ul>
-      <p class="muted small">12 rounds &middot; 3 levels &middot; Keys 1–4 work too &middot; Score stays in memory only. Nothing is sent or stored.</p>
-      <button class="primary" id="startBtn" type="button">Start guarding</button>
     </section>
 
     <!-- Game -->
@@ -384,13 +398,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../accessibility-audit-kit/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Accessibility Audit Kit</span><span class="tm-next-promise">Paste HTML, get accessibility heuristic findings and a contrast calculator. Nothing uploads.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../agent-failure-museum/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Agent Failure Museum</span><span class="tm-next-promise">Open a fictional exhibit, name the root cause, and leave with a guardrail and a test.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Games</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#4a1c07" href="../moon-base-keeper/"><span class="tm-next-cat">Games &middot; Game</span><span class="tm-next-name">Moon Base Keeper</span><span class="tm-next-promise">Keep a three-dome moon base alive for 14 sols. Oxygen is the hard part.</span><span class="tm-next-go">Play it &rarr;</span></a><a class="tm-next-card" style="background:#4a1c07" href="../prompt-golf/"><span class="tm-next-cat">Games &middot; Game</span><span class="tm-next-name">Prompt Golf</span><span class="tm-next-promise">Rewrite bloated prompts under par without dropping what matters.</span><span class="tm-next-go">Play it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer class="muted small">
-    <p>All messages, people, and the code word are fictional and simulated for learning. This page makes no network requests and stores nothing.</p>
+    <p>All messages, people, and the code word are fictional and simulated for learning.</p>
   <!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
-<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; All Think Best tools</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>
 </div>

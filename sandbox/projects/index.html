@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>ThinkMax Projects — Every Daily AI Experiment, Ranked</title>
-<meta name="description" content="Every shipped ThinkMax project, stack-ranked on complexity, fun, effort, and usefulness. Daily AI experiments built in the open: tools, games, websites, and explainers.">
-<meta name="keywords" content="ThinkMax projects, daily AI experiments built in the open, small AI tools, AI agent demos, project index">
+<title>ThinkMax Projects — Shipped AI Experiments, Ranked by Editorial Score</title>
+<meta name="description" content="Every shipped ThinkMax project, stack-ranked by an editorial score for complexity, fun, effort, and usefulness: tools, games, websites, and explainers.">
+<meta name="keywords" content="ThinkMax projects, shipped AI experiments, small AI tools, AI agent demos, project index">
 <link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/projects/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ThinkMax">
-<meta property="og:title" content="ThinkMax Projects — Every Daily AI Experiment, Ranked">
-<meta property="og:description" content="Every shipped ThinkMax project, stack-ranked on complexity, fun, effort, and usefulness. Daily AI experiments built in the open: tools, games, websites, and explainers.">
+<meta property="og:title" content="ThinkMax Projects — Shipped AI Experiments, Ranked by Editorial Score">
+<meta property="og:description" content="Every shipped ThinkMax project, stack-ranked by an editorial score for complexity, fun, effort, and usefulness: tools, games, websites, and explainers.">
 <meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/projects/">
 <meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/og-image.svg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/og-image.svg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ThinkMax Projects — Every Daily AI Experiment, Ranked">
-<meta name="twitter:description" content="Every shipped ThinkMax project, stack-ranked on complexity, fun, effort, and usefulness. Daily AI experiments built in the open: tools, games, websites, and explainers.">
+<meta name="twitter:title" content="ThinkMax Projects — Shipped AI Experiments, Ranked by Editorial Score">
+<meta name="twitter:description" content="Every shipped ThinkMax project, stack-ranked by an editorial score for complexity, fun, effort, and usefulness: tools, games, websites, and explainers.">
 <style>
 /* Inlined from assets/site.css Dec 26, 2026 so single-file preview renders in full color. Shared source kept at assets/site.css for publish. */
 
@@ -288,13 +288,15 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="wrap wrap-wide">
   <header class="masthead">
     <div class="name"><a href="../index.html"><svg class="logo-mark" width="34" height="34" viewBox="0 0 48 48" role="img" aria-label="ThinkMax logo"><circle cx="24" cy="24" r="22" fill="#0e5a63"/><path d="M10 30c5-4 9-4 14 0s9 4 14 0" fill="none" stroke="#8fd0dd" stroke-width="3" stroke-linecap="round"/><path d="M24 10v14M24 14c-4-4-9-4-12-1 4 1 7 3 12 6 5-3 8-5 12-6-3-3-8-3-12 1z" fill="none" stroke="#f3d9a4" stroke-width="3" stroke-linejoin="round"/><circle cx="35" cy="13" r="3.2" fill="#e4577a"/></svg>ThinkMax</a></div>
-    <p class="strap">Daily AI experiments, built in the open</p>
+    <p class="strap">Small AI experiments, built in the open</p>
     <nav aria-label="Site">
       <a href="../index.html">Home</a>
+      <a href="../think-best/">Think Best</a>
+      <a href="../projects/" aria-current="page">Projects</a>
       <a href="../ai-leadership/">AI Leadership</a>
       <a href="../ai-feed/">AI Feed</a>
-      <a href="../projects/" aria-current="page">Projects</a>
-      <a href="../think-best/">Think Best</a>
+      <a href="../start/">Start here</a>
+      <a href="../whats-new/">What's new</a>
     </nav>
   </header>
 
@@ -305,7 +307,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-copy">
 
 <h1 class="tm-hero-title">Projects, ranked</h1>
-<p class="tm-promise">Every shipped ThinkMax project, stack-ranked on complexity, fun, effort, and usefulness.</p>
+<p class="tm-promise">Every shipped ThinkMax project, stack-ranked by editorial score on complexity, fun, effort, and usefulness.</p>
 <div class="tm-cta-row">
 <a class="tm-cta" href="#main">See the ranking &rarr;</a>
 <button type="button" class="tm-share">Copy link</button>
@@ -321,9 +323,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
   <p class="lede">One small, self-contained project at a time: tools, games,
-  websites, and explainers. Every shipped project, ranked on the same
-  four scores. Only finished, published work appears here.</p>
-  <p class="counts" id="counts"></p>
+  websites, and explainers. Only finished, published work appears here.</p>
+  <p><strong>Projects vs. Think Best:</strong> Projects is the full archive of
+  everything shipped, ranked by editorial score. <a href="../think-best/">Think Best</a>
+  is the focused set of tools for verifying and defending AI work. Browse here
+  to see it all; start there to use a tool now.</p>
+  <p class="counts" id="counts">23 shipped projects, ranked on the same four scores.</p>
   <main id="main">
     <section class="how" aria-labelledby="how-heading">
       <h2 id="how-heading">How the ranking works</h2>
@@ -334,21 +339,43 @@ main :is(.card,[class*="card"]):hover{transform:none}
         <li><strong>Effort</strong> — 1 is quick to build, 5 is a big build. Effort counts against the combined score.</li>
         <li><strong>Usefulness</strong> — 1 is a curiosity, 5 is something people reach for again.</li>
       </ul>
-      <p>Combined score = <code>fun + usefulness + complexity + (6 - effort)</code>, out of 20. Projects sort by combined score, highest first. Ties break by usefulness, then fun, then name A to Z. Rank numbers run from the highest combined score down.</p>
+      <p>Editorial score (combined) = <code>fun + usefulness + complexity + (6 - effort)</code>, out of 20. It is an editorial opinion, not a measurement of quality, usage, or external validation. Projects sort by editorial score, highest first, unless you choose name order below. Ties break by usefulness, then fun, then name A to Z. Rank numbers always show the editorial-score rank. The data has no ship-date field, so there is no date sort.</p>
     </section>
 
     <section aria-labelledby="list-heading">
       <h2 id="list-heading">Shipped projects, ranked</h2>
-      <p class="showing" id="showing" aria-live="polite"></p>
-      <ol class="projects" id="project-list"></ol>
-      <noscript>
-        <p>This page ranks its projects with JavaScript. Turn JavaScript on to see the list; the data and scoring rules are in the README next to this file.</p>
-      </noscript>
+      <div class="controls"><label for="project-sort">Sort by</label>
+      <select id="project-sort"><option value="score" selected>Editorial score (highest first)</option><option value="name">Name (A to Z)</option></select></div>
+      <p class="showing" id="showing" aria-live="polite">Showing all 23 shipped projects, ranked by editorial score.</p>
+      <ol class="projects" id="project-list">
+<li class="card"><div class="card-top"><span class="rank">#1</span><h3><a href="../context-window-quest/README.md">Context Window Quest</a></h3><span class="badge badge-live">Live</span></div><p class="type">Game (terminal) · context-window-quest</p><p class="summary">Turn-based terminal game: spend a limited token budget across eight rounds, choosing how much context to load for each task.</p><dl class="scores"><div><dt>Complexity</dt><dd>4 / 5</dd></div><div><dt>Fun</dt><dd>5 / 5</dd></div><div><dt>Effort</dt><dd>3 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">16 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/d134e24ffb552c3cbc8172583ede7a5063310ae3" aria-label="Commit d134e24 for Context Window Quest">d134e24</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#2</span><h3><a href="../approval-desk/index.html">Approval Desk</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · approval-desk</p><p class="summary">Approval gate for computer-use agents: classifies proposed actions, holds sends, deletes, payments, and screen-sourced instructions for a human yes, and keeps an audit log.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">15 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/b2cd13683c04626eeb1f5e9ca724b82783dd0296" aria-label="Commit b2cd136 for Approval Desk">b2cd136</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#3</span><h3><a href="../json-diff-viewer/index.html">JSON Diff Viewer</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · json-diff-viewer</p><p class="summary">Paste two JSON documents and see exactly what changed, key by key, in the browser.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">15 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/3f7ca9c8ea99097a9cab38bb09413cbc7399c158" aria-label="Commit 3f7ca9c for JSON Diff Viewer">3f7ca9c</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#4</span><h3><a href="../job-search-tracker/index.html">Job Search Tracker</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · job-search-tracker</p><p class="summary">Applications, stages, next actions, and due dates stored in the browser only, with JSON backup and mock sample data.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">15 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for Job Search Tracker">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#5</span><h3><a href="../meeting-receipt/index.html">Meeting Receipt</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · meeting-receipt</p><p class="summary">Paste a transcript, get decisions, owners, due dates, and open questions on one page. Local patterns, no upload.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">15 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for Meeting Receipt">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#6</span><h3><a href="../screen-diff/index.html">Screen Diff</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · screen-diff</p><p class="summary">Compare two screenshots pixel by pixel, count changes past a threshold, list coordinates, export highlighted PNG and JSON report.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">15 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for Screen Diff">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#7</span><h3><a href="../retry-lab/index.html">Retry Lab</a></h3><span class="badge badge-live">Live</span></div><p class="type">Interactive demo · retry-lab</p><p class="summary">Interactive demo of retry strategies: watch fixed delays, backoff, and jitter race against a flaky fictional service.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>4 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">15 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/663471e36eaa1db901fbd141bf3974ddf2759375" aria-label="Commit 663471e for Retry Lab">663471e</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#8</span><h3><a href="../agent-pattern-library/site/index.html">Agent Pattern Library</a></h3><span class="badge badge-live">Live</span></div><p class="type">Website / explainer · agent-pattern-library</p><p class="summary">A multi-page site explaining six AI agent patterns, each with its own page plus a side-by-side comparison.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>3 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">14 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/4f6b698b57853db35ddfecbbcf5ae237ac8024bd" aria-label="Commit 4f6b698 for Agent Pattern Library">4f6b698</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#9</span><h3><a href="../desk-ten/index.html">Desk Ten</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool suite (web) · desk-ten</p><p class="summary">Ten offline browser utilities in one file, from tab archive to screen diff, each with a repeatable test and a practice prompt for studying a reference workflow.</p><dl class="scores"><div><dt>Complexity</dt><dd>4 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>4 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">14 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/595d2189a436341aa1ba7dea290d250990d9c883" aria-label="Commit 595d218 for Desk Ten">595d218</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#10</span><h3><a href="../sop-recorder/index.html">SOP Recorder</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · sop-recorder</p><p class="summary">Record a workflow as numbered steps with screenshots, reorder, export Markdown or printable HTML you own.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>3 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">14 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for SOP Recorder">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#11</span><h3><a href="../screenshot-redactor/index.html">Screenshot Redactor</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · screenshot-redactor</p><p class="summary">Draw opaque boxes over private regions and export a flattened PNG that cannot be un-redacted.</p><dl class="scores"><div><dt>Complexity</dt><dd>2 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">14 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for Screenshot Redactor">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#12</span><h3><a href="../tab-archive/index.html">Tab Archive</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · tab-archive</p><p class="summary">Paste links, deduplicate them, export a portable plain-text backup, restore it in any browser.</p><dl class="scores"><div><dt>Complexity</dt><dd>2 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">14 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for Tab Archive">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#13</span><h3><a href="../csv-cleanup-audit/index.html">CSV Cleanup with Audit</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · csv-cleanup-audit</p><p class="summary">Dedupe CSV rows by key, keep blank keys, export cleaned data plus an audit of every removed row.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>2 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>5 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">14 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for CSV Cleanup with Audit">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#14</span><h3><a href="../ai-leadership/index.html">AI Leadership</a></h3><span class="badge badge-live">Live</span></div><p class="type">Website · ai-leadership</p><p class="summary">Bay Area AI transformation leaders and consequential decisions, with a stack-ranked index and story archive. Latest story Dec 14, 2026.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>4 / 5</dd></div><div><dt>Effort</dt><dd>3 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">14 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/cea33c5dea91c9efc7ce7e842706e476971c142d" aria-label="Commit cea33c5 for AI Leadership">cea33c5</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#15</span><h3><a href="../holiday-ai-game/index.html">Holiday AI Game (Sleigh Packer)</a></h3><span class="badge badge-live">Live</span></div><p class="type">Game (web) · holiday-ai-game</p><p class="summary">Pack a sleigh against an AI elf: a knapsack puzzle where every gift trades weight against cheer.</p><dl class="scores"><div><dt>Complexity</dt><dd>4 / 5</dd></div><div><dt>Fun</dt><dd>5 / 5</dd></div><div><dt>Effort</dt><dd>3 / 5</dd></div><div><dt>Usefulness</dt><dd>2 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">14 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/e17dbfe8e6dbe356d210bb12bbf8ff1edccb092a" aria-label="Commit e17dbfe for Holiday AI Game (Sleigh Packer)">e17dbfe</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#16</span><h3><a href="../pomodoro-timer/README.md">Pomodoro Timer</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (CLI) · pomodoro-timer</p><p class="summary">A small focus timer that cycles work and break intervals from the terminal.</p><dl class="scores"><div><dt>Complexity</dt><dd>2 / 5</dd></div><div><dt>Fun</dt><dd>3 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">13 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/af9524154426fdbd31cec3b872547ebfe94458b3" aria-label="Commit af95241 for Pomodoro Timer">af95241</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#17</span><h3><a href="../csv-to-markdown/README.md">CSV to Markdown</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (CLI) · csv-to-markdown</p><p class="summary">Command-line tool that turns a CSV file into a clean Markdown table, quoted fields and all.</p><dl class="scores"><div><dt>Complexity</dt><dd>2 / 5</dd></div><div><dt>Fun</dt><dd>2 / 5</dd></div><div><dt>Effort</dt><dd>1 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">13 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/c739223bbc2645d719c279eaef2dfc056085d1fe" aria-label="Commit c739223 for CSV to Markdown">c739223</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#18</span><h3><a href="../caption-shift/index.html">Caption Shift</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · caption-shift</p><p class="summary">Shift SRT subtitle timing by exact milliseconds, reject cues that would start before zero, export clean SRT.</p><dl class="scores"><div><dt>Complexity</dt><dd>2 / 5</dd></div><div><dt>Fun</dt><dd>2 / 5</dd></div><div><dt>Effort</dt><dd>1 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">13 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for Caption Shift">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#19</span><h3><a href="../commit-message-linter/README.md">Commit Message Linter</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (CLI) · commit-message-linter</p><p class="summary">Checks a commit message against a simple style guide and explains each violation in plain words. Python, no dependencies, hook-ready exit codes.</p><dl class="scores"><div><dt>Complexity</dt><dd>2 / 5</dd></div><div><dt>Fun</dt><dd>2 / 5</dd></div><div><dt>Effort</dt><dd>1 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">13 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/45bfcda7fe214159d8349559f28985a4a83ee1dc" aria-label="Commit 45bfcda for Commit Message Linter">45bfcda</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#20</span><h3>ThinkMax Projects (this page)</h3><span class="badge badge-live">Live</span></div><p class="type">Website · projects</p><p class="summary">The common website for the shipped list: every published ThinkMax project, scored and ranked in one place.</p><dl class="scores"><div><dt>Complexity</dt><dd>3 / 5</dd></div><div><dt>Fun</dt><dd>2 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">13 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/002346ec501d1985d6da6e907d3d67984dbb5ddb" aria-label="Commit 002346e for ThinkMax Projects (this page)">002346e</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#21</span><h3><a href="../ai-feed/index.html">AI Feed</a></h3><span class="badge badge-live">Live</span></div><p class="type">Website · ai-feed</p><p class="summary">A low-key AI news feed: one-line summary cards with a source and a link to each original story. Last updated Dec 14, 2026.</p><dl class="scores"><div><dt>Complexity</dt><dd>2 / 5</dd></div><div><dt>Fun</dt><dd>4 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>3 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">13 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/3c7d18a572ee4d863b798fda1d39f6ecef384fea" aria-label="Commit 3c7d18a for AI Feed">3c7d18a</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#22</span><h3><a href="../batch-resize/index.html">Batch Resize</a></h3><span class="badge badge-live">Live</span></div><p class="type">Tool (web) · batch-resize</p><p class="summary">Resize up to 12 images to one width and quality locally, never upscale, download JPEGs.</p><dl class="scores"><div><dt>Complexity</dt><dd>2 / 5</dd></div><div><dt>Fun</dt><dd>2 / 5</dd></div><div><dt>Effort</dt><dd>2 / 5</dd></div><div><dt>Usefulness</dt><dd>4 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">12 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/24fbb72235f49b118d26c391dc252f206037a54f" aria-label="Commit 24fbb72 for Batch Resize">24fbb72</a></p></li>
+<li class="card"><div class="card-top"><span class="rank">#23</span><h3><a href="../index.html">ThinkMax Index</a></h3><span class="badge badge-live">Live</span></div><p class="type">Website · index</p><p class="summary">The sandbox front door: a single page linking to every shipped project.</p><dl class="scores"><div><dt>Complexity</dt><dd>1 / 5</dd></div><div><dt>Fun</dt><dd>2 / 5</dd></div><div><dt>Effort</dt><dd>1 / 5</dd></div><div><dt>Usefulness</dt><dd>3 / 5</dd></div></dl><p class="combined"><span>Editorial score (combined)</span> <span class="value">11 / 20</span></p><p class="commit">Commit <a href="https://github.com/cherenzac/Think-maxx/commit/f7a8d4edec21e4bb39da8bfd0932de01071afb87" aria-label="Commit f7a8d4e for ThinkMax Index">f7a8d4e</a></p></li>
+      </ol>
+      <noscript><p class="small">Sorting needs JavaScript; the full ranked list above works without it.</p></noscript>
     </section>
     </main>
-  <p class="note small">ThinkMax is a sandbox of small builds. Connector-shaped
-  projects here use mock or simulated data only, never a real account. Scores are
-  opinions, updated as projects ship; the page re-ranks itself from its data.</p>
+  <p class="note small">Connector-shaped projects use mock or simulated data only, never a real account.</p>
   
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
 <section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Where to next</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#06302c" href="../think-best/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Think Best tools</span><span class="tm-next-promise">Forty small tools for understanding, verifying, and defending AI work.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#33240a" href="../ai-feed/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">AI Feed</span><span class="tm-next-promise">Top AI activity, one line each.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
@@ -356,20 +383,20 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <footer class="site-footer">
     <nav aria-label="Footer">
       <a href="../index.html">Home</a>
+      <a href="../think-best/">Think Best</a>
+      <a href="../projects/">Projects</a>
       <a href="../ai-leadership/">AI Leadership</a>
       <a href="../ai-feed/">AI Feed</a>
-      <a href="../projects/">Projects</a>
-      <a href="../think-best/">Think Best</a>
+      <a href="../start/">Start here</a>
+      <a href="../whats-new/">What's new</a>
     </nav>
-    <p>ThinkMax is a public workshop: one small working thing a day, one AI
-    leadership story a day, and a feed of top AI activity. Static pages, no
-    accounts, no tracking, no forms. Built in the open, mistakes included.</p>
+    <p>ThinkMax: small shipped projects, AI leadership stories, and an AI feed. Static pages; no accounts or tracking.</p>
   </footer>
 </div>
 <script>
 "use strict";
 
-// Nightly runs: edit this data only. This page lists shipped projects
+// When updating: edit this data only. This page lists shipped projects
 // only. Add an entry only after its commit is verified live, with the
 // real SHA. Unshipped work is never named here. The page sorts and
 // ranks itself; no other code changes are needed.
@@ -468,7 +495,7 @@ const PROJECTS = [
   {
     "slug": "ai-feed",
     "name": "AI Feed",
-    "summary": "A low-key AI news feed: one-line summary cards with a source and a link to each original story. Refreshed nightly, newest first.",
+    "summary": "A low-key AI news feed: one-line summary cards with a source and a link to each original story. Last updated Dec 14, 2026.",
     "type": "Website",
     "status": "live",
     "commit": "3c7d18a572ee4d863b798fda1d39f6ecef384fea",
@@ -527,8 +554,8 @@ const PROJECTS = [
   },
   {
     "slug": "ai-leadership",
-    "name": "AI Leadership, One Story a Day",
-    "summary": "One Bay Area AI transformation leader and one consequential decision a day, with a stack-ranked index and story archive.",
+    "name": "AI Leadership",
+    "summary": "Bay Area AI transformation leaders and consequential decisions, with a stack-ranked index and story archive. Latest story Dec 14, 2026.",
     "type": "Website",
     "status": "live",
     "commit": "cea33c5dea91c9efc7ce7e842706e476971c142d",
@@ -796,7 +823,7 @@ function renderCard(entry) {
   card.appendChild(scores);
 
   const combined = el("p", "combined");
-  combined.appendChild(el("span", "", "Combined score"));
+  combined.appendChild(el("span", "", "Editorial score (combined)"));
   combined.appendChild(el("span", "value", entry.combined + " / 20"));
   card.appendChild(combined);
 
@@ -818,8 +845,14 @@ function renderCard(entry) {
 function render() {
   const list = document.getElementById("project-list");
   const showing = document.getElementById("showing");
-  list.replaceChildren.apply(list, RANKED.map(renderCard));
-  showing.textContent = "Showing all " + RANKED.length + " shipped projects, ranked by combined score.";
+  const sort = document.getElementById("project-sort").value;
+  const entries = sort === "name"
+    ? RANKED.slice().sort(function (a, b) { return a.project.name.localeCompare(b.project.name); })
+    : RANKED;
+  list.replaceChildren.apply(list, entries.map(renderCard));
+  showing.textContent = "Showing all " + entries.length + " shipped projects, " +
+    (sort === "name" ? "sorted by name A to Z; rank numbers show the editorial-score rank."
+                     : "ranked by editorial score.");
 }
 
 function renderCounts() {
@@ -828,6 +861,7 @@ function renderCounts() {
 }
 
 
+document.getElementById("project-sort").addEventListener("change", render);
 renderCounts();
 render();
 </script>

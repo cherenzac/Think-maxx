@@ -166,6 +166,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <!-- think-best-consistency:v1 top -->
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Trending Teardown</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
@@ -178,10 +179,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Article &middot; Work &amp; Money</p>
 <h1 class="tm-hero-title">Trending Teardown</h1>
-<p class="tm-promise">Monthly trending-teardown template and demo: pick fictional repo entries, extract recurring patterns, and draft a…</p>
+<p class="tm-promise">Extract reusable patterns from trending repos each month, dated, with decay warnings. Patterns only.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -200,10 +203,10 @@ main :is(.card,[class*="card"]):hover{transform:none}
   <div class="row">
     <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
     <span class="spacer"></span>
-    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
+    
   </div>
 
-  <section class="card" aria-labelledby="snapshot-h">
+  <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="card" aria-labelledby="snapshot-h">
     <h2 id="snapshot-h">1 · Date the snapshot</h2>
     <label for="snapshotDate">Snapshot date</label>
     <input type="date" id="snapshotDate" value="2026-12-01">
@@ -249,7 +252,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
     <label for="newPatterns">Patterns it shows (pick 1–3; Ctrl/Cmd-click for several)</label>
     <select id="newPatterns" multiple size="4"></select>
     <div class="row" style="margin-top:16px">
-      <button type="button" class="primary" id="addBtn">Add entry (demo)</button>
+      <button type="button" class="primary" id="addBtn">Add entry (demo)</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: All repo data is fictional; patterns show recurrence, not causation.</span>
       <button type="button" id="resetBtn">Reset demo</button>
     </div>
     <div id="addStatus" class="alert good" role="status" aria-live="polite">Demo set loaded: 9 fictional entries, 6 selected.</div>
@@ -317,10 +320,10 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="../ai-evals-atlas/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">AI Evals Atlas</span><span class="tm-next-promise">Click-to-navigate explainer of capability and safety evaluation methods for frontier AI models.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#06302c" href="../receipts-skill/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Receipts</span><span class="tm-next-promise">Cite-or-flag-unverified workflow with an interactive claim checker demo.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Work &amp; Money</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0f2f1e" href="../sp500-insights/"><span class="tm-next-cat">Work &amp; Money</span><span class="tm-next-name">S&amp;P 500 Insights</span><span class="tm-next-promise">Understand index concentration with fictional archetypes. Educational only, not financial advice.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#0f2f1e" href="../decision-kill-log/"><span class="tm-next-cat">Work &amp; Money</span><span class="tm-next-name">Decision &amp; Kill Log</span><span class="tm-next-promise">Decide, kill, or park, with criteria, reversal triggers, and review dates.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Think Best · Trending Teardown · 2026-12-26.
-  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
+  <!-- think-best-consistency:v1 footer -->
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

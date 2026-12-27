@@ -155,6 +155,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <!-- think-best-consistency:v1 top -->
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Tone Lock</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
@@ -167,10 +168,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Work &amp; Money</p>
 <h1 class="tm-hero-title">Tone Lock</h1>
 <p class="tm-promise">Paste a writing sample, set target tone sliders, and see crude tone metrics, a drift score, and rewrite hints.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -182,17 +185,17 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
 <!-- /tm-upgrade:v1:hero -->
 <p class="lede">Paste a writing sample, set the tone you are aiming for, and see how far the sample drifts from that target — with concrete rewrite hints.</p>
-<div class="row"><button type="button" id="themeBtn" aria-pressed="false">Dark mode</button><span class="spacer"></span><span class="small">Runs locally. Nothing is uploaded or stored.</span></div>
+<div class="row"><button type="button" id="themeBtn" aria-pressed="false">Dark mode</button><span class="spacer"></span></div>
 
 <div class="alert" role="note"><strong>Honest limits — read first.</strong> Tone is <strong>subjective</strong>, and these metrics are <strong>crude</strong>. This counts surface signals — sentence length, hedge words, exclamation marks, passive-ish constructions, contractions, “you” words — and maps them to four sliders with made-up weights. It cannot hear irony, warmth that lives in word choice, or formality that lives in structure. A low drift score means the surface signals match your sliders, not that a reader will feel the tone you intended. Short samples swing wildly. Use it to notice habits, then trust your ear.</div>
 
-<section class="card" aria-labelledby="sample-h">
+<span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="card" aria-labelledby="sample-h">
 <h2 id="sample-h">1 · Paste a writing sample</h2>
 <label for="input">Writing sample</label>
 <p class="small" id="inputHint">Up to 20,000 characters. A paragraph or more works best; under about 40 words the fingerprint is mostly noise, and the tool will say so. Nothing leaves this page.</p>
 <textarea id="input" maxlength="20000" aria-describedby="inputHint" placeholder="Paste a draft email, post, or page here…"></textarea>
 <div class="row">
-<button type="button" class="primary" id="analyzeBtn">Measure tone</button>
+<button type="button" class="primary" id="analyzeBtn">Measure tone</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Crude surface metrics; tone itself is subjective.</span>
 <button type="button" id="stiffBtn">Load stiff sample (fictional)</button>
 <button type="button" id="warmBtn">Load warm sample (fictional)</button>
 <button type="button" id="clearBtn">Clear</button>
@@ -254,11 +257,10 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
 
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="../trending-teardown/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">Trending Teardown</span><span class="tm-next-promise">Monthly trending-teardown template and demo: pick fictional repo entries, extract recurring…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#33240a" href="../ai-evals-atlas/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">AI Evals Atlas</span><span class="tm-next-promise">Click-to-navigate explainer of capability and safety evaluation methods for frontier AI models.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Work &amp; Money</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0f2f1e" href="../build-in-public-ledger/"><span class="tm-next-cat">Work &amp; Money</span><span class="tm-next-name">Build-in-Public Ledger</span><span class="tm-next-promise">Ships, kills, parks, fixes, lessons. A ledger you copy to keep, because nothing is stored.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#0f2f1e" href="../last-7-days-brief/"><span class="tm-next-cat">Work &amp; Money</span><span class="tm-next-name">Last 7 Days Brief</span><span class="tm-next-promise">Your dated notes, grouped into a week brief, with claims flagged when they carry no source.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
-<footer>Think Best · Tone Lock · 2026-12-26. Single file, no external assets, no accounts, no tracking.
-<!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+<footer>Think Best · Tone Lock · 2026-12-26. <!-- think-best-consistency:v1 footer -->
+
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

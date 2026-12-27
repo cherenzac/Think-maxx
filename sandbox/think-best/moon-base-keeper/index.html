@@ -162,15 +162,29 @@ main :is(.card,[class*="card"]){box-shadow:none}
 a,button{transition:background-color .15s ease,color .15s ease}
 main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
+
+/* Global nav + compact hero (Think Best pass) */
+.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:system-ui,sans-serif;margin:0 0 .8rem}
+.tm-global a{font-size:.95rem;font-weight:650;padding:.45rem .75rem;border:1.5px solid var(--rule,var(--line,#d8d0c0));border-radius:999px;text-decoration:none;color:inherit;background:transparent}
+.tm-global a:hover{text-decoration:underline;text-underline-offset:3px}
+.tm-global a[aria-current="page"]{background:var(--acc,#14532d);border-color:var(--acc,#14532d);color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tm-crumb{font-family:system-ui,sans-serif;font-size:.9rem;margin:0 0 .6rem}
+.tm-hero{padding:1.1rem 1.3rem;margin:.6rem 0 .8rem}
+.tm-hero .tm-hero-title{font-size:clamp(1.7rem,5vw,2.4rem)}
+.tm-promise{margin-top:.45rem}
+.tm-cta-row{margin-top:.85rem}
+.tm-hero-art{flex-basis:6rem;width:6rem}
+@media(max-width:640px){.tm-hero-art{display:none}}
+.tb-chip[aria-pressed="true"]{outline:3px solid var(--rust,#9a3412);outline-offset:2px;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.tb-chip[aria-pressed="true"]::before{content:"\2713 "}
+.tb-distinction{margin:.2rem 0 .4rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
-<!-- think-best-consistency:v1 top -->
-<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Moon Base Keeper</span></nav>
-<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
-<!-- /think-best-consistency:v1 top -->
+<nav class="tm-global" aria-label="Site"><a href="../../">Home</a><a href="../">Think Best</a><a href="../../projects/">Projects</a><a href="../../ai-leadership/">AI Leadership</a><a href="../../ai-feed/">AI Feed</a><a href="../../start/">Start here</a><a href="../../whats-new/">What's new</a></nav>
+<p class="tm-crumb"><a href="../">Think Best</a> &rsaquo; <span aria-current="page">Moon Base Keeper</span></p>
   
   
 <!-- tm-upgrade:v1:hero -->
@@ -182,7 +196,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <h1 class="tm-hero-title">Moon Base Keeper</h1>
 <p class="tm-promise">Keep a three-dome moon base alive for 14 sols. A fictional game, one choice a day.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#choiceH">Choose today's job</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -207,7 +221,15 @@ main :is(.card,[class*="card"]):hover{transform:none}
     <button type="button" id="newSeedBtn">New seed</button>
   </div>
   <p class="small">Same seed, same event order — replay a run and try a different plan.
-  Keys <strong>1–5</strong> pick a job. Nothing is saved or sent anywhere.</p>
+  Keys <strong>1–5</strong> pick a job.</p>
+  <section class="card" aria-labelledby="howH">
+    <h2 id="howH">How to play</h2>
+    <ol>
+      <li><strong>Read the meters.</strong> If any of oxygen, water, power, food, or morale hits zero, the run ends. Survive 14 sols.</li>
+      <li><strong>Pick one job.</strong> Each job button shows its exact effect, like Oxygen +6, Food &minus;2.</li>
+      <li><strong>Then the sol lands:</strong> daily upkeep (Oxygen &minus;4, Water &minus;3, Power &minus;3, Food &minus;4, Morale &minus;2), your job, then one seeded event. The status card shows the net change for the sol.</li>
+    </ol>
+  </section>
 
   <section class="card" aria-labelledby="statusH">
     <h2 id="statusH">Sol <span id="solNow">1</span> of 14</h2>
@@ -217,6 +239,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
     </div>
     <p id="domeText"></p>
     <div class="meters" id="meters"></div>
+    <p id="lastDelta" aria-live="polite"><strong>Last sol:</strong> no job picked yet. Pick a job below to see its net change here.</p>
     <p class="small">Each sol the base itself uses oxygen −4, water −3, power −3,
     food −4, morale −2, before your job and the sol's event. Meters cap at 100.</p>
     <div id="banner" aria-live="polite"></div>
@@ -256,11 +279,11 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#06302c" href="../number-provenance/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Number Provenance</span><span class="tm-next-promise">Highlights every number in pasted text and classifies it sourced, unsourced, derived, or date —…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../pr-risk-receipt/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">PR Risk Receipt</span><span class="tm-next-promise">Heuristic: paste a PR description and diff stats for a blast-radius estimate, risk score…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Games</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#4a1c07" href="../rome-in-a-day/"><span class="tm-next-cat">Games &middot; Game</span><span class="tm-next-name">Rome in a Day</span><span class="tm-next-promise">Twenty years, twenty petitioners, four meters. Real tradeoffs.</span><span class="tm-next-go">Play it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../prompt-injection-game/"><span class="tm-next-cat">Games &middot; Game</span><span class="tm-next-name">Guard the Assistant</span><span class="tm-next-promise">Defend a fictional assistant against simulated injection attacks.</span><span class="tm-next-go">Play it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Honest limits: a small fictional game, not a life-support model. Numbers are
   tuned for tension, not realism. Single file, no network, no storage, no tracking.<!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; All Think Best tools</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>
 </main>
@@ -389,6 +412,7 @@ if (typeof module !== "undefined" && module.exports) {
 if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id); };
   var state = createGame(1407);
+  var lastDeltaText = "";
 
   function domeStatus() {
     function word(v) { return v <= 15 ? "critical" : v <= 35 ? "strained" : "steady"; }
@@ -419,17 +443,23 @@ if (typeof document !== "undefined") {
     $("choices").innerHTML = CHOICES.map(function (c, i) {
       return '<button type="button" class="choice" data-choice="' + c.id + '"' +
         (state.over ? " disabled" : "") + '><strong>' + (i + 1) + ". " + c.name +
-        '</strong><small>' + c.who + '</small><span class="fx">' + fxText(c.fx) + "</span></button>";
+        '</strong><small>' + c.who + '</small><span class="fx">Job effect: ' + fxText(c.fx) + "</span></button>";
     }).join("");
     Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"), function (b) {
       b.addEventListener("click", function () { pick(b.getAttribute("data-choice")); });
     });
     $("log").innerHTML = state.log.map(function (l) { return "<li>" + l + "</li>"; }).join("");
+    if (lastDeltaText) $("lastDelta").innerHTML = "<strong>Last sol (net):</strong> " + lastDeltaText;
     if (lastLine) $("live").textContent = lastLine;
   }
   function pick(id) {
     if (state.over) return;
+    var before = Object.assign({}, state.res), solBefore = state.sol;
     applyChoice(state, id);
+    lastDeltaText = "Sol " + solBefore + ": " + RESOURCES.map(function (r) {
+      var d = state.res[r] - before[r];
+      return LABELS[r] + " " + (d > 0 ? "+" : "") + d;
+    }).join(", ") + " (upkeep + job + event).";
     render(state.log[state.log.length - 1] +
       (state.over ? " " + grade(state).text : " Now sol " + state.sol + "."));
     var first = document.querySelector("[data-choice]:not([disabled])");
@@ -437,6 +467,8 @@ if (typeof document !== "undefined") {
   }
   function restart(seed) {
     state = createGame(seed);
+    lastDeltaText = "";
+    $("lastDelta").innerHTML = "<strong>Last sol:</strong> no job picked yet. Pick a job below to see its net change here.";
     $("seed").value = seed;
     render("New run. Seed " + seed + ". Sol 1 of 14. " + domeStatus());
   }

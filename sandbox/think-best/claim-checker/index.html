@@ -257,10 +257,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Trust &amp; Safety</p>
 <h1 class="tm-hero-title">Claim Checker</h1>
 <p class="tm-promise">Flags claim-like sentences and builds an evidence checklist.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -285,13 +287,14 @@ main :is(.card,[class*="card"]):hover{transform:none}
   </div>
 
   <main id="main">
-    <section class="panel" aria-labelledby="inputTitle">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+    <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="panel" aria-labelledby="inputTitle">
       <h2 id="inputTitle">1. Paste text</h2>
       <label for="input">Text to check</label>
-      <p class="hint" id="inputHint">Up to 20,000 characters. Nothing leaves this page; there is no upload, account, or tracking. Press Ctrl+Enter (or Cmd+Enter) to check.</p>
+      <p class="hint" id="inputHint">Up to 20,000 characters. Press Ctrl+Enter (or Cmd+Enter) to check.</p>
       <textarea id="input" maxlength="20000" aria-describedby="inputHint" placeholder="Paste a paragraph, pitch, post, or press release here…"></textarea>
       <div class="row">
-        <button type="button" class="primary" id="checkBtn">Check claims</button>
+        <button type="button" class="primary" id="checkBtn">Check claims</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Pattern-matching only; it does not verify truth.</span>
         <button type="button" class="green" id="carefulBtn">Load careful sample (fictional)</button>
         <button type="button" id="hypeBtn">Load hype sample (fictional)</button>
         <button type="button" id="clearBtn">Clear</button>
@@ -351,12 +354,12 @@ main :is(.card,[class*="card"]):hover{transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0f2f1e" href="../cost-guard/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Cost Guard</span><span class="tm-next-promise">Estimator for agent run costs with budget guardrails and stop thresholds.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../csp-validator/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">CSP / Zero-Asset Validator</span><span class="tm-next-promise">Paste HTML and get a score, line-referenced findings, and a suggested strict Content Security…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Trust &amp; Safety</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../safety-case-builder/"><span class="tm-next-cat">Trust &amp; Safety</span><span class="tm-next-name">Safety Case Builder</span><span class="tm-next-promise">Claim, hazards, controls, evidence, gaps flagged. A template, not a certification.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../evidence-table/"><span class="tm-next-cat">Trust &amp; Safety</span><span class="tm-next-name">Evidence Table</span><span class="tm-next-promise">See every claim with its source, date, and confidence. Gaps flagged, never hidden.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
     <p>Bounded by design: pattern-matching only, no web access, no truth verdicts. Treat every flag as a question to answer with a primary source — not as proof a claim is false, and never treat a clean run as proof a claim is true.</p>
   <!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
+
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

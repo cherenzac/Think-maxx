@@ -180,15 +180,29 @@ main :is(.card,[class*="card"]){box-shadow:none}
 a,button{transition:background-color .15s ease,color .15s ease}
 main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
+
+/* Global nav + compact hero (Think Best pass) */
+.tm-global{display:flex;flex-wrap:wrap;gap:.35rem;font-family:system-ui,sans-serif;margin:0 0 .8rem}
+.tm-global a{font-size:.95rem;font-weight:650;padding:.45rem .75rem;border:1.5px solid var(--rule,var(--line,#d8d0c0));border-radius:999px;text-decoration:none;color:inherit;background:transparent}
+.tm-global a:hover{text-decoration:underline;text-underline-offset:3px}
+.tm-global a[aria-current="page"]{background:var(--acc,#14532d);border-color:var(--acc,#14532d);color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tm-crumb{font-family:system-ui,sans-serif;font-size:.9rem;margin:0 0 .6rem}
+.tm-hero{padding:1.1rem 1.3rem;margin:.6rem 0 .8rem}
+.tm-hero .tm-hero-title{font-size:clamp(1.7rem,5vw,2.4rem)}
+.tm-promise{margin-top:.45rem}
+.tm-cta-row{margin-top:.85rem}
+.tm-hero-art{flex-basis:6rem;width:6rem}
+@media(max-width:640px){.tm-hero-art{display:none}}
+.tb-chip[aria-pressed="true"]{outline:3px solid var(--rust,#9a3412);outline-offset:2px;text-decoration:underline;text-underline-offset:3px;font-weight:800}
+.tb-chip[aria-pressed="true"]::before{content:"\2713 "}
+.tb-distinction{margin:.2rem 0 .4rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
-<!-- think-best-consistency:v1 top -->
-<nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Code Scorecard</span></nav>
-<p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
-<!-- /think-best-consistency:v1 top -->
+<nav class="tm-global" aria-label="Site"><a href="../../">Home</a><a href="../">Think Best</a><a href="../../projects/">Projects</a><a href="../../ai-leadership/">AI Leadership</a><a href="../../ai-feed/">AI Feed</a><a href="../../start/">Start here</a><a href="../../whats-new/">What's new</a></nav>
+<p class="tm-crumb"><a href="../">Think Best</a> &rsaquo; <span aria-current="page">Code Scorecard</span></p>
   
 <!-- tm-upgrade:v1:hero -->
 <div class="tm-progress" aria-hidden="true"></div>
@@ -199,7 +213,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <h1 class="tm-hero-title">Code Scorecard</h1>
 <p class="tm-promise">Score pasted code 1 to 5 on readability, complexity, naming, error handling, testability, and security smells.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Use this tool</a>
+<a class="tm-cta" href="#code">Paste code</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -210,9 +224,16 @@ main :is(.card,[class*="card"]):hover{transform:none}
 </section>
 
 <!-- /tm-upgrade:v1:hero -->
-<p>Six dimensions, scored 1 to 5: readability, complexity, naming, error handling, testability, and security smells.</p>
-  <p class="privacy"><strong>Private by design:</strong> your code is analyzed in this page only. It is never sent anywhere, never stored, and this page makes no network requests. Clear it any time.</p>
-
+<label for="code">Paste code to score</label>
+  <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"
+    placeholder="Paste a function or a small file here."></textarea>
+  <div class="row">
+    <button type="button" class="primary" id="analyze">Score my code</button>
+    <button type="button" id="goodSample">Load good sample</button>
+    <button type="button" id="badSample">Load messy sample</button>
+    <button type="button" id="clear">Clear</button>
+  </div>
+  <p class="muted">Limit: heuristic patterns only, not a linter, type checker, or security audit. Private: analyzed on this page only; nothing is sent or stored.</p>
   <fieldset>
     <legend>Strictness dial</legend>
     <div class="dial" role="radiogroup" aria-label="Strictness">
@@ -222,17 +243,6 @@ main :is(.card,[class*="card"]):hover{transform:none}
     </div>
     <p class="muted" style="margin-top:10px">The dial changes thresholds (line length, function length, branching, nesting, parameters) and how hard each finding deducts. Re-run after changing it.</p>
   </fieldset>
-
-  <label for="code">Paste code to score</label>
-  <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"
-    placeholder="Paste a function or a small file here. Nothing leaves this page."></textarea>
-
-  <div class="row">
-    <button type="button" class="primary" id="analyze">Score my code</button>
-    <button type="button" id="goodSample">Load good sample</button>
-    <button type="button" id="badSample">Load messy sample</button>
-    <button type="button" id="clear">Clear</button>
-  </div>
   <p class="status" id="status" aria-live="polite"></p>
 
   <section id="results" aria-label="Scorecard results" hidden>
@@ -291,12 +301,11 @@ main :is(.card,[class*="card"]):hover{transform:none}
   </section>
 
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#052a3d" href="../tokenizer-playground/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">Tokenizer playground</span><span class="tm-next-promise">Client-side playground that approximates how text breaks into tokens and what those tokens…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../prompt-injection-game/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Guard the Assistant</span><span class="tm-next-promise">Educational game about spotting prompt-injection attempts and choosing a safe defense.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Code &amp; Tools</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#052a3d" href="../tokenizer-playground/"><span class="tm-next-cat">Code &amp; Tools &middot; Tool</span><span class="tm-next-name">Tokenizer Playground</span><span class="tm-next-promise">See why some text costs more than other text, token by token.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#052a3d" href="../diff-narrator/"><span class="tm-next-cat">Code &amp; Tools &middot; Tool</span><span class="tm-next-name">Diff Narrator</span><span class="tm-next-promise">Paste a diff, get a plain-language summary and heuristic risk flags.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
 <!-- think-best-consistency:v1 footer -->
-<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
-<p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<p style="margin:.6rem 0 0"><a href="../">&larr; All Think Best tools</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>
 </main>
