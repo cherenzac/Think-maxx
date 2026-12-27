@@ -68,9 +68,9 @@
   .muted{color:var(--muted)}
   .card{
     background:var(--surface);border:1px solid var(--border);border-radius:10px;
-    padding:18px;margin:0 0 18px;box-shadow:var(--shadow);
+    padding:18px;margin:0 0 18px;
   }
-  .limits{border-left:6px solid var(--rust);background:var(--surface-2)}
+  .limits{border-left:1px solid var(--border,#d8cfc0);background:var(--surface-2)}
   .limits ul,.tight{margin:8px 0 4px;padding-left:1.25em}
   .limits li,.tight li{margin:0 0 6px}
   label{font-weight:700;display:block;margin:0 0 6px}
@@ -163,12 +163,12 @@
 <style>
 /* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
 .tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
- background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+ background:#0e6b5e;pointer-events:none}
 .tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
  margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
  box-shadow:0 18px 44px rgba(20,40,38,.28)}
 .tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
- background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+ background:#0e5a63;z-index:-1}
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
 .tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
@@ -181,7 +181,7 @@
 .tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
 .tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
  padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
- box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+ transition:transform .18s ease,box-shadow .18s ease}
 .tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
 .tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
  font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
@@ -194,7 +194,7 @@
 .tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
  padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
  background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
- box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+ backdrop-filter:blur(10px)}
 .tm-pills::-webkit-scrollbar{display:none}
 .tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
  padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
@@ -207,7 +207,7 @@
 .tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
 .tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
- box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+ transition:transform .2s ease,box-shadow .2s ease}
 .tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
 .tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
  text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
@@ -238,6 +238,19 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
  html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
 </style>
 <!-- /tm-upgrade:v1:style -->
+
+<style id="playbook-subtract">
+/* Playbook + 40 rules: one strong anchor, subtract elsewhere. Dec 26 2026. */
+.tm-hero{box-shadow:none;border-radius:16px}
+.tm-hero::after{display:none}
+.tm-next-card{box-shadow:none}
+main :is(.card,[class*="card"]){box-shadow:none}
+.badge,.tag{background:transparent;border:0;padding:0;font-weight:600}
+.hint-chip,.tb-chip,.tm-shelf-chip{box-shadow:none}
+a,button{transition:background-color .15s ease,color .15s ease}
+main :is(.card,[class*="card"]):hover{transform:none}
+.kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -249,27 +262,26 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 
 <!-- tm-upgrade:v1:hero -->
 <div class="tm-progress" aria-hidden="true"></div>
-<section class="tm-hero" style="background:linear-gradient(135deg,#3d0f2b 0%,#701c44 55%,#93305c 100%)" aria-label="Introduction">
+<section class="tm-hero" style="background:#3d0f2b" aria-label="Introduction">
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
-<p class="tm-kicker">Think Best · Safety &amp; defense</p>
+
 <h1 class="tm-hero-title">CSP / Zero-Asset Validator</h1>
 <p class="tm-promise">Paste HTML and get a score, line-referenced findings, and a suggested strict Content Security Policy.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Try it &rarr;</a>
-<button type="button" class="tm-share">Share</button>
+<a class="tm-cta" href="#main">Use this tool</a>
+<button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
-<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+
 </div>
 <svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#f2a7bb" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#f2a7bb" opacity=".14"/><g fill="none" stroke="#f2a7bb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 18l34 12v26c0 24-15 38-34 46C41 94 26 80 26 56V30z"/><path d="M45 58l11 11 20-23"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
 </div>
 </section>
-<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+
 <!-- /tm-upgrade:v1:hero -->
 <header>
-    <p class="kicker">Think Best · Local only</p>
-    <p class="tm-orig-title">CSP / Zero-Asset Validator</p>
+    
     <p class="lede">Paste HTML. Get a score, line-referenced findings, and a suggested strict Content Security Policy. Nothing leaves this page: no network calls, no storage, no external assets.</p>
   </header>
 
@@ -363,7 +375,7 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#0f2f1e 0%,#1a5233 55%,#226b42 100%)" href="../decision-kill-log/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Decision Kill Log</span><span class="tm-next-promise">Decide, kill, and park calls, with criteria, review dates, and Markdown export.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" href="../diff-narrator/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Diff Narrator</span><span class="tm-next-promise">Paste a fictional diff, get a plain-language summary and heuristic risk flags.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0f2f1e" href="../decision-kill-log/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Decision Kill Log</span><span class="tm-next-promise">Decide, kill, and park calls, with criteria, review dates, and Markdown export.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#06302c" href="../diff-narrator/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Diff Narrator</span><span class="tm-next-promise">Paste a fictional diff, get a plain-language summary and heuristic risk flags.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
     <p>Single file. Zero external assets. Strict CSP meta tag on this page itself: <code>default-src 'none'</code> with inline script and style allowed only because a single file has nowhere else to put them. Samples are fictional and use example domains only.</p>

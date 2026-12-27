@@ -1,38 +1,58 @@
-# ThinkMax DESIGN.md — v2 draft, staged private
-Dec 26, 2026, 2:47 PM PT. Supersedes v1 editorial broadsheet on publish; until then draft only. Identity gate before any push.
+# ThinkMax design
+
+Updated Dec 26, 2026. Supersedes the Dec 26 afternoon draft.
+Changed: design playbook and 40 AI UI rules applied. The beach scene
+stays vibrant as the one strong anchor. Everything else subtracts.
 
 ## Thesis
-Workshop by the sea. Ideas, work & wonder, without personal identity. Cream paper, teak, rattan, deep teal, ocean, lush green, one hibiscus accent. Serif display headlines, italic decks, rounded cards, top nav, book-shelf navigation. Calm, premium, human, fast.
 
-## Logo
-Inline SVG mark: teal disc, ocean wave, palm frond in rattan gold, hibiscus dot. 34px in masthead, text ThinkMax beside it. No photo, no person, no initials.
+Workshop by the sea. One small working thing a day.
+Cream paper, teak, deep teal, ocean, leaf green, hibiscus used sparingly.
+Serif headlines, plain body text, visible text links for every destination.
+The room scene is an entry point, never a puzzle. The menu and the list
+below it reach everything the scene reaches.
 
-## Color tokens (light / dark)
-- paper #fbf6ec / #14201d; paper-2 #f3ead8 / #1b2a26; card #fffdf7 / #1e2f2a
-- ink #22302c / #f2ead8; muted #55645c / #b9c4b4; line #e2d5bd / #33473f
-- teal #0e5a63 / #57c2c9 (primary button, links); teal-deep #0a454d / #8fd8dc
-- ocean #1b7f9e / #6fc3dd; leaf #2e7d4f / #7fc98f; hibiscus #c22f4e / #ff8fa5 (kickers, numbers, sparing)
-- teak #8a5a33 / #d9a86c; rattan #c9a06a; sand #efe3cb / #24362f
-Contrast: ink on paper, muted on paper, teal on paper, white on teal, hibiscus on paper all AA for their roles (verified in staging tests). Book spines: white on teal/leaf/clay/ocean/plum gradients, large text only.
+## Rules
 
-## Typography
-Georgia serif display + body, system sans for nav/controls/labels, mono for dates/scores. H1 clamp 2.2–3.6rem. Italic decks. No webfonts.
+1. Say each thing once. Delete text the visitor can act without.
+2. One term per concept, everywhere. Plain literal copy. No slogans as labels.
+3. No eyebrow labels, no all-caps labels, no zero-padded numbering.
+4. Buttons name the exact action: "Use this tool", "Copy link", "Browse 40 tools".
+5. Subtract by default. Fewest borders possible. Never nest bordered boxes.
+6. No colored left-border accents. Badges only for a real exception or status.
+7. Color carries meaning. Solid hero color, one per category. Gradients live
+   in the beach scene only. No glows, no pulsing dots, no decorative icons.
+8. One clear path per view. One dominant element, one filled primary action.
+9. Controls sit next to the thing they change. Sibling controls align and
+   share size. Reserve space so nothing shifts while loading.
+10. Predictable states. Full row clickable when it has one destination.
+    Summary first. Cap long lists. Never nest modals.
+11. Search and filter state lives in the URL hash, so views survive refresh
+    and can be shared. Back and forward keep working.
+12. One system, every page. Reuse components. Simple, not bland: the scene
+    and the category color are the visual anchor.
+13. Critique the screen before shipping. Delete more than feels necessary.
 
-## Layout and components
-- Sticky translucent masthead, logo + name, strap, nav with teal current underline, 44px targets.
-- Hero: CSS sea gradient, sun glow, abstract palm arcs, land silhouette. No photos. One teal pill CTA.
-- Shelf: book-spine cards (teal/leaf/ocean/clay/plum/sand) as navigation motif.
-- Cards: 18px radius, warm shadow, one idea one action. Index rows: card rows, hibiscus numbers.
-- Buttons: teal pill primary, outlined secondary, chip filters with aria-pressed.
-- Forms: sans labels, 48px fields, 12px radius, teal focus ring, plain placeholders, demo states say nothing sent/stored.
-- Modal: native dialog, dim blurred backdrop, one primary + one quiet exit, Esc closes, focus contained.
-- Motion: 150ms hover lift only; prefers-reduced-motion disables transitions and smooth scroll.
-- Dark mode: deep sea-green paper, same roles, follows system.
+## Components
+
+- Masthead: logo, name, plain nav links, current page marked.
+- Hero: solid category color, title, one sentence, one primary action,
+  one quiet "Copy link". No stat chips, no pill nav, no eyebrow.
+- Cards and rows: one idea, one destination, plain border, no shadow.
+- Forms: one label per field, instructions only where needed, errors say
+  what happened and what to do next.
+- Dialog: only to preview a room object. Esc closes, focus returns.
+- Motion: short color transitions. Reduced motion stops nonessential motion.
+- Dark mode follows the system. Contrast AA in both themes.
 
 ## Rules that do not change
-Shipped-only Projects, queued private, cherenzac only, no PII/secrets, zero external assets, strict CSP, https-only links, honest limits, worked examples, accessibility blockers above.
 
-## Single-file color rule (Dec 26, 2026)
-Staged HTML files inline the full site.css in a <style> block so any single-file
-preview renders in full color. assets/site.css remains the shared source for
-publish. Do not ship a page that depends on the stylesheet link alone for color.
+Shipped projects only on the Projects page. Queued work stays private.
+No personal details or secrets in content. Zero external assets.
+Strict CSP. Https-only links. Honest limits on every tool.
+Worked example on every tool. Keyboard and touch throughout.
+
+## Single-file color rule
+
+Each page inlines its CSS, so any single file opened alone renders in
+full color. Never ship a page that depends on a stylesheet link for color.

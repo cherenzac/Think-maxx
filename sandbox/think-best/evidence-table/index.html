@@ -74,12 +74,12 @@
 <style>
 /* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
 .tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
- background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+ background:#0e6b5e;pointer-events:none}
 .tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
  margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
  box-shadow:0 18px 44px rgba(20,40,38,.28)}
 .tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
- background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+ background:#0e5a63;z-index:-1}
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
 .tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
@@ -92,7 +92,7 @@
 .tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
 .tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
  padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
- box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+ transition:transform .18s ease,box-shadow .18s ease}
 .tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
 .tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
  font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
@@ -105,7 +105,7 @@
 .tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
  padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
  background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
- box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+ backdrop-filter:blur(10px)}
 .tm-pills::-webkit-scrollbar{display:none}
 .tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
  padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
@@ -118,7 +118,7 @@
 .tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
 .tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
- box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+ transition:transform .2s ease,box-shadow .2s ease}
 .tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
 .tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
  text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
@@ -149,6 +149,19 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
  html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
 </style>
 <!-- /tm-upgrade:v1:style -->
+
+<style id="playbook-subtract">
+/* Playbook + 40 rules: one strong anchor, subtract elsewhere. Dec 26 2026. */
+.tm-hero{box-shadow:none;border-radius:16px}
+.tm-hero::after{display:none}
+.tm-next-card{box-shadow:none}
+main :is(.card,[class*="card"]){box-shadow:none}
+.badge,.tag{background:transparent;border:0;padding:0;font-weight:600}
+.hint-chip,.tb-chip,.tm-shelf-chip{box-shadow:none}
+a,button{transition:background-color .15s ease,color .15s ease}
+main :is(.card,[class*="card"]):hover{transform:none}
+.kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -157,30 +170,29 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Evidence Table</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 top -->
-  <p class="kicker">Think Best</p>
+  
   
 <!-- tm-upgrade:v1:hero -->
 <div class="tm-progress" aria-hidden="true"></div>
-<section class="tm-hero" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" aria-label="Introduction">
+<section class="tm-hero" style="background:#06302c" aria-label="Introduction">
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
-<p class="tm-kicker">Think Best · Verify &amp; receipts</p>
+
 <h1 class="tm-hero-title">Evidence Table</h1>
 <p class="tm-promise">Claims with source, date, and confidence, gaps flagged, markdown export.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#main">Try it &rarr;</a>
-<button type="button" class="tm-share">Share</button>
+<a class="tm-cta" href="#main">Use this tool</a>
+<button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
-<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
+
 </div>
 <svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#8fd0dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="34"/><path d="M45 61l11 11 20-23"/><path d="M38 88l-6 22 20-9M82 88l6 22-20-9"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
 </div>
 </section>
-<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
+
 <!-- /tm-upgrade:v1:hero -->
-<p class="tm-orig-title">Evidence Table</p>
-  <p class="lede">Every claim you plan to publish, with its source, the date of
+<p class="lede">Every claim you plan to publish, with its source, the date of
   that source, and how much you trust it. Gaps get flagged before a reader
   finds them. <strong>Nothing is fetched or verified</strong> — this checks
   that the receipts exist, not that they are right.</p>
@@ -290,7 +302,7 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#33240a 0%,#5c4212 55%,#7a5718 100%)" href="../free-tier-map/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">Free-Tier Map</span><span class="tm-next-promise">Map generic free-tier archetypes, with questions to check before you rely on one.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" href="../freshness-auditor/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Freshness Auditor</span><span class="tm-next-promise">Audit pages and docs for staleness, with review cadences that keep them honest.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="../free-tier-map/"><span class="tm-next-cat">Learn &amp; explore</span><span class="tm-next-name">Free-Tier Map</span><span class="tm-next-promise">Map generic free-tier archetypes, with questions to check before you rely on one.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#06302c" href="../freshness-auditor/"><span class="tm-next-cat">Verify &amp; receipts</span><span class="tm-next-name">Freshness Auditor</span><span class="tm-next-promise">Audit pages and docs for staleness, with review cadences that keep them honest.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Think Best · Evidence Table · 2026-12-26.
   Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->

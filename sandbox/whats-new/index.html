@@ -89,12 +89,12 @@ h3{font-size:1.12rem;margin:.2rem 0}
 
 /* Hero: CSS sea, sun, palms abstract — no photos */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:3rem 2rem 2.6rem;margin-bottom:2rem;
-  color:#12312e;box-shadow:var(--shadow);
+  color:#12312e;
   background:
     radial-gradient(9rem 9rem at 82% 18%,rgba(255,214,140,.95),rgba(255,214,140,0) 62%),
     linear-gradient(180deg,#bfe6ef 0%,#8fd0dd 34%,#2e93ad 58%,#0e5a63 100%)}
 .hero::before{content:"";position:absolute;inset:auto -10% -38% -10%;height:55%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(46,125,79,.85),rgba(46,125,79,0));}
+  background:#0e5a63;}
 .hero::after{content:"";position:absolute;right:-3rem;top:-3rem;width:13rem;height:13rem;border-radius:50%;
   background:repeating-conic-gradient(from 200deg,rgba(23,90,52,.55) 0 7deg,transparent 7deg 22deg);
   -webkit-mask:radial-gradient(circle,transparent 34%,#000 35%);mask:radial-gradient(circle,transparent 34%,#000 35%)}
@@ -104,14 +104,14 @@ h3{font-size:1.12rem;margin:.2rem 0}
 .hero .kicker{color:#8f1f3a}
 .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;
   background:var(--teal);color:var(--on-teal);font-family:var(--sans);font-weight:700;text-decoration:none;border:0;cursor:pointer;
-  box-shadow:0 6px 18px rgba(14,90,99,.35);transition:transform .15s ease,background .15s ease}
+  transition:transform .15s ease,background .15s ease}
 .btn:hover{background:var(--teal-deep);color:var(--on-teal);transform:translateY(-1px)}
 .btn.secondary{background:transparent;color:var(--teal);border:2px solid var(--teal);box-shadow:none}
 .hero .btn{background:#0e5a63;color:#fff}
 
 /* Cards, rows, shelf */
 .featured,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:1.4rem 1.5rem;box-shadow:var(--shadow);margin:1.4rem 0}
+  padding:1.4rem 1.5rem;margin:1.4rem 0}
 .cols{display:grid;grid-template-columns:1fr;gap:1.2rem}
 @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
 ol.index,ul.index{list-style:none;padding:0;margin:0}
@@ -125,16 +125,14 @@ ol.index li,ul.index li{background:var(--card);border:1px solid var(--line);bord
   border-radius:999px;background:var(--sand);color:var(--teal-deep);border:1px solid var(--line)}
 .score{font-family:var(--mono);font-weight:700;color:var(--teal)}
 .monogram{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;
-  background:linear-gradient(145deg,var(--ocean),var(--teal));color:#fff;font-family:var(--sans);font-weight:800}
+  background:#0e5a63;color:#fff;font-family:var(--sans);font-weight:800}
 .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.9rem;padding:1rem;border-radius:var(--radius);
-  background:linear-gradient(180deg,var(--paper-2),var(--sand));border:1px solid var(--line);box-shadow:inset 0 -14px 0 rgba(138,90,51,.35)}
+  background:#0e5a63;border:1px solid var(--line);box-shadow:inset 0 -14px 0 rgba(138,90,51,.35)}
 .book{border-radius:10px 14px 14px 10px;padding:1.1rem;color:#fff;text-decoration:none;min-height:8.5rem;
-  display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);font-family:var(--sans)}
+  display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--sans)}
 .book strong{font-family:var(--serif);font-size:1.25rem}
 .book span{font-size:.85rem;opacity:.92}
-.book.teal{background:linear-gradient(160deg,#146b74,#0a454d)} .book.leaf{background:linear-gradient(160deg,#357a4e,#1d5233)}
-.book.clay{background:linear-gradient(160deg,#a85b36,#743c20)} .book.ocean{background:linear-gradient(160deg,#227b9c,#124f68)}
-.book.plum{background:linear-gradient(160deg,#6d5570,#46354b)} .book.sandb{background:linear-gradient(160deg,#b08b57,#7d5c33)}
+.book.teal{background:#146b74}
 
 /* Controls, filters, forms — match style */
 .controls,.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0;font-family:var(--sans)}
@@ -183,7 +181,7 @@ ol.index li:nth-child(3n),ul.index li:nth-child(3n){border-left-color:var(--leaf
 
 
 /* Beach scene home Dec 26 */
-.scene-wrap{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:1rem;background:#bfe6ef}
+.scene-wrap{border-radius:26px;overflow:hidden;border:1px solid var(--line);margin-bottom:1rem;background:#bfe6ef}
 .scene{display:block;width:100%;height:auto}
 .scene .hot{cursor:pointer}
 .scene .hot:hover rect,.scene .hot:focus-visible rect{stroke:#fff;stroke-width:3}
@@ -232,7 +230,7 @@ dialog .modal-list{padding-left:1.2rem}dialog .modal-list li{margin:.35rem 0}
 .shelf-legend li{display:flex;align-items:center;gap:.4rem}
 .shelf-legend .dot{width:.8rem;height:.8rem;border-radius:3px;flex:none}
 @keyframes cup-pulse{0%,100%{opacity:.25}50%{opacity:.95}}
-.cup-pulse{fill:none;stroke:#ffd66e;stroke-width:5;animation:cup-pulse 2.6s ease-in-out infinite;pointer-events:none}
+.cup-pulse{fill:none;stroke:#ffd66e;stroke-width:5;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.cup-pulse{animation:none;opacity:.7}}
 .tool-controls{margin:1rem 0 .4rem}
 .tool-controls .filters button{min-height:48px}
@@ -246,12 +244,12 @@ dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
 
 /* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
 .tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
- background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
+ background:#0e6b5e;pointer-events:none}
 .tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
  margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
  box-shadow:0 18px 44px rgba(20,40,38,.28)}
 .tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
- background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
+ background:#0e5a63;z-index:-1}
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
 .tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
@@ -264,7 +262,7 @@ dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
 .tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
 .tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
  padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
- box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
+ transition:transform .18s ease,box-shadow .18s ease}
 .tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
 .tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
  font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
@@ -277,7 +275,7 @@ dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
 .tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
  padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
  background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
- box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
+ backdrop-filter:blur(10px)}
 .tm-pills::-webkit-scrollbar{display:none}
 .tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
  padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
@@ -290,7 +288,7 @@ dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
 .tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
 .tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
- box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
+ transition:transform .2s ease,box-shadow .2s ease}
 .tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
 .tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
  text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
@@ -322,7 +320,7 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 
 /* whats-new/start/pov additions */
 .timeline{list-style:none;padding:0;margin:1rem 0}
-.timeline li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:var(--radius-sm);padding:1rem 1.15rem;margin:.7rem 0;box-shadow:0 3px 12px rgba(90,64,32,.08)}
+.timeline li{background:var(--card);border:1px solid var(--line);border-left:1px solid var(--border,#d8cfc0);border-radius:var(--radius-sm);padding:1rem 1.15rem;margin:.7rem 0;box-shadow:0 3px 12px rgba(90,64,32,.08)}
 .timeline li:nth-child(3n+2){border-left-color:var(--hibiscus)}
 .timeline li:nth-child(3n){border-left-color:var(--leaf)}
 .timeline time{font-family:var(--mono);font-weight:700;color:var(--hibiscus)}
@@ -334,12 +332,25 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 .aud ol{padding-left:1.3rem}.aud li{margin:.55rem 0}
 .aud a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-family:var(--sans)}
 .essay{max-width:38rem}.essay p{margin:.7rem 0}
-.pov-card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ocean);border-radius:var(--radius);padding:1.4rem 1.5rem;box-shadow:var(--shadow);margin:1.4rem 0}
+.pov-card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ocean);border-radius:var(--radius);padding:1.4rem 1.5rem;margin:1.4rem 0}
 .pov-card:nth-child(even){border-top-color:var(--hibiscus)}
 .pov-num{font-family:var(--mono);font-weight:700;color:var(--hibiscus)}
 .pull{font-size:1.3rem;font-style:italic;line-height:1.4;color:var(--teal-deep)}
 .tagrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0;padding:0;list-style:none}
 @media(max-width:380px){.wrap{padding:0 .9rem 3rem}}
+</style>
+
+<style id="playbook-subtract">
+/* Playbook + 40 rules: one strong anchor, subtract elsewhere. Dec 26 2026. */
+.tm-hero{box-shadow:none;border-radius:16px}
+.tm-hero::after{display:none}
+.tm-next-card{box-shadow:none}
+main :is(.card,[class*="card"]){box-shadow:none}
+.badge,.tag{background:transparent;border:0;padding:0;font-weight:600}
+.hint-chip,.tb-chip,.tm-shelf-chip{box-shadow:none}
+a,button{transition:background-color .15s ease,color .15s ease}
+main :is(.card,[class*="card"]):hover{transform:none}
+.kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
 </style>
 </head>
 <body>
@@ -351,19 +362,19 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 <nav aria-label="Site"><a href="../">Home</a><a href="../start/">Start here</a><a href="../think-best/">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../whats-new/" aria-current="page">What’s new</a><a href="../pov/">Point of view</a></nav>
 </header>
 <div class="tm-progress" aria-hidden="true"></div>
-<section class="tm-hero" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" aria-label="Introduction">
+<section class="tm-hero" style="background:#06302c" aria-label="Introduction">
 <div class="tm-hero-grid"><div class="tm-hero-copy">
-<p class="tm-kicker">ThinkMax · What’s new</p>
+
 <h1 class="tm-hero-title">Built in the open, dated as it ships.</h1>
 <p class="tm-promise">One small working thing a day, logged with dates and links. Newest first, receipts included.</p>
 <div class="tm-cta-row"><a class="tm-cta" href="#main">Read the log &rarr;</a>
-<button type="button" class="tm-share">Share</button>
+<button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span></div>
-<ul class="tm-chips"><li>Living build log</li><li>Dated entries</li><li>No newsletter</li><li>No tracking</li></ul>
+
 </div>
 <svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#8fd0dd" stroke-width="5" stroke-linecap="round"><path d="M8 44c14-12 26-12 40 0s26 12 40 0 18-9 24-4"/><path d="M8 70c14-12 26-12 40 0s26 12 40 0 18-9 24-4" opacity=".65"/><path d="M8 96c14-12 26-12 40 0s26 12 40 0 18-9 24-4" opacity=".4"/></g><circle cx="92" cy="22" r="11" fill="#ffd66e"/></svg>
 </div></section>
-<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Build log</a><a href="#follow">Follow</a><a href="../start/">Start here</a><a href="#tm-next">Next</a></nav>
+
 <main id="main">
 
 <section aria-labelledby="log-heading">
@@ -383,7 +394,7 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 </section>
 <section class="tm-next" id="tm-next" aria-labelledby="next-heading">
 <h2 id="next-heading">Keep exploring</h2>
-<div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#33240a 0%,#5c4212 55%,#7a5718 100%)" href="../start/"><span class="tm-next-cat">New here</span><span class="tm-next-name">Start here</span><span class="tm-next-promise">Pick your audience, get a three-step path through real tools.</span><span class="tm-next-go">Open &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#3d0f2b 0%,#701c44 55%,#93305c 100%)" href="../pov/"><span class="tm-next-cat">Why</span><span class="tm-next-name">Point of view</span><span class="tm-next-promise">Receipts over claims, small working things, honest limits. Five short essays.</span><span class="tm-next-go">Open &rarr;</span></a></div>
+<div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="../start/"><span class="tm-next-cat">New here</span><span class="tm-next-name">Start here</span><span class="tm-next-promise">Pick your audience, get a three-step path through real tools.</span><span class="tm-next-go">Open &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../pov/"><span class="tm-next-cat">Why</span><span class="tm-next-name">Point of view</span><span class="tm-next-promise">Receipts over claims, small working things, honest limits. Five short essays.</span><span class="tm-next-go">Open &rarr;</span></a></div>
 </section>
 </main>
 <footer class="site-footer">
