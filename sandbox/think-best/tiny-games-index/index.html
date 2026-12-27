@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Tiny games index — ThinkMax</title>
+<meta name="description" content="Play two tiny games right here: a number memory game and a higher-or-lower guessing game. Then jump to four bigger Think Best games. Keyboard playable.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/tiny-games-index/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Tiny games index — ThinkMax">
+<meta property="og:description" content="Two playable mini-games on this page, plus links to four bigger Think Best games.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/tiny-games-index/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tiny games index — ThinkMax">
+<meta name="twitter:description" content="Two playable mini-games on this page, plus links to four bigger Think Best games.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--bg:#faf6ee;--card:#fffdf7;--ink:#211d16;--muted:#453d2d;--rule:#8a7a5c;--hero:#5b2a6e;--hero-ink:#ffffff;--accent:#5b2a6e;--accent-bg:#efe3f5;--good:#174d32;--good-bg:#e2efe4;--warn:#7c2d12;--warn-bg:#f9e8dd;--focus:#5b2a6e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#171512;--card:#221e18;--ink:#f2ead9;--muted:#ded0b6;--rule:#9a8a6c;--hero:#3d1c4d;--hero-ink:#ffffff;--accent:#d9b3ef;--accent-bg:#332040;--good:#9fd8b4;--good-bg:#1d3327;--warn:#f0b48e;--warn-bg:#3a2418;--focus:#d9b3ef}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;font-size:1.0625rem;line-height:1.6}
+h1,h2,h3,.reading{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;line-height:1.15}
+a{color:var(--accent);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:.7rem 1rem;z-index:5}
+.skip:focus{left:.5rem;top:.5rem}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1rem 3.5rem}
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:14px;padding:1.6rem;margin-top:1rem}
+.hero a{color:#ffffff}
+.crumbs{font-size:.95rem;margin:0 0 1rem}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2rem 0 .6rem;max-width:16ch}
+.hero p{max-width:62ch;margin:.4rem 0}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.meta span{border:1px solid currentColor;border-radius:14px;padding:.25rem .7rem;font-size:.92rem}
+section{margin-top:2.2rem}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 .6rem}
+h3{font-size:1.25rem;margin:0 0 .4rem}
+.panel,.game{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.1rem}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.display{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:clamp(1.8rem,7vw,2.6rem);letter-spacing:.14em;text-align:center;background:var(--accent-bg);border-radius:14px;padding:1rem .5rem;min-height:5.2rem;display:flex;align-items:center;justify-content:center;word-break:break-all}
+.score{font-weight:700;margin:.7rem 0}
+.status{color:var(--muted);min-height:1.6em;margin:.4rem 0}
+.status.good{color:var(--good)}
+.status.warn{color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end;margin-top:.7rem}
+label{font-weight:650;display:block;margin-bottom:.25rem}
+input{font:inherit;min-height:44px;padding:.5rem .7rem;border:2px solid var(--rule);border-radius:14px;background:var(--bg);color:var(--ink);width:10rem;max-width:100%}
+button{font:inherit;font-weight:650;min-height:44px;min-width:44px;padding:.55rem 1rem;border-radius:999px;border:2px solid var(--accent);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent-bg)}
+button:hover{text-decoration:underline}
+button:disabled{opacity:.55;cursor:not-allowed;text-decoration:none}
+ol,ul{padding-left:1.35rem}
+li{margin:.35rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin-top:1rem}
+.grid a,.next a{display:block;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem;min-height:44px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+footer{border-top:1px solid var(--rule);margin-top:2.5rem;padding-top:1rem;color:var(--muted)}
+@media(max-width:480px){.hero{padding:1.1rem}input{width:100%}.row>*{flex:1 1 100%}}
+</style>
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+<header class="hero">
+<p class="crumbs"><a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; Tiny games index</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+<h1>Tiny games index</h1>
+<p class="reading">Two tiny games you can play right here, no sign-up and no waiting. Then four bigger games when you want more. Everything works with a keyboard or touch.</p>
+<div class="meta"><span>Type: Game</span><span>Category: Games</span><span>2 games on this page</span></div>
+</header>
+
+<main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<section aria-labelledby="play-h">
+<h2 id="play-h">Play now</h2>
+<div class="games">
+
+<article class="game" aria-labelledby="mem-h">
+<h3 id="mem-h">Game 1: Number memory</h3>
+<p><strong>How to play.</strong> Press start. A number appears for a few seconds, then hides. Type it from memory and press check, or press Enter. Each correct round adds one digit and 10 points per digit. One wrong answer ends the run.</p>
+<div class="display" id="mem-display" aria-hidden="true">····</div>
+<p class="score" id="mem-score" aria-live="polite">Score: 0. Round: 1. Best this visit: 0.</p>
+<p class="status" id="mem-status" aria-live="polite">Press start when you are ready.</p>
+<p id="mem-sr" aria-live="polite" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></p>
+<div class="row">
+<div><label for="mem-input">Your answer</label><input id="mem-input" type="text" maxlength="32" inputmode="numeric" autocomplete="off" disabled></div>
+<button type="button" class="primary" id="mem-start">Start</button>
+<button type="button" id="mem-check" disabled>Check</button>
+</div>
+<p>Worked example: if you see 472 and it hides, type 472. Round 2 might show 8 1 9 3, so you type 8193 with no spaces.</p>
+</article>
+
+<article class="game" aria-labelledby="hl-h">
+<h3 id="hl-h">Game 2: Higher or lower</h3>
+<p><strong>How to play.</strong> I pick a whole number from 1 to 100. Guess, and I tell you higher or lower. Fewer guesses earn more points: 100 points minus 10 for each extra guess, minimum 10. Press new round to play again and build your total.</p>
+<div class="display" id="hl-display" aria-hidden="true">1 – 100</div>
+<p class="score" id="hl-score" aria-live="polite">Total score: 0. Round: 1. Guesses this round: 0.</p>
+<p class="status" id="hl-status" aria-live="polite">Make your first guess. A good first guess is 50.</p>
+<div class="row">
+<div><label for="hl-input">Your guess (1 to 100)</label><input id="hl-input" type="number" min="1" max="100" step="1" inputmode="numeric" autocomplete="off"></div>
+<button type="button" class="primary" id="hl-guess">Guess</button>
+<button type="button" id="hl-new">New round</button>
+</div>
+<p>Worked example: guess 50, hear “higher”, guess 75, hear “lower”, guess 62. Each answer cuts the range about in half.</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="more-h">
+<h2 id="more-h">Four bigger games</h2>
+<p>Finished the tiny ones? These open as their own pages.</p>
+<div class="grid">
+<a href="../moon-base-keeper/"><strong>Moon base keeper</strong><br>Keep a small moon base alive, one decision at a time.</a>
+<a href="../rome-in-a-day/"><strong>Rome in a day</strong><br>Build and balance a city against the clock.</a>
+<a href="../prompt-injection-game/"><strong>Prompt injection game</strong><br>Spot and stop sneaky instructions hiding in text.</a>
+<a href="../agent-intern-game/"><strong>Agent intern game</strong><br>Supervise an eager AI intern and catch its mistakes.</a>
+</div>
+</section>
+
+<section aria-labelledby="limits-h">
+<h2 id="limits-h">Honest limits</h2>
+<div class="panel">
+<p>These are small practice games, not tests of intelligence or memory health. Scores live only on this page while it is open: nothing is saved, sent, or shared, and reloading resets both games. The number memory game uses a fixed viewing time, so it rewards quick reading as well as memory. Higher or lower rewards a halving strategy, which the worked example already gives away.</p>
+</div>
+</section>
+
+<section aria-labelledby="next-h">
+<h2 id="next-h">Next tools</h2>
+<div class="next">
+<a href="../moon-base-keeper/"><strong>Moon base keeper</strong><br>The natural next step up in size.</a>
+<a href="../abstract-shrinker/"><strong>Abstract shrinker</strong><br>Shrink a long abstract without losing the point.</a>
+</div>
+<p><a href="../">Back to the cupboard</a></p>
+</section>
+</main>
+<footer><p>ThinkMax &gt; Think Best &gt; Tiny games index. Runs entirely in your browser. Nothing is sent or stored.</p></footer>
+</div>
+<script>
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+
+/* Game 1: number memory */
+var mem={score:0,best:0,round:1,digits:3,answer:"",timer:null,showing:false};
+var memDisplay=el("mem-display"),memScore=el("mem-score"),memStatus=el("mem-status"),
+    memInput=el("mem-input"),memStart=el("mem-start"),memCheck=el("mem-check");
+function memRender(){
+  memScore.textContent="Score: "+mem.score+". Round: "+mem.round+". Best this visit: "+mem.best+".";
+}
+function memSetStatus(text,kind){
+  memStatus.textContent=text;
+  memStatus.className="status"+(kind?" "+kind:"");
+}
+function memNewNumber(){
+  var s="";
+  for(var i=0;i<mem.digits;i++){s+=String(Math.floor(Math.random()*10));}
+  return s;
+}
+function memBeginRound(){
+  mem.answer=memNewNumber();
+  mem.showing=true;
+  memDisplay.textContent=mem.answer;
+  memInput.value="";memInput.disabled=true;memCheck.disabled=true;memStart.disabled=true;
+  memSetStatus("Memorise "+mem.digits+" digits. It hides in a moment.","");
+  el("mem-sr").textContent="The number is "+mem.answer.split("").join(" ")+".";
+  memRender();
+  if(mem.timer){clearTimeout(mem.timer);}
+  mem.timer=setTimeout(function(){
+    mem.showing=false;
+    memDisplay.textContent="····";
+    memInput.disabled=false;memCheck.disabled=false;
+    el("mem-sr").textContent="";
+    memSetStatus("Now type the number from memory.","");
+    memInput.focus();
+  },1400+mem.digits*450);
+}
+function memStartGame(){
+  mem.score=0;mem.round=1;mem.digits=3;
+  memStart.textContent="Restart";
+  memBeginRound();
+}
+function memCheckAnswer(){
+  if(mem.showing||!mem.answer){return;}
+  var guess=memInput.value.replace(/\s+/g,"");
+  if(!guess){memSetStatus("Type the number first.","warn");memInput.focus();return;}
+  if(guess===mem.answer){
+    var points=mem.digits*10;
+    mem.score+=points;
+    if(mem.score>mem.best){mem.best=mem.score;}
+    memSetStatus("Correct. Plus "+points+" points. Next round is one digit longer.","good");
+    mem.round+=1;mem.digits+=1;
+    memRender();
+    memBeginRound();
+  }else{
+    if(mem.score>mem.best){mem.best=mem.score;}
+    memDisplay.textContent=mem.answer;
+    memSetStatus("Not quite. It was "+mem.answer+". Final score "+mem.score+". Press restart to try again.","warn");
+    mem.answer="";memInput.disabled=true;memCheck.disabled=true;memStart.disabled=false;
+    memRender();memStart.focus();
+  }
+}
+memStart.addEventListener("click",memStartGame);
+memCheck.addEventListener("click",memCheckAnswer);
+memInput.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();memCheckAnswer();}});
+memRender();
+
+/* Game 2: higher or lower */
+var hl={total:0,round:1,guesses:0,secret:0,low:1,high:100,over:false};
+var hlDisplay=el("hl-display"),hlScore=el("hl-score"),hlStatus=el("hl-status"),
+    hlInput=el("hl-input"),hlGuess=el("hl-guess"),hlNew=el("hl-new");
+function hlRender(){
+  hlScore.textContent="Total score: "+hl.total+". Round: "+hl.round+". Guesses this round: "+hl.guesses+".";
+  hlDisplay.textContent=hl.over?String(hl.secret):(hl.low+" – "+hl.high);
+}
+function hlSetStatus(text,kind){
+  hlStatus.textContent=text;
+  hlStatus.className="status"+(kind?" "+kind:"");
+}
+function hlNewRound(first){
+  if(!first){hl.round+=1;}
+  hl.guesses=0;hl.low=1;hl.high=100;hl.over=false;
+  hl.secret=1+Math.floor(Math.random()*100);
+  hlInput.value="";hlInput.disabled=false;hlGuess.disabled=false;
+  hlSetStatus("New number picked, from 1 to 100. Make your first guess.","");
+  hlRender();hlInput.focus();
+}
+function hlPoints(guesses){return Math.max(10,100-(guesses-1)*10);}
+function hlMakeGuess(){
+  if(hl.over){hlSetStatus("That round is over. Press new round to play again.","warn");return;}
+  var value=Number(hlInput.value);
+  if(!hlInput.value||!isFinite(value)||Math.floor(value)!==value||value<1||value>100){
+    hlSetStatus("Enter a whole number from 1 to 100.","warn");hlInput.focus();return;
+  }
+  hl.guesses+=1;
+  if(value===hl.secret){
+    var points=hlPoints(hl.guesses);
+    hl.total+=points;hl.over=true;
+    hlInput.disabled=true;hlGuess.disabled=true;
+    hlSetStatus("Correct. It was "+hl.secret+". You used "+hl.guesses+(hl.guesses===1?" guess":" guesses")+" and earned "+points+" points. Press new round to keep going.","good");
+    hlRender();hlNew.focus();return;
+  }
+  if(value<hl.secret){
+    hl.low=Math.max(hl.low,value+1);
+    hlSetStatus("Higher than "+value+". The number is now between "+hl.low+" and "+hl.high+".","");
+  }else{
+    hl.high=Math.min(hl.high,value-1);
+    hlSetStatus("Lower than "+value+". The number is now between "+hl.low+" and "+hl.high+".","");
+  }
+  hlInput.value="";
+  hlRender();hlInput.focus();
+}
+hlGuess.addEventListener("click",hlMakeGuess);
+hlNew.addEventListener("click",function(){hlNewRound(false);});
+hlInput.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();hlMakeGuess();}});
+hl.secret=1+Math.floor(Math.random()*100);
+hlRender();
+})();
+</script>
+</body>
+</html>

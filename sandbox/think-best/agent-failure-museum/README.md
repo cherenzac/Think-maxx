@@ -1,6 +1,6 @@
 # Agent Failure Museum
 
-Private local staging build — 26 Dec 2026. Not published. No GitHub writes.
+Published Dec 26, 2026.
 
 A single-file gallery of 8 fictional agent-failure exhibits for learning guardrails and tests.
 
@@ -30,7 +30,7 @@ This is a teaching aid, not evidence, an audit, or a safety certification.
 
 ## Privacy and technical notes
 
-- Single HTML file, zero external requests (no fonts, scripts, images, or links out).
+- Single HTML file, no external requests except the shared site font stylesheet.
 - Strict Content-Security-Policy: `default-src 'none'` with only inline style/script allowed.
 - No storage, tracking, analytics, PII, or secrets.
 - Keyboard and touch friendly: real buttons, visible focus, 44px+ targets, skip link,

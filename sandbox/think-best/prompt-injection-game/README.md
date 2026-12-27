@@ -1,6 +1,6 @@
 # Guard the Assistant — Prompt-Injection Defense Game
 
-Private local staging build. Not published. No GitHub write was made.
+Published Dec 26, 2026.
 
 - Date: 2026-12-26 13:31 America/Los_Angeles
 - Supersedes: nothing (first version)
@@ -40,7 +40,7 @@ your system setting).
 
 ## Implementation notes
 
-- Single file: `index.html` (inline CSS/JS, zero external assets).
+- Single file: `index.html` (inline CSS/JS, shared site font stylesheet only, no other external assets).
 - Strict CSP meta: `default-src 'none'` with only inline style/script,
   `base-uri 'none'`, `form-action 'none'`, `object-src 'none'`.
 - Escape-safe rendering: all dynamic text is set with `textContent` and

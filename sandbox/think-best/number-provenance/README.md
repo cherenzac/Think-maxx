@@ -1,8 +1,8 @@
-# Number Provenance — Think Best #36 (public Think Best tool)
+# Number Provenance — Think Best #36 (private local draft)
 
 - **Date:** 2026-12-26 15:28 PST (America/Los_Angeles)
 - **Supersedes:** nothing — first local draft of this tool
-- **What changed:** initial build, public Think Best toolly. No index edit, no GitHub writes, nothing published.
+- **What changed:** initial build, staged privately. No index edit, no GitHub writes, nothing published.
 - **Files:** `index.html` (the whole tool, single file) and this `README.md`
 - **Future share URL (not live):** https://cherenzac.github.io/Think-maxx/sandbox/think-best/number-provenance/
 
@@ -44,7 +44,7 @@ calculation inputs, 2 dates; score 62/100 — shown work does not source its inp
 
 ## Safety, privacy, accessibility
 
-- Single file, zero external resources; strict CSP meta (`default-src 'none'`,
+- Single file, shared site font stylesheet only; strict CSP meta (`default-src 'none'`,
   inline script/style only, connect/img/font/media/object/frame `'none'`,
   `form-action 'none'`, `base-uri 'none'`), `referrer: no-referrer`, skip link,
   breadcrumb + "Back to the Think Best cupboard", share meta for the future URL.

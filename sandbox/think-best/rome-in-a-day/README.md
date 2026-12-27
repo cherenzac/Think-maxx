@@ -1,15 +1,14 @@
 # Rome in a Day (Game 20)
 
-public Think Best tool build — 2026-12-26, America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26, America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version.
 Updated 2026-12-26 14:41 America/Los_Angeles: worked-example section added before the footer; no logic changed.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file game (`index.html`, zero external assets): govern the invented
+A single-file game (`index.html`, shared site font stylesheet only, no other external assets): govern the invented
 province of Valdoria for 20 years. Each year a petitioner brings a problem and
 you choose A, B, or C. Four meters — treasury, grain, order, legitimacy — move
 with every decision, plus a small yearly consumption. Arrow hints show which
@@ -43,3 +42,15 @@ so the same seed replays the same reign. The chronicle is copyable plain text.
   focus, aria-live result and year updates, meters labelled in text.
 - Dark mode follows the OS, with a manual toggle; 320px layout holds.
 - No personal information, no secrets, fictional data only.
+
+## Audit B fixes — 2026-12-26 21:17 America/Los_Angeles
+Supersedes: earlier check claims in this README where they conflict.
+Changed: shared accessibility/print/export layer (system body font, 16px inputs,
+no shadows/gradients in rendered hero/next cards, forced-colors and print styles,
+reduced-motion hard stop, noscript note, download/print for readonly exports,
+share button never copies a local file path, theme button state synced to OS
+dark mode) plus tool-specific high-severity fixes from the slice-B audit
+(shortcut modifier guards, secret-pattern coverage, CRLF diffs, real calendar
+dates, finite cost caps, markdown-export escaping, unicode handling, input caps
+and focus management where applicable). Published Dec 26, 2026.
+Retest: all inline scripts pass `node --check`; exported/pure self-tests re-run.

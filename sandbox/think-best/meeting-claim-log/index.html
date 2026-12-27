@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Meeting claim log — Think Best</title>
+<meta name="description" content="Log claims made in meetings with an owner, date and source flag, then record kept, broken or unknown verdicts and an accountability score.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/meeting-claim-log/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Meeting claim log — Think Best">
+<meta property="og:description" content="Log meeting claims, flag what needs a source, and score what was kept. Runs locally.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/meeting-claim-log/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meeting claim log — Think Best">
+<meta name="twitter:description" content="Log meeting claims, flag what needs a source, and score what was kept. Runs locally.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf7;--ink:#202820;--muted:#3f5045;--line:#647568;--accent:#14532d;--accent-ink:#ffffff;--soft:#e4eee1;--warn:#7c2d12;--warnbg:#fbe9dd;--focus:#14532d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#131714;--paper:#1e2620;--ink:#f3efe4;--muted:#cbd6c9;--line:#8a9a8c;--accent:#a8dcb5;--accent-ink:#122016;--soft:#26362a;--warn:#ffd2b8;--warnbg:#402416;--focus:#a8dcb5;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 48px}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:14px;z-index:5}
+.skip:focus{left:12px;top:12px}
+.crumbs{font-size:.95rem;margin:0 0 6px}
+.back{margin:0 0 14px}
+.hero{background:#0f4c4c;color:#ffffff;border-radius:14px;padding:clamp(20px,5vw,36px);margin:0 0 18px}
+.hero h1{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:8px 0 10px;font-weight:650}
+.hero p{margin:0;max-width:38em}
+.meta{display:inline-block;background:#ffffff;color:#0f4c4c;border-radius:14px;padding:4px 12px;font-weight:700;font-size:.92rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:16px 0}
+h2{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:1.5rem;line-height:1.2;margin:0 0 10px}
+h3{font-size:1.05rem;margin:0 0 6px}
+.reading{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif}
+.hint,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+label{font-weight:700;display:block;margin-bottom:5px}
+input,select,textarea{width:100%;min-height:44px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+textarea{min-height:76px;resize:vertical}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+.check input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--accent);background:var(--paper);color:var(--accent);cursor:pointer;touch-action:manipulation}
+button.primary{background:var(--accent);color:var(--accent-ink)}
+button[disabled]{opacity:.55;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:12px 0}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:1.9rem;line-height:1.1}
+.meter{height:16px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.meter-fill{height:100%;width:0;background:var(--accent)}
+ul.claims{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li.claim{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--paper)}
+.claim-text{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:1.08rem;margin:0 0 6px;overflow-wrap:anywhere}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:14px;padding:2px 10px;margin:2px 6px 2px 0;font-size:.88rem;font-weight:650;background:var(--soft)}
+.tag.warn{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.claim-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin-top:10px;align-items:end}
+.next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.next-card{display:block;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);color:var(--ink);text-decoration:none;min-height:44px}
+.next-card b{display:block;font-size:1.15rem;color:var(--accent);margin-bottom:4px}
+footer{color:var(--muted);margin-top:24px;font-size:.95rem}
+@media (max-width:420px){body{font-size:16px}.wrap{padding:14px 12px 40px}.row button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Meeting claim log</span></nav>
+<p class="back"><a href="../">&larr; Back to the cupboard</a></p>
+
+<header class="hero">
+<span class="meta">Tool &middot; Work &amp; Money</span>
+<h1>Meeting claim log</h1>
+<p>Meetings run on claims. Log who said what, flag what still needs a source, then come back later and mark it kept, broken, or unknown. The score is the kept share of decided claims.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+</header>
+
+<main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<section class="panel" aria-labelledby="addTitle">
+<h2 id="addTitle">Log a claim</h2>
+<p class="hint">Start with the fictional sample, or add your own. Everything stays in this page tab — nothing is saved or sent.</p>
+<div class="grid">
+<div style="grid-column:1/-1"><label for="claimText">Claim made in the meeting</label>
+<textarea id="claimText" maxlength="500" placeholder="Example: The pilot will cut review time by a third."></textarea></div>
+<div><label for="owner">Owner</label><input id="owner" maxlength="80" placeholder="Who owns checking it?"></div>
+<div><label for="claimDate">Date said</label><input id="claimDate" type="date"></div>
+<div><label for="verdict">Verdict so far</label>
+<select id="verdict"><option value="unknown">Unknown yet</option><option value="kept">Kept</option><option value="broken">Broken</option></select></div>
+<div><label class="check" for="sourceNeeded"><input id="sourceNeeded" type="checkbox"> Source still needed</label></div>
+</div>
+<div class="row">
+<button type="button" class="primary" id="addBtn">Add claim</button>
+<button type="button" id="sampleBtn">Load fictional sample</button>
+<button type="button" id="clearBtn">Clear log</button>
+</div>
+<p id="formStatus" aria-live="polite"></p>
+</section>
+
+<section class="panel" aria-labelledby="scoreTitle">
+<h2 id="scoreTitle">Accountability score</h2>
+<p id="liveSummary" aria-live="polite">No claims logged yet.</p>
+<div class="stats">
+<div class="stat"><b id="statScore">—</b><span>accountability score</span></div>
+<div class="stat"><b id="statDecided">0 / 0</b><span>claims decided</span></div>
+<div class="stat"><b id="statSource">0</b><span>still need a source</span></div>
+</div>
+<div class="meter" role="img" id="meter" aria-label="Accountability score meter, no score yet"><div class="meter-fill" id="meterFill"></div></div>
+<p class="muted">Score = kept &divide; (kept + broken). Unknown claims do not raise or lower it, so read it next to the decided count. A 100% score on one decided claim proves very little.</p>
+<div class="row">
+<button type="button" class="primary" id="copyBtn" disabled>Copy summary</button>
+<span id="copyStatus" aria-live="polite"></span>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="listTitle">
+<h2 id="listTitle">The log</h2>
+<div class="grid" style="margin-bottom:12px">
+<div><label for="filter">Show</label>
+<select id="filter"><option value="all">All claims</option><option value="unknown">Unknown yet</option><option value="kept">Kept</option><option value="broken">Broken</option><option value="source">Source still needed</option></select></div>
+</div>
+<p class="muted" id="emptyNote">Claims you add will appear here. Change a verdict or source flag inline as evidence arrives.</p>
+<ul class="claims" id="claimList"></ul>
+</section>
+
+<section class="panel" aria-labelledby="exampleTitle">
+<h2 id="exampleTitle">Worked example (fictional)</h2>
+<div class="reading">
+<p>The fictional sample logs four claims from an invented product review. Two were kept, one was broken, and one is still unknown and waiting on a source.</p>
+<ol>
+<li>Kept: “The pilot group finishes reviews in two days” — checked against the pilot report.</li>
+<li>Kept: “Support tickets about exports will fall after the fix” — they did.</li>
+<li>Broken: “The vendor quote covers migration” — it did not.</li>
+<li>Unknown: “Churn will drop next quarter” — source still needed, so it stays out of the score.</li>
+</ol>
+<p>Score: 2 kept &divide; 3 decided = <strong>67%</strong>, with 3 of 4 claims decided and 1 source outstanding. The honest headline is not “67% accountable” — it is “one claim still has no source.”</p>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="limitsTitle">
+<h2 id="limitsTitle">Honest limits</h2>
+<ul>
+<li>This log records verdicts; it cannot check them. A “kept” mark is only as good as the evidence behind it.</li>
+<li>The score rewards deciding claims. Marking hard claims unknown forever keeps the score clean and the log useless — watch the decided count.</li>
+<li>It cannot tell a bold forecast from a vague one. Write claims so they can fail: a number, a date, a named owner.</li>
+<li>Nothing is stored. Reloading the page clears the log, so copy the summary into your notes if it matters.</li>
+</ul>
+</section>
+
+<section class="panel" aria-labelledby="nextTitle">
+<h2 id="nextTitle">Next tools to try</h2>
+<div class="next-grid">
+<a class="next-card" href="../claim-checker/"><b>Claim checker</b>Flag claim-like sentences in pasted text and build an evidence checklist for each.</a>
+<a class="next-card" href="../meeting-to-decisions/"><b>Meeting to decisions</b>Turn meeting notes into decisions, owners and next steps.</a>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, stored, or tracked.</p>
+<p><a href="../">&larr; Back to the cupboard</a></p>
+</footer>
+</div>
+
+<script>
+"use strict";
+var MeetingClaimLog = (function () {
+  var VERDICTS = ["kept", "broken", "unknown"];
+  var SAMPLE = [
+    { text: "The pilot group finishes reviews in two days.", owner: "Alex (fictional)", date: "2026-11-04", sourceNeeded: false, verdict: "kept" },
+    { text: "Support tickets about exports will fall after the fix.", owner: "Sam (fictional)", date: "2026-11-04", sourceNeeded: false, verdict: "kept" },
+    { text: "The vendor quote covers migration.", owner: "Jo (fictional)", date: "2026-11-11", sourceNeeded: false, verdict: "broken" },
+    { text: "Churn will drop next quarter.", owner: "Alex (fictional)", date: "2026-11-18", sourceNeeded: true, verdict: "unknown" }
+  ];
+  function clean(value, max) {
+    return String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, max);
+  }
+  function makeClaim(input, id) {
+    var text = clean(input && input.text, 500);
+    if (!text) return null;
+    var verdict = VERDICTS.indexOf(input.verdict) >= 0 ? input.verdict : "unknown";
+    var date = ""; var dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(input.date || ""));
+    if (dm) { var dt = new Date(Date.UTC(+dm[1], +dm[2] - 1, +dm[3]));
+      if (dt.getUTCFullYear() === +dm[1] && dt.getUTCMonth() === +dm[2] - 1 && dt.getUTCDate() === +dm[3]) date = input.date; }
+    return {
+      id: id, text: text,
+      owner: clean(input.owner, 80) || "Unassigned",
+      date: date, sourceNeeded: Boolean(input.sourceNeeded), verdict: verdict
+    };
+  }
+  function summarize(claims) {
+    var kept = 0, broken = 0, unknown = 0, source = 0;
+    claims.forEach(function (c) {
+      if (c.verdict === "kept") kept++;
+      else if (c.verdict === "broken") broken++;
+      else unknown++;
+      if (c.sourceNeeded) source++;
+    });
+    var decided = kept + broken;
+    return {
+      total: claims.length, kept: kept, broken: broken, unknown: unknown,
+      sourceNeeded: source, decided: decided,
+      score: decided ? Math.round((kept / decided) * 100) : null
+    };
+  }
+  function matches(claim, filter) {
+    if (filter === "source") return claim.sourceNeeded;
+    if (VERDICTS.indexOf(filter) >= 0) return claim.verdict === filter;
+    return true;
+  }
+  function summaryText(claims) {
+    var s = summarize(claims);
+    var lines = ["Meeting claim log summary",
+      "Accountability score: " + (s.score === null ? "not scored yet (no decided claims)" : s.score + "% (" + s.kept + " kept of " + s.decided + " decided)"),
+      "Claims: " + s.total + " total, " + s.kept + " kept, " + s.broken + " broken, " + s.unknown + " unknown, " + s.sourceNeeded + " still need a source.",
+      ""];
+    claims.forEach(function (c, i) {
+      lines.push((i + 1) + ". [" + c.verdict + "] " + c.text);
+      lines.push("   Owner: " + c.owner + (c.date ? " · Said: " + c.date : "") + (c.sourceNeeded ? " · Source still needed" : ""));
+    });
+    return lines.join("\n") + "\n";
+  }
+  return { makeClaim: makeClaim, summarize: summarize, matches: matches, summaryText: summaryText, SAMPLE: SAMPLE };
+})();
+if (typeof module !== "undefined" && module.exports) { module.exports = MeetingClaimLog; }
+
+if (typeof document !== "undefined") {
+  (function () {
+    var claims = [], nextId = 1;
+    var list = document.getElementById("claimList");
+    var emptyNote = document.getElementById("emptyNote");
+    var copyBtn = document.getElementById("copyBtn");
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (typeof text === "string") n.textContent = text;
+      return n;
+    }
+    function render() {
+      var s = MeetingClaimLog.summarize(claims);
+      var filter = document.getElementById("filter").value;
+      document.getElementById("statScore").textContent = s.score === null ? "—" : s.score + "%";
+      document.getElementById("statDecided").textContent = s.decided + " / " + s.total;
+      document.getElementById("statSource").textContent = String(s.sourceNeeded);
+      document.getElementById("meterFill").style.width = (s.score === null ? 0 : s.score) + "%";
+      document.getElementById("meter").setAttribute("aria-label",
+        s.score === null ? "Accountability score meter, no decided claims yet"
+        : "Accountability score " + s.score + " percent, " + s.kept + " kept of " + s.decided + " decided");
+      document.getElementById("liveSummary").textContent = s.total === 0
+        ? "No claims logged yet."
+        : s.total + " claim" + (s.total === 1 ? "" : "s") + ": " + s.kept + " kept, " + s.broken +
+          " broken, " + s.unknown + " unknown, " + s.sourceNeeded + " still need a source." +
+          (s.score === null ? " No score until a claim is decided." : " Accountability score " + s.score + "%.");
+      copyBtn.disabled = s.total === 0;
+      list.replaceChildren();
+      var shown = claims.filter(function (c) { return MeetingClaimLog.matches(c, filter); });
+      emptyNote.hidden = shown.length > 0;
+      if (s.total > 0 && shown.length === 0) emptyNote.textContent = "No claims match this filter.";
+      else if (s.total === 0) emptyNote.textContent = "Claims you add will appear here. Change a verdict or source flag inline as evidence arrives.";
+      shown.forEach(function (claim) {
+        var li = el("li", "claim");
+        li.appendChild(el("p", "claim-text", claim.text));
+        var tags = el("div");
+        tags.appendChild(el("span", "tag", "Owner: " + claim.owner));
+        if (claim.date) tags.appendChild(el("span", "tag", "Said: " + claim.date));
+        tags.appendChild(el("span", "tag", "Verdict: " + claim.verdict));
+        if (claim.sourceNeeded) tags.appendChild(el("span", "tag warn", "Source still needed"));
+        li.appendChild(tags);
+        var controls = el("div", "claim-controls");
+        var vWrap = el("div");
+        var vLabel = el("label", null, "Verdict");
+        vLabel.htmlFor = "verdict-" + claim.id;
+        var select = document.createElement("select");
+        select.id = "verdict-" + claim.id;
+        [["unknown", "Unknown yet"], ["kept", "Kept"], ["broken", "Broken"]].forEach(function (pair) {
+          var opt = el("option", null, pair[1]);
+          opt.value = pair[0];
+          opt.selected = claim.verdict === pair[0];
+          select.appendChild(opt);
+        });
+        select.addEventListener("change", function () { claim.verdict = select.value; render(); var again = document.getElementById("verdict-" + claim.id); if (again) again.focus(); });
+        vWrap.appendChild(vLabel); vWrap.appendChild(select);
+        controls.appendChild(vWrap);
+        var sLabel = el("label", "check");
+        var box = document.createElement("input");
+        box.type = "checkbox"; box.checked = claim.sourceNeeded;
+        box.addEventListener("change", function () { claim.sourceNeeded = box.checked; render(); });
+        sLabel.appendChild(box);
+        sLabel.appendChild(document.createTextNode("Source still needed"));
+        controls.appendChild(sLabel);
+        var del = el("button", null, "Remove claim");
+        del.type = "button";
+        del.addEventListener("click", function () {
+          claims = claims.filter(function (c) { return c.id !== claim.id; });
+          render(); document.getElementById("filter").focus();
+        });
+        controls.appendChild(del);
+        li.appendChild(controls);
+        list.appendChild(li);
+      });
+    }
+    document.getElementById("addBtn").addEventListener("click", function () {
+      var claim = MeetingClaimLog.makeClaim({
+        text: document.getElementById("claimText").value,
+        owner: document.getElementById("owner").value,
+        date: document.getElementById("claimDate").value,
+        sourceNeeded: document.getElementById("sourceNeeded").checked,
+        verdict: document.getElementById("verdict").value
+      }, nextId);
+      var status = document.getElementById("formStatus");
+      if (!claim) { status.textContent = "Write the claim first, then add it."; document.getElementById("claimText").focus(); return; }
+      nextId++; claims.push(claim);
+      document.getElementById("claimText").value = "";
+      document.getElementById("sourceNeeded").checked = false;
+      document.getElementById("verdict").value = "unknown";
+      status.textContent = "Claim added for " + claim.owner + ".";
+      render();
+    });
+    document.getElementById("sampleBtn").addEventListener("click", function () {
+      claims = MeetingClaimLog.SAMPLE.map(function (item) { return MeetingClaimLog.makeClaim(item, nextId++); });
+      document.getElementById("formStatus").textContent = "Fictional sample loaded: four invented claims.";
+      render();
+    });
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      claims = [];
+      document.getElementById("formStatus").textContent = "Log cleared.";
+      document.getElementById("copyStatus").textContent = "";
+      render();
+    });
+    document.getElementById("filter").addEventListener("change", render);
+    copyBtn.addEventListener("click", function () {
+      var text = MeetingClaimLog.summaryText(claims);
+      var status = document.getElementById("copyStatus");
+      function fallback() {
+        var temp = document.createElement("textarea");
+        temp.value = text; temp.setAttribute("readonly", "");
+        temp.style.position = "fixed"; temp.style.opacity = "0";
+        document.body.appendChild(temp); temp.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+        temp.remove();
+        status.textContent = ok ? "Summary copied." : "Copy failed in this browser. Read the log above and copy it manually.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { status.textContent = "Summary copied."; }, fallback);
+      } else fallback();
+    });
+    render();
+  })();
+}
+</script>
+</body>
+</html>

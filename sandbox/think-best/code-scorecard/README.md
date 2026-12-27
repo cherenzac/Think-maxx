@@ -1,6 +1,6 @@
 # Code Scorecard
 
-Private local staging build, Dec 26, 2026. Not published. No GitHub write was made for this project.
+Published Dec 26, 2026.
 
 A single-file tool that scores pasted code 1–5 on six dimensions and explains why, with line references.
 
@@ -41,7 +41,7 @@ Scores start at 5 and deduct per finding (minor 0.4, major 0.9, critical 1.5), s
 ## Privacy and safety
 
 - Client-side only. Pasted code is never sent anywhere and never stored (no local/session storage, no cookies).
-- Zero external assets: no scripts, stylesheets, fonts, or images are loaded. The only URLs in the file are inside the fictional messy sample text, which is displayed in the textarea and never executed or fetched.
+- No external scripts or images; the only shared asset is the site font stylesheet (`../../assets/fonts.css`). The only URLs in the file are inside the fictional messy sample text, which is displayed in the textarea and never executed or fetched.
 - Strict Content-Security-Policy meta: `default-src 'none'` with only inline script/style allowed, so the page cannot make network requests even if the pasted code tried.
 - Pasted code is rendered exclusively via `textContent` / `createTextNode`. It is never inserted as HTML, so markup in a paste cannot execute or alter the page. (The words `eval`, `innerHTML`, etc. appear only as detection patterns and inside the fictional sample string.)
 - Sample code is fictional. The "hardcoded-example" password in the messy sample is not a real credential; it exists so the security heuristic has something to flag.

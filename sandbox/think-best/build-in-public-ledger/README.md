@@ -1,14 +1,13 @@
 # Build-in-Public Ledger
 
-public Think Best tool build — 2026-12-26 14:35 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 14:35 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets) for logging
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets) for logging
 build-in-public entries: date, type (ship / kill / park / fix / learn), title,
 evidence note, and an optional next-check date. Fictional seed entries load
 first. Filter by type, see counts per type, delete entries, export and copy a

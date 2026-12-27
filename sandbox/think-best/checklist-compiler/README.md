@@ -1,15 +1,14 @@
 # Checklist Compiler (Tool 33)
 
-public Think Best tool build — 2026-12-26 15:27 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 15:27 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version, including a
 worked fictional example and in-page self-tests.
 
-Status: PRIVATE. Not published. No index edit, no GitHub writes. Identity
-gate and owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets). Pick a domain
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets). Pick a domain
 (product launch, incident response, hiring loop, trip/travel, software
 release) and turn a risk dial (Low / Standard / High); it compiles a
 checklist grouped into Core, Standard additions, and High-risk extras, each
@@ -61,3 +60,15 @@ first 5 pre-ticked, completeness 36% (5 of 14).
   with manual toggle, single-column at 320px, reduced-motion respected.
 - Not done: live-browser visual render at 320px (fluid by construction; a
   visual check is still worthwhile before any wider use).
+
+## Audit B fixes — 2026-12-26 21:17 America/Los_Angeles
+Supersedes: earlier check claims in this README where they conflict.
+Changed: shared accessibility/print/export layer (system body font, 16px inputs,
+no shadows/gradients in rendered hero/next cards, forced-colors and print styles,
+reduced-motion hard stop, noscript note, download/print for readonly exports,
+share button never copies a local file path, theme button state synced to OS
+dark mode) plus tool-specific high-severity fixes from the slice-B audit
+(shortcut modifier guards, secret-pattern coverage, CRLF diffs, real calendar
+dates, finite cost caps, markdown-export escaping, unicode handling, input caps
+and focus management where applicable). Published Dec 26, 2026.
+Retest: all inline scripts pass `node --check`; exported/pure self-tests re-run.

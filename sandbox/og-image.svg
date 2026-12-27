@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ThinkMax. Ideas, work and wonder. 40 tiny tools for working with AI.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ThinkMax. Ideas, work and wonder. Tiny tools for working with AI.">
   <title>ThinkMax — Ideas, work &amp; wonder</title>
-  <desc>40 tiny tools for working with AI. Runs in your browser. No account, no tracking.</desc>
+  <desc>Tiny tools for working with AI. Runs in your browser. No account, no tracking.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#8fd0dd"/>
@@ -44,6 +44,6 @@
   <text x="84" y="150" font-family="system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="6" fill="#0a454d">THINKMAX</text>
   <text x="80" y="238" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#17302b">Ideas, work</text>
   <text x="80" y="322" font-family="Georgia, serif" font-size="76" font-weight="700" fill="#17302b">&amp; wonder.</text>
-  <text x="84" y="392" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#8f1f3a">40 tiny tools for working with AI</text>
+  <text x="84" y="392" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#8f1f3a">Tiny tools for working with AI</text>
   <text x="84" y="440" font-family="system-ui, sans-serif" font-size="25" fill="#22302c">Runs in your browser · No account · No tracking · Free</text>
 </svg>

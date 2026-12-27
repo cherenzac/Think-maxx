@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A short quiz that recommends a local model size class for your hardware, with honest limits and no vendor benchmark claims.">
+<title>Local model picker — Think Best</title>
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/local-model-picker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Local model picker — Think Best">
+<meta property="og:description" content="A short quiz that recommends a local model size class for your hardware, with honest limits and no vendor benchmark claims.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/local-model-picker/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local model picker — Think Best">
+<meta name="twitter:description" content="A short quiz that recommends a local model size class for your hardware, with honest limits and no vendor benchmark claims.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--paper:#faf6ee;--card:#fffdf7;--ink:#26201a;--muted:#55463a;--line:#cbbfa8;--hero:#43306b;--hero-ink:#ffffff;--accent:#43306b;--accent-soft:#e6def2;--warn:#8a2d0c;--focus:#8a2d0c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1b1815;--card:#27221d;--ink:#f6f0e4;--muted:#d9cbb6;--line:#5a5044;--hero:#33254f;--accent:#c9b3f5;--accent-soft:#2e2347;--warn:#ffb38a;--focus:#ffb38a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1b1815;--card:#27221d;--ink:#f6f0e4;--muted:#d9cbb6;--line:#5a5044;--hero:#33254f;--accent:#c9b3f5;--accent-soft:#2e2347;--warn:#ffb38a;--focus:#ffb38a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3,.serif{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif}
+.hero{background:var(--hero);color:var(--hero-ink);border-radius:14px;padding:28px 24px;margin:14px 0 18px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.08}
+.hero p{margin:0;max-width:62ch}
+.crumbs{font-size:.95rem;color:var(--muted)}
+.crumbs a,.card a{color:var(--accent);text-underline-offset:3px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.meta span{border:1px solid currentColor;border-radius:14px;padding:3px 10px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
+.card h2{margin:0 0 8px;font-size:1.4rem}
+.card h3{margin:18px 0 6px;font-size:1.12rem}
+p{max-width:68ch}
+.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer;font-weight:600}
+button.secondary{background:var(--card);color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px;min-width:0}
+legend{font-weight:700;padding:0 6px;font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:1.08rem}
+.opt{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:14px;cursor:pointer}
+.opt:hover{background:var(--accent-soft)}
+.opt input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.opt small{display:block;color:var(--muted)}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+tr.rec td{background:var(--accent-soft);font-weight:600}
+.scroll{overflow-x:auto}
+.big{font-size:1.3rem}
+.warn{color:var(--warn);font-weight:600}
+ul{padding-left:1.25rem}
+footer{color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 16px;z-index:10}.skip:focus{left:12px;top:12px}
+</style>
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
+<main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; <span aria-current="page">Local model picker</span></nav>
+
+<header class="hero">
+<h1>Local model picker</h1>
+<p>Answer four questions about your hardware and the work you want to do. You get a model size class that should fit and feel usable, plus the runtime tradeoffs to think about. Size classes only, no brand picks and no benchmark claims: those decay fast and depend on your exact machine.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+<div class="meta"><span>Type: Tool</span><span>Category: Code &amp; Tools</span></div>
+</header>
+
+<section class="card" aria-labelledby="try-h">
+<h2 id="try-h">Try a fictional setup first</h2>
+<p>These presets are fictional example machines. Load one to see how the recommendation moves, then answer for your own hardware.</p>
+<div class="row">
+<button type="button" data-preset="laptop">Fictional 16 GB laptop</button>
+<button type="button" data-preset="gpu" class="secondary">Fictional 12 GB graphics card</button>
+<button type="button" data-preset="big" class="secondary">Fictional 64 GB workstation</button>
+<button type="button" id="theme" class="secondary">Toggle dark mode</button>
+</div>
+<p class="muted" id="status" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-labelledby="quiz-h">
+<h2 id="quiz-h">The quiz</h2>
+<form id="quiz">
+<fieldset>
+<legend>1. How much memory can the model use?</legend>
+<label class="opt"><input type="radio" name="mem" value="8"><span>About 8 GB<small>Older laptop, or a small graphics card. System RAM shared with everything else.</small></span></label>
+<label class="opt"><input type="radio" name="mem" value="16" checked><span>About 16 GB<small>A common modern laptop, or a mid-range graphics card with 16 GB.</small></span></label>
+<label class="opt"><input type="radio" name="mem" value="24"><span>About 24 GB<small>A larger graphics card, or 32 GB of shared system memory.</small></span></label>
+<label class="opt"><input type="radio" name="mem" value="32"><span>About 32 GB<small>High-end shared memory or a workstation card.</small></span></label>
+<label class="opt"><input type="radio" name="mem" value="64"><span>64 GB or more<small>A workstation or home server built for this.</small></span></label>
+<label class="opt"><input type="radio" name="mem" value="12"><span>About 12 GB graphics memory<small>A common gaming card. Fast, but the ceiling is firm.</small></span></label>
+</fieldset>
+
+<fieldset>
+<legend>2. What is the main task?</legend>
+<label class="opt"><input type="radio" name="task" value="chat" checked><span>Chat, drafting, summarizing<small>Everyday writing help and questions.</small></span></label>
+<label class="opt"><input type="radio" name="task" value="code"><span>Coding help<small>Completions, explanations, small edits.</small></span></label>
+<label class="opt"><input type="radio" name="task" value="reason"><span>Hard reasoning and analysis<small>Multi-step problems where quality matters most.</small></span></label>
+<label class="opt"><input type="radio" name="task" value="extract"><span>Extraction and classification<small>Pulling fields out of text, tagging, routing. Often small is plenty.</small></span></label>
+</fieldset>
+
+<fieldset>
+<legend>3. Speed or quality?</legend>
+<label class="opt"><input type="radio" name="pref" value="speed"><span>Speed first<small>Answers should stream fast enough to stay in flow.</small></span></label>
+<label class="opt"><input type="radio" name="pref" value="balanced" checked><span>Balanced<small>Good answers at a comfortable pace.</small></span></label>
+<label class="opt"><input type="radio" name="pref" value="quality"><span>Quality first<small>I will wait for a better answer.</small></span></label>
+</fieldset>
+
+<fieldset>
+<legend>4. How much context do you need?</legend>
+<label class="opt"><input type="radio" name="ctx" value="short" checked><span>Short: a few pages<small>Chat turns and short documents, roughly up to 8k tokens.</small></span></label>
+<label class="opt"><input type="radio" name="ctx" value="medium"><span>Medium: a long document or a few files<small>Roughly 16k to 32k tokens.</small></span></label>
+<label class="opt"><input type="radio" name="ctx" value="long"><span>Long: a codebase or a book<small>64k tokens and beyond. Memory for context grows fast.</small></span></label>
+</fieldset>
+</form>
+</section>
+
+<section class="card" aria-labelledby="result-h">
+<h2 id="result-h">Recommendation</h2>
+<p class="big serif" id="verdict" aria-live="polite"></p>
+<div id="why"></div>
+<h3>Size classes at a glance</h3>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Size class</th><th scope="col">Rough memory at 4-bit quantization</th><th scope="col">Rough memory at 8-bit</th><th scope="col">Feels like</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table></div>
+<p class="muted">Memory figures are rounded planning estimates for weights alone. Context memory, the runtime, and your other apps need room too, which is why the quiz keeps headroom.</p>
+<h3>Runtime considerations</h3>
+<div id="runtime"></div>
+<div class="row"><button type="button" id="copy" class="secondary">Copy summary</button></div>
+</section>
+
+<section class="card" aria-labelledby="example-h">
+<h2 id="example-h">Worked fictional example</h2>
+<p>A fictional writer has a 16 GB laptop, wants drafting and summarizing, prefers balance, and works with a few pages at a time. The quiz keeps roughly a third of memory in reserve for the operating system and apps, leaving about 11 GB for the model. That fits a 14B model at 4-bit quantization (about 9 GB) with room for context, or a 7B at 8-bit if they prefer less compression. Load the fictional 16 GB laptop preset above, then switch the task to hard reasoning and watch the recommendation explain its tradeoff instead of just getting bigger.</p>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<h2 id="limits-h">Honest limits</h2>
+<ul>
+<li>Size is not quality. Training data, architecture, and fine-tuning matter as much as parameter count, and a newer small model can beat an older large one. This tool makes no benchmark claims for any specific model.</li>
+<li>Memory estimates are planning numbers. Actual use varies with quantization scheme, context length, batch size, and runtime. If a model barely fits, it will swap or crawl; keep headroom.</li>
+<li>Speed depends on memory bandwidth more than almost anything else, and this quiz does not know yours. Measure tokens per second on your own machine before committing to a workflow.</li>
+<li>Check the license of any model you download, and where the weights came from. Local does not automatically mean private if the app around the model phones home.</li>
+<li>For hard reasoning, even the largest class here may disappoint compared with a frontier hosted model. Local wins on privacy, cost at volume, and offline use, not always on raw capability.</li>
+</ul>
+</section>
+
+<section class="card" aria-labelledby="next-h">
+<h2 id="next-h">Next tools</h2>
+<ul>
+<li><a href="../tokenizer-playground/">Tokenizer playground</a> — see how your text becomes tokens before you size a context window.</li>
+<li><a href="../local-first-ai-index/">Local-first AI index</a> — browse tools that run on your own machine.</li>
+</ul>
+<p><a href="../">Back to the Think Best cupboard</a></p>
+</section>
+
+<footer><p>Private by design: everything runs on this page. Nothing is sent, stored, or tracked.</p></footer>
+</main>
+
+<script>
+"use strict";
+/* Size classes: params in billions, rough GB for weights at 4-bit and 8-bit. */
+var CLASSES=[
+ {label:"3B",params:3,q4:2.2,q8:3.6,feel:"Snappy everywhere; fine for extraction, tagging, and light chat."},
+ {label:"7B",params:7,q4:4.7,q8:7.6,feel:"The everyday sweet spot on modest hardware."},
+ {label:"14B",params:14,q4:9.0,q8:15.0,feel:"Noticeably steadier writing and code, still laptop-friendly."},
+ {label:"32B",params:32,q4:20.0,q8:34.0,feel:"Strong quality; wants a real memory budget."},
+ {label:"70B",params:70,q4:42.0,q8:71.0,feel:"Workstation territory; slow unless bandwidth is high."}
+];
+var CTX_GB={short:0.6,medium:1.8,long:4.5};
+/* Pure rule: returns {index, budget, notes[]} given quiz answers. */
+function pick(memGB,task,pref,ctx){
+  var notes=[];
+  /* Keep headroom for OS, apps, runtime, and context memory. */
+  var reserve=Math.max(3.5,memGB*0.3);
+  var budget=memGB-reserve-CTX_GB[ctx];
+  var idx=-1;
+  for(var i=0;i<CLASSES.length;i++){if(CLASSES[i].q4<=budget)idx=i;}
+  if(idx<0){idx=0;notes.push("Even the smallest class is tight here. Expect swapping, or use a hosted model for this machine.");}
+  if(pref==="speed"&&idx>0){idx-=1;notes.push("Stepped down one class for speed: a smaller model streams faster and leaves memory for your other apps.");}
+  if(task==="extract"&&idx>1){idx=1;notes.push("Capped at 7B: extraction and classification rarely reward a bigger model, and the spare memory buys speed.");}
+  if((task==="reason"||task==="code")&&pref==="quality"&&idx<CLASSES.length-1){
+    if(CLASSES[idx+1].q4<=memGB-reserve){
+      idx+=1;notes.push("Stepped up one class for quality, accepting tighter context headroom. Shorten context if it slows down.");
+    }else{
+      notes.push("A larger class would help this task but does not fit with safe headroom. Quality first on this hardware means the top of what fits, not the next size up.");
+    }
+  }
+  if(ctx==="long")notes.push("Long context eats memory through the key-value cache. The budget above reserves about "+CTX_GB.long+" GB for it; real use varies by model architecture.");
+  if(memGB>=64&&idx<CLASSES.length-1)notes.push("You have memory to spare: an 8-bit quantization of the recommended class, or the next class at 4-bit, are both worth trying.");
+  return {index:idx,budget:budget,notes:notes};
+}
+function runtimeNotes(memGB,idx){
+  var c=CLASSES[idx],out=[];
+  out.push("Quantization: start with a 4-bit build of the "+c.label+" class (about "+c.q4+" GB). Try 8-bit (about "+c.q8+" GB) only if it fits with headroom; the quality gain is real but modest.");
+  if(memGB<=12)out.push("On a graphics card, the whole model plus context must fit in graphics memory to run fast. Partial offload to system RAM works but slows generation sharply.");
+  else if(memGB>=32)out.push("With this much memory, prefer a runtime that uses your graphics hardware or unified memory fully, and keep the model resident so reloads do not tax every session.");
+  else out.push("On shared-memory laptops, close heavy apps before long sessions; memory pressure, not the model, is usually what makes generation stutter.");
+  out.push("Any mainstream local runtime will do: a llama.cpp-style engine for maximum compatibility, or a platform-native one for unified-memory machines. Pick by file format support and updates, not by promised speed.");
+  out.push("Measure before you commit: time a typical prompt end to end, watch memory use, and judge answer quality on your own tasks, not on anyone's benchmark table.");
+  return out;
+}
+function val(name){
+  var el=document.querySelector('input[name="'+name+'"]:checked');
+  return el?el.value:"";
+}
+function setVal(name,v){
+  var els=document.querySelectorAll('input[name="'+name+'"]');
+  els.forEach(function(el){el.checked=(el.value===String(v));});
+}
+var lastSummary="";
+function render(){
+  var mem=parseFloat(val("mem"))||16,task=val("task"),pref=val("pref"),ctx=val("ctx");
+  var r=pick(mem,task,pref,ctx),c=CLASSES[r.index];
+  var verdict=document.getElementById("verdict");
+  verdict.textContent="Start with a "+c.label+"-class model at 4-bit quantization (about "+c.q4+" GB), on a memory budget of roughly "+Math.max(0,r.budget).toFixed(1)+" GB after headroom and context.";
+  var why=document.getElementById("why");why.textContent="";
+  var ul=document.createElement("ul");
+  var base=document.createElement("li");
+  base.textContent=c.feel;
+  ul.appendChild(base);
+  r.notes.forEach(function(n){var li=document.createElement("li");li.textContent=n;ul.appendChild(li);});
+  why.appendChild(ul);
+  var tbody=document.getElementById("tbody");tbody.textContent="";
+  CLASSES.forEach(function(k,i){
+    var tr=document.createElement("tr");
+    if(i===r.index)tr.className="rec";
+    [k.label+(i===r.index?" — recommended":""),"about "+k.q4+" GB","about "+k.q8+" GB",k.feel].forEach(function(t){
+      var td=document.createElement("td");td.textContent=t;tr.appendChild(td);});
+    tbody.appendChild(tr);
+  });
+  var rt=document.getElementById("runtime");rt.textContent="";
+  var rul=document.createElement("ul");
+  runtimeNotes(mem,r.index).forEach(function(n){
+    var li=document.createElement("li");li.textContent=n;rul.appendChild(li);});
+  rt.appendChild(rul);
+  lastSummary="Local model picker summary\nMemory: about "+mem+" GB, task: "+task+
+    ", preference: "+pref+", context: "+ctx+"\nRecommendation: "+c.label+
+    "-class at 4-bit quantization (about "+c.q4+" GB). Size class only; no specific model or benchmark claim.";
+}
+document.getElementById("quiz").addEventListener("change",render);
+document.getElementById("quiz").addEventListener("submit",function(e){e.preventDefault();});
+var PRESETS={
+ laptop:{mem:"16",task:"chat",pref:"balanced",ctx:"short",label:"Fictional 16 GB laptop loaded."},
+ gpu:{mem:"12",task:"code",pref:"speed",ctx:"medium",label:"Fictional 12 GB graphics card loaded."},
+ big:{mem:"64",task:"reason",pref:"quality",ctx:"long",label:"Fictional 64 GB workstation loaded."}
+};
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var p=PRESETS[btn.getAttribute("data-preset")];
+    setVal("mem",p.mem);setVal("task",p.task);setVal("pref",p.pref);setVal("ctx",p.ctx);
+    render();
+    document.getElementById("status").textContent=p.label+" These are invented example machines.";
+  });
+});
+document.getElementById("theme").addEventListener("click",function(){
+  var root=document.documentElement;
+  var dark=root.getAttribute("data-theme")==="dark"||
+    (!root.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.setAttribute("data-theme",dark?"light":"dark");
+});
+function fallbackCopy(text,status){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}ta.remove();status.textContent=ok?"Summary copied.":"Copy was blocked by the browser. Read the recommendation above and copy it manually.";}
+document.getElementById("copy").addEventListener("click",function(){
+  var status=document.getElementById("status");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastSummary).then(function(){
+      status.textContent="Summary copied.";
+    },function(){fallbackCopy(lastSummary,status);});
+  }else{fallbackCopy(lastSummary,status);}
+});
+render();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Skill Safety Checklist
 
-Private local staging build, Dec 26, 2026. Not published. No GitHub write was made for this project. Supersedes: nothing — this is the first build of this tool.
+Published Dec 26, 2026.
 
 A single-file checklist to run before installing an agent skill. Check the boxes that are true, or paste the skill's manifest text, and get a deterministic risk score (0–100) across nine categories, a verdict (install candidate / sandbox first / refuse as-is), the reasons behind it, and a suggested next step.
 

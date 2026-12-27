@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A private single-file estimator for agent run costs with budget guardrails and stop thresholds. All prices are fictional and editable.">
 <title>Cost Guard — Think Best</title>
 <!-- think-best-consistency:v1 head -->
@@ -27,9 +27,9 @@
   html[data-theme="dark"]{--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}
   @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--paper:#1c1917;--card:#292524;--ink:#f7f0e3;--muted:#d6c7b2;--rust:#fdba74;--rust-soft:#431407;--green:#86efac;--green-soft:#052e16;--line:#57534e;--focus:#fdba74;color-scheme:dark}}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;line-height:1.55}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;line-height:1.55}
   main{max-width:880px;margin:0 auto;padding:24px 18px 56px}
-  .kicker{font-size:.82rem;letter-spacing:.01em;color:var(--rust);margin:0 0 6px;font-weight:700}
+  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin:0 0 6px;font-weight:700}
   h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:0 0 10px}
   h2{font-size:1.3rem;margin:0 0 10px}
   .lede{font-size:1.12rem;color:var(--muted);max-width:62ch;margin:0 0 18px}
@@ -67,16 +67,16 @@
 <style>
 /* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
 .tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
- background:#0e6b5e;pointer-events:none}
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
 .tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
  margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
  box-shadow:0 18px 44px rgba(20,40,38,.28)}
 .tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
- background:#0e5a63;z-index:-1}
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
-.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.01em;
- color:#fffaf0}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
 .tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
  letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
 .tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
@@ -85,7 +85,7 @@
 .tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
 .tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
  padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
- transition:transform .18s ease,box-shadow .18s ease}
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
 .tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
 .tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
  font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
@@ -98,7 +98,7 @@
 .tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
  padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
  background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
- backdrop-filter:blur(10px)}
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
 .tm-pills::-webkit-scrollbar{display:none}
 .tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
  padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
@@ -111,10 +111,10 @@
 .tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
 .tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
- transition:transform .2s ease,box-shadow .2s ease}
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
 .tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
-.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.01em;
- color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
 .tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
 .tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
 .tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
@@ -142,67 +142,58 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
  html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
 </style>
 <!-- /tm-upgrade:v1:style -->
-
-<style id="playbook-subtract">
-/* Playbook + 40 rules: one strong anchor, subtract elsewhere. Dec 26 2026. */
-.tm-hero{box-shadow:none;border-radius:16px}
-.tm-hero::after{display:none}
-.tm-next-card{box-shadow:none}
-main :is(.card,[class*="card"]){box-shadow:none}
-.badge,.tag{background:transparent;border:0;padding:0;font-weight:600}
-.hint-chip,.tb-chip,.tm-shelf-chip{box-shadow:none}
-a,button{transition:background-color .15s ease,color .15s ease}
-main :is(.card,[class*="card"]):hover{transform:none}
-.kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
-</style>
-<style>/* human reading type, Dec 26 2026 */
-body{font-size:1.0625rem;line-height:1.62;text-rendering:optimizeLegibility}
-h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
-p,li{max-width:68ch}
-.kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
-button,input,select,textarea{font:inherit}
-</style><style>
-/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
-*{box-shadow:none!important}
-.deck,.tm-promise,.svg-deck{font-style:normal}
-.tm-hero,.scene-wrap,.hero{border-radius:14px}
-.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
-</style>
 <link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">
 <!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<noscript><p class="alert" role="note"><strong>JavaScript is off.</strong> You can read this page, but the interactive tool needs JavaScript. Nothing here needs an account or a network connection once the page has loaded.</p></noscript>
 <!-- think-best-consistency:v1 top -->
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Cost Guard</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 top -->
-  
+  <p class="kicker">Think Best · Tool 26</p>
   
 <!-- tm-upgrade:v1:hero -->
 <div class="tm-progress" aria-hidden="true"></div>
 <section class="tm-hero" style="background:#0f2f1e" aria-label="Introduction">
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
-
 <p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.01em;color:#f3d9a4">Tool &middot; Agents at Work</p>
 <h1 class="tm-hero-title">Cost Guard</h1>
-<p class="tm-promise">Estimator for agent run costs with budget guardrails and stop thresholds.</p>
-<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+<p class="tm-promise">Estimator for agent run costs with budget guardrails and stop thresholds.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
-<button type="button" class="tm-share">Copy link</button>
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
-
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
 </div>
 <svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#a8d8b9" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#a8d8b9" opacity=".14"/><g fill="none" stroke="#a8d8b9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="42"/><path d="M78 42l-10 26-26 10 10-26z"/><circle cx="60" cy="60" r="4"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
 </div>
 </section>
-
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
 <!-- /tm-upgrade:v1:hero -->
-<p class="lede">Estimate what an agent workload costs <em>before</em> the loop runs all night,
+<p class="tm-orig-title">Cost Guard</p>
+  <p class="lede">Estimate what an agent workload costs <em>before</em> the loop runs all night,
   and set the thresholds that would stop it. <strong>Every price here is fictional and
   editable</strong> — presets are invented round numbers, not any provider's pricing.
   Type in your own rates from your own bill.</p>
@@ -210,10 +201,10 @@ button,input,select,textarea{font:inherit}
   <div class="row">
     <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
     <span class="spacer"></span>
-    
+    <span class="small">Runs locally. Nothing is uploaded or stored.</span>
   </div>
 
-  <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="card" aria-labelledby="workload-h">
+  <section class="card" aria-labelledby="workload-h">
     <h2 id="workload-h">1. The workload</h2>
     <div class="grid">
       <div><label for="runs">Runs</label><input id="runs" type="number" min="0" step="1" value="100"></div>
@@ -279,7 +270,7 @@ button,input,select,textarea{font:inherit}
     <label for="export">Guardrail summary (Markdown, fictional prices)</label>
     <textarea id="export" readonly spellcheck="false"></textarea>
     <div class="row" style="margin-top:12px">
-      <button type="button" class="primary" id="copyBtn">Copy summary</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: All prices are fictional and editable; estimates only.</span>
+      <button type="button" class="primary" id="copyBtn">Copy summary</button>
       <span id="copyStatus" role="status" aria-live="polite" class="small"></span>
     </div>
   </section>
@@ -324,10 +315,10 @@ button,input,select,textarea{font:inherit}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Agents at Work</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#33240a" href="../handoff-skill/"><span class="tm-next-cat">Agents at Work</span><span class="tm-next-name">Handoff Skill</span><span class="tm-next-promise">Hand work to the next agent as a packet it can trust: state, next steps, blockers, checksums.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#33240a" href="../prompt-regression/"><span class="tm-next-cat">Agents at Work</span><span class="tm-next-name">Prompt Regression</span><span class="tm-next-promise">Must-contain and must-not-contain checks for prompt outputs, pass or fail.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../csp-validator/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">CSP / Zero-Asset Validator</span><span class="tm-next-promise">Paste HTML and get a score, line-referenced findings, and a suggested strict Content Security…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#0f2f1e" href="../decision-kill-log/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Decision Kill Log</span><span class="tm-next-promise">Decide, kill, and park calls, with criteria, review dates, and Markdown export.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Think Best · Cost Guard · 2026-12-26.
-  <!-- think-best-consistency:v1 footer -->
+  Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>
@@ -337,7 +328,8 @@ button,input,select,textarea{font:inherit}
 "use strict";
 /* Pure logic (also exercised by the self-tests / test harness).
    All prices are fictional inputs supplied by the user. */
-function num(v){ var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
+function num(v){ var n = Number(v); return isFinite(n) && n > 0 ? Math.min(n, 1e12) : 0; }
+function capFinite(v){ return isFinite(v) ? Math.min(v, 1e15) : 1e15; }
 function estimate(w){
   var runs=num(w.runs), steps=num(w.steps);
   var inPerRun = steps * num(w.inTok), outPerRun = steps * num(w.outTok);
@@ -349,8 +341,8 @@ function estimate(w){
   return {
     runs:runs, steps:steps, inPerRun:inPerRun, outPerRun:outPerRun,
     inCost:inCost, outCost:outCost, toolCost:toolCost, overhead:overhead,
-    perRun:perRun, total:perRun * runs,
-    totalTokens:(inPerRun + outPerRun) * runs
+    perRun:capFinite(perRun), total:capFinite(perRun * runs),
+    totalTokens:capFinite((inPerRun + outPerRun) * runs)
   };
 }
 /* state: ok | warn | stop, with human-readable reasons for every trip */
@@ -374,8 +366,10 @@ function guardState(est, g){
     state="stop";
     reasons.push("cost per run " + money(est.perRun) + " exceeds the hard cap " + money(num(g.maxPerRun)));
   }
+  if(budget > 0 && warnAt > stopAt && stopAt > 0){ if(state==="ok") state="warn"; reasons.push("warn line is above the stop line, so the warn threshold can never fire first; swap them"); }
+  if(!(budget > 0) || !(num(g.stopPct) > 0)){ if(state==="ok") state="warn"; reasons.push("no budget or stop line set, so the guardrail cannot verify this run; set both before trusting an OK"); }
   return {state:state, reasons:reasons, warnAt:warnAt, stopAt:stopAt,
-    budgetPct: budget > 0 ? est.total / budget * 100 : null};
+    budgetPct: budget > 0 ? Math.min(est.total / budget * 100, 1e6) : null};
 }
 function maxRuns(perRun, capAmount){
   if(!(perRun > 0) || !(capAmount > 0)) return null;
@@ -383,11 +377,11 @@ function maxRuns(perRun, capAmount){
 }
 function money(v){
   if(!isFinite(v)) return "$—";
-  return "$" + v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  return "$" + v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 function moneyFine(v){
   if(!isFinite(v)) return "$—";
-  return "$" + v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:4});
+  return "$" + v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:4});
 }
 var DEFAULTS = {runs:100,steps:8,inTok:4000,outTok:800,toolCalls:3,retry:10,
   inPrice:3,outPrice:15,toolPrice:0.01};
@@ -436,6 +430,9 @@ function runSelfTests(){
     estimate({}).total === 0 && guardState(estimate({}), DEFAULT_GUARD).state === "ok");
   check("negative and junk inputs clamp to zero",
     estimate({runs:-5,steps:"x",inTok:NaN}).total === 0);
+  check("no budget or stop line warns, never ok",
+    guardState(est, {budget:0,warnPct:70,stopPct:100,maxSteps:20,maxPerRun:1}).state === "warn" &&
+    guardState(est, {budget:50,warnPct:70,stopPct:0,maxSteps:20,maxPerRun:1}).state === "warn");
   check("markdown labels prices fictional",
     toMarkdown(DEFAULTS, DEFAULT_GUARD).indexOf("fictional prices") !== -1);
   return out;
@@ -477,7 +474,7 @@ function render(){
   el("statPerRun").textContent = moneyFine(est.perRun);
   el("statTotal").textContent = money(est.total);
   el("statBudgetPct").textContent = guard.budgetPct===null ? "—" : guard.budgetPct.toFixed(1) + "%";
-  el("statTokens").textContent = est.totalTokens.toLocaleString("en-US");
+  el("statTokens").textContent = est.totalTokens.toLocaleString(undefined);
   var mr = maxRuns(est.perRun, guard.stopAt);
   var wr = maxRuns(est.perRun, guard.warnAt);
   el("statMaxRuns").textContent = mr===null ? "—" : String(mr);
@@ -487,8 +484,8 @@ function render(){
   el("meter").setAttribute("aria-label", "Budget used: " +
     (guard.budgetPct===null ? "no budget set" : guard.budgetPct.toFixed(1) + "%"));
   el("breakdown").textContent = "Per run before overhead: input " + moneyFine(est.inCost) +
-    " (" + est.inPerRun.toLocaleString("en-US") + " tokens) + output " + moneyFine(est.outCost) +
-    " (" + est.outPerRun.toLocaleString("en-US") + " tokens) + tool calls " + moneyFine(est.toolCost) +
+    " (" + est.inPerRun.toLocaleString(undefined) + " tokens) + output " + moneyFine(est.outCost) +
+    " (" + est.outPerRun.toLocaleString(undefined) + " tokens) + tool calls " + moneyFine(est.toolCost) +
     ", then × " + est.overhead.toFixed(2) + " for retry overhead. All prices fictional.";
   var tbody = el("scenarios");
   tbody.textContent = "";
@@ -575,7 +572,7 @@ var btn=document.querySelector(".tm-share");
 var status=document.querySelector(".tm-share-status");
 function done(msg){if(status)status.textContent=msg;}
 if(btn){btn.addEventListener("click",function(){
- var url=location.href;
+ var url=document.querySelector('link[rel="canonical"]').href;
  function fallback(){
   var ta=document.createElement("textarea");
   ta.value=url;ta.setAttribute("readonly","");
@@ -603,5 +600,89 @@ targets.forEach(function(el){el.classList.add("tm-reveal");io.observe(el);});
 })();
 </script>
 <!-- /tm-upgrade:v1:script -->
+
+<!-- audit-b-v1: accessibility, print, export layer (2026-12-26) -->
+<style>
+ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.6}
+ h1,h2,h3{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif}
+ input,select,textarea,button{font-size:16px}
+ *{box-shadow:none!important;text-shadow:none!important}
+ .tm-hero,.tm-next-card{background:#17302b!important;background-image:none!important}
+ .tm-progress{background:#17302b!important;background-image:none!important}
+ .tm-hero::after{display:none!important}
+ .tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important}
+ html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+ .tm-pills{flex-wrap:wrap;overflow-x:visible}
+ .tm-pills a{display:inline-flex;align-items:center;min-height:44px}
+ nav a{padding:.35rem .15rem}
+ p,li,td,th,button,label{overflow-wrap:break-word}
+ code,kbd,textarea{overflow-wrap:anywhere}
+ .alert{border-left-width:8px}
+ .alert.good{border-left-style:double}
+ .fill.low,.meter .low{outline:2px dashed currentColor;outline-offset:-4px}
+ button[aria-pressed="true"]{text-decoration:underline;text-underline-offset:3px}
+ .audit-export-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+ @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+ @media (forced-colors:active){
+  .tm-hero,.tm-next-card,.tm-pills,.card{background:Canvas!important;color:CanvasText!important;border:1px solid ButtonText}
+  .tm-hero *,.tm-next-card *{color:CanvasText!important}
+  a{color:LinkText} button,input,select,textarea{border:1px solid ButtonText}
+  :focus-visible{outline:3px solid Highlight!important}
+  .fill,.meter>div,.bar>div{background:Highlight!important;forced-color-adjust:none}
+ }
+ @media print{
+  @page{margin:16mm}
+  body{background:#fff!important;color:#000!important;font-size:11pt}
+  main{max-width:none;padding:0}
+  .tm-progress,.tm-pills,.tm-share,.skip,#themeBtn,.tm-next,.audit-export-row{display:none!important}
+  .tm-hero{background:#fff!important;color:#000!important;border:1px solid #000;padding:12px}
+  .tm-hero *{color:#000!important}
+  .card,section{break-inside:avoid;border-color:#666!important;background:#fff!important}
+  a{color:#000;text-decoration:underline}
+  textarea{height:auto!important;min-height:0!important;overflow:visible!important;white-space:pre-wrap}
+ }
+</style>
+<script>
+(function(){"use strict";
+ var themeBtn=document.getElementById("themeBtn");
+ if(themeBtn&&!document.documentElement.getAttribute("data-theme")){
+  var osDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  themeBtn.setAttribute("aria-pressed",String(!!osDark));
+  if(osDark)themeBtn.textContent=themeBtn.textContent.replace(/Dark/,"Light");
+ }
+ document.querySelectorAll("textarea[readonly]").forEach(function(box){
+  if(box.dataset.auditExport)return; box.dataset.auditExport="1";
+  var row=document.createElement("div");row.className="audit-export-row";
+  var dl=document.createElement("button");dl.type="button";dl.textContent="Download export (.txt)";
+  var pr=document.createElement("button");pr.type="button";pr.textContent="Print page";
+  var status=document.createElement("span");status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+  dl.addEventListener("click",function(){
+   try{
+    var blob=new Blob([box.value||""],{type:"text/plain;charset=utf-8"});
+    var url=URL.createObjectURL(blob);var a=document.createElement("a");
+    a.href=url;a.download=(document.title||"export").replace(/[^a-z0-9]+/gi,"-").replace(/^-+|-+$/g,"").toLowerCase()+".txt";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    dirty=false;status.textContent="Download started.";
+   }catch(e){box.focus();box.select();status.textContent="Download blocked. Text selected; copy it instead.";}
+  });
+  pr.addEventListener("click",function(){window.print();});
+  row.appendChild(dl);row.appendChild(pr);row.appendChild(status);
+  box.insertAdjacentElement("afterend",row);
+ });
+
+ var dirty=false;
+ document.querySelectorAll("input,textarea,select").forEach(function(f){
+  if(f.readOnly||f.id==="seed"||f.id==="seedNum")return;
+  var start=f.type==="checkbox"?f.checked:f.value;
+  f.addEventListener("input",function(){dirty=true;});
+  f.addEventListener("change",function(){dirty=true;});
+ });
+ window.addEventListener("beforeunload",function(e){
+  if(!dirty)return;e.preventDefault();e.returnValue="";
+ });
+})();
+</script>
+<!-- /audit-b-v1 -->
 </body>
 </html>

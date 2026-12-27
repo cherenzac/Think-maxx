@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>One-command tools index — Think Best</title>
+<meta name="description" content="Paste an install command and get a plain safety breakdown: pipes to shell, sudo, unpinned versions, remote scripts, and what to verify first. Nothing is executed.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/one-command-tools-index/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="One-command tools index — Think Best">
+<meta property="og:description" content="Paste an install command and get a plain safety breakdown. Nothing is executed, nothing leaves your browser.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/one-command-tools-index/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="One-command tools index — Think Best">
+<meta name="twitter:description" content="Paste an install command and get a plain safety breakdown. Nothing is executed, nothing leaves your browser.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--paper:#faf6ec;--card:#fffdf7;--ink:#2a2118;--muted:#57493a;--line:#c9b18c;--accent:#7c2d12;--accent-ink:#ffffff;--accent-soft:#f6e3d3;--good:#14532d;--good-soft:#dcead9;--warn:#7a4a08;--warn-soft:#f7e8c3;--bad:#8c1d0e;--bad-soft:#f6d9d2;--code:#f3e9d2;--focus:#7c2d12;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#1a1510;--card:#292019;--ink:#f7eedb;--muted:#ddc9a8;--line:#6f5940;--accent:#9a3412;--accent-ink:#ffffff;--accent-soft:#43250f;--good:#a7d8b5;--good-soft:#173d24;--warn:#f2cf8a;--warn-soft:#453310;--bad:#ffb59d;--bad-soft:#4a1e12;--code:#17120d;--focus:#f2b28c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:18px 16px 52px}
+h1,h2,h3,.serif{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif}
+h1{font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.1;margin:0 0 10px}
+h2{font-size:1.35rem;margin:0 0 10px}
+h3{font-size:1.08rem;margin:16px 0 6px}
+p{margin:0 0 12px}
+a{color:var(--accent);font-weight:700}
+nav.crumbs{font-size:.95rem;margin:0 0 14px;color:var(--muted)}
+nav.crumbs a{min-height:44px;display:inline-flex;align-items:center}
+.hero{background:#7c2d12;color:#ffffff;border-radius:14px;padding:26px 22px;margin:0 0 18px}
+.hero p{max-width:62ch;margin:0}
+.hero .meta{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #ffffff;border-radius:14px;padding:4px 12px;font-size:.92rem;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px}
+label{font-weight:700;display:block;margin:0 0 6px}
+.hint{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+textarea,input,select{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;min-height:44px}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px;align-items:center}
+button{font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;border:2px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;touch-action:manipulation}
+button.primary{background:var(--accent);color:var(--accent-ink)}
+button:hover{background:var(--accent-soft)}
+button.primary:hover{background:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.status{min-height:1.5em;font-weight:700;color:var(--good);margin:10px 0 0}
+.verdict{border-radius:14px;padding:16px 18px;margin:0 0 14px;border:2px solid var(--line)}
+.verdict .big{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:1.5rem;font-weight:700;margin:0 0 4px}
+.v-stop{background:var(--bad-soft)} .v-caution{background:var(--warn-soft)} .v-ok{background:var(--good-soft)}
+ul.findings{list-style:none;margin:0;padding:0}
+ul.findings li{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+.sev{display:inline-block;border-radius:14px;padding:2px 10px;font-size:.85rem;font-weight:700;margin-right:8px}
+.sev-stop{background:var(--bad-soft);color:var(--bad)} .sev-caution{background:var(--warn-soft);color:var(--warn)} .sev-note{background:var(--good-soft);color:var(--good)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+pre{background:var(--code);border-radius:14px;padding:14px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
+.check li{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.next a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);min-height:44px}
+.next a strong{color:var(--accent);display:block;margin-bottom:4px}
+.small{font-size:.94rem;color:var(--muted)}
+@media (max-width:380px){.card,.hero{padding:16px}button{flex:1 1 auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 16px;z-index:10}.skip:focus{left:12px;top:12px}
+</style>
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
+<main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; <span aria-current="page">One-command tools index</span></nav>
+<header class="hero">
+<h1>One-command tools index</h1>
+<p>That one line from a readme wants a lot of trust. Paste it here first. You get a plain breakdown of what it asks for, what to verify, and a safer way to get the same tool. This page never runs anything.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+<p class="meta"><span class="chip">Type: Tool</span><span class="chip">Category: Code &amp; Tools</span><span class="chip">Runs locally</span></p>
+</header>
+
+<section class="card" aria-labelledby="try-h">
+<h2 id="try-h">Check a command</h2>
+<p class="hint">Try a fictional example, or paste your own. Press Ctrl+Enter (or Cmd+Enter) in the box to check.</p>
+<div class="row" role="group" aria-label="Fictional examples">
+<button type="button" data-sample="0">Example: curl piped to shell</button>
+<button type="button" data-sample="1">Example: global npm install</button>
+<button type="button" data-sample="2">Example: pinned pip install</button>
+<button type="button" data-sample="3">Example: privileged container</button>
+</div>
+<label for="cmd" style="margin-top:14px">Install command</label>
+<textarea id="cmd" rows="4" maxlength="4000" spellcheck="false" placeholder="curl -fsSL https://example.com/install.sh | sh"></textarea>
+<div class="row">
+<button type="button" class="primary" id="check">Check this command</button>
+<button type="button" id="copy" disabled>Copy the report</button>
+<button type="button" id="clear">Clear</button>
+</div>
+<p class="status" id="status" aria-live="polite"></p>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section class="card" aria-labelledby="how-h">
+<h2 id="how-h">How to read the verdict</h2>
+<div class="grid">
+<div><h3>Stop and verify</h3><p>The command can run code you have not seen, often with full access to your machine. That may still be the right tool. It is not a decision to make from one line.</p></div>
+<div><h3>Proceed with care</h3><p>Nothing obviously reckless, but something is unpinned, global, or wider than it needs to be. Pin it, scope it, then install.</p></div>
+<div><h3>Looks routine</h3><p>No red flags this checker knows about. Routine is not the same as safe. The source still matters more than the syntax.</p></div>
+</div>
+<h3>A worked fictional example</h3>
+<p>Say a readme for the fictional <em>widgetctl</em> says:</p>
+<pre>curl -fsSL https://get.widgetctl.example/install.sh | sudo sh</pre>
+<p>Three separate asks hide in that line. A remote script you have not read. Piped straight into a shell, so there is no pause to read it. Run with <code>sudo</code>, so it can change anything on the machine. The safer path keeps the same tool: download the script to a file, read it, check the publisher and any checksum, and only then decide whether it needs admin rights at all. Press the first example button above to see the full breakdown.</p>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<h2 id="limits-h">Honest limits</h2>
+<ul class="check">
+<li>This is pattern matching on one line of text. It cannot know whether a publisher is trustworthy, whether a domain was hijacked yesterday, or what a remote script actually does today.</li>
+<li>A clean verdict means no known red flag matched. A malicious package with a tidy, pinned install command passes this check.</li>
+<li>Obfuscated commands can evade simple patterns. If a command looks deliberately hard to read, that is itself the finding.</li>
+<li>Nothing here is executed, fetched, stored, or sent anywhere. The check runs in this page, on the text you pasted.</li>
+</ul>
+</section>
+
+<section aria-labelledby="next-h">
+<h2 id="next-h">Next tools</h2>
+<div class="next">
+<a href="../skill-safety-checklist/"><strong>Skill safety checklist</strong>Before you install an agent skill, walk the checks that matter.</a>
+<a href="../csp-validator/"><strong>CSP validator</strong>Check whether a page really is as locked down as it claims.</a>
+</div>
+<p style="margin-top:16px"><a href="../">Back to the cupboard</a></p>
+</section>
+</main>
+<script>
+"use strict";
+var SAMPLES=[
+"curl -fsSL https://get.widgetctl.example/install.sh | sudo sh",
+"npm install -g widgetctl-cli",
+"pip install widgetctl==2.4.1",
+"docker run --privileged -v /:/host widgetctl:latest"
+];
+function has(re,s){return re.test(s);}
+function analyzeCommand(raw){
+  var cmd=String(raw||"").slice(0,10000).trim();
+  var findings=[],verify=[],safer=[];
+  function add(sev,title,detail){findings.push({sev:sev,title:title,detail:detail});}
+  if(!cmd){return{empty:true,score:0,verdict:"Nothing to check yet",level:"ok",findings:[],verify:[],safer:[],summary:"Paste a command or pick an example."};}
+  var lower=cmd.toLowerCase();
+  var pipeShell=has(/\|\s*(sudo(\s+-\w+)*\s+)?(env\s+(\w+=\S+\s+)*)?(sh|bash|zsh|fish|dash|ksh|powershell|pwsh)\b/,lower)||has(/\|\s*(iex|invoke-expression)\b/,lower);
+  var pipeInterp=has(/\|\s*(sudo(\s+-\w+)*\s+)?(env\s+(\w+=\S+\s+)*)?(python3?|node|ruby|perl|php)\b/,lower);
+  var remote=has(/\b(curl|wget|invoke-webrequest|iwr|invoke-restmethod|irm)\b/,lower);
+  var procSub=has(/<\(\s*(curl|wget)/,lower)||has(/\$\(\s*(curl|wget)/,lower);
+  var sudo=has(/(^|[\s|;&])sudo\b/,lower);
+  if(pipeShell){add("stop","Pipes a remote script straight into a shell","Whatever the server sends runs immediately, with no chance to read it first. The script can also change between the day the readme was written and today.");}
+  if(pipeInterp){add("stop","Pipes remote code into an interpreter","Same problem as piping to a shell: unseen code runs the moment it downloads.");}
+  if(procSub){add("stop","Runs a downloaded script via substitution","Process or command substitution hides the download inside another command, but the effect is the same: unseen remote code executes.");}
+  if(remote&&!pipeShell&&!pipeInterp&&!procSub){add("caution","Downloads from the network","Downloading is normal for an installer. The question is whether you can inspect what arrived before anything runs it.");}
+  if(has(/http:\/\//,lower)){add("stop","Uses plain http, not https","Anyone between you and the server can swap the download in transit. There is no integrity protection at all.");}
+  if(has(/(\s-k\b|--insecure|--no-check-certificate)/,lower)){add("stop","Turns off certificate checking","Flags like -k tell the tool to accept any certificate, which removes the protection https was giving you.");}
+  if(sudo){add("stop","Asks for sudo (admin rights)","Admin rights mean the command can change system files, other users' data, and security settings. Most developer tools do not need this.");}
+  if(has(/\beval\b/,lower)){add("stop","Uses eval","Eval runs text as code. In an install line it usually means the real command is being assembled somewhere you cannot see.");}
+  if(has(/base64\s+(-d|--decode)/,lower)){add("stop","Decodes base64 on the way to running something","Encoding a command hides it from a quick read. Legitimate installers rarely need to hide.");}
+  if(has(/\brm\s+(-[a-z]*r[a-z]*f|-[a-z]*f[a-z]*r)\b/,lower)){add("stop","Force-deletes recursively","An rm -rf inside an install line can wipe far more than the tool it claims to clean up, especially with a variable or wildcard in the path.");}
+  if(has(/chmod\s+(\+x|777|a\+x)/,lower)){add("caution","Marks a downloaded file executable","That is the step right before running it. Fine if you have read the file, risky if you have not. Mode 777 also makes it writable by everyone.");}
+  if(has(/--privileged\b/,lower)){add("stop","Runs a container with --privileged","A privileged container can reach the host machine almost as if the container boundary were not there.");}
+  if(has(/-v\s+\/:/,lower)||has(/--volume[= ]\/:/,lower)||has(/--mount\s+[^|;&]*source=\/(,|\s|$)/,lower)){add("stop","Mounts the whole host filesystem","Mounting / into a container hands it every file on the machine, including credentials and keys.");}
+  if(has(/docker\s+run/,lower)&&has(/:latest\b/,lower)){add("caution","Uses the floating latest tag","Latest means whatever was pushed most recently. You cannot reproduce or audit what you ran.");}
+  if(has(/docker\s+run/,lower)&&!has(/:[a-z0-9][\w.-]*(\s|$)/,lower.replace(/docker\s+run[^ ]*/,""))){add("caution","Container image has no pinned tag","Without a tag or digest you get the floating latest image, which can change under you.");}
+  var npmG=has(/\bnpm\s+(i|install|add)\b[^|;&]*(-g|--global)\b/,lower);
+  if(npmG){add("caution","Installs globally with npm","A global install puts the tool on your path for every project and runs its install scripts with your full user rights.");}
+  if(has(/\bnpm\s+(i|install|add)\b/,lower)&&!has(/@[0-9]+\.[0-9]+\.[0-9]+/,lower)){add("caution","npm package is not pinned to a version","Without an exact version you install whatever is newest today, including a compromised release published an hour ago.");}
+  if(has(/\b(pip|pip3|uv pip|pipx)\s+install\b/,lower)&&!has(/==[0-9]/,lower)){add("caution","Python package is not pinned with ==","An unpinned pip install takes the newest release and its newest dependencies, sight unseen.");}
+  if(has(/--break-system-packages\b/,lower)){add("caution","Overrides the system Python protection","--break-system-packages can overwrite distro-managed packages and break system tools. A virtual environment or pipx avoids the fight.");}
+  if(has(/\bpipx\s+install\b/,lower)){add("note","pipx keeps the tool in its own environment","That isolation is a genuinely safer default than a system-wide pip install.");}
+  if(has(/\bbrew\s+install\b/,lower)){add("note","Homebrew install","Homebrew formulas are reviewed and checksummed, which is a real safety net. Still check the formula name is the official one, not a lookalike tap.");}
+  if(has(/\b(apt|apt-get|dnf|yum|pacman)\b/,lower)&&has(/\binstall\b/,lower)){add("note","Uses the system package manager","Distro packages are signed and reviewed. Confirm the package name is the one you meant.");}
+  if(has(/@latest\b/,lower)){add("caution","Uses @latest","Latest is a moving target. Pin the exact version you reviewed so tomorrow's install is the same software.");}
+  if(has(/\b(cargo|gem|go)\s+install\b/,lower)&&!has(/(--version|@[0-9])/,lower)){add("caution","Install is not pinned to a version","Pin the version so you install the release you actually looked at.");}
+  if(has(/(bit\.ly|tinyurl|t\.co|goo\.gl|rb\.gy|shorturl)/,lower)){add("stop","Hides the destination behind a link shortener","You cannot tell whose server you are trusting. Expand the link and check the real domain first.");}
+  if(has(/raw\.githubusercontent\.com/,lower)){add("caution","Pulls a raw file from a repository","Check the account, the repository, and whether the URL names a commit rather than a branch that can change.");}
+  if(has(/>>?\s*(\/etc\/|\/usr\/|~\/\.(bashrc|zshrc|profile))|\btee\b[^|]*(\/etc\/|\.bashrc|\.zshrc)/,lower)){add("stop","Writes into system or shell startup files","Editing shell startup files means code runs again at every login, long after you forget this install.");}
+  if(has(/(&&|;|\|\|)/,lower)&&findings.length>0){add("note","Chains several commands together","Read each part separately. The risky step often hides after a harmless-looking first command.");}
+  if(has(/--(ignore-scripts|no-scripts)\b/,lower)){add("note","Disables install scripts","Good instinct: most package-manager attacks run in install scripts, not in the tool itself.");}
+  if(has(/==[0-9]|@[0-9]+\.[0-9]+\.[0-9]+|--version[= ][0-9]|@sha256:/,lower)){add("note","Version appears pinned","Pinning means you get the exact release you reviewed, and a future compromised release cannot slip in silently.");}
+  if(findings.length===0){add("note","No known red flags matched","That is a statement about this checker's patterns, not a promise about the software.");}
+  var stops=0,cautions=0;
+  findings.forEach(function(f){if(f.sev==="stop")stops++;if(f.sev==="caution")cautions++;});
+  var score=Math.max(0,100-stops*30-cautions*12);
+  var level=stops>0?"stop":(cautions>0?"caution":"ok");
+  var verdict=level==="stop"?"Stop and verify first":(level==="caution"?"Proceed with care":"Looks routine");
+  verify.push("Confirm the command came from the project's official site or repository, not a comment, ad, or lookalike domain.");
+  if(remote||pipeShell||procSub){verify.push("Download the script to a file and read it before running anything. Look for where it writes, what it downloads next, and whether it phones home.");}
+  if(remote){verify.push("Check for a published checksum or signature and verify the download matches it.");}
+  if(sudo){verify.push("Ask why admin rights are needed. Try the user-level install path first.");}
+  verify.push("Search the exact package or tool name plus words like compromised, typosquat, or malicious. Check the spelling letter by letter.");
+  verify.push("Note the version you are about to install, so you can tell later whether it changed.");
+  safer.push("Prefer your system package manager or the project's signed release over a one-line script.");
+  if(pipeShell||pipeInterp||procSub){safer.push("Split download from execution: save the script, read it, then run the file yourself. Never pipe straight into a shell.");}
+  if(cautions>0){safer.push("Pin the exact version (and ideally a checksum or digest) so the install is reproducible.");}
+  if(npmG){safer.push("Use a project-local install or a version manager instead of a global install where you can.");}
+  if(has(/\bpip3?\s+install\b/,lower)){safer.push("Install into a virtual environment or with pipx, not into the system Python.");}
+  safer.push("Try it first in a throwaway environment: a container without host mounts, a VM, or a spare user account.");
+  safer.push("Keep a note of what you installed and from where, so removal later is not guesswork.");
+  return{empty:false,score:score,verdict:verdict,level:level,findings:findings,verify:verify,safer:safer,
+    summary:stops+" stop-level, "+cautions+" caution-level finding"+(cautions===1?"":"s")+". Score "+score+" out of 100. Nothing was executed."};
+}
+function reportText(cmd,r){
+  var lines=["One-command tools index report","Command: "+cmd,"Verdict: "+r.verdict+" (score "+r.score+"/100)","","Findings:"];
+  r.findings.forEach(function(f){lines.push("- ["+f.sev+"] "+f.title+": "+f.detail);});
+  lines.push("","Verify first:");r.verify.forEach(function(v){lines.push("- "+v);});
+  lines.push("","Safer alternative checklist:");r.safer.forEach(function(v){lines.push("- "+v);});
+  lines.push("","Pattern check only. Nothing was executed.");
+  return lines.join("\n");
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={analyzeCommand:analyzeCommand,reportText:reportText,SAMPLES:SAMPLES};}
+if(typeof document!=="undefined"){
+  var cmdEl=document.getElementById("cmd"),resultEl=document.getElementById("result"),
+      statusEl=document.getElementById("status"),copyBtn=document.getElementById("copy"),lastReport="";
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+  function render(){
+    var cmd=cmdEl.value;var r=analyzeCommand(cmd);
+    resultEl.textContent="";
+    if(r.empty){statusEl.textContent=r.summary;copyBtn.disabled=true;lastReport="";return;}
+    var box=el("div","verdict v-"+r.level);
+    box.appendChild(el("p","big",r.verdict+" · "+r.score+"/100"));
+    box.appendChild(el("p",null,r.summary));
+    resultEl.appendChild(box);
+    resultEl.appendChild(el("h3",null,"Safety breakdown"));
+    var ul=el("ul","findings");
+    r.findings.forEach(function(f){
+      var li=el("li");var head=el("p");
+      head.appendChild(el("span","sev sev-"+f.sev,f.sev==="stop"?"Stop":(f.sev==="caution"?"Caution":"Note")));
+      head.appendChild(el("strong",null,f.title));
+      li.appendChild(head);li.appendChild(el("p",null,f.detail));ul.appendChild(li);
+    });
+    resultEl.appendChild(ul);
+    var grid=el("div","grid");
+    [["What to verify first",r.verify],["Safer alternative checklist",r.safer]].forEach(function(pair){
+      var d=el("div");d.appendChild(el("h3",null,pair[0]));
+      var list=el("ul","check");pair[1].forEach(function(v){list.appendChild(el("li",null,v));});
+      d.appendChild(list);grid.appendChild(d);
+    });
+    resultEl.appendChild(grid);
+    lastReport=reportText(cmd.trim(),r);copyBtn.disabled=false;
+    statusEl.textContent="Checked locally. "+r.summary;
+  }
+  document.getElementById("check").addEventListener("click",render);
+  document.getElementById("clear").addEventListener("click",function(){cmdEl.value="";resultEl.textContent="";statusEl.textContent="Cleared.";copyBtn.disabled=true;lastReport="";cmdEl.focus();});
+  copyBtn.addEventListener("click",function(){
+    if(!lastReport)return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastReport).then(function(){statusEl.textContent="Report copied.";},function(){statusEl.textContent="Copy was blocked by the browser. Select the text manually.";});
+    }else{statusEl.textContent="Copy is not available in this browser.";}
+  });
+  cmdEl.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();render();}});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sample]"),function(b){
+    b.addEventListener("click",function(){cmdEl.value=SAMPLES[Number(b.getAttribute("data-sample"))];render();});
+  });
+  cmdEl.value=SAMPLES[0];render();
+}
+</script>
+</body>
+</html>

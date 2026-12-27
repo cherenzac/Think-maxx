@@ -1,15 +1,14 @@
 # Tone Lock (Tool 34)
 
-public Think Best tool build — 2026-12-26 15:27 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 15:27 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version, including a
 worked fictional example and in-page self-tests.
 
-Status: PRIVATE. Not published. No index edit, no GitHub writes. Identity
-gate and owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets). Paste a writing
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets). Paste a writing
 sample (up to 20,000 characters) and set four target tone sliders — Direct,
 Warm, Formal, Playful (defaults 70 / 70 / 30 / 50). It reports crude
 surface metrics (words, sentences, average sentence length, hedge words per
@@ -67,3 +66,15 @@ the page so they cannot drift from the code):
   with manual toggle, single-column at 320px, reduced-motion respected.
 - Not done: live-browser visual render at 320px (fluid by construction; a
   visual check is still worthwhile before any wider use).
+
+## Audit B fixes — 2026-12-26 21:17 America/Los_Angeles
+Supersedes: earlier check claims in this README where they conflict.
+Changed: shared accessibility/print/export layer (system body font, 16px inputs,
+no shadows/gradients in rendered hero/next cards, forced-colors and print styles,
+reduced-motion hard stop, noscript note, download/print for readonly exports,
+share button never copies a local file path, theme button state synced to OS
+dark mode) plus tool-specific high-severity fixes from the slice-B audit
+(shortcut modifier guards, secret-pattern coverage, CRLF diffs, real calendar
+dates, finite cost caps, markdown-export escaping, unicode handling, input caps
+and focus management where applicable). Published Dec 26, 2026.
+Retest: all inline scripts pass `node --check`; exported/pure self-tests re-run.

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Local-first AI index — ThinkMax Think Best</title>
+<meta name="description" content="A quiz that checks whether an AI tool is truly local-first: data leaving the device, accounts, offline use, export, and open formats. Generic archetypes only.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/local-first-ai-index/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Local-first AI index">
+<meta property="og:description" content="Check whether an AI tool is truly local-first, and get the questions to ask the vendor.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/local-first-ai-index/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local-first AI index">
+<meta name="twitter:description" content="Data leaves the device? Account required? Works offline? Export in an open format? Score it.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--bg:#fbfaf7;--surface:#ffffff;--surface2:#f1eee6;--text:#1c1b17;--muted:#45423a;--border:#c9c3b4;--accent:#24513a;--on-accent:#ffffff;--focus:#0b5cad}
+@media (prefers-color-scheme:dark){:root{--bg:#161613;--surface:#22221e;--surface2:#2b2b26;--text:#f3f0e7;--muted:#d2ccbd;--border:#57544a;--accent:#24513a;--on-accent:#ffffff;--focus:#8fc7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.55;font-size:17px}
+h1,h2,h3,.serif{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;line-height:1.2}
+a{color:var(--accent);text-underline-offset:3px}
+@media (prefers-color-scheme:dark){a{color:#9adbb4}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+nav.crumbs{padding:16px 0;font-size:.95rem;color:var(--muted)}
+nav.crumbs a{min-height:44px;display:inline-flex;align-items:center}
+.hero{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:30px 26px;margin-bottom:22px}
+.hero h1{margin:8px 0 10px;font-size:2.15rem}
+.hero p{margin:0;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1.5px solid currentColor;border-radius:14px;padding:3px 12px;font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin:18px 0}
+.card h2{margin-top:0;font-size:1.5rem}
+.muted{color:var(--muted)}
+button{font:inherit;min-height:44px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:9px 20px;cursor:pointer}
+button.secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.tool{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text]{font:inherit;width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+fieldset{border:1px solid var(--border);border-radius:14px;padding:14px 16px 16px;margin:14px 0;background:var(--surface)}
+legend{font-weight:700;padding:0 6px}
+.dim{color:var(--muted);font-weight:400;font-size:.92rem}
+.help{color:var(--muted);margin:4px 0 12px;font-size:.96rem}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border:1.5px solid var(--border);border-radius:999px;cursor:pointer;background:var(--surface2)}
+.opts input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.opts label:has(input:checked){border-color:var(--accent);font-weight:700}
+.verdict{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.verdict .badge{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:1.35rem;line-height:1.25;text-align:center;border:2px solid var(--border);border-radius:14px;padding:16px 14px;max-width:220px}
+.bar{height:14px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:6px 0 14px}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .35s ease}
+.dimrow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+ul{padding-left:22px}
+li{margin:6px 0}
+footer{border-top:1px solid var(--border);margin-top:34px;padding-top:18px}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:18px}
+@media (max-width:480px){.hero{padding:22px 18px}.hero h1{font-size:1.7rem}.card{padding:17px}.verdict .badge{max-width:none;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 16px;z-index:10}.skip:focus{left:12px;top:12px}
+</style>
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
+<div class="wrap" id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<nav class="crumbs" aria-label="Breadcrumb">
+<a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; <span aria-current="page">Local-first AI index</span>
+</nav>
+
+<header class="hero">
+<div class="tags"><span class="tag">Tool</span><span class="tag">Trust &amp; Safety</span></div>
+<h1>Local-first AI index</h1>
+<p>“Local-first” is easy to print on a landing page and hard to mean. This quiz checks the things that decide it: whether your data leaves the device, whether an account is required, whether it works offline, and whether you can export everything in an open format. It uses generic archetypes only and makes no claims about any real vendor.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+</header>
+
+<section class="card" aria-labelledby="try-h">
+<h2 id="try-h">Check a tool</h2>
+<p class="muted">Load a generic archetype to see the shape of an answer, then adjust for the tool in front of you. “Unknown” scores zero and becomes a question for the vendor — if the vendor cannot answer it, that is an answer.</p>
+<div class="row">
+<button type="button" id="preset-notebook">Archetype: notebook on your laptop</button>
+<button type="button" id="preset-cloud" class="secondary">Archetype: cloud assistant, offline cache</button>
+<button type="button" id="preset-selfhost" class="secondary">Archetype: self-hosted server you run</button>
+<button type="button" id="clear" class="secondary">Clear all</button>
+</div>
+<label class="tool" for="tool-name">Tool you are checking (optional, stays on this page)</label>
+<input type="text" id="tool-name" maxlength="120" placeholder="e.g. The notes app a teammate recommended">
+<div id="checklist"></div>
+</section>
+
+<section class="card" aria-labelledby="result-h">
+<h2 id="result-h">Your verdict</h2>
+<div id="result">
+<div class="verdict">
+<div class="badge" id="verdict-badge">Not scored yet</div>
+<div>
+<p class="serif" id="verdict-title" style="font-size:1.3rem;margin:0 0 4px">Answer a few items to get a verdict.</p>
+<p class="muted" id="verdict-detail" aria-live="polite" style="margin:0">Nothing is sent anywhere. The verdict updates as you answer.</p>
+</div>
+</div>
+<div class="bar" aria-hidden="true"><div id="score-bar"></div></div>
+<div id="dimensions"></div>
+<h3>Questions to ask the vendor</h3>
+<ul id="questions"><li>Your questions will appear here, one per gap.</li></ul>
+</div>
+</section>
+
+<section class="card" aria-labelledby="example-h">
+<h2 id="example-h">Worked example: three archetypes, scored</h2>
+<p>These are invented archetypes, not real products. They show why the label alone tells you little:</p>
+<table>
+<thead><tr><th scope="col">Archetype</th><th scope="col">What it does</th><th scope="col">Score</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><td>Notebook on your laptop</td><td>Model and files on device, no account, plain-text export, works in airplane mode. Sync is optional and encrypted.</td><td>22 / 24</td><td>Truly local-first</td></tr>
+<tr><td>Self-hosted server you run</td><td>Your data on your server, open formats, full export. Needs your network and your maintenance; no vendor account.</td><td>19 / 24</td><td>Mostly local-first, with upkeep</td></tr>
+<tr><td>Cloud assistant, offline cache</td><td>Account required, prompts processed remotely, recent items cached for offline reading, export is a PDF summary.</td><td>6 / 24</td><td>Cloud, with a local cache</td></tr>
+</tbody>
+</table>
+<p>Notice the middle row: self-hosting can be genuinely local-first even though a server is involved, because <em>you</em> hold the data and the keys. And the last row is not a bad product — it is just not local-first, whatever the badge says. Load each preset above and flip answers to see which single change moves the verdict most. Usually it is the first question: does content leave the device?</p>
+</section>
+
+<section class="card" aria-labelledby="tests-h">
+<h2 id="tests-h">Five tests you can run yourself</h2>
+<ul>
+<li><strong>Airplane-mode test.</strong> Turn networking fully off and do real work, not just opening the app. Reading a cache is not working offline.</li>
+<li><strong>Signed-out test.</strong> Sign out, or install fresh, and see what still functions. If nothing does, the account is the product.</li>
+<li><strong>Export test.</strong> Export everything and open it in a different tool. If only the vendor's app can read it, it is a hostage format.</li>
+<li><strong>Delete test.</strong> Delete a test item, then look for it in trash, backups, and exports. Deletion that only hides is not deletion.</li>
+<li><strong>Shutdown test.</strong> Ask what still works if the company disappears tomorrow. Local-first tools keep working; the rest become screenshots.</li>
+</ul>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<h2 id="limits-h">Honest limits</h2>
+<ul>
+<li>This scores <strong>architecture and control</strong>, not quality, safety, or price. A cloud tool can be excellent; it just should not borrow the local-first label.</li>
+<li>It relies on what you can observe or what a vendor states. It cannot verify silent telemetry, server-side retention, or training use — those need documentation, audits, or network monitoring.</li>
+<li>Local is not automatically private. A device can be lost, shared, or backed up to a cloud you forgot about. Local-first shifts responsibility to you.</li>
+<li>Sync is the hard middle. End-to-end encrypted sync can preserve local-first properties; plain server sync usually does not. The checklist scores it as “partly” for a reason.</li>
+<li>All archetypes here are generic and invented. Nothing on this page rates any real product or vendor.</li>
+</ul>
+</section>
+
+<footer>
+<p><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<p class="muted">Next tools:</p>
+<p><a href="../skill-safety-checklist/">Skill safety checklist</a> <a href="../free-tier-map/">Free tier map</a></p>
+</footer>
+</div>
+
+<script>
+"use strict";
+// LOGIC START
+var ITEMS=[
+{dim:"Data flow",q:"Does core work happen on your device, without sending your content out?",help:"If prompts, documents, or recordings travel to a server for the main feature, it is a cloud tool with local packaging.",ask:"Exactly what content leaves my device during normal use, and where does it go?"},
+{dim:"Data flow",q:"Is telemetry off, minimal, or truly opt-out?",help:"Crash reports are one thing; content, prompts, and usage trails are another. Opt-out should stop collection, not just hide it.",ask:"What telemetry is collected, and does opting out stop collection or only personalization?"},
+{dim:"Account",q:"Can you use the core tool with no account at all?",help:"A required account means the vendor can switch the tool off for you, whatever the architecture.",ask:"What works with no account, and what exactly requires one?"},
+{dim:"Account",q:"Does it keep working signed out, with no license check phoning home?",help:"Periodic activation checks turn “your” tool into a subscription with extra steps.",ask:"How often does it contact your servers to stay activated, and what happens if it cannot?"},
+{dim:"Offline",q:"Does the full core workflow work offline, not just viewing a cache?",help:"Create, edit, search, and run the AI feature in airplane mode. Reading yesterday's results does not count.",ask:"Which features work fully offline, and which silently degrade or queue?"},
+{dim:"Offline",q:"Is offline a designed mode, with conflicts handled when you reconnect?",help:"Local-first means offline edits are normal, merge cleanly, and never vanish on sync.",ask:"How are offline edits merged, and can a sync ever overwrite local work?"},
+{dim:"Export",q:"Can you export all of your data, in bulk, at any time?",help:"One-item-at-a-time export, or export behind a support ticket, is a soft lock-in.",ask:"Can I export everything at once, including history and attachments, without asking support?"},
+{dim:"Export",q:"Is the export an open format other tools can read?",help:"Plain text, Markdown, JSON, CSV, or documented formats travel. A proprietary blob or PDF summary does not.",ask:"What format is the export, and what other tools can open it?"},
+{dim:"Control",q:"Is your data stored where you can see, back up, and move it?",help:"Files you can point to beat a sealed database. Your backup strategy should not need the vendor's permission.",ask:"Where is my data stored on disk, and can I back it up and restore it myself?"},
+{dim:"Control",q:"Does delete actually delete, including server copies and backups?",help:"Check trash, version history, and server retention. “Deleted” should have a date after which it is gone.",ask:"When I delete something, when is it gone from servers and backups, completely?"},
+{dim:"Longevity",q:"Would it keep working if the vendor shut down tomorrow?",help:"The shutdown test separates ownership from rental more honestly than any feature list.",ask:"If you shut down, what still works, for how long, and what is the exit path?"},
+{dim:"Longevity",q:"Is there an open path: open source, self-hosting, or a documented format?",help:"An exit you can rehearse today is worth more than a promise about tomorrow.",ask:"Is there a self-hosted, open-source, or documented-format path if I want to leave?"}
+];
+function verdictFor(pct,answered,answers){
+  if(!answered)return{badge:"Not scored yet",title:"Answer a few items to get a verdict."};
+  var contentLeaves=(answers[0]!==2); /* unknown or partly also caps the top verdicts */
+  if(pct>=85&&!contentLeaves)return{badge:"Truly local-first",title:"Your data, your device, your call."};
+  if(pct>=65&&!contentLeaves)return{badge:"Mostly local-first",title:"Local-first in the ways that matter, with gaps to close."};
+  if(pct>=45)return{badge:"Local-ish",title:"Some local pieces, but the center of gravity is elsewhere."};
+  if(pct>=25)return{badge:"Cloud, with a local cache",title:"Useful offline touches do not make it local-first."};
+  return{badge:"Cloud tool",title:"Fine if that is what you want. Just not local-first."};
+}
+function scoreAnswers(answers){
+  var total=0,answered=0,dims={},questions=[];
+  ITEMS.forEach(function(item,i){
+    if(!dims[item.dim])dims[item.dim]={got:0,max:0};
+    dims[item.dim].max+=2;
+    var v=answers[i];
+    if(v===null||v===undefined){questions.push(item.ask);return;}
+    answered++;if(v<0)v=0;total+=v;dims[item.dim].got+=v;
+    if(v<2)questions.push(item.ask);
+  });
+  var pct=Math.round(total/(ITEMS.length*2)*100);
+  return{total:total,max:ITEMS.length*2,pct:pct,answered:answered,dims:dims,questions:questions,verdict:verdictFor(pct,answered,answers)};
+}
+// LOGIC END
+var NOTEBOOK=[2,2,2,2,2,2,2,2,2,1,2,1];
+var CLOUD=[0,1,0,0,1,1,1,1,0,1,0,0];
+var SELFHOST=[2,2,2,2,1,1,2,2,1,1,1,2];
+var list=document.getElementById("checklist");
+ITEMS.forEach(function(item,i){
+  var fs=document.createElement("fieldset");
+  var lg=document.createElement("legend");
+  lg.textContent=(i+1)+". "+item.q+" ";
+  var dim=document.createElement("span");dim.className="dim";dim.textContent="("+item.dim+")";
+  lg.appendChild(dim);fs.appendChild(lg);
+  var help=document.createElement("p");help.className="help";help.textContent=item.help;fs.appendChild(help);
+  var opts=document.createElement("div");opts.className="opts";
+  [["Yes",2],["Partly",1],["No",0],["Unknown",-1]].forEach(function(pair){
+    var lab=document.createElement("label");
+    var input=document.createElement("input");
+    input.type="radio";input.name="q"+i;input.value=String(pair[1]);
+    input.addEventListener("change",update);
+    lab.appendChild(input);
+    lab.appendChild(document.createTextNode(pair[0]));
+    opts.appendChild(lab);
+  });
+  fs.appendChild(opts);list.appendChild(fs);
+});
+function readAnswers(){
+  return ITEMS.map(function(_,i){
+    var sel=document.querySelector('input[name="q'+i+'"]:checked');
+    if(!sel)return null;
+    return parseInt(sel.value,10);
+  });
+}
+function setAnswers(vals,label){
+  vals.forEach(function(v,i){
+    document.querySelectorAll('input[name="q'+i+'"]').forEach(function(r){
+      r.checked=(v!==null&&parseInt(r.value,10)===v);
+    });
+  });
+  if(label!==undefined)document.getElementById("tool-name").value=label;
+  update();
+}
+function update(){
+  var r=scoreAnswers(readAnswers());
+  var tool=document.getElementById("tool-name").value.trim();
+  document.getElementById("verdict-badge").textContent=r.verdict.badge;
+  document.getElementById("verdict-title").textContent=r.verdict.title;
+  var detail=document.getElementById("verdict-detail");
+  detail.textContent=r.answered===0
+    ?"Nothing is sent anywhere. The verdict updates as you answer."
+    :(tool?("For “"+tool+"”: "):"")+"Local-first score "+r.total+" / "+r.max+" ("+r.pct+"%), "+r.answered+" of "+ITEMS.length+" items answered. Unknowns score zero.";
+  document.getElementById("score-bar").style.width=r.pct+"%";
+  var dims=document.getElementById("dimensions");
+  while(dims.firstChild)dims.removeChild(dims.firstChild);
+  Object.keys(r.dims).forEach(function(name){
+    var d=r.dims[name];
+    var row=document.createElement("div");row.className="dimrow";
+    var a=document.createElement("span");a.textContent=name;
+    var b=document.createElement("span");b.className="muted";b.textContent=d.got+" / "+d.max;
+    row.appendChild(a);row.appendChild(b);dims.appendChild(row);
+    var bar=document.createElement("div");bar.className="bar";bar.setAttribute("aria-hidden","true");
+    var fill=document.createElement("div");fill.style.width=(d.max?Math.round(d.got/d.max*100):0)+"%";
+    bar.appendChild(fill);dims.appendChild(bar);
+  });
+  var qs=document.getElementById("questions");
+  while(qs.firstChild)qs.removeChild(qs.firstChild);
+  if(r.questions.length===0){
+    var li=document.createElement("li");
+    li.textContent="No gaps left. Run the airplane-mode and export tests to confirm it in practice.";
+    qs.appendChild(li);
+  }else{
+    r.questions.forEach(function(q){
+      var li=document.createElement("li");li.textContent=q;qs.appendChild(li);
+    });
+  }
+}
+document.getElementById("preset-notebook").addEventListener("click",function(){
+  setAnswers(NOTEBOOK,"Notebook on your laptop (generic archetype)");
+});
+document.getElementById("preset-cloud").addEventListener("click",function(){
+  setAnswers(CLOUD,"Cloud assistant with offline cache (generic archetype)");
+});
+document.getElementById("preset-selfhost").addEventListener("click",function(){
+  setAnswers(SELFHOST,"Self-hosted server you run (generic archetype)");
+});
+document.getElementById("clear").addEventListener("click",function(){
+  setAnswers(ITEMS.map(function(){return null;}),"");
+});
+document.getElementById("tool-name").addEventListener("input",update);
+update();
+var copyBtn=document.createElement("button");copyBtn.type="button";copyBtn.className="secondary";copyBtn.textContent="Copy questions to ask";
+var copyStatus=document.createElement("p");copyStatus.className="muted";copyStatus.setAttribute("aria-live","polite");
+document.getElementById("result").appendChild(copyBtn);document.getElementById("result").appendChild(copyStatus);
+copyBtn.addEventListener("click",function(){
+  var items=Array.prototype.map.call(document.querySelectorAll("#questions li"),function(li){return "- "+li.textContent;});
+  var text="Questions to ask:\n"+items.join("\n");
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}ta.remove();copyStatus.textContent=ok?"Questions copied.":"Copy was blocked. Select the questions above and copy them manually.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){copyStatus.textContent="Questions copied.";},fallback);}else{fallback();}
+});
+</script>
+</body>
+</html>

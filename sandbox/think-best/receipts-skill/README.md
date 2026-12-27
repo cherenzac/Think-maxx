@@ -1,11 +1,11 @@
 # Receipts
 
-Staged draft · 26 Dec 2026 · Private/local only · Not published
+ThinkMax Think Best · Dec 26, 2026
 
 ## Status
 
-- Built locally in public Think Best tool. No GitHub push, no publication, no public listing.
-- Publication is blocked until a separate identity and review gate passes. This file does not authorise publishing.
+- Published Dec 26, 2026 as part of Think Best (50 tools).
+- Audit fixes applied Dec 26, 2026 (see below where noted).
 - Supersedes: nothing. First staged version.
 
 ## What it is
@@ -45,7 +45,7 @@ network access is needed.
 - Keyboard accessible: labelled fields, visible focus, skip link, live region
   for the verdict.
 - `prefers-reduced-motion` respected; layout usable at 320px width.
-- Strict Content-Security-Policy meta tag; zero external assets.
+- Strict Content-Security-Policy meta tag; shared site font stylesheet only, no other external assets.
 
 ## Limits
 
@@ -55,7 +55,7 @@ is taken out of context. The approval step exists for that reason.
 
 ## Next gate (before anything public)
 
-1. Identity gate passes on a verified clean commit (separate process).
+1. Published Dec 26, 2026.
 2. Test the skill spec against real drafts and record failure modes.
 3. Re-run the staging tests and a privacy scan.
 4. Explicit human approval for that specific publication packet.

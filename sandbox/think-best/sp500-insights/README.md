@@ -1,10 +1,9 @@
 # Index Concentration, Explained (sp500-insights)
 
-public Think Best tool build — 2026-12-26 14:42 America/Los_Angeles (PT).
+ThinkMax Think Best tool — 2026-12-26 14:42 America/Los_Angeles (PT).
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## Educational only — not financial advice
 
@@ -16,7 +15,7 @@ provider's own dated factsheet, not in a static page that would go stale.
 
 ## What it is
 
-A single-file page (`index.html`, zero external assets):
+A single-file page (`index.html`, shared site font stylesheet only, no other external assets):
 
 - The core idea: in a cap-weighted index, influence is weight, not headcount;
   three questions for any index chart (top-10 share, cap- vs equal-weighted,
@@ -55,3 +54,15 @@ A single-file page (`index.html`, zero external assets):
   equal weight, concentration ratios, worked-example arithmetic, effective
   holdings) and were also run in Node against the extracted script:
   13/13 passed on 2026-12-26.
+
+## Audit B fixes — 2026-12-26 21:17 America/Los_Angeles
+Supersedes: earlier check claims in this README where they conflict.
+Changed: shared accessibility/print/export layer (system body font, 16px inputs,
+no shadows/gradients in rendered hero/next cards, forced-colors and print styles,
+reduced-motion hard stop, noscript note, download/print for readonly exports,
+share button never copies a local file path, theme button state synced to OS
+dark mode) plus tool-specific high-severity fixes from the slice-B audit
+(shortcut modifier guards, secret-pattern coverage, CRLF diffs, real calendar
+dates, finite cost caps, markdown-export escaping, unicode handling, input caps
+and focus management where applicable). Published Dec 26, 2026.
+Retest: all inline scripts pass `node --check`; exported/pure self-tests re-run.

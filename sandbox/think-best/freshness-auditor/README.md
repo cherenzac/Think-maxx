@@ -1,14 +1,13 @@
 # Freshness Auditor
 
-public Think Best tool build — 2026-12-26 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets) that ages an inventory
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets) that ages an inventory
 of pages/docs against a reference date (default 2026-12-26). Paste simple CSV
 lines — `name, last-verified (YYYY-MM-DD), cadence-days, owner (optional)` —
 or load the fictional sample inventory. Each item gets an age, next-due date,

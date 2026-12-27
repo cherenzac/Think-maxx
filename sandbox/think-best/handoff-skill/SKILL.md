@@ -1,6 +1,6 @@
 # Handoff — skill specification
 
-Staged draft · 26 Dec 2026 · Private/local only · Not published
+ThinkMax Think Best · Dec 26, 2026
 
 ## Purpose
 

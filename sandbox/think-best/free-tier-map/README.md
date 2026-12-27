@@ -1,15 +1,14 @@
 # Free-Tier Map
 
-public Think Best tool build — 2026-12-26 14:37 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 14:37 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version.
 Updated 2026-12-26 14:41 America/Los_Angeles: worked-example section added before the footer; no logic changed.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets) that maps six
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets) that maps six
 generic, fictional free-tier archetypes — chat seat, API credits, GPU
 notebook, app hosting, object/file storage, and vector database. Each card
 lists limits to check, expiry traps, data-use questions, and the upgrade

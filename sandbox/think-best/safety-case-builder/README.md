@@ -1,14 +1,13 @@
 # Safety Case Builder
 
-public Think Best tool build — 2026-12-26 14:35 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 14:35 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets) that guides building a
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets) that guides building a
 safety case: top claim, context and scope, hazard rows (name, severity and
 likelihood 1–5, control, evidence), residual risk, and open questions. It
 computes a severity × likelihood risk score and band per hazard

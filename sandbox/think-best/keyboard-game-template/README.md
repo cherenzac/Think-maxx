@@ -1,14 +1,13 @@
 # Keyboard Game Template
 
-public Think Best tool build — 2026-12-26 14:42 America/Los_Angeles (PT).
+ThinkMax Think Best tool — 2026-12-26 14:42 America/Los_Angeles (PT).
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file playable mini grid game (`index.html`, zero external assets)
+A single-file playable mini grid game (`index.html`, shared site font stylesheet only, no other external assets)
 that doubles as a template for keyboard-first browser games:
 
 - **Gem Collector:** move on a grid, avoid walls, collect every gem in as few
@@ -47,3 +46,15 @@ that doubles as a template for keyboard-first browser games:
   immutability) and were also run in Node against the extracted script:
   10/10 passed on 2026-12-26. A BFS solver also completed the default
   board (8×8, 5 gems, seed 7) in 27 steps, confirming it is winnable.
+
+## Audit B fixes — 2026-12-26 21:17 America/Los_Angeles
+Supersedes: earlier check claims in this README where they conflict.
+Changed: shared accessibility/print/export layer (system body font, 16px inputs,
+no shadows/gradients in rendered hero/next cards, forced-colors and print styles,
+reduced-motion hard stop, noscript note, download/print for readonly exports,
+share button never copies a local file path, theme button state synced to OS
+dark mode) plus tool-specific high-severity fixes from the slice-B audit
+(shortcut modifier guards, secret-pattern coverage, CRLF diffs, real calendar
+dates, finite cost caps, markdown-export escaping, unicode handling, input caps
+and focus management where applicable). Published Dec 26, 2026.
+Retest: all inline scripts pass `node --check`; exported/pure self-tests re-run.

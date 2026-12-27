@@ -1,10 +1,9 @@
 # Trending Teardown
 
-public Think Best tool build — 2026-12-26 14:42 America/Los_Angeles (PT).
+ThinkMax Think Best tool — 2026-12-26 14:42 America/Los_Angeles (PT).
 Supersedes: nothing (first build, Think Best rank 22). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
@@ -51,3 +50,15 @@ example walks a fictional newsletter writer through a December teardown.
   under Node (date parsing, next-month clamping incl. leap February, pattern
   extraction counts, entry validation, outline contents, and the worked
   example's exact counts). See the build report for results.
+
+## Audit B fixes — 2026-12-26 21:17 America/Los_Angeles
+Supersedes: earlier check claims in this README where they conflict.
+Changed: shared accessibility/print/export layer (system body font, 16px inputs,
+no shadows/gradients in rendered hero/next cards, forced-colors and print styles,
+reduced-motion hard stop, noscript note, download/print for readonly exports,
+share button never copies a local file path, theme button state synced to OS
+dark mode) plus tool-specific high-severity fixes from the slice-B audit
+(shortcut modifier guards, secret-pattern coverage, CRLF diffs, real calendar
+dates, finite cost caps, markdown-export escaping, unicode handling, input caps
+and focus management where applicable). Published Dec 26, 2026.
+Retest: all inline scripts pass `node --check`; exported/pure self-tests re-run.

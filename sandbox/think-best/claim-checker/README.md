@@ -1,8 +1,8 @@
-# Claim Checker — Think Best (public Think Best tool)
+# Claim Checker — Think Best (private local draft)
 
 - **Date:** 2026-12-26 13:44 PST (America/Los_Angeles)
 - **Supersedes:** nothing — first local draft of this tool
-- **What changed:** initial build, public Think Best toolly. No GitHub writes, nothing published.
+- **What changed:** initial build, staged privately. No GitHub writes, nothing published.
 - **Files:** `index.html` (the whole tool, single file) and this `README.md`
 
 ## What it does
@@ -33,7 +33,7 @@ Sample results (scored with current year 2026): careful sample 80/100 (claims 10
 
 ## Safety and privacy
 
-- Single file, zero external resources: no scripts, styles, fonts, images, or network calls from anywhere else.
+- Single file, no external scripts, images, or network calls (shared site font stylesheet only).
 - Strict CSP meta: `default-src 'none'` with only inline script/style allowed; `connect-src 'none'`, `form-action 'none'`, `base-uri 'none'`, and img/font/media/object/frame all `'none'`.
 - Pasted text is rendered only via `textContent` / `createElement` — never `innerHTML` — so markup in pasted text displays as inert text.
 - No storage, no tracking, no accounts. Clipboard is written only when the user clicks Copy checklist (with a manual-copy fallback message if the browser refuses).

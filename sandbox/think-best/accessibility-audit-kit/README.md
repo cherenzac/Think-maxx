@@ -1,14 +1,13 @@
 # Accessibility Audit Kit
 
-public Think Best tool build — 2026-12-26 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets) that runs static
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets) that runs static
 heuristics over pasted HTML: missing `lang`, title, and viewport; images
 without `alt`; heading order, skips, and multiple `h1`; vague or empty link
 text; unlabeled buttons; form fields without an associated label; positive

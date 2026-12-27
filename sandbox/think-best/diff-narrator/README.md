@@ -1,14 +1,13 @@
 # Diff Narrator
 
-public Think Best tool build — 2026-12-26 14:41 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 14:41 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version, rank 28.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets). Paste a unified diff
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets). Paste a unified diff
 and it narrates it in plain language: files changed by kind (code, test, docs,
 dependency, config, data), lines added/removed, hunks, and heuristic risk
 flags ordered high to low — secret-like text added (described, never quoted),
@@ -44,3 +43,15 @@ No code is run; nothing is uploaded or stored.
   counts, flag rules, file-kind classification, and secret non-quoting, and
   the same logic is exercised in a Node harness.
 - No personal information, no secrets, fictional data only.
+
+## Audit B fixes — 2026-12-26 21:17 America/Los_Angeles
+Supersedes: earlier check claims in this README where they conflict.
+Changed: shared accessibility/print/export layer (system body font, 16px inputs,
+no shadows/gradients in rendered hero/next cards, forced-colors and print styles,
+reduced-motion hard stop, noscript note, download/print for readonly exports,
+share button never copies a local file path, theme button state synced to OS
+dark mode) plus tool-specific high-severity fixes from the slice-B audit
+(shortcut modifier guards, secret-pattern coverage, CRLF diffs, real calendar
+dates, finite cost caps, markdown-export escaping, unicode handling, input caps
+and focus management where applicable). Published Dec 26, 2026.
+Retest: all inline scripts pass `node --check`; exported/pure self-tests re-run.

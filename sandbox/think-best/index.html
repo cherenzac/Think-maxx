@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
@@ -198,6 +198,16 @@ button,input,select,textarea{font:inherit}
 .step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
+<style data-audit-d="2026-12-26">
+/* audit-d: flat surfaces, phone, print, forced-colors. Inline SVG illustration untouched. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+body,.tm-hero,.scene-wrap,header{background-image:none!important}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a><main id="main">
 <nav class="tm-global" aria-label="Site"><a href="../index.html">Home</a><a href="./" aria-current="page">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../start/">Start here</a><a href="../whats-new/">What's new</a></nav>
@@ -212,7 +222,7 @@ button,input,select,textarea{font:inherit}
 <h1 class="tm-hero-title">Forty small tools for working with AI.</h1>
 <p class="tm-promise">Pick a tool, use it in a minute, close the tab. Everything runs in your browser: no account, no tracking, no upload.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#tb-tools">Search 40 tools</a>
+<a class="tm-cta" href="#tb-tools">Search 50 tools</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -223,16 +233,16 @@ button,input,select,textarea{font:inherit}
 </section>
 
 <!-- /tm-upgrade:v1:hero -->
-<p class="tb-distinction"><strong>Think Best</strong> is the curated set of 40 tools to use now. <a href="../projects/">Projects</a> is the full ranked archive of shipped experiments.</p>
+<p class="tb-distinction"><strong>Think Best</strong> is the curated set of 50 tools to use now. <a href="../projects/">Projects</a> is the full ranked archive of shipped experiments.</p>
 <div class="tb-tools" id="tb-tools" hidden>
 <label for="tb-search">Search tools</label>
 <div class="tb-search-row"><input id="tb-search" type="search" placeholder="Try: receipts, token, game" autocomplete="off" aria-describedby="tb-count">
 <button type="button" class="tb-clear" id="tb-clear" hidden>Clear search and filters</button></div>
-<div class="tb-chips" role="group" aria-label="Filter by category"><button type="button" class="tb-chip" data-category="all" aria-pressed="true">All (40)</button><button type="button" class="tb-chip" data-category="Code &amp; Tools" aria-pressed="false">Code &amp; Tools (12)</button><button type="button" class="tb-chip" data-category="Trust &amp; Safety" aria-pressed="false">Trust &amp; Safety (9)</button><button type="button" class="tb-chip" data-category="Agents at Work" aria-pressed="false">Agents at Work (6)</button><button type="button" class="tb-chip" data-category="Games" aria-pressed="false">Games (4)</button><button type="button" class="tb-chip" data-category="Work &amp; Money" aria-pressed="false">Work &amp; Money (9)</button></div>
+<div class="tb-chips" role="group" aria-label="Filter by category"><button type="button" class="tb-chip" data-category="all" aria-pressed="true">All (50)</button><button type="button" class="tb-chip" data-category="Code &amp; Tools" aria-pressed="false">Code &amp; Tools (14)</button><button type="button" class="tb-chip" data-category="Trust &amp; Safety" aria-pressed="false">Trust &amp; Safety (12)</button><button type="button" class="tb-chip" data-category="Agents at Work" aria-pressed="false">Agents at Work (7)</button><button type="button" class="tb-chip" data-category="Games" aria-pressed="false">Games (6)</button><button type="button" class="tb-chip" data-category="Work &amp; Money" aria-pressed="false">Work &amp; Money (11)</button></div>
 </div>
-<p class="tb-count" id="tb-count" aria-live="polite">Showing all 40 tools.</p>
-<p class="tb-empty" id="tb-empty" hidden>No tools match that search and category. Try a shorter word, or clear the search and filters to see all 40 tools.</p>
-<noscript><p class="tb-count">Search and category filters need JavaScript. All 40 tools are listed below.</p></noscript>
+<p class="tb-count" id="tb-count" aria-live="polite">Showing all 50 tools.</p>
+<p class="tb-empty" id="tb-empty" hidden>No tools match that search and category. Try a shorter word, or clear the search and filters to see all 50 tools.</p>
+<noscript><p class="tb-count">Search and category filters need JavaScript. All 50 tools are listed below.</p></noscript>
 
 <ol id="tb-list">
 <li data-category="Trust &amp; Safety" data-type="Article"><a href="ai-evals-atlas/">AI Evals Atlas</a> <span class="tag">Trust &amp; Safety &middot; Article</span><p>Know what an eval score actually proves, and what it cannot, before you trust a model claim.</p></li>
@@ -275,6 +285,16 @@ button,input,select,textarea{font:inherit}
 <li data-category="Code &amp; Tools" data-type="Tool"><a href="spec-ambiguity-finder/">Spec Ambiguity Finder</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Flag ambiguous words, missing acceptance criteria, and untestable statements in a spec, as a questions list.</p></li>
 <li data-category="Code &amp; Tools" data-type="Tool"><a href="changelog-truth-checker/">Changelog Truth Checker</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Text-match changelog entries against a pasted commit list; unbacked claims and missing breaking changes flagged.</p></li>
 <li data-category="Code &amp; Tools" data-type="Tool"><a href="review-strictness-dial/">Review Strictness Dial</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Turn a gentle-to-ruthless dial on pasted code or writing and watch heuristic findings change rank.</p></li>
+<li data-category="Work &amp; Money" data-type="Tool"><a href="meeting-claim-log/">Meeting Claim Log</a> <span class="tag">Work &amp; Money &middot; Tool</span><p>Log claims made in meetings and check later whether they held.</p></li>
+<li data-category="Games" data-type="Game"><a href="abstract-shrinker/">Abstract Shrinker</a> <span class="tag">Games &middot; Game</span><p>Shrink a bloated abstract to target length without dropping the point.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Article"><a href="benchmark-honesty-index/">Benchmark Honesty Index</a> <span class="tag">Trust &amp; Safety &middot; Article</span><p>Score how honest a benchmark claim is before you repeat it.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Tool"><a href="local-first-ai-index/">Local-First AI Index</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>Check whether an AI tool really keeps your data on your device.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="one-command-tools-index/">One-Command Tools Index</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Paste an install command and see what it would really do.</p></li>
+<li data-category="Agents at Work" data-type="Template"><a href="prompt-pattern-library/">Prompt Pattern Library</a> <span class="tag">Agents at Work &middot; Template</span><p>Pick a proven prompt pattern, fill the fields, copy the prompt.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Article"><a href="eval-atlas-index/">Eval Atlas Index</a> <span class="tag">Trust &amp; Safety &middot; Article</span><p>Find the eval method that answers your actual question.</p></li>
+<li data-category="Games" data-type="Game"><a href="tiny-games-index/">Tiny Games Index</a> <span class="tag">Games &middot; Game</span><p>Play two tiny games, then jump to the bigger ones.</p></li>
+<li data-category="Work &amp; Money" data-type="Tool"><a href="model-cost-comparator/">Model Cost Comparator</a> <span class="tag">Work &amp; Money &middot; Tool</span><p>Compare model costs with your own current prices, no stale table.</p></li>
+<li data-category="Code &amp; Tools" data-type="Tool"><a href="local-model-picker/">Local Model Picker</a> <span class="tag">Code &amp; Tools &middot; Tool</span><p>Pick a local model size class that fits your hardware and task.</p></li>
 </ol>
 
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->

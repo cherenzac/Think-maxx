@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>ThinkMax Projects — Shipped AI Experiments, Ranked by Editorial Score</title>
@@ -32,7 +33,7 @@
   --paper:#fbf6ec; --paper-2:#f3ead8; --card:#fffdf7;
   --ink:#22302c; --muted:#55645c; --line:#e2d5bd; --line-strong:#8a6b48;
   --teal:#0e5a63; --teal-deep:#0a454d; --ocean:#1b7f9e; --leaf:#2e7d4f;
-  --hibiscus:#c22f4e; --teak:#8a5a33; --rattan:#c9a06a; --sand:#efe3cb;
+  --hibiscus:#c22f4e; --teak:#8a5a33; --rattan:#9a6f3a; --sand:#efe3cb;
   --green:var(--teal); --rust:var(--hibiscus); --focus:#0e5a63;
   --on-teal:#ffffff;
   --serif:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;
@@ -296,6 +297,16 @@ button,input,select,textarea{font:inherit}
 .step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
 </style>
 <link rel="stylesheet" href="../assets/fonts.css">
+<style data-audit-d="2026-12-26">
+/* audit-d: flat surfaces, phone, print, forced-colors. Inline SVG illustration untouched. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+body,.tm-hero,.scene-wrap,header{background-image:none!important}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

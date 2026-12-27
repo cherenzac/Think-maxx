@@ -1,14 +1,13 @@
 # Last 7 Days Brief
 
-public Think Best tool build — 2026-12-26 America/Los_Angeles (PT).
+ThinkMax Think Best tool — 2026-12-26 America/Los_Angeles (PT).
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file template builder (`index.html`, zero external assets). Paste
+A single-file template builder (`index.html`, shared site font stylesheet only, no other external assets). Paste
 notes, one per line, each starting with a `YYYY-MM-DD` date and an optional
 tag such as `[shipped]` or `#blocked`; choose the date the 7-day window ends
 on. Notes inside the window are grouped into shipped / learned / blocked /

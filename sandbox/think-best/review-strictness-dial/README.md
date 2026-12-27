@@ -1,15 +1,14 @@
 # Review Strictness Dial (Tool 40)
 
-public Think Best tool build — 2026-12-26 15:28 PST (America/Los_Angeles).
+ThinkMax Think Best tool — 2026-12-26 15:28 PST (America/Los_Angeles).
 Supersedes: nothing (first build). Changed: initial version, including
 worked fictional examples and in-page self-tests.
 
-Status: PRIVATE. Not published. No index edit, no GitHub writes. Identity
-gate and owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file calibration game (`index.html`, zero external assets),
+A single-file calibration game (`index.html`, shared site font stylesheet only, no other external assets),
 distinct from code-scorecard: there is no quality grade. Paste code or
 writing (auto-detect, or force a mode), then turn one dial — gentle,
 standard, strict, ruthless. Findings are cumulative: each turn admits
@@ -62,7 +61,7 @@ the self-tests.
 ## Safety, privacy, accessibility
 
 - Strict CSP meta (`default-src 'none'`, inline script/style only,
-  connect/img/font/media/object/frame/form-action/base-uri all `'none'`),
+  connect/media/object/frame/form-action/base-uri `'none'`, font `data:` for the shared site fonts),
   referrer `no-referrer`, skip link, breadcrumb, share meta pointing at
   the future sandbox URL (not live; nothing published).
 - No network, storage, tracking, or accounts. Clipboard written only on

@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Number Provenance — Think Best</title>
 <!-- think-best-consistency:v1 head -->
 <link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/number-provenance/">
@@ -31,7 +31,7 @@
     --amber-ink:#4a3405; --amber-bg:#f3e5b8;
     --date-ink:#24344d; --date-bg:#dfe7f2;
     --btn-bg:#8f2d0c; --btn-ink:#fffaf0;
-    --focus:#14532d; --shadow:0 10px 30px rgba(69,42,18,.16);
+    --focus:#14532d; --shadow:none;
     color-scheme:light;
   }
   @media (prefers-color-scheme:dark){
@@ -43,7 +43,7 @@
       --amber-ink:#ffe9a8; --amber-bg:#4a3a10;
       --date-ink:#dbe7ff; --date-bg:#24344d;
       --btn-bg:#f2a97e; --btn-ink:#2d1608;
-      --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+      --focus:#a7d7b5; --shadow:none;
       color-scheme:dark;
     }
   }
@@ -55,25 +55,25 @@
     --amber-ink:#ffe9a8; --amber-bg:#4a3a10;
     --date-ink:#dbe7ff; --date-bg:#24344d;
     --btn-bg:#f2a97e; --btn-ink:#2d1608;
-    --focus:#a7d7b5; --shadow:0 10px 30px rgba(0,0,0,.45);
+    --focus:#a7d7b5; --shadow:none;
     color-scheme:dark;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;font-size:17px;line-height:1.55}
+    font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:17px;line-height:1.55}
   .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
   header{border-bottom:3px double var(--line);padding:14px 0 18px;margin-bottom:20px}
   .toprow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-  .kicker{letter-spacing:.01em;font-size:.78rem;font-weight:bold;color:var(--rust);margin:0}
+  .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;font-weight:bold;color:var(--rust);margin:0}
   h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05;margin:.15em 0 .2em;font-weight:normal}
   .lede{font-size:1.12rem;margin:0;max-width:42em}
-  .limits{background:var(--paper);border:1px solid var(--line);border-left:1px solid var(--border,#d8cfc0);
-    border-radius:6px;padding:14px 16px;margin:20px 0;box-shadow:var(--shadow)}
+  .limits{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--rust);
+    border-radius:6px;padding:14px 16px;margin:20px 0;box-shadow:none;}
   .limits h2{font-size:1.05rem;margin:0 0 6px;color:var(--rust)}
   .limits p{margin:0}
   section.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;
-    padding:18px 16px;margin:20px 0;box-shadow:var(--shadow)}
+    padding:18px 16px;margin:20px 0;box-shadow:none;}
   h2{font-size:1.45rem;line-height:1.2;margin:0 0 10px;font-weight:normal}
   h3{font-size:1.08rem;margin:18px 0 8px}
   label{font-weight:bold;display:block;margin-bottom:6px}
@@ -106,15 +106,15 @@
     padding:16px;font-size:1.06rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
   mark{padding:1px 5px;border-radius:4px;font-weight:bold;color:inherit}
   mark.sourced{background:var(--green-bg);color:var(--green-ink);
-    box-shadow:inset 0 0 0 1.5px var(--green)}
+    box-shadow:none;}
   mark.unsourced{background:var(--rust-bg);color:var(--rust-ink);
-    text-decoration:underline wavy var(--rust) 1.5px;
+    box-shadow:none;text-decoration:underline wavy var(--rust) 1.5px;
     text-underline-offset:3px}
   mark.derived{background:var(--amber-bg);color:var(--amber-ink);
-    text-decoration:underline dashed var(--amber-ink) 1.5px;
+    box-shadow:none;text-decoration:underline dashed var(--amber-ink) 1.5px;
     text-underline-offset:3px}
   mark.date{background:var(--date-bg);color:var(--date-ink);
-    text-decoration:underline dotted var(--date-ink) 1.5px;
+    box-shadow:none;text-decoration:underline dotted var(--date-ink) 1.5px;
     text-underline-offset:3px}
   ol.needlist{margin:8px 0;padding-left:1.4em}
   ol.needlist li{margin:8px 0;overflow-wrap:anywhere}
@@ -144,16 +144,15 @@
 <style>
 /* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
 .tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
- background:#0e6b5e;pointer-events:none}
+ background:#0e5a63;pointer-events:none}
 .tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
  margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
- box-shadow:0 18px 44px rgba(20,40,38,.28)}
-.tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
- background:#0e5a63;z-index:-1}
+ box-shadow:none;}
+
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
-.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.01em;
- color:#fffaf0}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
 .tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
  letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
 .tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
@@ -162,8 +161,8 @@
 .tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
 .tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
  padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
- transition:transform .18s ease,box-shadow .18s ease}
-.tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
+ box-shadow:none;transition:transform .18s ease,box-shadow .18s ease}
+.tm-cta:hover{transform:translateY(-2px);box-shadow:none;}
 .tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
  font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
  transition:transform .18s ease,background .18s ease}
@@ -175,7 +174,7 @@
 .tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
  padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
  background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
- backdrop-filter:blur(10px)}
+ box-shadow:none;}
 .tm-pills::-webkit-scrollbar{display:none}
 .tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
  padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
@@ -188,16 +187,16 @@
 .tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
 .tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
- transition:transform .2s ease,box-shadow .2s ease}
-.tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
-.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.01em;
- color:#fffaf0;margin-bottom:.45rem}
+ box-shadow:none;transition:transform .2s ease,box-shadow .2s ease}
+.tm-next-card:hover{transform:translateY(-5px);box-shadow:none;}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
 .tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
 .tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
 .tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
 main :is(.card,[class*="card"]){transition:transform .2s ease,box-shadow .2s ease}
 main :is(.card,[class*="card"]):hover{transform:translateY(-3px);
- box-shadow:0 14px 32px rgba(30,45,40,.18)}
+ box-shadow:none;}
 .tm-hero a:focus-visible,.tm-hero button:focus-visible,.tm-pills a:focus-visible,
 .tm-next-card:focus-visible{outline:3px solid #f3d9a4;outline-offset:3px}
 html.tm-js .tm-reveal{opacity:0;transform:translateY(18px);
@@ -219,35 +218,28 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
  html.tm-js .tm-reveal{opacity:1;transform:none;transition:none}}
 </style>
 <!-- /tm-upgrade:v1:style -->
-
-<style id="playbook-subtract">
-/* Playbook + 40 rules: one strong anchor, subtract elsewhere. Dec 26 2026. */
-.tm-hero{box-shadow:none;border-radius:16px}
-.tm-hero::after{display:none}
-.tm-next-card{box-shadow:none}
-main :is(.card,[class*="card"]){box-shadow:none}
-.badge,.tag{background:transparent;border:0;padding:0;font-weight:600}
-.hint-chip,.tb-chip,.tm-shelf-chip{box-shadow:none}
-a,button{transition:background-color .15s ease,color .15s ease}
-main :is(.card,[class*="card"]):hover{transform:none}
-.kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
-</style>
-<style>/* human reading type, Dec 26 2026 */
-body{font-size:1.0625rem;line-height:1.62;text-rendering:optimizeLegibility}
-h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
-p,li{max-width:68ch}
-.kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
-button,input,select,textarea{font:inherit}
-</style><style>
-/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
-*{box-shadow:none!important}
-.deck,.tm-promise,.svg-deck{font-style:normal}
-.tm-hero,.scene-wrap,.hero{border-radius:14px}
-.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
-</style>
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
 <link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
 </head>
 <body>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
   <!-- think-best-consistency:v1 top -->
@@ -257,31 +249,30 @@ button,input,select,textarea{font:inherit}
 
 <!-- tm-upgrade:v1:hero -->
 <div class="tm-progress" aria-hidden="true"></div>
-<section class="tm-hero" style="background:#06302c" aria-label="Introduction">
+<section class="tm-hero" style="background:#0e5a63" aria-label="Introduction">
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
-
 <p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.01em;color:#f3d9a4">Tool &middot; Trust &amp; Safety</p>
 <h1 class="tm-hero-title">Number Provenance</h1>
-<p class="tm-promise">Every number in pasted text, highlighted and classified sourced, unsourced, derived, or date, with a score.</p>
-<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+<p class="tm-promise">Highlights every number in pasted text and classifies it sourced, unsourced, derived, or date — with a provenance…</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#tm-try">Jump to the tool &darr;</a>
-<button type="button" class="tm-share">Copy link</button>
+<a class="tm-cta" href="#main">Try it &rarr;</a>
+<button type="button" class="tm-share">Share</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
-
+<ul class="tm-chips"><li>Runs locally</li><li>No account</li><li>Free</li><li>~2 min</li></ul>
 </div>
 <svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#8fd0dd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="34"/><path d="M45 61l11 11 20-23"/><path d="M38 88l-6 22 20-9M82 88l6 22-20-9"/></g><path d="M0 112c20-10 34-10 54 0s34 10 54 0" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".35" stroke-linecap="round"/></svg>
 </div>
 </section>
-
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Try it</a><a href="#tm-example">Example</a><a href="#tm-limits">Limits</a><a href="#tm-next">Next</a></nav>
 <!-- /tm-upgrade:v1:hero -->
 <header>
     <div class="toprow">
-      
+      <p class="kicker">Think Best · Local tool</p>
       <button type="button" id="themeBtn" aria-pressed="false">Dark mode</button>
     </div>
+    <p class="tm-orig-title">Number Provenance</p>
     <p class="lede">Paste text. Every number gets highlighted and classified —
     sourced, unsourced, derived, or date — with a provenance score and a list
     of the numbers that still need a source. The highlighted card is made to
@@ -302,7 +293,7 @@ button,input,select,textarea{font:inherit}
 
   <main id="main">
 <!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
-    <span id="tm-try" class="tm-anchor" aria-hidden="true"></span><section class="panel" aria-labelledby="inputTitle">
+    <section class="panel" aria-labelledby="inputTitle">
       <h2 id="inputTitle">1. Paste text</h2>
       <label for="input">Text to scan for numbers</label>
       <p class="hint" id="inputHint">Up to 20,000 characters. Nothing leaves
@@ -310,7 +301,7 @@ button,input,select,textarea{font:inherit}
       (or Cmd+Enter) to scan.</p>
       <textarea id="input" maxlength="20000" aria-describedby="inputHint" placeholder="Paste a pitch, post, report excerpt, or press release here…"></textarea>
       <div class="row">
-        <button type="button" class="primary" id="scanBtn">Scan numbers</button> <span class="tm-limit-note" style="display:inline-block;margin:.35rem 0 0 .6rem;font-size:.88rem;opacity:.88">Limit: Cue-matching only; it verifies no number.</span>
+        <button type="button" class="primary" id="scanBtn">Scan numbers</button>
         <button type="button" class="green" id="carefulBtn">Load careful sample (fictional)</button>
         <button type="button" id="hypeBtn">Load hype sample (fictional)</button>
         <button type="button" id="clearBtn">Clear</button>
@@ -420,14 +411,14 @@ button,input,select,textarea{font:inherit}
 
   
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next in Trust &amp; Safety</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../citation-auditor/"><span class="tm-next-cat">Trust &amp; Safety</span><span class="tm-next-name">Citation Auditor</span><span class="tm-next-promise">A format check for citations: consistency, missing year or author, uncited claims, and orphan references.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../ai-evals-atlas/"><span class="tm-next-cat">Trust &amp; Safety</span><span class="tm-next-name">AI Evals Atlas</span><span class="tm-next-promise">Know what an eval score actually proves, and what it cannot, before you trust a model claim.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0e5a63" href="../pr-risk-receipt/"><span class="tm-next-cat">Code &amp; build</span><span class="tm-next-name">PR Risk Receipt</span><span class="tm-next-promise">Heuristic: paste a PR description and diff stats for a blast-radius estimate, risk score…</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#0e5a63" href="../prompt-golf/"><span class="tm-next-cat">Play &amp; games</span><span class="tm-next-name">Prompt Golf</span><span class="tm-next-promise">Rewrite bloated fictional prompts under par while keeping the required elements.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
     <p>Bounded by design: cue-matching around numbers, no verification. Treat
     every unsourced flag as a question — source it, show the calculation, or
     cut the number — and never treat a high score as proof a number is right.</p>
   <!-- think-best-consistency:v1 footer -->
-
+<p style="margin:.6rem 0 0">Privacy: this tool runs locally in your browser. Nothing you enter is sent anywhere, and there is no tracking.</p>
 <p style="margin:.6rem 0 0"><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <!-- /think-best-consistency:v1 footer -->
 </footer>

@@ -1,14 +1,13 @@
 # Cost Guard
 
-public Think Best tool build — 2026-12-26 America/Los_Angeles (PT).
+ThinkMax Think Best tool — 2026-12-26 America/Los_Angeles (PT).
 Supersedes: nothing (first build). Changed: initial version (Think Best tool 26).
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file agent-run cost estimator (`index.html`, zero external assets)
+A single-file agent-run cost estimator (`index.html`, shared site font stylesheet only, no other external assets)
 with budget guardrails. Inputs: runs, steps per run, input/output tokens per
 step, tool calls per run, and retry/waste overhead. Prices are fictional and
 editable, with three invented preset tiers (small $0.50/$1.50, mid $3/$15,
@@ -38,3 +37,15 @@ cover the arithmetic, threshold trips, and input clamping.
   (single-column grid under 560px, table scrolls in its wrapper).
 - Dynamic text rendered with `textContent`; no personal information,
   no secrets, fictional data only.
+
+## Audit B fixes — 2026-12-26 21:17 America/Los_Angeles
+Supersedes: earlier check claims in this README where they conflict.
+Changed: shared accessibility/print/export layer (system body font, 16px inputs,
+no shadows/gradients in rendered hero/next cards, forced-colors and print styles,
+reduced-motion hard stop, noscript note, download/print for readonly exports,
+share button never copies a local file path, theme button state synced to OS
+dark mode) plus tool-specific high-severity fixes from the slice-B audit
+(shortcut modifier guards, secret-pattern coverage, CRLF diffs, real calendar
+dates, finite cost caps, markdown-export escaping, unicode handling, input caps
+and focus management where applicable). Published Dec 26, 2026.
+Retest: all inline scripts pass `node --check`; exported/pure self-tests re-run.

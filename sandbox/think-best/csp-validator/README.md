@@ -1,6 +1,6 @@
 # CSP / Zero-Asset Validator
 
-public Think Best tool build, local only. Not published, not pushed anywhere.
+Published Dec 26, 2026.
 
 - **Built:** 2026-12-26 13:44 PT (America/Los_Angeles)
 - **Supersedes:** nothing — first version
@@ -74,7 +74,7 @@ is fetched.
 
 ## Privacy and safety of the tool itself
 
-- Zero external assets: no fonts, scripts, styles, images, or frames
+- No external scripts, images, or frames; shared site font stylesheet only
   loaded from anywhere. Everything is inline in the one file.
 - Strict CSP meta tag on the page itself:
   `default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'`.

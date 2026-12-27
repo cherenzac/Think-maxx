@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Abstract shrinker — Think Best</title>
+<meta name="description" content="A word game: shrink a bloated fictional abstract to a target word count in rounds while keeping the required keywords.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/abstract-shrinker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinkMax">
+<meta property="og:title" content="Abstract shrinker — Think Best">
+<meta property="og:description" content="Shrink a bloated abstract to the target, keep every required keyword, and score brevity plus coverage.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/abstract-shrinker/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abstract shrinker — Think Best">
+<meta name="twitter:description" content="Shrink a bloated abstract to the target, keep every required keyword, and score brevity plus coverage.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf7;--ink:#202820;--muted:#3f5045;--line:#647568;--accent:#6d1f4e;--accent-ink:#ffffff;--soft:#f3e3ec;--good:#14532d;--goodbg:#e4eee1;--warn:#7c2d12;--warnbg:#fbe9dd;--focus:#6d1f4e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#171318;--paper:#241d23;--ink:#f3efe4;--muted:#d8cdd4;--line:#9a8794;--accent:#f0b8d4;--accent-ink:#33101f;--soft:#382633;--good:#a8dcb5;--goodbg:#26362a;--warn:#ffd2b8;--warnbg:#402416;--focus:#f0b8d4;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 48px}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:14px;z-index:5}
+.skip:focus{left:12px;top:12px}
+.crumbs{font-size:.95rem;margin:0 0 6px}
+.back{margin:0 0 14px}
+.hero{background:#5b2346;color:#ffffff;border-radius:14px;padding:clamp(20px,5vw,36px);margin:0 0 18px}
+.hero h1{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:8px 0 10px;font-weight:650}
+.hero p{margin:0;max-width:38em}
+.meta{display:inline-block;background:#ffffff;color:#5b2346;border-radius:14px;padding:4px 12px;font-weight:700;font-size:.92rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:16px 0}
+h2{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;font-size:1.5rem;line-height:1.2;margin:0 0 10px}
+.reading{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif}
+.hint,.muted{color:var(--muted)}
+label{font-weight:700;display:block;margin-bottom:5px}
+textarea{width:100%;min-height:170px;resize:vertical;padding:12px;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--accent);background:var(--paper);color:var(--accent);cursor:pointer;touch-action:manipulation}
+button.primary{background:var(--accent);color:var(--accent-ink)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+button[disabled]{opacity:.55;cursor:not-allowed}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:14px;padding:6px 12px;font-weight:650;background:var(--soft);min-height:44px;display:flex;align-items:center}
+.chips li.found{background:var(--goodbg);color:var(--good);border-color:var(--good)}
+.chips li.missing{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:12px 0}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:1.9rem;line-height:1.1}
+.meter{height:16px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.meter-fill{height:100%;width:0;background:var(--accent)}
+.next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.next-card{display:block;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);color:var(--ink);text-decoration:none;min-height:44px}
+.next-card b{display:block;font-size:1.15rem;color:var(--accent);margin-bottom:4px}
+footer{color:var(--muted);margin-top:24px;font-size:.95rem}
+@media (max-width:420px){body{font-size:16px}.wrap{padding:14px 12px 40px}.row button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Abstract shrinker</span></nav>
+<p class="back"><a href="../">&larr; Back to the cupboard</a></p>
+
+<header class="hero">
+<span class="meta">Game &middot; Games</span>
+<h1>Abstract shrinker</h1>
+<p>Every abstract arrives bloated. Shrink it to the target word count, keep every required keyword, and score points for brevity and coverage. Three rounds, each tighter than the last.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+</header>
+
+<main id="main">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<section class="panel" aria-labelledby="playTitle">
+<h2 id="playTitle">Play a round</h2>
+<p class="hint">Pick a level, edit the fictional abstract down, then score it. Score 80 or more to clear the round. Nothing leaves this page.</p>
+<div class="row" role="group" aria-label="Choose a level" style="margin:0 0 12px">
+<button type="button" class="levelBtn" data-level="0" aria-pressed="true">Level 1 · warm-up</button>
+<button type="button" class="levelBtn" data-level="1" aria-pressed="false">Level 2 · tighter</button>
+<button type="button" class="levelBtn" data-level="2" aria-pressed="false">Level 3 · ruthless</button>
+</div>
+<p id="levelBrief" class="reading"></p>
+<p><strong>Required keywords</strong> <span class="muted">(keep each one, spelling counts)</span></p>
+<ul class="chips" id="keywordList" aria-label="Required keywords and whether each is present"></ul>
+<label for="draft">Your shrunken abstract</label>
+<textarea id="draft" maxlength="4000" aria-describedby="wordHint"></textarea>
+<p class="hint" id="wordHint" aria-live="polite"></p>
+<div class="row">
+<button type="button" class="primary" id="scoreBtn">Score this round</button>
+<button type="button" id="resetBtn">Reset abstract</button>
+<button type="button" id="nextBtn" disabled>Next level</button>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="resultTitle">
+<h2 id="resultTitle">Score</h2>
+<p id="liveResult" aria-live="polite">No round scored yet. The starting abstract is over target on purpose.</p>
+<div class="stats">
+<div class="stat"><b id="statTotal">—</b><span>total score</span></div>
+<div class="stat"><b id="statBrevity">—</b><span>brevity, of 50</span></div>
+<div class="stat"><b id="statCoverage">—</b><span>keyword coverage, of 50</span></div>
+<div class="stat"><b id="statBest">—</b><span>best this visit</span></div>
+</div>
+<div class="meter" role="img" id="meter" aria-label="Score meter, no score yet"><div class="meter-fill" id="meterFill"></div></div>
+<p class="muted">Brevity pays full marks at or under target, then fades as you go over. Cutting below half the target also loses marks — deleting everything is not shrinking. Coverage pays for each required keyword still present.</p>
+</section>
+
+<section class="panel" aria-labelledby="exampleTitle">
+<h2 id="exampleTitle">Worked example (fictional)</h2>
+<div class="reading">
+<p>Level 1 starts with a 54-word fictional abstract about a library app. The target is 35 words, and the required keywords are <em>library</em>, <em>reminder</em>, <em>overdue</em> and <em>students</em>.</p>
+<p>One strong shrink, at 29 words:</p>
+<blockquote>“Our library app sends a reminder before books become overdue. In a fictional pilot, students returned books sooner and staff spent less time chasing late items at the desk.”</blockquote>
+<p>That scores 50 for brevity (29 words, under the 35 target and above half of it) plus 50 for coverage (all four keywords kept) = <strong>100</strong>. Drop “overdue” while cutting and coverage falls to 38, for a total of 88 — still a clear, but the abstract lost its point.</p>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="limitsTitle">
+<h2 id="limitsTitle">Honest limits</h2>
+<ul>
+<li>The score counts words and keywords. It cannot judge whether the shrunken abstract still makes sense, reads well, or stays true to the original.</li>
+<li>Keyword matching is literal. A synonym, however elegant, scores as missing; stuffing keywords into a nonsense sentence scores as present.</li>
+<li>All three abstracts are fictional. Real abstracts carry methods, caveats and numbers that this game trains you to cut — in real work, some of those must stay.</li>
+<li>Scores live only in this tab. Reloading resets your best score.</li>
+</ul>
+</section>
+
+<section class="panel" aria-labelledby="nextTitle">
+<h2 id="nextTitle">Next tools to try</h2>
+<div class="next-grid">
+<a class="next-card" href="../prompt-golf/"><b>Prompt golf</b>Get the result you want from a prompt in as few characters as possible.</a>
+<a class="next-card" href="../tone-lock/"><b>Tone lock</b>Rewrite a message in a chosen tone without losing the facts.</a>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Privacy: this game runs locally in your browser. Nothing you type is sent anywhere, stored, or tracked.</p>
+<p><a href="../">&larr; Back to the cupboard</a></p>
+</footer>
+</div>
+
+<script>
+"use strict";
+var AbstractShrinker = (function () {
+  var LEVELS = [
+    {
+      name: "Level 1 · warm-up", target: 35,
+      keywords: ["library", "reminder", "overdue", "students"],
+      text: "In this paper, we present a novel and innovative library application that was designed and developed in order to send a timely reminder message to students before their borrowed books become overdue, with the overall aim and objective of reducing late returns and helping staff members spend less time chasing items at the desk."
+    },
+    {
+      name: "Level 2 · tighter", target: 30,
+      keywords: ["garden", "sensors", "water", "yield"],
+      text: "This study investigates and explores the use of low-cost soil sensors in a community garden setting, examining whether timely and data-informed watering decisions can reduce total water use over a growing season while maintaining or improving vegetable yield for local growers and volunteers."
+    },
+    {
+      name: "Level 3 · ruthless", target: 24,
+      keywords: ["ferry", "timetable", "delays", "passengers"],
+      text: "We describe a comprehensive redesign of the printed ferry timetable, developed through workshops with crew members and regular passengers, which aims to make delays, connections and alternative sailings substantially easier to understand at a glance, especially during disruption and poor weather conditions."
+    }
+  ];
+  function countWords(text) {
+    var words = String(text == null ? "" : text).trim().split(/\s+/).filter(function (w) {
+      return /[\p{L}\p{N}]/u.test(w);
+    });
+    return words.length;
+  }
+  function hasKeyword(text, keyword) {
+    var escaped = keyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp("(?<![\\p{L}\\p{N}])" + escaped + "(?![\\p{L}\\p{N}])", "iu").test(String(text == null ? "" : text));
+  }
+  function scoreAttempt(text, level) {
+    var words = countWords(text);
+    var found = level.keywords.filter(function (k) { return hasKeyword(text, k); });
+    var missing = level.keywords.filter(function (k) { return !hasKeyword(text, k); });
+    var brevity;
+    if (words === 0) brevity = 0;
+    else if (words > level.target) brevity = Math.max(0, 50 * (1 - (words - level.target) / level.target));
+    else if (words >= level.target / 2) brevity = 50;
+    else brevity = 50 * (words / (level.target / 2));
+    var coverage = level.keywords.length ? 50 * (found.length / level.keywords.length) : 50;
+    return {
+      words: words, target: level.target, found: found, missing: missing,
+      brevity: Math.round(brevity), coverage: Math.round(coverage),
+      total: Math.round(brevity) + Math.round(coverage)
+    };
+  }
+  function verdict(result) {
+    if (result.words === 0) return "Nothing to score yet — the abstract is empty.";
+    if (result.total >= 95) return "Round cleared with room to spare. That is a tight abstract.";
+    if (result.total >= 80) return "Round cleared. Short, and the keywords survived.";
+    if (result.missing.length && result.words > result.target) return "Not yet: over target and missing keywords. Cut filler, keep the load-bearing words.";
+    if (result.missing.length) return "Not yet: short enough, but a required keyword went missing.";
+    if (result.words > result.target) return "Not yet: every keyword kept, but still over the word target.";
+    return "Not yet: you cut past half the target. Some of that length was carrying meaning.";
+  }
+  return { LEVELS: LEVELS, countWords: countWords, hasKeyword: hasKeyword, scoreAttempt: scoreAttempt, verdict: verdict };
+})();
+if (typeof module !== "undefined" && module.exports) { module.exports = AbstractShrinker; }
+
+if (typeof document !== "undefined") {
+  (function () {
+    var levelIndex = 0, best = null, cleared = [false, false, false];
+    var draft = document.getElementById("draft");
+    var keywordList = document.getElementById("keywordList");
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (typeof text === "string") n.textContent = text;
+      return n;
+    }
+    function level() { return AbstractShrinker.LEVELS[levelIndex]; }
+    function refreshHint() {
+      var words = AbstractShrinker.countWords(draft.value);
+      var target = level().target;
+      document.getElementById("wordHint").textContent =
+        words + " words · target " + target + " or fewer" +
+        (words > target ? " · " + (words - target) + " over" : " · within target") + ".";
+      keywordList.replaceChildren();
+      level().keywords.forEach(function (keyword) {
+        var present = AbstractShrinker.hasKeyword(draft.value, keyword);
+        keywordList.appendChild(el("li", present ? "found" : "missing",
+          keyword + (present ? " · present" : " · missing")));
+      });
+    }
+    function loadLevel(index) {
+      levelIndex = index;
+      draft.value = level().text;
+      document.getElementById("levelBrief").textContent =
+        level().name + ": shrink this fictional abstract from " +
+        AbstractShrinker.countWords(level().text) + " words to " + level().target +
+        " or fewer, keeping every required keyword.";
+      var buttons = document.querySelectorAll(".levelBtn");
+      buttons.forEach(function (btn, i) { btn.setAttribute("aria-pressed", i === index ? "true" : "false"); });
+      document.getElementById("nextBtn").disabled = !(cleared[index] && index < AbstractShrinker.LEVELS.length - 1);
+      refreshHint();
+    }
+    document.querySelectorAll(".levelBtn").forEach(function (btn) {
+      btn.addEventListener("click", function () { loadLevel(Number(btn.getAttribute("data-level"))); });
+    });
+    draft.addEventListener("input", refreshHint);
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      loadLevel(levelIndex);
+      document.getElementById("liveResult").textContent = "Abstract reset to the bloated original. Shrink it again.";
+    });
+    document.getElementById("nextBtn").addEventListener("click", function () {
+      if (levelIndex < AbstractShrinker.LEVELS.length - 1) loadLevel(levelIndex + 1);
+    });
+    document.getElementById("scoreBtn").addEventListener("click", function () {
+      var result = AbstractShrinker.scoreAttempt(draft.value, level());
+      if (best === null || result.total > best) best = result.total;
+      if (result.total >= 80) cleared[levelIndex] = true;
+      document.getElementById("statTotal").textContent = String(result.total);
+      document.getElementById("statBrevity").textContent = String(result.brevity);
+      document.getElementById("statCoverage").textContent = String(result.coverage);
+      document.getElementById("statBest").textContent = String(best);
+      document.getElementById("meterFill").style.width = result.total + "%";
+      document.getElementById("meter").setAttribute("aria-label", "Score " + result.total + " out of 100");
+      document.getElementById("liveResult").textContent =
+        level().name + " scored " + result.total + " of 100: brevity " + result.brevity +
+        ", coverage " + result.coverage + ", at " + result.words + " words against a target of " +
+        result.target + ". " + AbstractShrinker.verdict(result) +
+        (result.missing.length ? " Missing: " + result.missing.join(", ") + "." : " All keywords present.");
+      document.getElementById("nextBtn").disabled = !(cleared[levelIndex] && levelIndex < AbstractShrinker.LEVELS.length - 1);
+      refreshHint();
+    });
+    loadLevel(0);
+  })();
+}
+</script>
+</body>
+</html>

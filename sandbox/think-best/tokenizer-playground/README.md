@@ -1,6 +1,6 @@
 # Tokenizer Playground
 
-public Think Best tool build, 26 Dec 2026. Local only — not published, not pushed anywhere.
+Published Dec 26, 2026.
 
 ## What it is
 

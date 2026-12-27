@@ -1,15 +1,14 @@
 # Changelog Truth Checker (Tool 39)
 
-public Think Best tool build — 2026-12-26 15:28 PST (America/Los_Angeles).
+ThinkMax Think Best tool — 2026-12-26 15:28 PST (America/Los_Angeles).
 Supersedes: nothing (first build). Changed: initial version, including a
 worked fictional example and in-page self-tests.
 
-Status: PRIVATE. Not published. No index edit, no GitHub writes. Identity
-gate and owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets). Paste changelog
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets). Paste changelog
 entries (one per line; bullets and markdown headings handled) and a commit
 list (one subject per line; `git log --oneline` hashes and `feat:`-style
 prefixes understood). It:
@@ -52,7 +51,7 @@ commits covered, the missing one being a legacy XML API removal.
 ## Safety, privacy, accessibility
 
 - Strict CSP meta (`default-src 'none'`, inline script/style only,
-  connect/img/font/media/object/frame/form-action/base-uri all `'none'`),
+  connect/media/object/frame/form-action/base-uri `'none'`, font `data:` for the shared site fonts),
   referrer `no-referrer`, skip link, breadcrumb, share meta pointing at
   the future sandbox URL (not live; nothing published).
 - No network, storage, tracking, or accounts. Clipboard written only on

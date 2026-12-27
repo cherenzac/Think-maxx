@@ -1,15 +1,14 @@
-# Citation Auditor — Think Best (Tool 37, public Think Best tool)
+# Citation Auditor — Think Best (Tool 37, private local draft)
 
 - **Date:** 2026-12-26 15:29 PST (America/Los_Angeles)
 - **Supersedes:** nothing — first local draft of this tool
-- **What changed:** initial build, public Think Best toolly. No index edit, no GitHub
+- **What changed:** initial build, staged privately. No index edit, no GitHub
   writes, nothing published.
 - **Files:** `index.html` (the whole tool, single file) and this `README.md`
 - **Planned public path (not live):**
   `https://cherenzac.github.io/Think-maxx/sandbox/think-best/citation-auditor/`
 
-Status: PRIVATE. Identity gate and owner review must pass before anything
-here goes public.
+Status: published Dec 26, 2026.
 
 ## What it does
 
@@ -72,7 +71,7 @@ styles, 2 format variants, 2 incomplete citations, 1 uncited claim,
 
 ## Safety and privacy
 
-- Single file, zero external resources: no external scripts, styles, fonts,
+- Single file, no external scripts or images (shared site font stylesheet only),
   images, or network calls. The only absolute URLs are the canonical/share
   meta tags for the planned public path.
 - Strict CSP meta: `default-src 'none'` with only inline script/style

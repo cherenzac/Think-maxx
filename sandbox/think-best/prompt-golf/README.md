@@ -1,14 +1,13 @@
 # Prompt Golf
 
-public Think Best tool build — 2026-12-26 America/Los_Angeles (PT).
+ThinkMax Think Best tool — 2026-12-26 America/Los_Angeles (PT).
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file game (`index.html`, zero external assets) with 6 rounds. Each
+A single-file game (`index.html`, shared site font stylesheet only, no other external assets) with 6 rounds. Each
 round shows a bloated fictional prompt and a par character budget; the player
 rewrites it shorter while keeping five required elements (goal, audience,
 format, constraint, example), detected by keywords shown in a checklist.

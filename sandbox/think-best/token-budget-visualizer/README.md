@@ -1,14 +1,13 @@
 # Token Budget Visualizer
 
-public Think Best tool build — 2026-12-26 13:42 America/Los_Angeles.
+ThinkMax Think Best tool — 2026-12-26 13:42 America/Los_Angeles.
 Supersedes: nothing (first build). Changed: initial version.
 
-Status: PRIVATE. Not published. No GitHub writes were made. Identity gate and
-owner review must pass before anything here goes public.
+Status: published Dec 26, 2026.
 
 ## What it is
 
-A single-file tool (`index.html`, zero external assets) that shows how a
+A single-file tool (`index.html`, shared site font stylesheet only, no other external assets) that shows how a
 context window budget is spent: system prompt, history, retrieved docs,
 tools, and output reserve, as a stacked bar against the window size.
 Sliders and typed inputs stay in sync; overflow is flagged with a limit
