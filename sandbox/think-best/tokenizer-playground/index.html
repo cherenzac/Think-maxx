@@ -55,10 +55,10 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif}
   .wrap{width:min(1120px,100% - 32px);margin:0 auto;padding:28px 0 48px}
   header{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
-  .eyebrow{margin:0 0 6px;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+  .eyebrow{margin:0 0 6px;color:var(--muted);font-size:.82rem;font-weight:700;letter-spacing:.01em;}
   h1{margin:0;font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
   .lede{max-width:68ch;margin:12px 0 0;color:var(--muted);font-size:1.06rem}
   .badge{display:inline-block;margin-top:14px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-weight:700;font-size:.9rem}
@@ -138,8 +138,8 @@
  background:#0e5a63;z-index:-1}
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
-.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
- text-transform:uppercase;color:#fffaf0}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.01em;
+ color:#fffaf0}
 .tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
  letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
 .tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
@@ -176,8 +176,8 @@
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
  transition:transform .2s ease,box-shadow .2s ease}
 .tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
-.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
- text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.01em;
+ color:#fffaf0;margin-bottom:.45rem}
 .tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
 .tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
 .tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
@@ -218,7 +218,13 @@ a,button{transition:background-color .15s ease,color .15s ease}
 main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
 </style>
-</head>
+<style>/* human reading type, Dec 26 2026 */
+body{font-size:1.0625rem;line-height:1.62;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
+p,li{max-width:68ch}
+.kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
+button,input,select,textarea{font:inherit}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
@@ -233,7 +239,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
-<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Code &amp; Tools</p>
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.01em;color:#f3d9a4">Tool &middot; Code &amp; Tools</p>
 <h1 class="tm-hero-title">Tokenizer playground</h1>
 <p class="tm-promise">Client-side playground that approximates how text breaks into tokens and what those tokens might cost.</p>
 <p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>

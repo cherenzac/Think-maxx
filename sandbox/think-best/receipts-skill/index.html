@@ -42,7 +42,7 @@ html{scroll-behavior:smooth}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 "Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif}
 a{color:var(--green);text-underline-offset:.18em}
 a:hover{color:var(--rust)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
@@ -50,8 +50,8 @@ a:hover{color:var(--rust)}
 .skip{position:absolute;left:-9999px;top:0;background:var(--paper2);color:var(--ink);padding:.6rem 1rem;z-index:10}
 .skip:focus{left:.5rem;top:.5rem}
 header.mast{border-bottom:3px double var(--rule);padding:2.2rem 0 1.4rem}
-.kicker{font:700 .78rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rust);margin:0 0 .7rem}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;margin:0}
+.kicker{font:700 .78rem/1.4 Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;letter-spacing:.01em;color:var(--rust);margin:0 0 .7rem}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;line-height:1.12;margin:0}
 h1{font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.02em}
 h2{font-size:clamp(1.55rem,3.5vw,2.15rem);margin-bottom:.6rem}
 h3{font-size:1.18rem;margin-bottom:.35rem}
@@ -69,9 +69,9 @@ section{padding:2.2rem 0 0}
 ul,ol{padding-left:1.3rem}
 li{margin:.35rem 0}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--green-bg);padding:.05em .3em;border-radius:3px}
-label{display:block;font:700 .85rem/1.4 system-ui,sans-serif;letter-spacing:.04em;margin:1.1rem 0 .35rem}
+label{display:block;font:700 .85rem/1.4 system-ui,sans-serif;letter-spacing:.02em;margin:1.1rem 0 .35rem}
 .hint{font-size:.9rem;color:var(--muted);margin:0 0 .4rem}
-textarea,input[type="text"]{width:100%;background:var(--paper2);color:var(--ink);border:1px solid var(--rule);padding:.7rem .8rem;font:400 1rem/1.55 Georgia,serif;border-radius:2px}
+textarea,input[type="text"]{width:100%;background:var(--paper2);color:var(--ink);border:1px solid var(--rule);padding:.7rem .8rem;font:400 1rem/1.55 "Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;border-radius:2px}
 textarea{min-height:5.5rem;resize:vertical}
 .btnrow{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
 button{font:700 .95rem/1.4 system-ui,sans-serif;padding:.65rem 1.1rem;border-radius:2px;cursor:pointer;border:1px solid var(--green);background:var(--green);color:#fffdf7}
@@ -81,14 +81,14 @@ button:hover{border-color:var(--rust)}
 .receipt{border:1px solid var(--rule);border-left:1px solid var(--border,#d8cfc0);background:var(--paper2);padding:1.2rem;margin-top:1.4rem}
 .receipt.cited{border-left-color:var(--green)}
 .receipt h3{font-size:1.4rem}
-.verdict{font:800 .8rem/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.verdict{font:800 .8rem/1.4 system-ui,sans-serif;letter-spacing:.01em;}
 .verdict.ok{color:var(--green)}
 .verdict.bad{color:var(--rust)}
 .receipt pre{white-space:pre-wrap;word-break:break-word;font:400 .95rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--paper);border:1px dashed var(--rule);padding:.9rem;margin:1rem 0 0}
 table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.98rem}
-caption{text-align:left;font:700 .85rem/1.4 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--rust);padding-bottom:.5rem}
+caption{text-align:left;font:700 .85rem/1.4 system-ui,sans-serif;letter-spacing:.02em;color:var(--rust);padding-bottom:.5rem}
 th,td{border-top:1px solid var(--rule);padding:.7rem .6rem;text-align:left;vertical-align:top}
-th{font:700 .82rem/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+th{font:700 .82rem/1.4 system-ui,sans-serif;letter-spacing:.02em;}
 .note{background:var(--rust-bg);border:1px solid var(--rule);padding:1rem 1.1rem;margin-top:1rem}
 .note p{margin:0}
 .small{font-size:.92rem;color:var(--muted)}
@@ -113,8 +113,8 @@ footer{border-top:3px double var(--rule);margin-top:3rem;padding-top:1.2rem;colo
  background:#0e5a63;z-index:-1}
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
-.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
- text-transform:uppercase;color:#fffaf0}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.01em;
+ color:#fffaf0}
 .tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
  letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
 .tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
@@ -151,8 +151,8 @@ footer{border-top:3px double var(--rule);margin-top:3rem;padding-top:1.2rem;colo
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
  transition:transform .2s ease,box-shadow .2s ease}
 .tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
-.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
- text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.01em;
+ color:#fffaf0;margin-bottom:.45rem}
 .tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
 .tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
 .tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
@@ -193,7 +193,13 @@ a,button{transition:background-color .15s ease,color .15s ease}
 main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
 </style>
-</head>
+<style>/* human reading type, Dec 26 2026 */
+body{font-size:1.0625rem;line-height:1.62;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
+p,li{max-width:68ch}
+.kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
+button,input,select,textarea{font:inherit}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
@@ -208,7 +214,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
-<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Template &middot; Trust &amp; Safety</p>
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.01em;color:#f3d9a4">Template &middot; Trust &amp; Safety</p>
 <h1 class="tm-hero-title">Receipts</h1>
 <p class="tm-promise">Cite-or-flag-unverified workflow with an interactive claim checker demo.</p>
 <p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>

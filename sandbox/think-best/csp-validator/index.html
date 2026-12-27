@@ -54,12 +54,12 @@
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0; background:var(--paper); color:var(--ink);
-    font-family:Georgia,"Times New Roman",Times,serif;
+    font-family:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;
     font-size:17px; line-height:1.55;
   }
   .wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
   header{border-bottom:3px double var(--border);padding:12px 0 18px;margin-bottom:20px}
-  .kicker{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700;margin:0 0 6px}
+  .kicker{font-size:.82rem;letter-spacing:.01em;color:var(--green);font-weight:700;margin:0 0 6px}
   h1{font-size:2rem;line-height:1.15;margin:0 0 8px;color:var(--rust-strong);font-weight:700}
   h2{font-size:1.3rem;line-height:1.25;margin:0 0 10px;color:var(--rust-strong)}
   h3{font-size:1.05rem;margin:18px 0 8px;color:var(--green-strong)}
@@ -108,7 +108,7 @@
   .score-label{font-weight:700;color:var(--green-strong);margin-top:6px}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;flex:1 1 320px;margin:0}
   .stats div{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface)}
-  .stats dt{font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stats dt{font-size:.82rem;letter-spacing:.02em;color:var(--muted);font-weight:700}
   .stats dd{margin:2px 0 0;font-size:1.35rem;font-weight:700}
   ol.findings{list-style:none;margin:0;padding:0}
   ol.findings li{
@@ -118,7 +118,7 @@
   .finding-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
   .badge{
     display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;
-    font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.5;
+    font-weight:700;letter-spacing:.02em;line-height:1.5;
   }
   .badge-critical{background:var(--crit-bg);color:var(--crit-ink)}
   .badge-high{background:var(--high-bg);color:var(--high-ink)}
@@ -171,8 +171,8 @@
  background:#0e5a63;z-index:-1}
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
-.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
- text-transform:uppercase;color:#fffaf0}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.01em;
+ color:#fffaf0}
 .tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
  letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
 .tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
@@ -209,8 +209,8 @@
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
  transition:transform .2s ease,box-shadow .2s ease}
 .tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
-.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
- text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.01em;
+ color:#fffaf0;margin-bottom:.45rem}
 .tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
 .tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
 .tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
@@ -251,7 +251,13 @@ a,button{transition:background-color .15s ease,color .15s ease}
 main :is(.card,[class*="card"]):hover{transform:none}
 .kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
 </style>
-</head>
+<style>/* human reading type, Dec 26 2026 */
+body{font-size:1.0625rem;line-height:1.62;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
+p,li{max-width:68ch}
+.kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
+button,input,select,textarea{font:inherit}
+</style></head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="wrap">
@@ -266,7 +272,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
-<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f3d9a4">Tool &middot; Code &amp; Tools</p>
+<p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.01em;color:#f3d9a4">Tool &middot; Code &amp; Tools</p>
 <h1 class="tm-hero-title">CSP / Zero-Asset Validator</h1>
 <p class="tm-promise">Paste HTML and get a score, line-referenced findings, and a suggested strict Content Security Policy.</p>
 <p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
@@ -412,7 +418,7 @@ main :is(.card,[class*="card"]):hover{transform:none}
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'">',
     '<title>Fictional Clean Page</title>',
-    '<style>body{font-family:Georgia,serif;background:#fdf8ee;color:#2a1f16}</style>',
+    '<style>body{font-family:"Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;background:#fdf8ee;color:#2a1f16}</style>',
     '</head>',
     '<body>',
     '<h1>A quiet page</h1>',
