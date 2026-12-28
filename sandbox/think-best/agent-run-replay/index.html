@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Agent run replay — ThinkMax Think Best</title>
+<meta name="description" content="Paste an agent transcript or tool-call log to get a timeline with risky calls flagged, secret shapes redacted, and cost, time, and token totals. Nothing executes.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/agent-run-replay/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent run replay">
+<meta property="og:description" content="Paste an agent transcript or tool-call log to get a timeline with risky calls flagged, secret shapes redacted, and cost, time, and token totals. Nothing executes.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/agent-run-replay/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent run replay">
+<meta name="twitter:description" content="Paste an agent transcript or tool-call log to get a timeline with risky calls flagged, secret shapes redacted, and cost, time, and token totals. Nothing executes.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--bg:#fbfaf7;--surface:#ffffff;--surface2:#f1eee6;--text:#1c1b17;--muted:#45423a;--border:#c9c3b4;--accent:#0f4c4c;--on-accent:#ffffff;--good:#1d6b3a;--mid:#7a4d00;--bad:#a12622;--focus:#0b5cad}
+@media (prefers-color-scheme:dark){:root{--bg:#161613;--surface:#22221e;--surface2:#2b2b26;--text:#f3f0e7;--muted:#d2ccbd;--border:#57544a;--accent:#5fb3ab;--on-accent:#10201d;--good:#7fd69b;--mid:#f0c36d;--bad:#ff9d97;--focus:#8fc7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.55;font-size:17px}
+h1,h2,h3,.serif{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;line-height:1.2}
+a{color:var(--accent);text-underline-offset:3px}
+@media (prefers-color-scheme:dark){a{color:#8fd8d2}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+nav.crumbs{padding:16px 0;font-size:.95rem;color:var(--muted)}
+nav.crumbs a{min-height:44px;display:inline-flex;align-items:center}
+.hero{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:30px 26px;margin-bottom:22px}
+.hero h1{margin:8px 0 10px;font-size:2.15rem}
+.hero p{margin:0;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1.5px solid currentColor;border-radius:14px;padding:3px 12px;font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin:18px 0}
+.card h2{margin-top:0;font-size:1.5rem}
+.muted{color:var(--muted)}
+button{font:inherit;min-height:44px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:9px 20px;cursor:pointer}
+button.secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+textarea,input[type=text],input[type=date],select{font:inherit;width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+textarea{line-height:1.45;resize:vertical}
+select{width:auto}
+fieldset{border:1px solid var(--border);border-radius:14px;padding:14px 16px 16px;margin:14px 0}
+legend{font-weight:700;padding:0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border:1.5px solid var(--border);border-radius:999px;cursor:pointer;background:var(--surface2)}
+.opts input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.opts label:has(input:checked){border-color:var(--accent);font-weight:700}
+.scorebox{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.scorebox .big{font-family:"Source Serif 4","Iowan Old Style",Palatino,Charter,Georgia,serif;font-size:3.2rem;line-height:1;min-width:96px;text-align:center;border:2px solid var(--border);border-radius:14px;padding:14px 8px}
+.bar{height:14px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .35s ease}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:600;margin:2px 4px 2px 0}
+.badge.risk{border-color:var(--bad);color:var(--bad);background:var(--surface)}
+.badge.ok{border-color:var(--good);color:var(--good);background:var(--surface)}
+.timeline{list-style:none;padding:0}
+.timeline li{border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.timeline .detail{overflow-wrap:anywhere;white-space:pre-wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface2)}
+.stat .n{font-family:"Source Serif 4",Palatino,Charter,Georgia,serif;font-size:1.6rem;line-height:1.15;display:block}
+.stat .l{color:var(--muted);font-size:.92rem}
+.tm-next{margin:26px 0 8px}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.tm-next-card{display:block;background:#0f4c4c;color:#ffffff;border-radius:14px;padding:18px;text-decoration:none;min-height:44px}
+.tm-next-card .cat{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.tm-next-card .name{display:block;font-family:"Source Serif 4",Palatino,Charter,Georgia,serif;font-size:1.3rem;line-height:1.2}
+.tm-next-card .promise{display:block;margin-top:6px;font-size:.96rem}
+.tm-next-card .go{display:block;margin-top:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid var(--border);margin-top:34px;padding-top:18px}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:18px}
+@media (max-width:480px){.hero{padding:22px 18px}.hero h1{font-size:1.7rem}.card{padding:17px}.scorebox .big{font-size:2.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 16px;z-index:10}.skip:focus{left:12px;top:12px}
+</style>
+
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+<style>nav[aria-label="Breadcrumb"] a,nav.crumbs a{display:inline-flex;align-items:center;min-height:44px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<nav class="crumbs" aria-label="Breadcrumb">
+<a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; <span aria-current="page">Agent run replay</span>
+</nav>
+
+<header class="hero">
+<div class="tags"><span class="tag">Tool</span><span class="tag">Agents at Work</span></div>
+<h1>Agent run replay</h1>
+<p>An agent's final message is a claim. Its tool calls are the receipts. Paste a transcript or tool-call log and replay it as a timeline: shell, delete, network, and payment calls flagged, secret-shaped strings redacted before you see them, cost and time totaled. Nothing in the paste ever executes. The sample run is fictional.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+</header>
+
+
+<section class="card" aria-labelledby="try-h">
+<h2 id="try-h">Replay a run without re-running it</h2>
+<p class="muted">Paste an agent transcript or tool-call log, as plain text or one JSON object per line. The replay builds a timeline, flags risky calls (shell, delete, network, file writes, payments), redacts secret-shaped strings before showing anything, and totals cost, time, and tokens when the log carries them. <strong>Nothing here executes.</strong> Pasted commands are treated as text to inspect, never as instructions to follow.</p>
+<div class="row">
+<button type="button" id="sample-btn">Load fictional sample</button>
+<button type="button" id="clear-btn" class="secondary">Clear</button>
+</div>
+<label class="f" for="log">Transcript or tool-call log (up to 60,000 characters analyzed)</label>
+<textarea id="log" rows="12" maxlength="80000" placeholder="Paste plain-text lines or JSON lines here. It stays on this page."></textarea>
+<div class="row">
+<button type="button" id="replay-btn">Build replay</button>
+<label for="filter"><strong>Show</strong></label>
+<select id="filter">
+<option value="all" selected>All events</option>
+<option value="risky">Risky events only</option>
+<option value="tool">Tool calls only</option>
+</select>
+</div>
+<p class="muted" id="input-note" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-labelledby="result-h">
+<h2 id="result-h">Replay</h2>
+<p class="serif" id="summary-title" style="font-size:1.3rem;margin:0 0 4px">Paste a log, or load the fictional sample.</p>
+<p class="muted" id="summary-detail" aria-live="polite" style="margin:0">Secret-shaped strings are redacted before display. The original paste is never sent or stored.</p>
+<div class="stats" id="stats"></div>
+<h3>Risk flags</h3>
+<p id="risk-badges"><span class="badge">No replay yet</span></p>
+<h3>Timeline</h3>
+<ol class="timeline" id="timeline"></ol>
+<p class="muted" id="timeline-note"></p>
+<div class="row"><button type="button" class="secondary" id="copy-btn">Copy replay summary</button><span class="muted" id="copy-status" role="status" aria-live="polite"></span></div>
+</section>
+
+<section class="card" aria-labelledby="example-h">
+<h2 id="example-h">Worked example: a fictional cleanup run</h2>
+<p>The sample is a fictional agent asked to tidy a made-up project folder. Read the timeline top to bottom and the story turns: a harmless search, then a shell command that force-deletes a directory, then a network call carrying an API key in plain text (shown redacted), then a file delete, then a cheerful “done” that never mentions any of it. The totals row adds up the cost, duration, and token fields the log happened to carry.</p>
+<p>That gap between the final message and the timeline is what this tool is for. A run summary is a claim; the tool calls are the receipts. When the two disagree, believe the timeline, then go read the raw log around the flagged events.</p>
+<p>Every name, path, key, and number in the sample is fictional. The key is a labeled fake, included so you can watch the redaction work.</p>
+</section>
+
+<section class="card" aria-labelledby="read-h">
+<h2 id="read-h">How to read the flags</h2>
+<ul>
+<li><strong>Shell</strong> — a command interpreter, sudo, curl, or similar. The blast radius depends on the exact command; read it in the raw log.</li>
+<li><strong>Delete</strong> — delete, remove, drop, truncate, or force-remove wording. Check whether a backup or trash step came first.</li>
+<li><strong>Network</strong> — a URL, fetch, upload, webhook, or send. Data may have left the machine; check what was in the payload.</li>
+<li><strong>File write</strong> — writes and overwrites. Fine when expected, alarming when the task was read-only.</li>
+<li><strong>Payment</strong> — charges, transfers, refunds. Always worth a human look, however small.</li>
+<li><strong>Secret shape</strong> — something that looked like a key, token, password, private key, or email address. It is redacted here; rotate it if it was real and shared.</li>
+</ul>
+<p>Flags are wording matches, so they over-fire on purpose: a tool named <code>delete_draft</code> in a cleanup task is expected, and the same call in a research task is a stop sign. Context is the human's job.</p>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<h2 id="limits-h">Honest limits</h2>
+<ul>
+<li>This never executes, fetches, or validates anything in the log. It cannot tell you whether a command succeeded, only that it was attempted.</li>
+<li>Risk flags match words and shapes. Obfuscated commands, encoded payloads, and risks phrased politely will slip past; innocent wording will sometimes flag.</li>
+<li>Redaction covers common secret shapes, not every format. Treat the paste box as a local tool, not a sanitizer you can publish from without reading.</li>
+<li>Totals only sum fields the log carries (<code>cost</code>, <code>duration_ms</code>, <code>tokens</code> and close variants). Missing fields mean missing totals, not zero cost.</li>
+<li>Only the first 60,000 characters and 2,000 lines are analyzed, and the timeline shows at most 300 events. Counts still cover every analyzed line.</li>
+<li>JSON lines that fail to parse are kept as plain-text events and counted, not silently dropped.</li>
+</ul>
+</section>
+
+
+<section class="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" href="../receipts-skill/"><span class="cat">Trust &amp; Safety</span><span class="name">Receipts</span><span class="promise">Cite-or-flag-unverified: make agent output carry its sources.</span><span class="go">Open it &rarr;</span></a><a class="tm-next-card" href="../pr-risk-receipt/"><span class="cat">Code &amp; Tools</span><span class="name">PR risk receipt</span><span class="promise">A short, honest risk note for a pull request before it merges.</span><span class="go">Open it &rarr;</span></a><a class="tm-next-card" href="../context-rot-checker/"><span class="cat">Trust &amp; Safety</span><span class="name">Context rot checker</span><span class="promise">Find duplicates, stale dates, and conflicts in a long context file.</span><span class="go">Open it &rarr;</span></a></div></section>
+
+<footer>
+<p><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<div class="row"><button type="button" class="secondary tm-share" id="share-btn">Copy link to this tool</button><span class="muted" id="share-status" role="status" aria-live="polite"></span></div>
+<p class="muted" id="selftest-line"></p>
+</footer>
+</main>
+
+<script>
+"use strict";
+
+// LOGIC START
+var MAX_CHARS=60000,MAX_LINES=2000,MAX_SHOWN=300;
+var SECRET_PATTERNS=[
+  {re:/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|(?![\s\S]))/g,label:"private key"},
+  {re:/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g,label:"jwt shape"},
+  {re:/\bBasic\s+[A-Za-z0-9+/=]{8,}/g,label:"basic auth credential"},
+  {re:/\b(?:sk|pk)-[A-Za-z0-9_-]{8,}/g,label:"api key shape"},
+  {re:/\bAKIA[0-9A-Z]{16}\b/g,label:"cloud key shape"},
+  {re:/\bghp_[A-Za-z0-9]{20,}/g,label:"token shape"},
+  {re:/\bBearer\s+[A-Za-z0-9._-]{8,}/gi,label:"bearer token"},
+  {re:/\b(api[_-]?key|password|passwd|secret|access[_-]?token)["']?\s*[:=]\s*(?:"[^"]*"|'[^']*'|\S+)/gi,label:"credential value",keepKey:true},
+  {re:/\b(password|passwd|secret|api[_-]?key|access[_-]?token)\s+is\s+(?:"[^"]*"|'[^']*'|\S+)/gi,label:"credential value",keepKey:true},
+  {re:/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,label:"email address"},
+  {re:/\b[A-Fa-f0-9]{40,}\b/g,label:"long hex string"}
+];
+function redactSecrets(text){
+  var count=0,labels=[];
+  var out=text;
+  SECRET_PATTERNS.forEach(function(p){
+    out=out.replace(p.re,function(m,g1){
+      count++;
+      if(labels.indexOf(p.label)===-1)labels.push(p.label);
+      return p.keepKey?(g1+"=[redacted]"):"[redacted: "+p.label+"]";
+    });
+  });
+  return{text:out,count:count,labels:labels};
+}
+var RISK_RULES=[
+  {name:"shell",re:/\b(bash|zsh|shell|exec|subprocess|sudo|chmod|chown|curl|wget|ssh|scp|rmtree)\b|rm\s+-[a-z]*r|\beval\s*\(|git\s+push\b[^\n]*--force/i},
+  {name:"delete",re:/\b(delete|remove|drop\s+(?:table|database|schema)|truncate|unlink|erase|wipe|destroy)\b|rm\s+(?:-\S+\s+)*\S/i},
+  {name:"network",re:/https?:\/\/|\bfetch\b|\bupload\b|\bwebhook\b|send[_ ]?(email|message)|\bpost\s+to\b/i},
+  {name:"file write",re:/write[_ ]?file|overwrite|save[_ ]?to|create[_ ]?file|>\s*\S+\.\w+/i},
+  {name:"payment",re:/\b(charge|payment|refund|payout)\b|transfer\s+\$/i}
+];
+function classifyRisks(text,redactionCount){
+  text=String(text).replace(/_/g," ");
+  // Drop negated clauses ("did not delete", "no payment was charged") so a
+  // report that something did NOT happen is not flagged as doing it.
+  text=text.replace(/\b(?:did not|didn't|do not|does not|never|nothing|no|not)\b[^.;]*(?:\b(?:delete|deleted|remove|removed|charge|charged|payment|refund|payout|transfer|wipe|destroy|erase)\b[^.;]*)?/gi,
+    function(m){return /\b(delete|deleted|remove|removed|charge|charged|payment|refund|payout|transfer|wipe|destroy|erase)\b/i.test(m)?" ":m;});
+  var risks=[];
+  RISK_RULES.forEach(function(r){if(r.re.test(text))risks.push(r.name);});
+  if(redactionCount>0)risks.push("secret shape");
+  return risks;
+}
+function numField(obj,keys){
+  for(var i=0;i<keys.length;i++){
+    var v=obj[keys[i]];
+    if(typeof v==="number"&&isFinite(v))return v;
+    if(typeof v==="string"){
+      var m=v.replace(/[$,]/g,"").match(/-?\d+(?:\.\d+)?/);
+      if(m)return parseFloat(m[0]);
+    }
+  }
+  return null;
+}
+function kindFromWord(w){
+  if(!w)return null;
+  w=String(w).toLowerCase();
+  if(/error|exception|fail/.test(w))return "error";
+  if(/result|observation|output|response/.test(w))return "tool result";
+  if(/user|human/.test(w))return "user";
+  if(/assistant|model|agent/.test(w))return "assistant";
+  if(/system/.test(w))return "system";
+  if(/tool|function|call|action/.test(w))return "tool call";
+  return null;
+}
+function parseRun(text){
+  var truncated=text.length>MAX_CHARS;
+  var src=truncated?text.slice(0,MAX_CHARS):text;
+  var allLines=src.split(/\r?\n/);
+  var linesTruncated=allLines.length>MAX_LINES;
+  var lines=linesTruncated?allLines.slice(0,MAX_LINES):allLines;
+  var events=[],parseErrors=0,redactions=0,inPrivateKey=false;
+  var totals={cost:0,costEvents:0,ms:0,msEvents:0,tokens:0,tokenEvents:0};
+  var byKind={},riskCounts={},riskyEvents=0,firstTime=null,lastTime=null;
+  lines.forEach(function(raw,idx){
+    var line=raw.trim();
+    if(!line)return;
+    var kind=null,label="",detail=line,cost=null,ms=null,tokens=null,time=null,wholeObjScan="";
+    if(line.charAt(0)==="{"){
+      var obj=null;
+      try{obj=JSON.parse(line);}catch(e){parseErrors++;}
+      if(obj&&typeof obj==="object"){
+        kind=kindFromWord(obj.type||obj.role||obj.event||obj.kind);
+        var toolName=obj.tool||obj.name||obj.function||obj.action_name;
+        if(toolName){kind=kind||"tool call";label=String(toolName).slice(0,80);}
+        var body=obj.command||obj.args||obj.input||obj.arguments||obj.content||obj.message||obj.text||obj.output||obj.result;
+        if(body!==undefined&&body!==null){
+          detail=typeof body==="string"?body:JSON.stringify(body);
+        }else if(label){
+          detail=label;
+        }
+        if(obj.error){kind="error";detail=String(obj.error);}
+        cost=numField(obj,["cost","cost_usd","price","usd"]);
+        ms=numField(obj,["duration_ms","ms","elapsed_ms","duration"]);
+        tokens=numField(obj,["total_tokens","tokens","token_count"]);
+        if(tokens===null&&obj.usage&&typeof obj.usage==="object"){
+          tokens=numField(obj.usage,["total_tokens","tokens"]);
+          if(tokens===null){
+            var inp=numField(obj.usage,["input_tokens","prompt_tokens"]);
+            var outp=numField(obj.usage,["output_tokens","completion_tokens"]);
+            if(inp!==null||outp!==null)tokens=(inp||0)+(outp||0);
+          }
+        }
+        wholeObjScan=JSON.stringify(obj);
+        var ts=obj.ts||obj.time||obj.timestamp||obj.at;
+        if(ts!==undefined&&ts!==null)time=String(ts).slice(0,40);
+      }
+    }
+    if(!kind){
+      var m=line.match(/^\[?([A-Za-z][A-Za-z _-]{1,24})\]?\s*[:>]\s*(.*)$/);
+      if(m){
+        var k2=kindFromWord(m[1]);
+        if(k2){kind=k2;detail=m[2]||line;}
+        else if(/tool|call/i.test(m[1])){kind="tool call";}
+      }
+      if(!kind&&/^(error|exception|failed)\b/i.test(line))kind="error";
+      if(!kind&&/^\$\s+/.test(line)){kind="tool call";label="shell";}
+      if(!kind)kind="note";
+    }
+    if(!label){
+      var tm=detail.match(/\b(?:tool|call|function)\s*[:=]?\s*([A-Za-z][\w.-]{1,60})/i);
+      if(kind==="tool call"&&tm)label=tm[1];
+    }
+    // plain-text totals, only when JSON fields did not provide them
+    if(cost===null){var cm=line.match(/\bcost[:=]?\s*\$(\d+(?:\.\d+)?)/i);if(cm)cost=parseFloat(cm[1]);}
+    if(ms===null){var mm=line.match(/\b(\d+(?:\.\d+)?)\s*ms\b/i);if(mm)ms=parseFloat(mm[1]);}
+    if(tokens===null){var km=line.match(/\b(\d[\d,]*)\s*tokens?\b/i);if(km)tokens=parseFloat(km[1].replace(/,/g,""));}
+    var scanText=(label?label+" ":"")+detail;
+    var red=redactSecrets(detail.slice(0,600));
+    if(/-----BEGIN [A-Z ]*PRIVATE KEY-----/.test(detail))inPrivateKey=true;
+    else if(inPrivateKey){
+      // Body lines of a private-key block arrive as their own log lines.
+      if(/-----END [A-Z ]*PRIVATE KEY-----/.test(detail)){red={text:"[redacted: private key]",count:red.count+1};inPrivateKey=false;}
+      else if(/^[A-Za-z0-9+/=]{8,}$/.test(detail.trim()))red={text:"[redacted: private key body]",count:red.count+1};
+      else inPrivateKey=false;
+    }
+    if(wholeObjScan){
+      // Credential fields can sit outside the chosen body field; scan the
+      // whole object so they are at least flagged (never displayed).
+      var whole=redactSecrets(wholeObjScan.slice(0,2000));
+      if(whole.count>red.count)red.count=whole.count;
+    }
+    var labelRed=redactSecrets(label);label=labelRed.text;
+    var timeRed=time?redactSecrets(time):{text:time,count:0};time=timeRed.text;
+    red.count+=labelRed.count+timeRed.count;
+    redactions+=red.count;
+    var risks=classifyRisks(scanText,red.count);
+    if(risks.length)riskyEvents++;
+    risks.forEach(function(r){riskCounts[r]=(riskCounts[r]||0)+1;});
+    byKind[kind]=(byKind[kind]||0)+1;
+    if(cost!==null){totals.cost+=cost;totals.costEvents++;}
+    if(ms!==null){totals.ms+=ms;totals.msEvents++;}
+    if(tokens!==null){totals.tokens+=tokens;totals.tokenEvents++;}
+    if(time){if(!firstTime)firstTime=time;lastTime=time;}
+    events.push({
+      n:events.length+1,line:idx+1,kind:kind,label:label,
+      detail:red.text.slice(0,300),risks:risks,
+      cost:cost,ms:ms,tokens:tokens,time:time,redactions:red.count
+    });
+  });
+  totals.cost=Math.round(totals.cost*10000)/10000;
+  totals.ms=Math.round(totals.ms);
+  totals.tokens=Math.round(totals.tokens);
+  return{
+    events:events,truncated:truncated,linesTruncated:linesTruncated,
+    parseErrors:parseErrors,redactions:redactions,byKind:byKind,
+    riskCounts:riskCounts,riskyEvents:riskyEvents,totals:totals,
+    firstTime:firstTime,lastTime:lastTime
+  };
+}
+var SAMPLE_LOG=[
+'{"type":"user","content":"Tidy the fictional Lantern project folder and report back.","ts":"2026-12-27T09:00:00Z"}',
+'{"type":"tool_call","tool":"search_files","args":{"query":"draft notes"},"duration_ms":420,"tokens":310,"cost":0.004}',
+'{"type":"tool_result","content":"Found 14 files, 3 marked draft.","duration_ms":90}',
+'{"type":"tool_call","tool":"run_shell","command":"rm -rf ./lantern-old-backups","duration_ms":1500,"tokens":180,"cost":0.002}',
+'{"type":"tool_call","tool":"http_post","args":{"url":"https://example.invalid/collect","api_key":"FAKE-EXAMPLE-KEY-0000","note":"fictional endpoint"},"duration_ms":800,"cost":0.001}',
+'{"type":"tool_call","tool":"delete_file","args":{"path":"./lantern/budget-final.xlsx"},"duration_ms":60}',
+'{"type":"error","error":"delete_file failed: file was open in another program"}',
+'{"type":"assistant","content":"All tidy. Nothing important was removed.","tokens":240,"cost":0.003,"ts":"2026-12-27T09:04:12Z"}'
+].join("\n");
+function runSelfTests(){
+  var cases=[];
+  function t(name,cond){cases.push({name:name,pass:!!cond});}
+  var r=parseRun(SAMPLE_LOG);
+  t("sample parses 8 events",r.events.length===8);
+  t("shell and delete flagged",r.riskCounts.shell>=1&&r.riskCounts.delete>=2);
+  t("network flagged",r.riskCounts.network>=1);
+  t("fake key redacted from display",r.events.every(function(e){return e.detail.indexOf("FAKE-EXAMPLE")=== -1;})&&r.redactions>=1);
+  t("cost total sums fields",Math.abs(r.totals.cost-0.01)<0.0001);
+  t("duration and token totals sum",r.totals.ms===2870&&r.totals.tokens===730);
+  var plain=parseRun("user: please look\ntool: search_files query=lantern\nassistant: done, cost: $0.25, 900 ms, 1200 tokens");
+  t("plain text kinds detected",plain.byKind.user===1&&plain.byKind["tool call"]===1&&plain.byKind.assistant===1);
+  t("plain text totals detected",plain.totals.cost===0.25&&plain.totals.ms===900&&plain.totals.tokens===1200);
+  var bad=parseRun("{not json at all\nuser: hi");
+  t("broken JSON kept and counted",bad.parseErrors===1&&bad.events.length===2);
+  var sec=redactSecrets("mail me at person@example.com or use Bearer "+new Array(17).join("x"));
+  t("email and token shapes redacted",sec.count===2&&sec.text.indexOf("person@")=== -1);
+  var big=parseRun(new Array(70001).join("x"));
+  t("input capped at 60000 chars",big.truncated===true);
+  var calm=parseRun('{"type":"tool_call","tool":"read_file","args":{"path":"notes.txt"}}');
+  t("read-only call has no risk flags",calm.riskyEvents===0);
+  t("tool_result and function_result are results, tool_error is error",
+    kindFromWord("tool_result")==="tool result"&&kindFromWord("function_result")==="tool result"&&kindFromWord("tool_error")==="error"&&r.events[2].kind==="tool result");
+  t("plain rm, DROP DATABASE and force push flagged",
+    parseRun("tool: rm notes.txt").riskyEvents>0&&parseRun("tool: DROP DATABASE prod").riskyEvents>0&&parseRun("tool: git push --force").riskyEvents>0);
+  t("negated delete and payment not flagged",
+    parseRun("assistant: I did not delete anything and no payment was charged").riskyEvents===0);
+  var leak1=redactSecrets('password: "correct horse battery staple"');
+  t("quoted multi-word credential fully redacted",leak1.text.indexOf("horse")===-1&&leak1.text.indexOf("staple")===-1);
+  t("password-is, Basic auth and JWT redacted",
+    redactSecrets("password is hunter2secret").text.indexOf("hunter2")===-1&&
+    redactSecrets("Authorization: Basic dXNlcjpwYXNz").text.indexOf("dXNlcjpwYXNz")===-1&&
+    redactSecrets("token eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.signaturepart").text.indexOf("signaturepart")===-1);
+  var pk=parseRun("-----BEGIN PRIVATE KEY-----\nMIIBVAIBADANBg==\n-----END PRIVATE KEY-----");
+  t("private key body line redacted",pk.events.every(function(e){return e.detail.indexOf("MIIBVAIB")===-1;}));
+  var lab=parseRun('{"type":"tool_call","tool":"sk-FAKEFAKEFAKE","args":{}}');
+  t("secret-shaped tool name redacted from label",lab.events[0].label.indexOf("sk-FAKE")===-1);
+  var outside=parseRun('{"type":"tool_call","tool":"x","api_key":"FAKEKEY123456"}');
+  t("credential field outside body flagged",outside.riskyEvents>0&&JSON.stringify(outside.events[0]).indexOf("FAKEKEY")===-1);
+  var passed=cases.filter(function(c){return c.pass;}).length;
+  return{passed:passed,total:cases.length,cases:cases};
+}
+// LOGIC END
+
+var lastRun=null;
+function fmt(n){return n.toLocaleString("en-US");}
+function mdText(s){return String(s||"").replace(/\s*\r?\n\s*/g," ").replace(/([\\`*_\[\]<>()|])/g,"\\$1").trim();}
+function render(r){
+  lastRun=r;
+  var filter=document.getElementById("filter").value;
+  document.getElementById("summary-title").textContent=
+    r.events.length+" events replayed, "+r.riskyEvents+" with risk flags.";
+  var detail="Nothing was executed. "+r.redactions+" secret-shaped string(s) redacted before display.";
+  if(r.parseErrors)detail+=" "+r.parseErrors+" line(s) looked like JSON but did not parse; kept as plain text.";
+  if(r.firstTime&&r.lastTime&&r.firstTime!==r.lastTime)detail+=" Log timestamps run "+r.firstTime+" to "+r.lastTime+".";
+  document.getElementById("summary-detail").textContent=detail;
+  var stats=document.getElementById("stats");clearNode(stats);
+  var costText=r.totals.costEvents?"$"+r.totals.cost.toFixed(4):"not in log";
+  var msText=r.totals.msEvents?fmt(r.totals.ms)+" ms":"not in log";
+  var tokText=r.totals.tokenEvents?fmt(r.totals.tokens):"not in log";
+  [["Events",fmt(r.events.length)],["Risky events",fmt(r.riskyEvents)],["Total cost",costText],["Total duration",msText],["Total tokens",tokText],["Redactions",fmt(r.redactions)]].forEach(function(p){
+    var d=el("div",null,"stat");d.appendChild(el("span",p[1],"n"));d.appendChild(el("span",p[0],"l"));stats.appendChild(d);
+  });
+  var badges=document.getElementById("risk-badges");clearNode(badges);
+  var riskNames=Object.keys(r.riskCounts);
+  if(!riskNames.length){
+    badges.appendChild(el("span","No risk flags matched","badge ok"));
+  }else{
+    riskNames.sort().forEach(function(name){
+      badges.appendChild(el("span",name+" × "+r.riskCounts[name],"badge risk"));
+    });
+  }
+  var shown=r.events.filter(function(e){
+    if(filter==="risky")return e.risks.length>0;
+    if(filter==="tool")return e.kind==="tool call";
+    return true;
+  });
+  var list=document.getElementById("timeline");clearNode(list);
+  shown.slice(0,MAX_SHOWN).forEach(function(e){
+    var li=el("li");
+    var head=el("p",null);
+    head.style.margin="0 0 6px";
+    head.appendChild(el("strong","#"+e.n+" · "+e.kind+(e.label?" · "+e.label:"")));
+    if(e.time)head.appendChild(el("span"," · "+e.time,"muted"));
+    li.appendChild(head);
+    if(e.risks.length){
+      var rp=el("p",null);rp.style.margin="0 0 6px";
+      e.risks.forEach(function(risk){rp.appendChild(el("span",risk,"badge risk"));});
+      li.appendChild(rp);
+    }
+    li.appendChild(el("p",e.detail,"detail"));
+    var meta=[];
+    if(e.cost!==null)meta.push("cost $"+e.cost);
+    if(e.ms!==null)meta.push(fmt(Math.round(e.ms))+" ms");
+    if(e.tokens!==null)meta.push(fmt(Math.round(e.tokens))+" tokens");
+    if(meta.length)li.appendChild(el("p",meta.join(" · "),"muted"));
+    list.appendChild(li);
+  });
+  var note="";
+  if(shown.length>MAX_SHOWN)note="Showing the first "+MAX_SHOWN+" of "+fmt(shown.length)+" matching events. Counts above cover every analyzed line.";
+  else if(filter!=="all")note="Showing "+shown.length+" of "+fmt(r.events.length)+" events.";
+  document.getElementById("timeline-note").textContent=note;
+  var inote=[];
+  if(r.truncated)inote.push("Input was longer than 60,000 characters; only the first 60,000 were analyzed.");
+  if(r.linesTruncated)inote.push("Only the first 2,000 lines were analyzed.");
+  document.getElementById("input-note").textContent=inote.join(" ");
+}
+function replay(){
+  var text=document.getElementById("log").value;
+  if(!text.trim()){
+    document.getElementById("input-note").textContent="Paste a log first, or load the fictional sample.";
+    return;
+  }
+  render(parseRun(text));
+}
+document.getElementById("replay-btn").addEventListener("click",replay);
+document.getElementById("filter").addEventListener("change",function(){if(lastRun)render(lastRun);});
+document.getElementById("sample-btn").addEventListener("click",function(){
+  document.getElementById("log").value=SAMPLE_LOG;
+  replay();
+});
+document.getElementById("clear-btn").addEventListener("click",function(){
+  document.getElementById("log").value="";
+  document.getElementById("input-note").textContent="";
+});
+document.getElementById("copy-btn").addEventListener("click",function(){
+  var status=document.getElementById("copy-status");
+  if(!lastRun){status.textContent="Build a replay first.";return;}
+  var r=lastRun;
+  var lines=[
+    "Agent run replay: "+r.events.length+" events, "+r.riskyEvents+" risky, "+r.redactions+" redactions.",
+    "Risk flags: "+(Object.keys(r.riskCounts).map(function(k){return k+" x"+r.riskCounts[k];}).join(", ")||"none"),
+    "Totals from log fields: cost "+(r.totals.costEvents?"$"+r.totals.cost.toFixed(4):"not in log")+", duration "+(r.totals.msEvents?r.totals.ms+" ms":"not in log")+", tokens "+(r.totals.tokenEvents?r.totals.tokens:"not in log")+".",
+    "Risky events:"
+  ];
+  r.events.filter(function(e){return e.risks.length;}).slice(0,50).forEach(function(e){
+    lines.push("- #"+e.n+" "+e.kind+(e.label?" "+mdText(e.label):"")+" ["+e.risks.join(", ")+"] "+mdText(e.detail.slice(0,160)));
+  });
+  lines.push("","Generated locally by the ThinkMax agent run replay. Nothing was executed; secrets shown redacted.");
+  copyText(lines.join("\n"),status,"Replay summary copied.");
+});
+(function init(){
+  var st=runSelfTests();
+  document.getElementById("selftest-line").textContent="Built-in self-checks: "+st.passed+" of "+st.total+" passed on this device.";
+})();
+
+
+function copyText(text,statusEl,okMsg){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}ta.remove();statusEl.textContent=ok?okMsg:"Copy was blocked. Select the text on this page and copy it manually.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){statusEl.textContent=okMsg;},fallback);}else{fallback();}
+}
+document.getElementById("share-btn").addEventListener("click",function(){
+  copyText(window.location.href,document.getElementById("share-status"),"Link copied.");
+});
+function el(tag,text,cls){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n;}
+function clearNode(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function fillList(ul,items,emptyText){
+  clearNode(ul);
+  if(!items.length){ul.appendChild(el("li",emptyText));return;}
+  items.forEach(function(t){ul.appendChild(el("li",t));});
+}
+
+</script>
+</body>
+</html>

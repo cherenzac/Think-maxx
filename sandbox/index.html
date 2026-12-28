@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>ThinkMax — Small AI Tools, Built in the Open</title>
-<meta name="description" content="ThinkMax is a public workshop of small AI tools built in the open: 50 Think Best tools that run in your browser, plus a dated archive of AI leadership stories and feed items (last updated Dec 14, 2026).">
+<meta name="description" content="ThinkMax is a public workshop of small AI tools built in the open: 43 Think Best tools that run in your browser, plus a dated archive of AI leadership stories and feed items (last updated Dec 14, 2026).">
 <meta name="keywords" content="ThinkMax, small AI tools, AI leadership stories, AI feed, AI agent demos, evals, receipts">
 <link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ThinkMax">
 <meta property="og:title" content="ThinkMax — Small AI Tools, Built in the Open">
-<meta property="og:description" content="50 small working tools that run in your browser. Built in the open, mistakes included.">
+<meta property="og:description" content="43 small working tools that run in your browser. Built in the open, mistakes included.">
 <meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/">
 <meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/og-image.svg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ThinkMax — Small AI Tools, Built in the Open">
-<meta name="twitter:description" content="50 small working tools that run in your browser. Built in the open, mistakes included.">
+<meta name="twitter:description" content="43 small working tools that run in your browser. Built in the open, mistakes included.">
 <meta name="theme-color" content="#0e5a63">
 <meta name="robots" content="index,follow">
 <style>
@@ -30,7 +30,7 @@
 /* ThinkMax design system v2 — workshop by the sea.
    Warm cream paper, teak, rattan, deep teal, ocean, lush green, hibiscus.
    Abstract theme only: no people, no photos, no personal identity.
-   See DESIGN.md. Zero external assets. */
+   Zero external assets. */
 :root{
   color-scheme:light dark;
   --paper:#fbf6ec; --paper-2:#f3ead8; --card:#fffdf7;
@@ -427,11 +427,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div class="tm-hero-copy">
 
 <h1 class="tm-hero-title">Small working tools, built in the open.</h1>
-<p class="tm-promise">ThinkMax is a public workshop of small AI experiments. Start with 50 working tools. Each runs in your browser; nothing you enter is sent or stored.</p>
-<p class="curated"><strong>Think Best</strong> is the 50 curated tools to use now. <strong>Projects</strong> is the scored archive of 23 shipped experiments.</p>
+<p class="tm-promise">ThinkMax is a public workshop of small AI experiments. Start with 43 working tools. Each runs in your browser. Nothing is sent to a server; nothing is stored unless you turn on Save on this device in the four log tools.</p>
+<!-- merge-pass 2026-12-27: catalog count is 43 after 10 merges and 3 new flagship tools -->
+<p class="curated"><strong>Think Best</strong> is the 43 curated tools to use now. <strong>Projects</strong> is the scored archive of 23 shipped experiments.</p>
 <p class="curated">Curated preview: <a href="think-best/ai-evals-atlas/">AI Evals Atlas</a> · <a href="think-best/receipts-skill/">Receipts Skill</a> · <a href="think-best/code-scorecard/">Code Scorecard</a></p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="think-best/">Browse 50 tools</a>
+<a class="tm-cta" href="think-best/">Browse 43 tools</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -443,11 +444,11 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <!-- /tm-upgrade:v1:hero -->
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section aria-labelledby="scene-heading">
 <h2 id="scene-heading" class="kicker" style="margin-bottom:.6rem">Explore the workshop (illustration)</h2>
 <div class="scene-wrap">
-<svg class="scene" viewBox="0 0 1200 675" role="img" aria-label="Illustrated tropical workshop overlooking the ocean. The laptop, globe, books, surfboard and project cupboard are clickable links.">
+<svg class="scene" viewBox="0 0 1200 675" role="group" aria-label="Illustrated tropical workshop overlooking the ocean. The laptop, globe, books, surfboard and project cupboard are clickable links.">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8dff2"/><stop offset=".55" stop-color="#d9f2f2"/><stop offset="1" stop-color="#fdeec9"/></linearGradient>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#37a8c4"/><stop offset="1" stop-color="#0e5a63"/></linearGradient>
@@ -474,7 +475,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <!-- desk -->
 <rect x="120" y="500" width="560" height="26" rx="8" fill="#7a4a26"/><rect x="160" y="526" width="26" height="105" fill="#5f3a1e"/><rect x="610" y="526" width="26" height="105" fill="#5f3a1e"/>
 <!-- laptop hotspot -->
-<a href="think-best/" class="hot" id="hot-laptop" data-name="Laptop — Think Best tools" data-desc="Fifty small working tools: evals, receipts, scorecards, games and more. Start here." aria-label="Laptop: open Think Best tools"><title>Laptop — Think Best tools</title>
+<a href="think-best/" class="hot" id="hot-laptop" data-name="Laptop — Think Best tools" data-desc="43 small working tools: evals, receipts, scorecards, games and more. Start here." aria-label="Laptop: open Think Best tools"><title>Laptop — Think Best tools</title>
 <rect x="300" y="392" width="190" height="118" rx="12" fill="#22302c"/><rect x="312" y="404" width="166" height="94" rx="7" fill="#0e5a63"/>
 <path d="M330 475 Q375 430 415 462 T465 440" stroke="#8fd0dd" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="448" cy="425" r="12" fill="#ffd66e"/>
 <rect x="285" y="508" width="220" height="14" rx="7" fill="#3a4a44"/><text x="395" y="490" text-anchor="middle" class="svg-label">Think Best</text></a>
@@ -487,7 +488,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <rect x="530" y="472" width="130" height="28" rx="5" fill="#0e5a63"/><rect x="540" y="444" width="118" height="28" rx="5" fill="#c22f4e"/><rect x="550" y="416" width="104" height="28" rx="5" fill="#2e7d4f"/>
 <text x="595" y="435" text-anchor="middle" class="svg-label" font-size="15">Leadership</text></a>
 <!-- surfboard hotspot -->
-<a href="think-best/moon-base-keeper/" class="hot" id="hot-surf" data-name="Surfboard — Games" data-desc="Moon Base Keeper, Rome in a Day, Guard the Assistant and Prompt Golf. Play in the browser." aria-label="Surfboard: play Think Best games"><title>Surfboard — Games</title>
+<a href="think-best/moon-base-keeper/" class="hot" id="hot-surf" data-name="Surfboard — Games" data-desc="Moon Base Keeper, Rome in a Day, Guard the Assistant and Abstract Shrinker. Play in the browser." aria-label="Surfboard: play Think Best games"><title>Surfboard — Games</title>
 <path d="M735 300 Q775 420 748 560 Q742 600 728 560 Q705 420 735 300Z" fill="#f3d9a4" stroke="#9a5a24" stroke-width="5"/>
 <path d="M735 330 Q752 440 740 540" stroke="#c22f4e" stroke-width="8" fill="none"/><text x="738" y="285" text-anchor="middle" class="svg-label" style="fill:#8f1f3a">Games</text></a>
 <!-- lamp, chair, plant, hibiscus -->
@@ -497,7 +498,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <path d="M68 620 h56 l-8 48 h-40z" fill="#a85b36"/>
 <g fill="#e4577a"><circle cx="1120" cy="610" r="17"/><circle cx="1092" cy="628" r="15"/><circle cx="1148" cy="630" r="15"/><circle cx="1120" cy="640" r="14"/></g><circle cx="1120" cy="626" r="8" fill="#ffd66e"/>
 <!-- project bookshelf: one hotspot to the readable HTML shelf below; no spine text in art -->
-<a href="think-best/" class="hot" id="hot-cupboard" data-name="Bookshelf — all 50 tools" data-desc="Five shelves: Code and Tools, Trust and Safety, Agents at Work, Games, Work and Money. Tap to browse the catalog." aria-label="Bookshelf: browse all 50 Think Best tools in the catalog"><title>Bookshelf — all 50 tools</title>
+<a href="think-best/" class="hot" id="hot-cupboard" data-name="Bookshelf — all 43 tools" data-desc="Five shelves: Code and Tools, Trust and Safety, Agents at Work, Games, Work and Money. Tap to browse the catalog." aria-label="Bookshelf: browse all 43 Think Best tools in the catalog"><title>Bookshelf — all 43 tools</title>
 <rect x="848" y="72" width="330" height="540" rx="16" fill="#5f3a1e"/><rect class="cup-pulse" x="844" y="68" width="338" height="548" rx="18"/>
 <rect x="860" y="84" width="306" height="516" rx="10" fill="#7a4a26"/>
 <text x="1013" y="126" text-anchor="middle" class="svg-label" font-size="30">Bookshelf</text>
@@ -507,7 +508,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <rect x="876" y="364" width="44" height="64" rx="4" fill="#9a5a24"/><rect x="926" y="370" width="26" height="58" rx="4" fill="#9a5a24"/><rect x="958" y="370" width="44" height="58" rx="4" fill="#e4577a"/><rect x="1008" y="376" width="32" height="52" rx="4" fill="#c22f4e"/><rect x="1046" y="376" width="26" height="52" rx="4" fill="#e4577a"/><rect x="1078" y="376" width="26" height="52" rx="4" fill="#a85b36"/><rect x="1110" y="370" width="32" height="58" rx="4" fill="#c22f4e"/><rect x="864" y="428" width="300" height="9" rx="3" fill="#5f3a1e"/>
 <rect x="876" y="460" width="38" height="52" rx="4" fill="#a85b36"/><rect x="920" y="454" width="26" height="58" rx="4" fill="#357a4e"/><rect x="952" y="460" width="26" height="52" rx="4" fill="#6d5570"/><rect x="984" y="448" width="26" height="64" rx="4" fill="#9a5a24"/><rect x="1016" y="460" width="26" height="52" rx="4" fill="#227b9c"/><rect x="1048" y="448" width="38" height="64" rx="4" fill="#a85b36"/><rect x="1092" y="448" width="38" height="64" rx="4" fill="#357a4e"/><rect x="864" y="512" width="300" height="9" rx="3" fill="#5f3a1e"/>
 <rect x="876" y="532" width="44" height="64" rx="4" fill="#0e5a63"/><rect x="926" y="544" width="26" height="52" rx="4" fill="#0e5a63"/><rect x="958" y="532" width="26" height="64" rx="4" fill="#357a4e"/><rect x="990" y="532" width="26" height="64" rx="4" fill="#2e7d4f"/><rect x="1022" y="532" width="26" height="64" rx="4" fill="#0e5a63"/><rect x="1054" y="544" width="44" height="52" rx="4" fill="#227b9c"/><rect x="1104" y="544" width="44" height="52" rx="4" fill="#c22f4e"/><rect x="864" y="596" width="300" height="9" rx="3" fill="#5f3a1e"/>
-<rect x="884" y="556" width="258" height="44" rx="22" fill="#0e5a63"/><text x="1013" y="586" text-anchor="middle" class="svg-label" font-size="24">Browse 50 tools →</text>
+<rect x="884" y="556" width="258" height="44" rx="22" fill="#0e5a63"/><text x="1013" y="586" text-anchor="middle" class="svg-label" font-size="24">Browse 43 tools →</text>
 </a>
 </svg>
 </div>
@@ -518,12 +519,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <a class="hero-book" style="border-left-color:#c22f4e" href="think-best/ai-evals-atlas/">Evals Atlas</a>
 <a class="hero-book" style="border-left-color:#2e7d4f" href="think-best/prompt-injection-game/">Guard the Assistant</a>
 </div>
-<a class="btn shelf-browse" href="#cupboard-heading">Browse 50 tools →</a>
+<a class="btn shelf-browse" href="#cupboard-heading">Browse 43 tools →</a>
 </div>
 <div class="hint-chips" role="group" aria-label="Ways into the workshop">
 <span class="hint-label">New here?</span>
 <button type="button" class="hint-chip" data-hot="hot-laptop"><span class="dot" style="background:#0e5a63"></span>Think Best tools (laptop)</button>
-<button type="button" class="hint-chip" data-hot="hot-cupboard"><span class="dot" style="background:#9a5a24"></span>All 50 tools (cupboard)</button>
+<button type="button" class="hint-chip" data-hot="hot-cupboard"><span class="dot" style="background:#9a5a24"></span>All 43 tools (cupboard)</button>
 <button type="button" class="hint-chip" data-hot="hot-globe"><span class="dot" style="background:#227b9c"></span>AI Feed (globe)</button>
 <button type="button" class="hint-chip" data-hot="hot-books"><span class="dot" style="background:#c22f4e"></span>AI Leadership (books)</button>
 <button type="button" class="hint-chip" data-hot="hot-surf"><span class="dot" style="background:#e4577a"></span>Games (surfboard)</button>
@@ -537,16 +538,16 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </div>
 </section>
 <section aria-labelledby="cupboard-heading">
-<h2 id="cupboard-heading">Browse the 50 tools by shelf</h2>
+<h2 id="cupboard-heading">Browse the 43 tools by shelf</h2>
 <p class="deck">One canonical catalog lives in <a href="think-best/">Think Best</a>, with search and filters. Pick a shelf:</p>
 <ul class="shelf-legend" aria-label="Tool categories">
-<li><a href="think-best/#cat=Code+%26+Tools">Code &amp; Tools (14)</a></li>
-<li><a href="think-best/#cat=Trust+%26+Safety">Trust &amp; Safety (12)</a></li>
-<li><a href="think-best/#cat=Agents+at+Work">Agents at Work (7)</a></li>
-<li><a href="think-best/#cat=Games">Games (6)</a></li>
-<li><a href="think-best/#cat=Work+%26+Money">Work &amp; Money (11)</a></li>
+<li><a href="think-best/#cat=Code+%26+Tools">Code &amp; Tools (11)</a></li>
+<li><a href="think-best/#cat=Trust+%26+Safety">Trust &amp; Safety (11)</a></li>
+<li><a href="think-best/#cat=Agents+at+Work">Agents at Work (8)</a></li>
+<li><a href="think-best/#cat=Games">Games (5)</a></li>
+<li><a href="think-best/#cat=Work+%26+Money">Work &amp; Money (8)</a></li>
 </ul>
-<p><a href="think-best/">Search all 50 tools →</a></p>
+<p><a href="think-best/">Search all 43 tools →</a></p>
 </section>
 <dialog id="scene-modal" aria-labelledby="modal-title" aria-describedby="modal-desc"><h2 id="modal-title"></h2><p id="modal-desc" class="deck"></p><div class="modal-actions"><a class="btn" id="modal-open" href="think-best/">Open it →</a><button type="button" id="modal-close">Stay in the room</button></div><p><a href="#scene-heading" class="modal-back" id="modal-back">← Back to the room</a> <span class="note">(or press Esc)</span></p></dialog>
 <div id="scene-tip" role="status"></div>
@@ -608,7 +609,7 @@ if(controls){
    });
    g.hidden=(gShown===0);
   });
-  count.textContent=shown===50?'Showing all 50 tools.':('Showing '+shown+' of 50 tools'+(shown===0?' — try a shorter search or tap All 50.':'.'));
+  count.textContent=shown===43?'Showing all 43 tools.':('Showing '+shown+' of 43 tools'+(shown===0?' — try a shorter search or tap All 43.':'.'));
  }
  input.addEventListener('input',apply);
  buttons.forEach(function(b){b.addEventListener('click',function(){
@@ -621,7 +622,7 @@ if(controls){
 })();
 </script>
     
-    <p class="lede">Newest work: Think Best grew to 50 tools on Dec 26, 2026. <a href="whats-new/">Read the build log</a>.</p>
+    <p class="lede">Newest work: on Dec 27, 2026, ten overlapping tools merged into their flagships, so Think Best is now 43 tools and old addresses still work. New Dec 27: <a href="think-best/context-rot-checker/">Context Rot Checker</a>, <a href="think-best/agent-run-replay/">Agent Run Replay</a>, and <a href="think-best/eval-set-builder/">Eval Set Builder</a>. <a href="whats-new/">Read the build log</a>.</p>
 <p class="note">Archive, dated: <a href="ai-leadership/">AI Leadership stories</a> and the <a href="ai-feed/">AI Feed</a> were last updated Dec 14, 2026 and have not been refreshed since. Read them as a dated archive, not current news.</p>
 <div class="cols">
 <section aria-labelledby="how-heading">
@@ -673,12 +674,12 @@ if(controls){
     <section aria-labelledby="about-heading">
       <h2 id="about-heading">About this site</h2>
       <p>Made by cherenzac. ThinkMax is a workshop practice, not a product: small, finished, public work, with the reasoning left in. Some pieces are tools you can use. Some are games. Some are arguments about how AI leadership actually happens, one decision at a time.</p>
-      <p class="note">Colophon: set in Source Serif and Source Sans, self-hosted with the site. Illustrations are inline SVG drawn in the page; there are no photos and no external images. Design rules: <a href="DESIGN.md">DESIGN.md</a>.</p>
+      <p class="note">Colophon: set in Source Serif and Source Sans, self-hosted with the site. Illustrations are inline SVG drawn in the page; there are no photos and no external images.</p>
     </section>
     </main>
 <footer class="site-footer">
     <nav aria-label="Footer"><a href="index.html">Home</a><a href="think-best/">Think Best</a><a href="projects/">Projects</a><a href="ai-leadership/">AI Leadership</a><a href="ai-feed/">AI Feed</a><a href="start/">Start here</a><a href="whats-new/">What’s new</a><a href="https://github.com/cherenzac/Think-maxx" target="_blank" rel="noopener noreferrer">GitHub — cherenzac</a></nav>
-    <p>Made by <a href="https://github.com/cherenzac" target="_blank" rel="noopener noreferrer">cherenzac</a> on GitHub. Tools run in your browser; no account is needed. Nothing you type is sent to a server or stored. Still, do not paste secrets or passwords into any web page, including this one.</p>
+    <p>Made by <a href="https://github.com/cherenzac" target="_blank" rel="noopener noreferrer">cherenzac</a> on GitHub. Tools run in your browser; no account is needed. Nothing you type is sent to a server; nothing is stored unless you turn on Save on this device in the four log tools. Still, do not paste secrets or passwords into any web page, including this one.</p>
   </footer>
 </div>
 

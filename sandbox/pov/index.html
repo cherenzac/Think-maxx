@@ -2,9 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Point of View — ThinkMax</title>
 <meta name="description" content="The ThinkMax point of view in five short essays: receipts over claims, small working things, honest limits, local-first privacy, and evals before vibes.">
 <link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/pov/">
@@ -28,17 +27,16 @@
 /* ThinkMax design system v2 — workshop by the sea.
    Warm cream paper, teak, rattan, deep teal, ocean, lush green, hibiscus.
    Abstract theme only: no people, no photos, no personal identity.
-   See DESIGN.md. Zero external assets. */
 :root{
   color-scheme:light dark;
   --paper:#fbf6ec; --paper-2:#f3ead8; --card:#fffdf7;
   --ink:#22302c; --muted:#55645c; --line:#e2d5bd; --line-strong:#8a6b48;
   --teal:#0e5a63; --teal-deep:#0a454d; --ocean:#1b7f9e; --leaf:#2e7d4f;
-  --hibiscus:#c22f4e; --teak:#8a5a33; --rattan:#9a6f3a; --sand:#efe3cb;
+  --hibiscus:#c22f4e; --teak:#8a5a33; --rattan:#c9a06a; --sand:#efe3cb;
   --green:var(--teal); --rust:var(--hibiscus); --focus:#0e5a63;
   --on-teal:#ffffff;
-  --serif:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;
-  --sans:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --radius:18px; --radius-sm:12px;
   --shadow:0 10px 30px rgba(90,64,32,.14),0 2px 6px rgba(90,64,32,.10);
@@ -71,7 +69,7 @@ a:hover{color:var(--teal-deep);text-decoration-thickness:2px}
 h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.015em;margin:.4rem 0 .8rem;font-weight:700}
 h2{font-size:1.55rem;line-height:1.2;margin:2rem 0 .6rem}
 h3{font-size:1.12rem;margin:.2rem 0}
-.kicker{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.01em;color:var(--hibiscus);margin:0}
+.kicker{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--hibiscus);margin:0}
 .lede,.deck{font-style:italic;color:var(--muted)}
 .lede{font-size:1.22rem;line-height:1.55}
 
@@ -81,7 +79,7 @@ h3{font-size:1.12rem;margin:.2rem 0}
   border-bottom:1px solid var(--line)}
 .masthead .name{font-size:1.7rem;font-weight:700;line-height:1;display:flex;align-items:center;gap:.55rem}
 .masthead .name a{color:var(--ink);text-decoration:none}
-.masthead .strap{font-family:var(--sans);font-size:.78rem;letter-spacing:.01em;color:var(--muted);margin:.35rem 0 0}
+.masthead .strap{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:.35rem 0 0}
 .masthead nav{font-family:var(--sans);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;margin-top:.7rem}
 .masthead nav a{color:var(--ink);text-decoration:none;padding:.35rem .1rem;border-bottom:2px solid transparent;min-height:44px;display:inline-flex;align-items:center}
 .masthead nav a:hover{border-bottom-color:var(--rattan)}
@@ -90,12 +88,12 @@ h3{font-size:1.12rem;margin:.2rem 0}
 
 /* Hero: CSS sea, sun, palms abstract — no photos */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:3rem 2rem 2.6rem;margin-bottom:2rem;
-  color:#12312e;
+  color:#12312e;box-shadow:var(--shadow);
   background:
     radial-gradient(9rem 9rem at 82% 18%,rgba(255,214,140,.95),rgba(255,214,140,0) 62%),
     linear-gradient(180deg,#bfe6ef 0%,#8fd0dd 34%,#2e93ad 58%,#0e5a63 100%)}
 .hero::before{content:"";position:absolute;inset:auto -10% -38% -10%;height:55%;border-radius:50%;
-  background:#0e5a63;}
+  background:radial-gradient(closest-side,rgba(46,125,79,.85),rgba(46,125,79,0));}
 .hero::after{content:"";position:absolute;right:-3rem;top:-3rem;width:13rem;height:13rem;border-radius:50%;
   background:repeating-conic-gradient(from 200deg,rgba(23,90,52,.55) 0 7deg,transparent 7deg 22deg);
   -webkit-mask:radial-gradient(circle,transparent 34%,#000 35%);mask:radial-gradient(circle,transparent 34%,#000 35%)}
@@ -105,14 +103,14 @@ h3{font-size:1.12rem;margin:.2rem 0}
 .hero .kicker{color:#8f1f3a}
 .btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.7rem 1.4rem;border-radius:999px;
   background:var(--teal);color:var(--on-teal);font-family:var(--sans);font-weight:700;text-decoration:none;border:0;cursor:pointer;
-  transition:transform .15s ease,background .15s ease}
+  box-shadow:0 6px 18px rgba(14,90,99,.35);transition:transform .15s ease,background .15s ease}
 .btn:hover{background:var(--teal-deep);color:var(--on-teal);transform:translateY(-1px)}
 .btn.secondary{background:transparent;color:var(--teal);border:2px solid var(--teal);box-shadow:none}
 .hero .btn{background:#0e5a63;color:#fff}
 
 /* Cards, rows, shelf */
 .featured,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:1.4rem 1.5rem;margin:1.4rem 0}
+  padding:1.4rem 1.5rem;box-shadow:var(--shadow);margin:1.4rem 0}
 .cols{display:grid;grid-template-columns:1fr;gap:1.2rem}
 @media(min-width:760px){.cols{grid-template-columns:1fr 1fr}}
 ol.index,ul.index{list-style:none;padding:0;margin:0}
@@ -126,14 +124,16 @@ ol.index li,ul.index li{background:var(--card);border:1px solid var(--line);bord
   border-radius:999px;background:var(--sand);color:var(--teal-deep);border:1px solid var(--line)}
 .score{font-family:var(--mono);font-weight:700;color:var(--teal)}
 .monogram{display:inline-flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:50%;
-  background:#0e5a63;color:#fff;font-family:var(--sans);font-weight:800}
+  background:linear-gradient(145deg,var(--ocean),var(--teal));color:#fff;font-family:var(--sans);font-weight:800}
 .shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.9rem;padding:1rem;border-radius:var(--radius);
-  background:#0e5a63;border:1px solid var(--line);box-shadow:inset 0 -14px 0 rgba(138,90,51,.35)}
+  background:linear-gradient(180deg,var(--paper-2),var(--sand));border:1px solid var(--line);box-shadow:inset 0 -14px 0 rgba(138,90,51,.35)}
 .book{border-radius:10px 14px 14px 10px;padding:1.1rem;color:#fff;text-decoration:none;min-height:8.5rem;
-  display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--sans)}
+  display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);font-family:var(--sans)}
 .book strong{font-family:var(--serif);font-size:1.25rem}
 .book span{font-size:.85rem;opacity:.92}
-.book.teal{background:#146b74}
+.book.teal{background:linear-gradient(160deg,#146b74,#0a454d)} .book.leaf{background:linear-gradient(160deg,#357a4e,#1d5233)}
+.book.clay{background:linear-gradient(160deg,#a85b36,#743c20)} .book.ocean{background:linear-gradient(160deg,#227b9c,#124f68)}
+.book.plum{background:linear-gradient(160deg,#6d5570,#46354b)} .book.sandb{background:linear-gradient(160deg,#b08b57,#7d5c33)}
 
 /* Controls, filters, forms — match style */
 .controls,.filters{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0;font-family:var(--sans)}
@@ -182,18 +182,18 @@ ol.index li:nth-child(3n),ul.index li:nth-child(3n){border-left-color:var(--leaf
 
 
 /* Beach scene home Dec 26 */
-.scene-wrap{border-radius:26px;overflow:hidden;border:1px solid var(--line);margin-bottom:1rem;background:#bfe6ef}
+.scene-wrap{border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:1rem;background:#bfe6ef}
 .scene{display:block;width:100%;height:auto}
 .scene .hot{cursor:pointer}
 .scene .hot:hover rect,.scene .hot:focus-visible rect{stroke:#fff;stroke-width:3}
 .scene .hot:focus{outline:none}
 .scene .hot:focus-visible{outline:3px solid #c22f4e;outline-offset:2px}
-.svg-title{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;font-size:54px;font-weight:700;fill:#102b28}
-.svg-deck{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype","Book Antiqua",Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Noto Serif",serif;font-style:italic;font-size:25px;fill:#1d4038}
-.svg-kicker{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:17px;font-weight:700;letter-spacing:.5px;fill:#8f1f3a}
-.svg-label{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:17px;font-weight:700;fill:#fff}
-.svg-shelf-label{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:15px;font-weight:700;letter-spacing:.3px;fill:#f3d9a4;}
-.svg-spine{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans Nova","Gill Sans","Trebuchet MS","Segoe UI",Roboto,"Noto Sans",Verdana,sans-serif;font-size:10px;font-weight:700;fill:#fff;text-anchor:end}
+.svg-title{font-family:Georgia,serif;font-size:54px;font-weight:700;fill:#102b28}
+.svg-deck{font-family:Georgia,serif;font-style:italic;font-size:25px;fill:#1d4038}
+.svg-kicker{font-family:system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:4px;fill:#8f1f3a}
+.svg-label{font-family:system-ui,sans-serif;font-size:17px;font-weight:700;fill:#fff}
+.svg-shelf-label{font-family:system-ui,sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;fill:#f3d9a4;text-transform:uppercase}
+.svg-spine{font-family:system-ui,sans-serif;font-size:10px;font-weight:700;fill:#fff;text-anchor:end}
 @keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
@@ -231,7 +231,7 @@ dialog .modal-list{padding-left:1.2rem}dialog .modal-list li{margin:.35rem 0}
 .shelf-legend li{display:flex;align-items:center;gap:.4rem}
 .shelf-legend .dot{width:.8rem;height:.8rem;border-radius:3px;flex:none}
 @keyframes cup-pulse{0%,100%{opacity:.25}50%{opacity:.95}}
-.cup-pulse{fill:none;stroke:#ffd66e;stroke-width:5;pointer-events:none}
+.cup-pulse{fill:none;stroke:#ffd66e;stroke-width:5;animation:cup-pulse 2.6s ease-in-out infinite;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.cup-pulse{animation:none;opacity:.7}}
 .tool-controls{margin:1rem 0 .4rem}
 .tool-controls .filters button{min-height:48px}
@@ -245,16 +245,16 @@ dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
 
 /* tm-upgrade:v1 — hero, pills, progress, reveals, doorway cards */
 .tm-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:90;
- background:#0e6b5e;pointer-events:none}
+ background:linear-gradient(90deg,#0e6b5e,#e4577a,#f3d9a4);pointer-events:none}
 .tm-hero{position:relative;overflow:hidden;border-radius:28px;color:#fffaf0;
  margin:1rem 0 1rem;padding:clamp(1.4rem,5vw,3rem);isolation:isolate;
  box-shadow:0 18px 44px rgba(20,40,38,.28)}
 .tm-hero::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;
- background:#0e5a63;z-index:-1}
+ background:radial-gradient(60% 100% at 50% 100%,rgba(255,250,240,.22),transparent 70%);z-index:-1}
 .tm-hero-grid{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
 .tm-hero-copy{flex:1 1 17rem;min-width:min(17rem,100%)}
-.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.01em;
- color:#fffaf0}
+.tm-kicker{margin:0 0 .6rem;font-size:.8rem;font-weight:700;letter-spacing:.16em;
+ text-transform:uppercase;color:#fffaf0}
 .tm-hero .tm-hero-title{margin:0;font-size:clamp(2.1rem,7.5vw,3.7rem);line-height:1.02;
  letter-spacing:-.02em;color:#fffaf0;font-weight:800;text-wrap:balance}
 .tm-promise{margin:.85rem 0 0;font-size:clamp(1.02rem,2.6vw,1.22rem);line-height:1.45;
@@ -263,7 +263,7 @@ dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
 .tm-cta-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.35rem;align-items:center}
 .tm-cta{display:inline-block;background:#fffaf0;color:#17302b;font-weight:800;
  padding:.8rem 1.5rem;border-radius:999px;text-decoration:none;font-size:1.02rem;
- transition:transform .18s ease,box-shadow .18s ease}
+ box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .18s ease,box-shadow .18s ease}
 .tm-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.3)}
 .tm-share{background:rgba(0,0,0,.32);color:#fffaf0;border:1.5px solid rgba(255,250,240,.75);
  font:inherit;font-weight:700;padding:.72rem 1.15rem;border-radius:999px;cursor:pointer;
@@ -276,7 +276,7 @@ dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
 .tm-pills{position:sticky;top:.6rem;z-index:60;display:flex;gap:.45rem;overflow-x:auto;
  padding:.5rem;margin:0 0 1.2rem;border-radius:999px;scrollbar-width:none;
  background:rgba(255,250,240,.88);border:1px solid rgba(90,70,45,.35);
- backdrop-filter:blur(10px)}
+ box-shadow:0 10px 28px rgba(40,30,15,.16);backdrop-filter:blur(10px)}
 .tm-pills::-webkit-scrollbar{display:none}
 .tm-pills a{flex:0 0 auto;color:#17302b;font-weight:750;text-decoration:none;
  padding:.5rem 1.05rem;border-radius:999px;font-size:.95rem;transition:background .15s ease,color .15s ease}
@@ -289,10 +289,10 @@ dialog .modal-actions .btn,dialog .modal-actions button{min-height:48px}
 .tm-next h2{font-size:clamp(1.4rem,4vw,1.9rem);letter-spacing:-.01em}
 .tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
 .tm-next-card{display:block;border-radius:22px;padding:1.35rem;color:#fffaf0;text-decoration:none;
- transition:transform .2s ease,box-shadow .2s ease}
+ box-shadow:0 12px 30px rgba(20,40,38,.22);transition:transform .2s ease,box-shadow .2s ease}
 .tm-next-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,40,38,.3)}
-.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.01em;
- color:#fffaf0;margin-bottom:.45rem}
+.tm-next-card .tm-next-cat{display:block;font-size:.74rem;font-weight:750;letter-spacing:.14em;
+ text-transform:uppercase;color:#fffaf0;margin-bottom:.45rem}
 .tm-next-card .tm-next-name{display:block;font-size:1.35rem;font-weight:800;line-height:1.15;color:#fffaf0}
 .tm-next-card .tm-next-promise{display:block;margin-top:.5rem;line-height:1.45;color:#fffaf0;font-size:.97rem}
 .tm-next-card .tm-next-go{display:block;margin-top:.9rem;font-weight:800;color:#fffaf0}
@@ -321,7 +321,7 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 
 /* whats-new/start/pov additions */
 .timeline{list-style:none;padding:0;margin:1rem 0}
-.timeline li{background:var(--card);border:1px solid var(--line);border-left:1px solid var(--border,#d8cfc0);border-radius:var(--radius-sm);padding:1rem 1.15rem;margin:.7rem 0;box-shadow:0 3px 12px rgba(90,64,32,.08)}
+.timeline li{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:var(--radius-sm);padding:1rem 1.15rem;margin:.7rem 0;box-shadow:0 3px 12px rgba(90,64,32,.08)}
 .timeline li:nth-child(3n+2){border-left-color:var(--hibiscus)}
 .timeline li:nth-child(3n){border-left-color:var(--leaf)}
 .timeline time{font-family:var(--mono);font-weight:700;color:var(--hibiscus)}
@@ -333,57 +333,12 @@ html.tm-js .tm-reveal.tm-in{opacity:1;transform:none}
 .aud ol{padding-left:1.3rem}.aud li{margin:.55rem 0}
 .aud a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-family:var(--sans)}
 .essay{max-width:38rem}.essay p{margin:.7rem 0}
-.pov-card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ocean);border-radius:var(--radius);padding:1.4rem 1.5rem;margin:1.4rem 0}
+.pov-card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ocean);border-radius:var(--radius);padding:1.4rem 1.5rem;box-shadow:var(--shadow);margin:1.4rem 0}
 .pov-card:nth-child(even){border-top-color:var(--hibiscus)}
 .pov-num{font-family:var(--mono);font-weight:700;color:var(--hibiscus)}
 .pull{font-size:1.3rem;font-style:italic;line-height:1.4;color:var(--teal-deep)}
 .tagrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0;padding:0;list-style:none}
 @media(max-width:380px){.wrap{padding:0 .9rem 3rem}}
-</style>
-
-<style id="playbook-subtract">
-/* Playbook + 40 rules: one strong anchor, subtract elsewhere. Dec 26 2026. */
-.tm-hero{box-shadow:none;border-radius:16px}
-.tm-hero::after{display:none}
-.tm-next-card{box-shadow:none}
-main :is(.card,[class*="card"]){box-shadow:none}
-.badge,.tag{background:transparent;border:0;padding:0;font-weight:600}
-.hint-chip,.tb-chip,.tm-shelf-chip{box-shadow:none}
-a,button{transition:background-color .15s ease,color .15s ease}
-main :is(.card,[class*="card"]):hover{transform:none}
-.kicker,.eyebrow,.tm-kicker{text-transform:none;letter-spacing:normal}
-</style>
-<style>/* human reading type, Dec 26 2026 */
-body{font-size:1.0625rem;line-height:1.62;text-rendering:optimizeLegibility}
-h1,h2,h3{letter-spacing:-.01em;text-wrap:balance}
-p,li{max-width:68ch}
-.kicker,.eyebrow{text-transform:none;letter-spacing:.01em}
-button,input,select,textarea{font:inherit}
-</style><style>
-/* Anti-slop Dec 26: no decorative shadow/italic deck/oversized radius */
-*{box-shadow:none!important}
-.deck,.tm-promise,.svg-deck{font-style:normal}
-.tm-hero,.scene-wrap,.hero{border-radius:14px}
-.step .n{font-family:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif}
-</style>
-<link rel="stylesheet" href="../assets/fonts.css">
-<style data-audit-d="2026-12-26">
-/* audit-d: flat surfaces, phone, print, forced-colors. Inline SVG illustration untouched. */
-*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
-body,.tm-hero,.scene-wrap,header{background-image:none!important}
-img,svg,video{max-width:100%;height:auto}
-html,body{overflow-x:clip}
-@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
-@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
-@media print{nav,.tm-share,.tm-progress,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
-</style>
-<style data-design-state="2026-12-26">
-/* Motion with purpose: no reveal-hiding; state is visible without hover. */
-html.tm-js .tm-reveal,.tm-reveal{opacity:1!important;transform:none!important}
-[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:2px;font-weight:800}
-:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-button:disabled{opacity:.55;cursor:not-allowed}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -391,29 +346,29 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <div class="wrap wrap-wide">
 <header class="masthead">
 <div class="name"><a href="../"><svg class="logo-mark" width="34" height="34" viewBox="0 0 48 48" role="img" aria-label="ThinkMax logo"><circle cx="24" cy="24" r="22" fill="#0e5a63"/><path d="M10 30c5-4 9-4 14 0s9 4 14 0" fill="none" stroke="#8fd0dd" stroke-width="3" stroke-linecap="round"/><path d="M24 10v14M24 14c-4-4-9-4-12-1 4 1 7 3 12 6 5-3 8-5 12-6-3-3-8-3-12 1z" fill="none" stroke="#f3d9a4" stroke-width="3" stroke-linejoin="round"/><circle cx="35" cy="13" r="3.2" fill="#e4577a"/></svg>ThinkMax</a></div>
-<p class="strap">Small AI experiments, built in the open</p>
-<nav aria-label="Site"><a href="../">Home</a><a href="../think-best/">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../start/">Start here</a><a href="../whats-new/">What’s new</a></nav>
+<p class="strap">Daily AI experiments, built in the open</p>
+<nav aria-label="Site"><a href="../">Home</a><a href="../start/">Start here</a><a href="../think-best/">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../whats-new/">What’s new</a><a href="../pov/" aria-current="page">Point of view</a></nav>
 </header>
 <div class="tm-progress" aria-hidden="true"></div>
-<section class="tm-hero" style="background:#3d0f2b" aria-label="Introduction">
+<section class="tm-hero" style="background:linear-gradient(135deg,#3d0f2b 0%,#701c44 55%,#93305c 100%)" aria-label="Introduction">
 <div class="tm-hero-grid"><div class="tm-hero-copy">
-
+<p class="tm-kicker">ThinkMax · Point of view</p>
 <h1 class="tm-hero-title">Receipts over claims.</h1>
 <p class="tm-promise">Five short essays on how this workshop builds: small working things, honest limits, local-first privacy, evals before vibes.</p>
 <div class="tm-cta-row"><a class="tm-cta" href="#main">Read the five rules &rarr;</a>
-<button type="button" class="tm-share">Copy link</button>
+<button type="button" class="tm-share">Share</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span></div>
-
+<ul class="tm-chips"><li>5 short essays</li><li>Plain words</li><li>Tools attached</li><li>No poster talk</li></ul>
 </div>
 <svg class="tm-hero-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="98" cy="16" r="30" fill="#8fd0dd" opacity=".18"/><circle cx="8" cy="108" r="24" fill="#8fd0dd" opacity=".14"/><g fill="none" stroke="#f3d9a4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 34c-10-9-26-11-38-6v58c12-5 28-3 38 6 10-9 26-11 38-6V28c-12-5-28-3-38 6z"/><path d="M60 34v58"/></g></svg>
 </div></section>
-
-<main id="main">
+<nav class="tm-pills" aria-label="On this page"><a href="#main" class="tm-pill-try">Five rules</a><a href="#disagree">Disagree?</a><a href="../start/">Start here</a><a href="#tm-next">Next</a></nav>
+<main id="main" tabindex="-1">
 
 <section aria-labelledby="essays-heading">
 <h2 id="essays-heading">Five rules the workshop runs on</h2>
-<p class="lede">Short essays, plain words. Each rule ends with the tools that practice it, because a point of view you cannot test is mostly a poster.</p>
-<article class="pov-card tm-reveal"><p class="pov-num">01 / 05</p><h3>Receipts over claims</h3><p class="pull">A claim without a receipt is a rumor with good formatting.</p><div class="essay"><p>Agents are fluent. Fluency is not evidence. When a tool or a model says something consequential, the useful question is never “does it sound right?” It is “show me.”</p><p>So ThinkMax tools ask for the source, the number, the diff, the date. Where a receipt exists, they link it. Where none exists, they say unverified, in plain words, at the top. That single habit (cite it or flag it) can prevent a lot of damage that confident prose would not.</p></div><p class="links"><a href="../think-best/receipts-skill/">Receipts Skill &rarr;</a><a href="../think-best/claim-checker/">Claim Checker &rarr;</a><a href="../think-best/number-provenance/">Number Provenance &rarr;</a></p></article><article class="pov-card tm-reveal"><p class="pov-num">02 / 05</p><h3>Small working things</h3><p class="pull">A tool that runs beats a platform that is coming soon.</p><div class="essay"><p>Big systems often fail in big, vague ways. A small tool tends to fail in fewer places, where you can see it. That is why everything here is small: one job, one page, one worked example, done.</p><p>Small is also honest about scope. A tokenizer playground does not pretend to be an eval platform. It shows you tokens. You leave knowing one true thing you did not know before, and that compounds faster than a roadmap.</p></div><p class="links"><a href="../think-best/tokenizer-playground/">Tokenizer Playground &rarr;</a><a href="../think-best/tiny-tools-index/">Tiny Tools Index &rarr;</a><a href="../projects/">23 shipped projects &rarr;</a></p></article><article class="pov-card tm-reveal"><p class="pov-num">03 / 05</p><h3>Honest limits</h3><p class="pull">The limits section is not fine print. It is the product.</p><div class="essay"><p>Tools here aim to state what they cannot do up front, before asking for your input, rather than burying it. If a checker is heuristic, it says heuristic. If a score is an opinion, it says opinion.</p><p>This costs a little wow. It buys something better: you can calibrate. A tool that tells you where it breaks is easier to use in a decision, because you know which parts to trust more and which to verify yourself.</p></div><p class="links"><a href="../think-best/agent-failure-museum/">Agent Failure Museum &rarr;</a><a href="../think-best/safety-case-builder/">Safety Case Builder &rarr;</a><a href="../whats-new/">The build log &rarr;</a></p></article><article class="pov-card tm-reveal"><p class="pov-num">04 / 05</p><h3>Local-first privacy</h3><p class="pull">Your text is yours. It should stay on your machine.</p><div class="essay"><p>These tools are built to run in your browser, and the pages here do not ask for an account. What you type into a tool is meant to stay on your machine; each tool page states its own behavior, so check there for the specifics.</p><p>Privacy here is mostly architecture, not just policy. A strict content-security policy and no external assets sharply limit what a page can send or load. You do not have to take that on trust alone: you can read the policy in the page source.</p></div><p class="links"><a href="../think-best/csp-validator/">CSP Validator &rarr;</a><a href="../think-best/skill-safety-checklist/">Skill Safety Checklist &rarr;</a></p></article><article class="pov-card tm-reveal"><p class="pov-num">05 / 05</p><h3>Evals before vibes</h3><p class="pull">If you cannot measure it, you are just describing your mood.</p><div class="essay"><p>AI work runs on vibes more than anyone admits. The demo felt smart. The output read well. Then production disagreed. Evals are one practical way to find that out earlier, more cheaply, and in private.</p><p>You do not need a giant benchmark to start. You need a few cases you care about, a way to rerun them, and the discipline to look at failures first. The tools here teach that loop by making you run it, not by lecturing about it.</p></div><p class="links"><a href="../think-best/ai-evals-atlas/">AI Evals Atlas &rarr;</a><a href="../think-best/prompt-regression/">Prompt Regression &rarr;</a><a href="../think-best/red-team/">Red Team &rarr;</a></p></article>
+<p class="lede">Short essays, plain words. Each rule ends with the tools that practice it, because a point of view you cannot click is just a poster.</p>
+<article class="pov-card tm-reveal"><p class="pov-num">01 / 05</p><h3>Receipts over claims</h3><p class="pull">A claim without a receipt is a rumor with good formatting.</p><div class="essay"><p>Agents are fluent. Fluency is not evidence. When a tool or a model says something consequential, the useful question is never “does it sound right?” It is “show me.”</p><p>So ThinkMax tools ask for the source, the number, the diff, the date. Where a receipt exists, they link it. Where none exists, they say unverified, in plain words, at the top. That single habit (cite it or flag it) prevents more damage than any amount of confident prose.</p></div><p class="links"><a href="../think-best/receipts-skill/">Receipts Skill &rarr;</a><a href="../think-best/receipts-skill/">Receipts Skill &rarr;</a><a href="../think-best/number-provenance/">Number Provenance &rarr;</a></p></article><article class="pov-card tm-reveal"><p class="pov-num">02 / 05</p><h3>Small working things</h3><p class="pull">A tool that runs beats a platform that is coming soon.</p><div class="essay"><p>Big systems fail in big, vague ways. A small tool fails in one place, where you can see it. That is why everything here is small: one job, one page, one worked example, done.</p><p>Small is also honest about scope. A tokenizer playground does not pretend to be an eval platform. It shows you tokens. You leave knowing one true thing you did not know before, and that compounds faster than a roadmap.</p></div><p class="links"><a href="../think-best/tokenizer-playground/">Tokenizer Playground &rarr;</a><a href="../think-best/">Think Best tools &rarr;</a><a href="../projects/">23 shipped projects &rarr;</a></p></article><article class="pov-card tm-reveal"><p class="pov-num">03 / 05</p><h3>Honest limits</h3><p class="pull">The limits section is not fine print. It is the product.</p><div class="essay"><p>Every tool here states what it cannot do, before it asks for your input. Not buried. Not softened. If a checker is heuristic, it says heuristic. If a score is an opinion, it says opinion.</p><p>This costs a little wow. It buys something better: you can calibrate. A tool that tells you where it breaks is a tool you can actually use in a decision, because you know which parts to trust and which parts to verify yourself.</p></div><p class="links"><a href="../think-best/agent-failure-museum/">Agent Failure Museum &rarr;</a><a href="../think-best/safety-case-builder/">Safety Case Builder &rarr;</a><a href="../whats-new/">The build log &rarr;</a></p></article><article class="pov-card tm-reveal"><p class="pov-num">04 / 05</p><h3>Local-first privacy</h3><p class="pull">Your text is yours. It should stay on your machine.</p><div class="essay"><p>These tools run in your browser. Nothing you type is sent anywhere or used to train anything, and nothing is stored unless you turn on Save on this device in the four log tools. There is no account because there is nothing to account for.</p><p>Privacy here is architecture, not policy. A strict content-security policy, zero external assets, no trackers: the page cannot phone home even if it wanted to. You do not have to trust a promise. You can read the policy in the page source.</p></div><p class="links"><a href="../think-best/csp-validator/">CSP Validator &rarr;</a><a href="../think-best/skill-safety-checklist/">Skill Safety Checklist &rarr;</a></p></article><article class="pov-card tm-reveal"><p class="pov-num">05 / 05</p><h3>Evals before vibes</h3><p class="pull">If you cannot measure it, you are just describing your mood.</p><div class="essay"><p>AI work runs on vibes more than anyone admits. The demo felt smart. The output read well. Then production disagreed. Evals are how you find that out early, cheaply, and in private.</p><p>You do not need a giant benchmark to start. You need a few cases you care about, a way to rerun them, and the discipline to look at failures first. The tools here teach that loop by making you run it, not by lecturing about it.</p></div><p class="links"><a href="../think-best/ai-evals-atlas/">AI Evals Atlas &rarr;</a><a href="../think-best/prompt-regression/">Prompt Regression &rarr;</a><a href="../think-best/red-team/">Red Team &rarr;</a></p></article>
 </section>
 <section class="card tm-reveal" id="disagree" aria-labelledby="disagree-heading">
 <h2 id="disagree-heading">Disagree? Good. Bring receipts.</h2>
@@ -422,12 +377,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </section>
 <section class="tm-next" id="tm-next" aria-labelledby="next-heading">
 <h2 id="next-heading">Keep exploring</h2>
-<div class="tm-next-grid"><a class="tm-next-card" style="background:#06302c" href="../think-best/receipts-skill/"><span class="tm-next-cat">Rule 01, running</span><span class="tm-next-name">Receipts Skill</span><span class="tm-next-promise">Cite it or flag it unverified. The manifesto, as a working tool.</span><span class="tm-next-go">Open &rarr;</span></a><a class="tm-next-card" style="background:#33240a" href="../whats-new/"><span class="tm-next-cat">Proof of work</span><span class="tm-next-name">What’s new</span><span class="tm-next-promise">Dated entries, linked claims. The point of view, kept honest by a log.</span><span class="tm-next-go">Open &rarr;</span></a></div>
+<div class="tm-next-grid"><a class="tm-next-card" style="background:linear-gradient(135deg,#06302c 0%,#0a4f4a 55%,#0e6b5e 100%)" href="../think-best/receipts-skill/"><span class="tm-next-cat">Rule 01, running</span><span class="tm-next-name">Receipts Skill</span><span class="tm-next-promise">Cite it or flag it unverified. The manifesto, as a working tool.</span><span class="tm-next-go">Open &rarr;</span></a><a class="tm-next-card" style="background:linear-gradient(135deg,#33240a 0%,#5c4212 55%,#7a5718 100%)" href="../whats-new/"><span class="tm-next-cat">Proof of work</span><span class="tm-next-name">What’s new</span><span class="tm-next-promise">Dated entries, linked claims. The point of view, kept honest by a log.</span><span class="tm-next-go">Open &rarr;</span></a></div>
 </section>
 </main>
 <footer class="site-footer">
-<nav aria-label="Footer"><a href="../">Home</a><a href="../think-best/">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../start/">Start here</a><a href="../whats-new/">What’s new</a><a href="https://github.com/cherenzac/Think-maxx" target="_blank" rel="noopener noreferrer">GitHub — cherenzac</a></nav>
-<p>Made by <a href="https://github.com/cherenzac" target="_blank" rel="noopener noreferrer">cherenzac</a> on GitHub. Tools are built to run in your browser; check each tool page for its specifics.</p>
+<nav aria-label="Footer"><a href="../">Home</a><a href="../start/">Start here</a><a href="../think-best/">Think Best</a><a href="../whats-new/">What’s new</a><a href="../pov/">Point of view</a><a href="https://github.com/cherenzac/Think-maxx" target="_blank" rel="noopener noreferrer">GitHub: cherenzac/Think-maxx</a></nav>
+<p>ThinkMax is a public workshop of small AI experiments. Everything here runs in your browser. No account, no tracking, nothing you type is sent anywhere.</p>
 </footer>
 </div>
 <script>

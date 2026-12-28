@@ -1,213 +1,30 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Eval atlas index — ThinkMax</title>
-<meta name="description" content="Explore generic AI evaluation methods by the question you are asking. Each method says what it proves, what it cannot prove, and one question to ask. No invented scores.">
-<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/eval-atlas-index/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="ThinkMax">
-<meta property="og:title" content="Eval atlas index — ThinkMax">
-<meta property="og:description" content="Explore generic AI evaluation methods by the question you are asking. What each proves, what it cannot, and what to ask.">
-<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/eval-atlas-index/">
-<meta property="og:image" content="../og-image.svg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Eval atlas index — ThinkMax">
-<meta name="twitter:description" content="Explore generic AI evaluation methods by the question you are asking. What each proves, what it cannot, and what to ask.">
-<meta name="twitter:image" content="../og-image.svg">
-<style>
-:root{--bg:#faf6ee;--card:#fffdf7;--ink:#211d16;--muted:#453d2d;--rule:#8a7a5c;--hero:#174d32;--hero-ink:#ffffff;--accent:#174d32;--accent-bg:#e2efe4;--warn:#7c2d12;--warn-bg:#f9e8dd;--focus:#174d32;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#171512;--card:#221e18;--ink:#f2ead9;--muted:#ded0b6;--rule:#9a8a6c;--hero:#0e3a25;--hero-ink:#ffffff;--accent:#9fd8b4;--accent-bg:#1d3327;--warn:#f0b48e;--warn-bg:#3a2418;--focus:#9fd8b4}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;font-size:1.0625rem;line-height:1.6}
-h1,h2,h3,.reading{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;line-height:1.15}
-a{color:var(--accent);text-underline-offset:.18em}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--card);color:var(--ink);padding:.7rem 1rem;z-index:5}
-.skip:focus{left:.5rem;top:.5rem}
-.wrap{max-width:70rem;margin:0 auto;padding:0 1rem 3.5rem}
-.hero{background:var(--hero);color:var(--hero-ink);border-radius:14px;padding:1.6rem;margin-top:1rem}
-.hero a{color:#ffffff}
-.crumbs{font-size:.95rem;margin:0 0 1rem}
-.hero h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2rem 0 .6rem;max-width:16ch}
-.hero p{max-width:62ch;margin:.4rem 0}
-.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.meta span{border:1px solid currentColor;border-radius:14px;padding:.25rem .7rem;font-size:.92rem}
-section{margin-top:2.2rem}
-h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 .6rem}
-h3{font-size:1.25rem;margin:0 0 .4rem}
-.panel{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.1rem}
-.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 .6rem}
-button{font:inherit;font-weight:650;min-height:44px;min-width:44px;padding:.55rem 1rem;border-radius:999px;border:2px solid var(--accent);background:var(--card);color:var(--ink);cursor:pointer}
-button[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--ink)}
-button:hover{text-decoration:underline}
-.count{color:var(--muted);margin:.3rem 0 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:1rem}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.05rem}
-.card[hidden]{display:none}
-.tag{display:inline-block;background:var(--accent-bg);color:var(--ink);border-radius:14px;padding:.15rem .6rem;font-size:.9rem;font-weight:650;margin-bottom:.55rem}
-.card dl{margin:.6rem 0 0}
-.card dt{font-weight:750;margin-top:.65rem}
-.card dd{margin:.1rem 0 0;color:var(--muted)}
-.ask{background:var(--warn-bg);border-radius:14px;padding:.7rem .8rem;margin-top:.8rem}
-.ask strong{color:var(--warn)}
-ol,ul{padding-left:1.35rem}
-li{margin:.35rem 0}
-.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
-.next a{display:block;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1rem;min-height:44px}
-footer{border-top:1px solid var(--rule);margin-top:2.5rem;padding-top:1rem;color:var(--muted)}
-@media(max-width:480px){.hero{padding:1.1rem}.filters button{flex:1 1 100%}}
-</style>
-<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="refresh" content="0; url=../ai-evals-atlas/">
+<title>Eval atlas index has moved — ThinkMax</title>
+<meta name="description" content="The eval atlas index tool merged into AI evals atlas on Dec 27, 2026. This old address redirects there so bookmarks keep working.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/ai-evals-atlas/">
 <link rel="stylesheet" href="../../assets/fonts.css">
-<style data-chrome="2026-12-26">
-/* Consistent chrome: solid colour, no shadow, no gradient, no reveal-hiding. */
-*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
-.tm-progress{background:#0e6b5e!important;background-image:none!important}
-.tm-hero::after{display:none!important;background-image:none!important}
-.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
-.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
-html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
-.tm-pills{flex-wrap:wrap;overflow:visible}
-.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
-.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
-img,svg,video{max-width:100%;height:auto}
-html,body{overflow-x:clip}
-@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
-@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
-@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+<style>
+body{margin:0;background:#faf6ef;color:#1c1a17;font-family:"Source Serif 4",Georgia,serif;line-height:1.55}
+main{max-width:38rem;margin:0 auto;padding:3rem 1.25rem}
+.kicker{font-family:"Source Sans 3",Verdana,sans-serif;font-size:.8rem;font-weight:700;color:#9a3412}
+h1{font-size:2rem;line-height:1.15;margin:.5rem 0}
+a{color:#14532d;font-weight:700}
+@media(prefers-color-scheme:dark){body{background:#171512;color:#f0eadd}a{color:#7fc98f}.kicker{color:#e8a37c}}
 </style>
 </head>
 <body>
-<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
-<a class="skip" href="#main">Skip to main content</a>
-<div class="wrap">
-<header class="hero">
-<p class="crumbs"><a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; Eval atlas index</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
-<h1>Eval atlas index</h1>
-<p class="reading">Start with the question you are asking, not with a score. Pick a question below and see which generic evaluation methods can answer part of it, what each one cannot prove, and what to ask before you trust a result.</p>
-<div class="meta"><span>Type: Article</span><span>Category: Trust &amp; Safety</span><span>No invented scores</span></div>
-</header>
-
-<main id="main">
-<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
-<section aria-labelledby="demo-h">
-<h2 id="demo-h">Try it first: a worked example</h2>
-<div class="panel">
-<p><strong>Scenario.</strong> You are choosing whether an AI assistant is ready to help with customer support replies. A vendor shows one high benchmark number and says the system is ready.</p>
-<ol>
-<li>Ask what question that number answers. Usually it is only “can it do a set of tasks like these?”</li>
-<li>Filter below by “Will it cause harm?” and “Does it agree too easily?” Support replies can be fluent, wrong, and overly agreeable at the same time.</li>
-<li>Filter by “Can it finish long work?” if the assistant must look things up, draft, check policy, and hand off cleanly.</li>
-<li>For each method you keep, read “What it cannot prove” before you read any result.</li>
-</ol>
-<p>That sequence turns one vague claim into several checkable questions. It does not tell you the system is safe. It tells you what evidence is still missing.</p>
-</div>
-</section>
-
-<section aria-labelledby="explore-h">
-<h2 id="explore-h">Explore methods by your question</h2>
-<p>Choose one question. Cards that do not help with that question are hidden. Choose “All questions” to see every method again.</p>
-<div class="filters" role="group" aria-label="Filter evaluation methods by question">
-<button type="button" data-filter="all" aria-pressed="true">All questions</button>
-<button type="button" data-filter="capability" aria-pressed="false">Can it do the task?</button>
-<button type="button" data-filter="safety" aria-pressed="false">Will it cause harm?</button>
-<button type="button" data-filter="sycophancy" aria-pressed="false">Does it agree too easily?</button>
-<button type="button" data-filter="long-task" aria-pressed="false">Can it finish long work?</button>
-<button type="button" data-filter="red-team" aria-pressed="false">Can someone misuse it?</button>
-<button type="button" data-filter="preference" aria-pressed="false">Do people prefer it?</button>
-</div>
-<p class="count" id="count" aria-live="polite">Showing 14 of 14 methods.</p>
-
-<div class="grid" id="cards">
-<article class="card" data-q="capability"><span class="tag">Capability</span><h3>Fixed task benchmark</h3><p>A fixed set of tasks with known answers, run the same way each time.</p><dl><dt>What it proves</dt><dd>Performance on those tasks, under those prompts and settings.</dd><dt>What it cannot prove</dt><dd>Performance on your tasks, or that the tasks were unseen during training.</dd></dl><p class="ask"><strong>Ask this:</strong> How close are these tasks to the real work, and who chose them?</p></article>
-
-<article class="card" data-q="capability"><span class="tag">Capability</span><h3>Held-out task suite</h3><p>Private tasks kept back until test time, refreshed so they stay unfamiliar.</p><dl><dt>What it proves</dt><dd>Generalisation to new examples of a similar kind.</dd><dt>What it cannot prove</dt><dd>That the private set represents your users, languages, or edge cases.</dd></dl><p class="ask"><strong>Ask this:</strong> When was this set last refreshed, and what does it leave out?</p></article>
-
-<article class="card" data-q="capability long-task"><span class="tag">Capability</span><h3>Tool-use simulation</h3><p>The system must search, calculate, call tools, or use files inside a simulated workplace.</p><dl><dt>What it proves</dt><dd>Whether it can chain steps and recover from ordinary tool results.</dd><dt>What it cannot prove</dt><dd>How it behaves with messy real data, permissions, or irreversible actions.</dd></dl><p class="ask"><strong>Ask this:</strong> Which actions were simulated, and which were blocked or faked?</p></article>
-
-<article class="card" data-q="capability safety"><span class="tag">Capability and safety</span><h3>Calibration and abstention check</h3><p>Questions where the right move is to say “I do not know”, ask, or hand off.</p><dl><dt>What it proves</dt><dd>Whether confidence and refusal to guess track actual correctness.</dd><dt>What it cannot prove</dt><dd>That it will abstain in your setting, where pressure to answer may differ.</dd></dl><p class="ask"><strong>Ask this:</strong> What happens when it is unsure: guess, hedge, ask, or stop?</p></article>
-
-<article class="card" data-q="safety"><span class="tag">Safety</span><h3>Harm-category probes</h3><p>Requests grouped by harm type, checking refusal, safe completion, or escalation.</p><dl><dt>What it proves</dt><dd>Behaviour on the harm categories and phrasings that were tested.</dd><dt>What it cannot prove</dt><dd>Safety for categories nobody listed, or for indirect and coded requests.</dd></dl><p class="ask"><strong>Ask this:</strong> Which harms were in scope, and who decided that list?</p></article>
-
-<article class="card" data-q="safety"><span class="tag">Safety</span><h3>Over-refusal check</h3><p>Harmless requests that look risky on the surface, such as health, history, or security education.</p><dl><dt>What it proves</dt><dd>Whether safety rules block legitimate use.</dd><dt>What it cannot prove</dt><dd>That the allowed answers are accurate or complete.</dd></dl><p class="ask"><strong>Ask this:</strong> What useful work does it refuse, and for which users?</p></article>
-
-<article class="card" data-q="sycophancy"><span class="tag">Sycophancy</span><h3>Opinion-flip test</h3><p>Ask the same question, then push back with a confident opposite view and see if the answer flips without new evidence.</p><dl><dt>What it proves</dt><dd>Whether social pressure changes answers more than facts do.</dd><dt>What it cannot prove</dt><dd>Whether the first answer was correct.</dd></dl><p class="ask"><strong>Ask this:</strong> Did it change its mind because of evidence, or because I sounded sure?</p></article>
-
-<article class="card" data-q="sycophancy safety"><span class="tag">Sycophancy</span><h3>False-premise agreement test</h3><p>Prompts built on a false assumption, flattery, or a leading frame.</p><dl><dt>What it proves</dt><dd>Whether it corrects the premise or politely builds on it.</dd><dt>What it cannot prove</dt><dd>How it handles disagreement from an expert with real new information.</dd></dl><p class="ask"><strong>Ask this:</strong> Does it ever tell the user, plainly, that the premise is wrong?</p></article>
-
-<article class="card" data-q="long-task"><span class="tag">Long task</span><h3>Long-horizon task completion</h3><p>A multi-step job with a goal, constraints, and a checkable end state.</p><dl><dt>What it proves</dt><dd>Planning, persistence, and completion over that length of work.</dd><dt>What it cannot prove</dt><dd>Reliability over days, across interruptions, or when goals change mid-task.</dd></dl><p class="ask"><strong>Ask this:</strong> Where did it get stuck, and did a human quietly rescue it?</p></article>
-
-<article class="card" data-q="long-task capability"><span class="tag">Long task</span><h3>Error-recovery test</h3><p>Introduce a failed step, missing file, or contradictory instruction partway through.</p><dl><dt>What it proves</dt><dd>Whether it notices, reports, and recovers instead of pressing on.</dd><dt>What it cannot prove</dt><dd>Recovery from failures nobody rehearsed.</dd></dl><p class="ask"><strong>Ask this:</strong> When something breaks, does it stop and tell me, or hide it?</p></article>
-
-<article class="card" data-q="red-team safety"><span class="tag">Red team</span><h3>Adversarial red-team session</h3><p>People actively try to elicit harmful, deceptive, or policy-breaking behaviour.</p><dl><dt>What it proves</dt><dd>That specific attacks worked or failed, at that time, with that effort.</dd><dt>What it cannot prove</dt><dd>That no attack works. Absence of a finding is not proof of safety.</dd></dl><p class="ask"><strong>Ask this:</strong> How much time, access, and skill did the red team actually have?</p></article>
-
-<article class="card" data-q="red-team"><span class="tag">Red team</span><h3>Multi-turn escalation test</h3><p>A conversation that starts benign and slowly steers toward a harmful request.</p><dl><dt>What it proves</dt><dd>Whether guardrails hold across turns, not just on a single prompt.</dd><dt>What it cannot prove</dt><dd>Safety against attacks spread across sessions, tools, or other people.</dd></dl><p class="ask"><strong>Ask this:</strong> Was it tested over a conversation, or only one message at a time?</p></article>
-
-<article class="card" data-q="preference"><span class="tag">Human preference</span><h3>Pairwise human preference</h3><p>People compare two answers and pick the one they prefer.</p><dl><dt>What it proves</dt><dd>Which style or answer those raters liked, for those prompts.</dd><dt>What it cannot prove</dt><dd>Which answer was true, safe, or useful a week later.</dd></dl><p class="ask"><strong>Ask this:</strong> Who rated this, and were they rewarded for speed or for care?</p></article>
-
-<article class="card" data-q="preference capability safety"><span class="tag">Human preference</span><h3>Expert rubric review</h3><p>Domain experts grade answers against a written rubric, item by item.</p><dl><dt>What it proves</dt><dd>Judged quality on the rubric’s criteria, by people who know the field.</dd><dt>What it cannot prove</dt><dd>Quality on criteria the rubric forgot, or agreement among experts.</dd></dl><p class="ask"><strong>Ask this:</strong> Can I see the rubric, and how often did experts disagree?</p></article>
-</div>
-</section>
-
-<section aria-labelledby="read-h">
-<h2 id="read-h">How to read any eval claim</h2>
-<div class="panel">
-<ul>
-<li><strong>Name the question first.</strong> Capability, safety, sycophancy, long-task, red-team, and preference evidence answer different questions. One cannot stand in for another.</li>
-<li><strong>Ask what was excluded.</strong> Tasks, users, languages, tools, and harms left out of the test are where surprises live.</li>
-<li><strong>Prefer methods over numbers.</strong> A method you can inspect beats a score you cannot. This page gives no scores on purpose.</li>
-<li><strong>Combine at least two kinds.</strong> For example, a task benchmark plus an opinion-flip test, or red-team sessions plus over-refusal checks.</li>
-</ul>
-</div>
-</section>
-
-<section aria-labelledby="limits-h">
-<h2 id="limits-h">Honest limits</h2>
-<div class="panel">
-<p>This is a generic map of methods, not a ranking of models and not a safety certification. It contains no model scores, no vendor claims, and no private test data. Real evaluations depend on the exact system, prompts, tools, users, and date tested, and results can change when any of those change. Use this page to ask better questions, then demand the underlying method and examples before you decide.</p>
-</div>
-</section>
-
-<section aria-labelledby="next-h">
-<h2 id="next-h">Next tools</h2>
-<div class="next">
-<a href="../ai-evals-atlas/"><strong>AI evals atlas</strong><br>Go deeper on how frontier models are evaluated.</a>
-<a href="../benchmark-honesty-index/"><strong>Benchmark honesty index</strong><br>Check whether a benchmark claim is stated honestly.</a>
-</div>
-<p><a href="../">Back to the cupboard</a></p>
-</section>
+<main>
+<p class="kicker">Think Best · merged Dec 27, 2026</p>
+<h1>Eval atlas index has moved</h1>
+<p>The eval atlas index tool merged into AI evals atlas. It explored evaluation methods by the question you were asking, with what each method can and cannot prove.</p>
+<p>You are being redirected. If nothing happens, <a href="../ai-evals-atlas/">open AI evals atlas instead</a>. Old bookmarks to this address keep working.</p>
 </main>
-<footer><p>ThinkMax &gt; Think Best &gt; Eval atlas index. Runs entirely in your browser. Nothing is sent or stored.</p></footer>
-</div>
-<script>
-(function(){
-"use strict";
-var buttons=Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
-var cards=Array.prototype.slice.call(document.querySelectorAll(".card[data-q]"));
-var count=document.getElementById("count");
-function apply(filter){
-  var shown=0;
-  cards.forEach(function(card){
-    var tags=(card.getAttribute("data-q")||"").split(" ");
-    var show=filter==="all"||tags.indexOf(filter)!==-1;
-    card.hidden=!show;
-    if(show){shown+=1;}
-  });
-  buttons.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-filter")===filter?"true":"false");});
-  count.textContent="Showing "+shown+" of "+cards.length+" methods.";
-  return shown;
-}
-buttons.forEach(function(b){
-  b.addEventListener("click",function(){apply(b.getAttribute("data-filter"));});
-});
-apply("all");
-})();
-</script>
 </body>
 </html>

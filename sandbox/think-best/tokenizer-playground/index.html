@@ -291,7 +291,7 @@ html,body{overflow-x:clip}
     <button id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 <!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <noscript><p class="note" role="note"><strong>JavaScript is off.</strong> The text on this page still reads in full, but the interactive tool needs JavaScript. Nothing here sends or stores your input when it runs.</p></noscript>
     <div class="grid">
@@ -445,7 +445,12 @@ html,body{overflow-x:clip}
   </main>
 
   
-<span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><!-- tm-upgrade:v1:next -->
+<span id="tm-limits" class="tm-anchor" aria-hidden="true"></span>
+<section aria-labelledby="merged-in-h">
+<h2 id="merged-in-h">Merged in</h2>
+<p>On Dec 27, 2026, the token budget visualizer tool merged into this page. It showed how a context window budget is spent across the system prompt, history, documents, tools, and output reserve. One flagship now covers the job, so there is one place to look instead of two near-duplicates. The old address, <a href="../token-budget-visualizer/">token budget visualizer</a>, redirects here so bookmarks keep working.</p>
+</section>
+<!-- tm-upgrade:v1:next -->
 <section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#3d0f2b" href="../prompt-injection-game/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Guard the Assistant</span><span class="tm-next-promise">Educational game about spotting prompt-injection attempts and choosing a safe defense.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#3d0f2b" href="../accessibility-audit-kit/"><span class="tm-next-cat">Safety &amp; defense</span><span class="tm-next-name">Accessibility Audit Kit</span><span class="tm-next-promise">Paste HTML, get accessibility heuristic findings and a contrast calculator. Nothing uploads.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>
@@ -482,19 +487,21 @@ function splitWord(word){
   var chunkSize = (allCaps || rareLetters || word.length >= 11) ? 3 : 4;
   var out = [], i = 0;
   while (i < word.length){
-    var rest = word.slice(i), restLower = lower.slice(i), matched = null;
+    // Index-based matching only: never slice the remainder, so a long
+    // unspaced paste (base64, minified code) stays linear, not quadratic.
+    var remaining = word.length - i, matched = null;
     if (i > 0 || word.length > 7){
       for (var p = 0; p < PIECES.length; p++){
         var piece = PIECES[p];
-        if (piece.length >= 3 && restLower.indexOf(piece) === 0 && rest.length - piece.length !== 1){
-          matched = rest.slice(0, piece.length); break;
+        if (piece.length >= 3 && lower.startsWith(piece, i) && remaining - piece.length !== 1){
+          matched = word.slice(i, i + piece.length); break;
         }
       }
     }
     if (matched){ out.push(matched); i += matched.length; continue; }
-    var take = Math.min(chunkSize, rest.length);
-    if (rest.length - take === 1) take += 1; /* avoid a stranded single letter */
-    out.push(rest.slice(0, take)); i += take;
+    var take = Math.min(chunkSize, remaining);
+    if (remaining - take === 1) take += 1; /* avoid a stranded single letter */
+    out.push(word.slice(i, i + take)); i += take;
   }
   return out;
 }
@@ -662,9 +669,12 @@ if (typeof document !== "undefined"){
         max.toLocaleString() + " tokens). At scale, that gap is the whole bill difference.";
   }
 
-  input.addEventListener("input", render);
-  ["priceA", "priceB", "copies"].forEach(function(id){ $(id).addEventListener("input", render); });
-  [0, 1, 2].forEach(function(i){ $("compare" + i).addEventListener("input", renderCompare); });
+  var renderTimer = null, compareTimer = null;
+  function renderSoon(){ clearTimeout(renderTimer); renderTimer = setTimeout(render, 150); }
+  function renderCompareSoon(){ clearTimeout(compareTimer); compareTimer = setTimeout(renderCompare, 150); }
+  input.addEventListener("input", renderSoon);
+  ["priceA", "priceB", "copies"].forEach(function(id){ $(id).addEventListener("input", renderSoon); });
+  [0, 1, 2].forEach(function(i){ $("compare" + i).addEventListener("input", renderCompareSoon); });
 
   document.querySelectorAll("[data-preset]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -689,8 +699,21 @@ if (typeof document !== "undefined"){
   renderCompare();
 }
 
+function runSelfTests(){
+  var cases = [];
+  function t(name, cond){ cases.push({ name: name, pass: !!cond }); }
+  var longWord = new Array(50001).join("x");
+  var started = Date.now();
+  var parts = splitWord(longWord);
+  t("50k unspaced word splits and rejoins", parts.join("") === longWord);
+  t("50k unspaced word splits fast (linear)", Date.now() - started < 2000);
+  t("known word stays whole", splitWord("the").join("") === "the");
+  t("tokenize rejoins to input", tokenize("hello world").map(function(tok){ return tok.text; }).join("") === "hello world");
+  var passed = cases.filter(function(c){ return c.pass; }).length;
+  return { passed: passed, total: cases.length, cases: cases };
+}
 if (typeof module !== "undefined" && module.exports){
-  module.exports = { tokenize: tokenize, statsFor: statsFor, splitWord: splitWord, money: money, PRESETS: PRESETS };
+  module.exports = { tokenize: tokenize, statsFor: statsFor, splitWord: splitWord, money: money, PRESETS: PRESETS, runSelfTests: runSelfTests };
 }
 </script>
 

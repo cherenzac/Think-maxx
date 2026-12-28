@@ -81,11 +81,12 @@ html,body{overflow-x:clip}
 @media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
 @media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
 </style>
+<style>nav[aria-label="Breadcrumb"] a,nav.crumbs a{display:inline-flex;align-items:center;min-height:44px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
-<main id="main">
+<main id="main" tabindex="-1">
 <!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; <span aria-current="page">Model cost comparator</span></nav>
 
@@ -103,7 +104,7 @@ html,body{overflow-x:clip}
 <button type="button" id="clear" class="secondary">Clear all fields</button>
 <button type="button" id="theme" class="secondary">Toggle dark mode</button>
 </div>
-<p class="muted" id="status" aria-live="polite"></p>
+<p class="muted" id="status" role="status" aria-live="polite"></p>
 </section>
 
 <section class="card" aria-labelledby="vol-h">
@@ -162,10 +163,15 @@ html,body{overflow-x:clip}
 </ul>
 </section>
 
+
+<section aria-labelledby="merged-in-h">
+<h2 id="merged-in-h">Merged in</h2>
+<p>On Dec 27, 2026, the free-tier map tool merged into this page. It mapped generic free-tier archetypes and the questions to check before relying on one. One flagship now covers the job, so there is one place to look instead of two near-duplicates. The old address, <a href="../free-tier-map/">free-tier map</a>, redirects here so bookmarks keep working.</p>
+</section>
 <section class="card" aria-labelledby="next-h">
 <h2 id="next-h">Next tools</h2>
 <ul>
-<li><a href="../token-budget-visualizer/">Token budget visualizer</a> — see where a context window actually goes before you price it.</li>
+<li><a href="../tokenizer-playground/">Tokenizer playground</a> — see how text breaks into tokens before you price it.</li>
 <li><a href="../cost-guard/">Cost guard</a> — set a spending ceiling and a plan for when you approach it.</li>
 </ul>
 <p><a href="../">Back to the Think Best cupboard</a></p>

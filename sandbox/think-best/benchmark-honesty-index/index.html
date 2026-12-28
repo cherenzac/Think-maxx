@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="../og-image.svg">
 <style>
 :root{--bg:#fbfaf7;--surface:#ffffff;--surface2:#f1eee6;--text:#1c1b17;--muted:#45423a;--border:#c9c3b4;--accent:#0f4c4c;--on-accent:#ffffff;--good:#1d6b3a;--mid:#8a5a00;--bad:#a12622;--focus:#0b5cad}
-@media (prefers-color-scheme:dark){:root{--bg:#161613;--surface:#22221e;--surface2:#2b2b26;--text:#f3f0e7;--muted:#d2ccbd;--border:#57544a;--accent:#0f4c4c;--on-accent:#ffffff;--good:#7fd69b;--mid:#f0c36d;--bad:#ff9d97;--focus:#8fc7ff}}
+@media (prefers-color-scheme:dark){:root{--bg:#161613;--surface:#22221e;--surface2:#2b2b26;--text:#f3f0e7;--muted:#d2ccbd;--border:#57544a;--accent:#5fb3ab;--on-accent:#10201d;--good:#7fd69b;--mid:#f0c36d;--bad:#ff9d97;--focus:#8fc7ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.55;font-size:17px}
 h1,h2,h3,.serif{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;line-height:1.2}
@@ -86,11 +86,12 @@ html,body{overflow-x:clip}
 @media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
 @media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
 </style>
+<style>nav[aria-label="Breadcrumb"] a,nav.crumbs a{display:inline-flex;align-items:center;min-height:44px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
 <noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
-<div class="wrap" id="main">
+<main class="wrap" id="main" tabindex="-1">
 <!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <nav class="crumbs" aria-label="Breadcrumb">
 <a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; <span aria-current="page">Benchmark honesty index</span>
@@ -122,7 +123,7 @@ html,body{overflow-x:clip}
 <div class="big" id="grade-letter">–</div>
 <div>
 <p class="serif" id="grade-title" style="font-size:1.3rem;margin:0 0 4px">Answer a few items to get a grade.</p>
-<p class="muted" id="grade-detail" aria-live="polite" style="margin:0">Nothing is sent anywhere. The grade updates as you answer.</p>
+<p class="muted" id="grade-detail" role="status" aria-live="polite" style="margin:0">Nothing is sent anywhere. The grade updates as you answer.</p>
 </div>
 </div>
 <div class="bar" aria-hidden="true"><div id="score-bar"></div></div>
@@ -175,9 +176,9 @@ html,body{overflow-x:clip}
 <footer>
 <p><a href="../">&larr; Back to the Think Best cupboard</a></p>
 <p class="muted">Next tools:</p>
-<p><a href="../ai-evals-atlas/">AI evals atlas</a> <a href="../claim-checker/">Claim checker</a></p>
+<p><a href="../ai-evals-atlas/">AI evals atlas</a> <a href="../receipts-skill/">Claim checker</a></p>
 </footer>
-</div>
+</main>
 
 <script>
 "use strict";

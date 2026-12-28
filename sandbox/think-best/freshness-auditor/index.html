@@ -65,6 +65,17 @@ footer{color:var(--muted);font-size:.92rem;margin-top:28px}
 @media (max-width:560px){main{padding:18px 12px 44px}.card{padding:16px 14px}.grid2{grid-template-columns:1fr}button{flex:1 1 auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .skip{position:absolute;left:-9999px;top:0;background:var(--paper,#fff);color:var(--ink,#111);padding:.6rem 1rem;z-index:10}.skip:focus{left:.5rem;top:.5rem}
+
+  /* tm-persist:v1 opt-in local persistence */
+  .tm-persist label{display:block;margin:12px 0 6px;font-weight:700}
+  .tm-persist label.tm-persist-toggle{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+  .tm-persist input[type="checkbox"]{width:24px;height:24px;min-height:24px;flex:0 0 24px;cursor:pointer}
+  .tm-persist button{min-height:44px}
+  .tm-persist textarea,.tm-persist input[type="file"]{width:100%;min-height:44px;font:inherit;padding:10px 12px;box-sizing:border-box}
+  .tm-persist .tm-persist-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .tm-persist .tm-persist-note{color:var(--muted,inherit)}
+  .tm-persist-confirm{border:1.5px solid currentColor;border-radius:11px;padding:14px 16px;margin:12px 0}
+  .tm-persist summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
 </style>
 
 <!-- tm-upgrade:v1:style -->
@@ -196,9 +207,9 @@ html,body{overflow-x:clip}
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<main id="main">
+<main id="main" tabindex="-1">
 <!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
-<noscript><p class="note" role="note"><strong>JavaScript is off.</strong> The text on this page still reads in full, but the interactive tool needs JavaScript. Nothing here sends or stores your input when it runs.</p></noscript>
+<noscript><p class="note" role="note"><strong>JavaScript is off.</strong> The text on this page still reads in full, but the interactive tool needs JavaScript. Nothing here sends your input. Saving on this device is opt in and off by default.</p></noscript>
 <!-- think-best-consistency:v1 top -->
 <nav aria-label="Breadcrumb" style="font-size:.92rem;margin:0 0 .35rem"><a href="../../">ThinkMax</a> <span aria-hidden="true">&rsaquo;</span> <a href="../">Think Best</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Freshness Auditor</span></nav>
 <p style="margin:0 0 1rem"><a href="../">&larr; Back to the Think Best cupboard</a></p>
@@ -212,7 +223,7 @@ html,body{overflow-x:clip}
 <div class="tm-hero-copy">
 <p class="tm-type" style="margin:0 0 .5rem;font-size:.8rem;font-weight:800;letter-spacing:.01em;color:#f3d9a4">Tool &middot; Agents at Work</p>
 <h1 class="tm-hero-title">Freshness Auditor</h1>
-<p class="tm-promise">Audit pages and docs for staleness, with review cadences that keep them honest.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+<p class="tm-promise">Audit pages and docs for staleness, with review cadences that keep them honest.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent. Stored only if you turn on Save on this device below.</p>
 <div class="tm-cta-row">
 <a class="tm-cta" href="#main">Try it &rarr;</a>
 <button type="button" class="tm-share">Share</button>
@@ -308,6 +319,45 @@ Future-dated items count as fresh and are flagged.</p>
 </div>
 </section>
 
+<!-- tm-persist:v1 -->
+<section class="card tm-persist" aria-labelledby="tmPersistH">
+  <h2 id="tmPersistH">Save on this device</h2>
+  <p>Off by default. With saving off, this page writes nothing to storage and your inventory, reference date, and sort choice are gone when you leave, unless you copy or export them.</p>
+  <label class="tm-persist-toggle" for="tmPersistToggle"><input type="checkbox" id="tmPersistToggle"> <span>Save on this device</span></label>
+  <p class="tm-persist-note">When this is on, your inventory, reference date, and sort choice are kept in this browser only, in local storage on this device. Nothing is sent anywhere. Anyone who can use this browser profile on a shared device could read the saved copy, so leave this off on a shared device. Turning saving off deletes the saved copy. Clearing saved data also turns saving off. What is on screen stays until you leave or change it.</p>
+  <p class="tm-persist-note" id="tmPersistSavedAt">No saved copy on this device.</p>
+  <div class="tm-persist-confirm" id="tmPersistConfirm" hidden>
+    <p id="tmPersistConfirmText"></p>
+    <div class="tm-persist-row">
+      <button type="button" id="tmPersistConfirmBtn">Delete saved data</button>
+      <button type="button" id="tmPersistCancelBtn">Keep saving</button>
+    </div>
+  </div>
+  <div class="tm-persist-row">
+    <button type="button" id="tmPersistExportBtn">Export JSON</button>
+    <button type="button" id="tmPersistCopyBtn">Copy JSON</button>
+    <button type="button" id="tmPersistClearBtn">Clear saved data</button>
+  </div>
+  <label for="tmPersistFile">Import from a JSON file</label>
+  <input type="file" id="tmPersistFile" accept="application/json,.json">
+  <label for="tmPersistImport">Or paste JSON here</label>
+  <textarea id="tmPersistImport" rows="5" spellcheck="false" placeholder="Paste an export from this tool, then choose Import JSON."></textarea>
+  <p class="tm-persist-note">Import replaces what is on screen. Files and pasted text over 512 KB are refused, and the contents are checked before anything changes. If saving is on, the imported data is saved too. If saving is off, it is not saved.</p>
+  <div class="tm-persist-row">
+    <button type="button" id="tmPersistImportBtn">Import JSON</button>
+  </div>
+  <p id="tmPersistStatus" role="status" aria-live="polite"></p>
+  <details>
+    <summary>Save and import checks</summary>
+    <p class="tm-persist-note">These checks run in this page and touch neither your data nor storage. They cover the storage key name, no writes while saving is off, a write and clear while it is on (against a pretend storage), export and import round trip, and refusal of the wrong tool, broken JSON, invalid contents, and oversize text. Imported text is only ever shown as plain text, never as page markup.</p>
+    <div class="tm-persist-row">
+      <button type="button" id="tmPersistTestBtn">Run save and import checks</button>
+    </div>
+    <p id="tmPersistTestStatus" role="status" aria-live="polite"></p>
+    <ul id="tmPersistTestList"></ul>
+  </details>
+</section>
+<!-- /tm-persist:v1 -->
 <section class="card" aria-labelledby="limits-h">
 <span id="tm-limits" class="tm-anchor" aria-hidden="true"></span><h2 id="limits-h">Honest limits</h2>
 <ul class="tips">
@@ -319,7 +369,7 @@ day after verification, and a stale page can still be accurate.</li>
 reference pages can go long. The 75% / 150% status bands are this tool's convention.</li>
 <li>Simple CSV only: no quoted fields, so names and owners cannot contain commas.</li>
 <li>Ages are whole days between calendar dates, ignoring time of day and time zones.</li>
-<li>The sample inventory is fictional.</li>
+<li>Saving is off unless you turn it on below. With saving off, nothing is kept between visits. The sample inventory is fictional.</li>
 </ul>
 </section>
 <section class="card" aria-labelledby="example-h">
@@ -344,7 +394,7 @@ cadence is 180 days, so it is due 2026-12-27 — age alone is not staleness, cad
 </section>
 
 <!-- tm-upgrade:v1:next -->
-<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0f2f1e" href="../handoff-skill/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Handoff Skill</span><span class="tm-next-promise">Build an agent handoff packet with state, next steps, blockers, and checksums.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#4a1c07" href="../keyboard-game-template/"><span class="tm-next-cat">Play &amp; games</span><span class="tm-next-name">Keyboard Game Template</span><span class="tm-next-promise">Playable keyboard-first mini grid game and a template for building your own: arrows or WASD…</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
+<section class="tm-next" id="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" style="background:#0f2f1e" href="../handoff-skill/"><span class="tm-next-cat">Plan &amp; decide</span><span class="tm-next-name">Handoff Skill</span><span class="tm-next-promise">Build an agent handoff packet with state, next steps, blockers, and checksums.</span><span class="tm-next-go">Open it &rarr;</span></a><a class="tm-next-card" style="background:#4a1c07" href="../tiny-games-index/"><span class="tm-next-cat">Play &amp; games</span><span class="tm-next-name">Tiny Games Index</span><span class="tm-next-promise">Playable keyboard-first mini games, including a template for building your own.</span><span class="tm-next-go">Open it &rarr;</span></a></div></section>
 <!-- /tm-upgrade:v1:next -->
 <footer>Think Best · Freshness Auditor · 2026-12-26.
 Single file, no external assets, no accounts, no tracking.<!-- think-best-consistency:v1 footer -->
@@ -545,6 +595,7 @@ function runAudit(){
   el("report").value=toMarkdown(audit, rows);
   el("auditStatus").textContent="Audited "+c.total+" item(s) at "+audit.refText+
     (parsed.errors.length?"; "+parsed.errors.length+" line(s) skipped.":".");
+  if(window.__tmScheduleSave) window.__tmScheduleSave();
 }
 el("sampleBtn").addEventListener("click",function(){ el("inventory").value=SAMPLE; runAudit(); });
 el("clearBtn").addEventListener("click",function(){ el("inventory").value=""; runAudit(); el("inventory").focus(); });
@@ -561,6 +612,35 @@ el("copyBtn").addEventListener("click",function(){
       function(){box.select();done("Copy blocked — text selected, press Ctrl/Cmd+C.");});
   } else { box.select(); done("Text selected — press Ctrl/Cmd+C to copy."); }
 });
+
+/* tm-persist:v1 state adapter */
+window.__tmStateAdapter = (function(){
+  function isObj(v){ return !!v && typeof v === "object" && !Array.isArray(v); }
+  function validateState(state){
+    if(!isObj(state) || typeof state.inventory !== "string" || state.inventory.length > 100000 ||
+       typeof state.refDate !== "string" ||
+       (state.refDate !== "" && parseDate(state.refDate) === null) ||
+       ["urgency","due","name","age"].indexOf(state.sortBy) === -1)
+      return {ok:false, error:"That export does not hold an inventory, reference date, and sort this page can read."};
+    return {ok:true, state:{inventory:state.inventory, refDate:state.refDate, sortBy:state.sortBy}};
+  }
+  return {
+    validateState: validateState,
+    getState: function(){
+      return {inventory: el("inventory").value, refDate: el("refDate").value, sortBy: el("sortBy").value};
+    },
+    applyState: function(state){
+      el("inventory").value = state.inventory;
+      el("refDate").value = state.refDate;
+      el("sortBy").value = state.sortBy;
+      runAudit();
+    },
+    testState: function(){
+      return {inventory:"Fictional check page, 2026-12-20, 30, Product", refDate:"2026-12-26", sortBy:"urgency"};
+    },
+    badState: function(){ return {inventory:42, refDate:"2026-02-30", sortBy:"sideways"}; }
+  };
+})();
 el("themeBtn").addEventListener("click",function(e){
   var osDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
   var current=document.documentElement.getAttribute("data-theme")||(osDark?"dark":"light");
@@ -612,5 +692,279 @@ if(btn){btn.addEventListener("click",function(){
 })();
 </script>
 <!-- /tm-upgrade:v1:script -->
+
+<script>
+/* tm-persist:v1 opt-in local persistence. Off by default: no storage writes
+   happen unless the reader turns on "Save on this device". The saved copy
+   lives under one namespaced localStorage key and is never sent anywhere.
+   Export is a Blob download (a user-started download, not a network fetch,
+   so connect-src 'none' does not apply); if the browser blocks it, the JSON
+   is placed in the paste box to copy by hand. Import reads a local file or
+   pasted text, caps size, and validates before applying. Imported strings
+   reach the page only through the tool's existing textContent rendering. */
+(function(){
+"use strict";
+var SLUG = "freshness-auditor";
+var KEY = "thinkmax:freshness-auditor:v1";
+var MAX_BYTES = 512 * 1024;
+var adapter = window.__tmStateAdapter;
+function $(id){ return document.getElementById(id); }
+function byteLen(text){ return new Blob([text]).size; }
+function envelope(state){
+  return {tool: SLUG, version: 1, savedAt: new Date().toISOString(), state: state};
+}
+function serialize(state){ return JSON.stringify(envelope(state), null, 2) + "\n"; }
+function exportWarning(json){
+  return byteLen(json) > MAX_BYTES
+    ? " Warning: this export is over the 512 KB import limit, so this page cannot re-import it or save it on this device. Trim entries before relying on it as a backup."
+    : "";
+}
+function parseImport(text){
+  if(typeof text !== "string" || !text.trim()) return {ok:false, error:"There is no JSON to import yet."};
+  if(byteLen(text) > MAX_BYTES) return {ok:false, error:"That import is over the 512 KB limit, so nothing was changed."};
+  var data;
+  try { data = JSON.parse(text); }
+  catch(e){ return {ok:false, error:"That is not valid JSON, so nothing was changed."}; }
+  if(!data || typeof data !== "object" || Array.isArray(data))
+    return {ok:false, error:"That JSON is not an export from this tool, so nothing was changed."};
+  if(data.tool !== SLUG)
+    return {ok:false, error:"That export belongs to a different tool, so nothing was changed."};
+  if(data.version !== 1)
+    return {ok:false, error:"That export uses a version this page cannot read, so nothing was changed."};
+  var checked = adapter.validateState(data.state);
+  if(!checked.ok) return {ok:false, error: checked.error + " Nothing was changed."};
+  var savedAt = "";
+  if(typeof data.savedAt === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:?\d{2})?$/.test(data.savedAt.trim())
+     && !isNaN(Date.parse(data.savedAt))) savedAt = data.savedAt.trim().slice(0, 32);
+  return {ok:true, state: checked.state, savedAt: savedAt};
+}
+/* Core write path, storage passed in so the checks can use a pretend one. */
+var core = {
+  key: KEY, maxBytes: MAX_BYTES, serialize: serialize, parseImport: parseImport,
+  save: function(storage, enabled, state){
+    if(!enabled) return {wrote:false, reason:"off"};
+    var text = serialize(state);
+    if(byteLen(text) > MAX_BYTES) return {wrote:false, reason:"too-large"};
+    storage.setItem(KEY, text);
+    return {wrote:true};
+  },
+  clear: function(storage){ storage.removeItem(KEY); }
+};
+window.__tmPersistCore = core;
+
+var toggle = $("tmPersistToggle"), status = $("tmPersistStatus"),
+    savedAt = $("tmPersistSavedAt"), confirmBox = $("tmPersistConfirm"),
+    confirmText = $("tmPersistConfirmText"), confirmBtn = $("tmPersistConfirmBtn"),
+    importBox = $("tmPersistImport");
+var enabled = false, pendingAction = null, saveTimer = null, storageOk = true;
+function say(msg){ status.textContent = msg; }
+function storage(){
+  try { return window.localStorage; } catch(e){ return null; }
+}
+function savedCopyExists(){
+  var s = storage(); if(!s) return false;
+  try { return s.getItem(KEY) !== null; } catch(e){ return false; }
+}
+function saveNow(){
+  if(!enabled) return false;
+  var s = storage();
+  if(!s){ say("This browser blocked local storage, so nothing was saved. Export JSON to keep a copy."); return false; }
+  try {
+    var result = core.save(s, true, adapter.getState());
+    if(!result.wrote){
+      say("This is too large to save on this device (over 512 KB). Export JSON to keep a copy.");
+      return false;
+    }
+    savedAt.textContent = "Saved on this device just now. It stays in this browser until you clear it or turn saving off.";
+    return true;
+  } catch(e){
+    say("Saving failed in this browser, so the saved copy may be out of date. Export JSON to keep a copy.");
+    return false;
+  }
+}
+function scheduleSave(){
+  if(!enabled) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 300);
+}
+window.__tmScheduleSave = scheduleSave;
+window.addEventListener("pagehide", function(){ if(enabled) saveNow(); });
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden" && enabled) saveNow();
+});
+/* Draft inputs: save typing too, not only committed entries. */
+document.querySelectorAll("input, textarea, select").forEach(function(field){
+  if(field.readOnly || field.id.indexOf("tmPersist") === 0) return;
+  field.addEventListener("input", scheduleSave);
+  field.addEventListener("change", scheduleSave);
+});
+function hideConfirm(){ pendingAction = null; confirmBox.hidden = true; }
+function askConfirm(action){
+  pendingAction = action;
+  confirmText.textContent = action === "off"
+    ? "Turning saving off deletes the saved copy on this device. What is on screen stays until you leave or change it."
+    : "Clearing deletes the saved copy on this device and turns saving off. What is on screen stays until you leave or change it.";
+  confirmBtn.textContent = action === "off" ? "Delete saved data and turn off" : "Clear saved data and turn off";
+  confirmBox.hidden = false;
+  confirmBtn.focus();
+}
+function turnOffAndDelete(message){
+  enabled = false;
+  toggle.checked = false;
+  clearTimeout(saveTimer);
+  var s = storage();
+  if(s){ try { core.clear(s); } catch(e){} }
+  savedAt.textContent = "No saved copy on this device.";
+  hideConfirm();
+  say(message);
+}
+toggle.addEventListener("change", function(){
+  if(toggle.checked){
+    enabled = true;
+    hideConfirm();
+    if(saveNow()) say("Saving is on. This tool now keeps a copy in this browser only. Nothing is sent anywhere.");
+  } else {
+    /* Keep saving until the reader confirms the delete. */
+    toggle.checked = true;
+    askConfirm("off");
+  }
+});
+$("tmPersistClearBtn").addEventListener("click", function(){
+  if(!enabled && !savedCopyExists()){ say("There is no saved data on this device to clear."); return; }
+  askConfirm("clear");
+});
+confirmBtn.addEventListener("click", function(){
+  turnOffAndDelete("Saved data deleted and saving is off. What is on screen stays until you leave or change it.");
+});
+$("tmPersistCancelBtn").addEventListener("click", function(){
+  hideConfirm();
+  say(enabled ? "Saving stays on." : "Nothing was deleted.");
+  toggle.focus();
+});
+function putJsonInBox(json){
+  importBox.value = json;
+  importBox.focus();
+  importBox.select();
+}
+$("tmPersistExportBtn").addEventListener("click", function(){
+  var json = serialize(adapter.getState());
+  try {
+    var url = URL.createObjectURL(new Blob([json], {type:"application/json;charset=utf-8"}));
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "thinkmax-" + SLUG + "-export.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    say("Export started. The JSON file holds what is on screen now." + exportWarning(json));
+  } catch(e){
+    putJsonInBox(json);
+    say("Download was blocked. The JSON is in the paste box below, selected. Copy it and save it as a .json file." + exportWarning(json));
+  }
+});
+$("tmPersistCopyBtn").addEventListener("click", function(){
+  var json = serialize(adapter.getState());
+  function fallback(){
+    putJsonInBox(json);
+    say("Copy was blocked. The JSON is in the paste box below, selected. Press Ctrl or Cmd plus C." + exportWarning(json));
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(json).then(function(){ say("JSON copied." + exportWarning(json)); }, fallback);
+  } else fallback();
+});
+$("tmPersistFile").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!file) return;
+  if(file.size > MAX_BYTES){ say("That file is over the 512 KB limit, so nothing was changed."); return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    importBox.value = String(reader.result || "");
+    say("File loaded into the paste box. Check it, then choose Import JSON. Import replaces what is on screen.");
+  };
+  reader.onerror = function(){ say("That file could not be read, so nothing was changed."); };
+  reader.readAsText(file);
+});
+$("tmPersistImportBtn").addEventListener("click", function(){
+  var parsed = parseImport(importBox.value);
+  if(!parsed.ok){ say(parsed.error); return; }
+  adapter.applyState(parsed.state);
+  importBox.value = "";
+  if(enabled){
+    say(saveNow() ? "Imported and saved on this device." : "Imported. Saving failed, so export JSON to keep a copy.");
+  } else {
+    say("Imported. Saving is off, so this is not kept when you leave.");
+  }
+});
+function runChecks(){
+  var out = [];
+  function check(name, ok){ out.push({name:name, ok:!!ok}); }
+  var fake = {data:{}, writes:0,
+    setItem:function(k,v){ this.writes++; this.data[k]=v; },
+    getItem:function(k){ return k in this.data ? this.data[k] : null; },
+    removeItem:function(k){ delete this.data[k]; }};
+  check("storage key is thinkmax:" + SLUG + ":v1", core.key === "thinkmax:" + SLUG + ":v1");
+  var off = core.save(fake, false, adapter.testState());
+  check("saving off writes nothing", !off.wrote && fake.writes === 0 && fake.getItem(core.key) === null);
+  var on = core.save(fake, true, adapter.testState());
+  check("saving on writes the one namespaced key",
+    on.wrote && fake.writes === 1 && Object.keys(fake.data).length === 1 && fake.getItem(core.key) !== null);
+  core.clear(fake);
+  check("clear removes the saved copy", fake.getItem(core.key) === null);
+  var round = parseImport(serialize(adapter.testState()));
+  check("export then import round trips", round.ok &&
+    JSON.stringify(round.state) === JSON.stringify(adapter.validateState(adapter.testState()).state));
+  check("wrong tool is refused",
+    !parseImport(JSON.stringify({tool:"some-other-tool", version:1, state:adapter.testState()})).ok);
+  check("broken JSON is refused", !parseImport("{not json").ok);
+  check("invalid contents are refused",
+    !parseImport(JSON.stringify({tool:SLUG, version:1, state:adapter.badState()})).ok);
+  check("oversize import is refused", !parseImport(new Array(MAX_BYTES + 2).join("x")).ok);
+  return out;
+}
+window.__tmPersistChecks = runChecks;
+$("tmPersistTestBtn").addEventListener("click", function(){
+  var results = runChecks();
+  var passed = results.filter(function(r){ return r.ok; }).length;
+  $("tmPersistTestStatus").textContent = passed + " of " + results.length + " save and import checks passed.";
+  var ul = $("tmPersistTestList");
+  ul.textContent = "";
+  results.forEach(function(r){
+    var li = document.createElement("li");
+    li.textContent = (r.ok ? "Pass: " : "Fail: ") + r.name;
+    ul.appendChild(li);
+  });
+});
+/* Restore only a copy the reader previously opted into. Reading the key is
+   how the page knows; with no saved copy, saving stays off and unwritten. */
+(function restore(){
+  var s = storage();
+  if(!s){
+    storageOk = false;
+    toggle.disabled = true;
+    savedAt.textContent = "This browser blocked local storage, so saving on this device is unavailable. Export and import still work.";
+    return;
+  }
+  var raw = null;
+  try { raw = s.getItem(KEY); } catch(e){ raw = null; }
+  if(raw === null) return;
+  var parsed = parseImport(raw);
+  if(!parsed.ok){
+    savedAt.textContent = "A saved copy was found on this device but could not be read. Clear saved data removes it.";
+    say("The saved copy on this device could not be read, so the sample data is shown instead. Nothing was overwritten.");
+    return;
+  }
+  adapter.applyState(parsed.state);
+  enabled = true;
+  toggle.checked = true;
+  savedAt.textContent = "Saved copy restored from this device" +
+    (parsed.savedAt ? " (saved " + parsed.savedAt + ")" : "") +
+    ". Saving is on. Turn it off below to delete the copy.";
+  say("Your saved copy was restored from this device. Saving is on.");
+})();
+})();
+</script>
+
 </body>
 </html>

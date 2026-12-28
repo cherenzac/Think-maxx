@@ -80,6 +80,7 @@ html,body{overflow-x:clip}
 @media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
 @media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
 </style>
+<style>nav[aria-label="Breadcrumb"] a,nav.crumbs a{display:inline-flex;align-items:center;min-height:44px}</style>
 </head>
 <body>
 <noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
@@ -94,7 +95,7 @@ html,body{overflow-x:clip}
 <p>Every abstract arrives bloated. Shrink it to the target word count, keep every required keyword, and score points for brevity and coverage. Three rounds, each tighter than the last.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
 <section class="panel" aria-labelledby="playTitle">
 <h2 id="playTitle">Play a round</h2>
@@ -150,11 +151,16 @@ html,body{overflow-x:clip}
 </ul>
 </section>
 
+
+<section aria-labelledby="merged-in-h">
+<h2 id="merged-in-h">Merged in</h2>
+<p>On Dec 27, 2026, the prompt golf tool merged into this page. It asked you to rewrite bloated fictional prompts under par while keeping the required elements. One flagship now covers the job, so there is one place to look instead of two near-duplicates. The old address, <a href="../prompt-golf/">prompt golf</a>, redirects here so bookmarks keep working.</p>
+</section>
 <section class="panel" aria-labelledby="nextTitle">
 <h2 id="nextTitle">Next tools to try</h2>
 <div class="next-grid">
-<a class="next-card" href="../prompt-golf/"><b>Prompt golf</b>Get the result you want from a prompt in as few characters as possible.</a>
-<a class="next-card" href="../tone-lock/"><b>Tone lock</b>Rewrite a message in a chosen tone without losing the facts.</a>
+<a class="next-card" href="../prompt-injection-game/"><b>Prompt injection game</b>Defend a fictional assistant against simulated injection attacks.</a>
+<a class="next-card" href="../prompt-pattern-library/"><b>Prompt pattern library</b>Pick a pattern, fill in the fields, and copy a ready prompt.</a>
 </div>
 </section>
 <p><button type="button" id="tm-copy-result">Copy my result</button> <span id="tm-copy-result-status" role="status" aria-live="polite"></span></p>

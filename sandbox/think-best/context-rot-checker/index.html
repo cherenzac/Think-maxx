@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Context rot checker — ThinkMax Think Best</title>
+<meta name="description" content="Paste a long context file and find duplicate lines, stale dates, conflicting numbers, and near-duplicate names, with a rot score and reasons. Fictional sample included.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/context-rot-checker/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Context rot checker">
+<meta property="og:description" content="Paste a long context file and find duplicate lines, stale dates, conflicting numbers, and near-duplicate names, with a rot score and reasons. Fictional sample included.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/context-rot-checker/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Context rot checker">
+<meta name="twitter:description" content="Paste a long context file and find duplicate lines, stale dates, conflicting numbers, and near-duplicate names, with a rot score and reasons. Fictional sample included.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--bg:#fbfaf7;--surface:#ffffff;--surface2:#f1eee6;--text:#1c1b17;--muted:#45423a;--border:#c9c3b4;--accent:#0f4c4c;--on-accent:#ffffff;--good:#1d6b3a;--mid:#7a4d00;--bad:#a12622;--focus:#0b5cad}
+@media (prefers-color-scheme:dark){:root{--bg:#161613;--surface:#22221e;--surface2:#2b2b26;--text:#f3f0e7;--muted:#d2ccbd;--border:#57544a;--accent:#5fb3ab;--on-accent:#10201d;--good:#7fd69b;--mid:#f0c36d;--bad:#ff9d97;--focus:#8fc7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.55;font-size:17px}
+h1,h2,h3,.serif{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;line-height:1.2}
+a{color:var(--accent);text-underline-offset:3px}
+@media (prefers-color-scheme:dark){a{color:#8fd8d2}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+nav.crumbs{padding:16px 0;font-size:.95rem;color:var(--muted)}
+nav.crumbs a{min-height:44px;display:inline-flex;align-items:center}
+.hero{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:30px 26px;margin-bottom:22px}
+.hero h1{margin:8px 0 10px;font-size:2.15rem}
+.hero p{margin:0;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1.5px solid currentColor;border-radius:14px;padding:3px 12px;font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin:18px 0}
+.card h2{margin-top:0;font-size:1.5rem}
+.muted{color:var(--muted)}
+button{font:inherit;min-height:44px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:9px 20px;cursor:pointer}
+button.secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+textarea,input[type=text],input[type=date],select{font:inherit;width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+textarea{line-height:1.45;resize:vertical}
+select{width:auto}
+fieldset{border:1px solid var(--border);border-radius:14px;padding:14px 16px 16px;margin:14px 0}
+legend{font-weight:700;padding:0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border:1.5px solid var(--border);border-radius:999px;cursor:pointer;background:var(--surface2)}
+.opts input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.opts label:has(input:checked){border-color:var(--accent);font-weight:700}
+.scorebox{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.scorebox .big{font-family:"Source Serif 4","Iowan Old Style",Palatino,Charter,Georgia,serif;font-size:3.2rem;line-height:1;min-width:96px;text-align:center;border:2px solid var(--border);border-radius:14px;padding:14px 8px}
+.bar{height:14px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .35s ease}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:600;margin:2px 4px 2px 0}
+.badge.risk{border-color:var(--bad);color:var(--bad);background:var(--surface)}
+.badge.ok{border-color:var(--good);color:var(--good);background:var(--surface)}
+.timeline{list-style:none;padding:0}
+.timeline li{border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.timeline .detail{overflow-wrap:anywhere;white-space:pre-wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface2)}
+.stat .n{font-family:"Source Serif 4",Palatino,Charter,Georgia,serif;font-size:1.6rem;line-height:1.15;display:block}
+.stat .l{color:var(--muted);font-size:.92rem}
+.tm-next{margin:26px 0 8px}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.tm-next-card{display:block;background:#0f4c4c;color:#ffffff;border-radius:14px;padding:18px;text-decoration:none;min-height:44px}
+.tm-next-card .cat{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.tm-next-card .name{display:block;font-family:"Source Serif 4",Palatino,Charter,Georgia,serif;font-size:1.3rem;line-height:1.2}
+.tm-next-card .promise{display:block;margin-top:6px;font-size:.96rem}
+.tm-next-card .go{display:block;margin-top:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid var(--border);margin-top:34px;padding-top:18px}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:18px}
+@media (max-width:480px){.hero{padding:22px 18px}.hero h1{font-size:1.7rem}.card{padding:17px}.scorebox .big{font-size:2.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 16px;z-index:10}.skip:focus{left:12px;top:12px}
+</style>
+
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+<style>nav[aria-label="Breadcrumb"] a,nav.crumbs a{display:inline-flex;align-items:center;min-height:44px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits on this page still read fine, but the interactive tool needs JavaScript. Nothing you type is sent anywhere when it is on: every check runs on this device.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<nav class="crumbs" aria-label="Breadcrumb">
+<a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; <span aria-current="page">Context rot checker</span>
+</nav>
+
+<header class="hero">
+<div class="tags"><span class="tag">Tool</span><span class="tag">Trust &amp; Safety</span></div>
+<h1>Context rot checker</h1>
+<p>Long context rots quietly: the same paragraph pasted twice, a budget that changed in one place but not another, dates from last year still steering answers. Paste the file and get a rot score with every point explained, so you fix the worst of it first. The sample project is fictional.</p><p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+</header>
+
+
+<section class="card" aria-labelledby="try-h">
+<h2 id="try-h">Check a context file for rot</h2>
+<p class="muted">Paste the long note, memory file, or system prompt you keep feeding a model. The checker looks for the ways context quietly goes bad: repeated lines and blocks, dates that aged out, the same field carrying two different numbers, near-duplicate names, and leftover TODO markers. It is a heuristic lint, not a truth check.</p>
+<div class="row">
+<button type="button" id="sample-btn">Load fictional sample</button>
+<button type="button" id="clear-btn" class="secondary">Clear</button>
+</div>
+<label class="f" for="ctx">Context text (up to 60,000 characters analyzed)</label>
+<textarea id="ctx" rows="12" maxlength="80000" placeholder="Paste notes, a memory file, or a long prompt here. It stays on this page."></textarea>
+<div class="row">
+<label for="ref-date"><strong>Reference date</strong></label>
+<input type="date" id="ref-date" style="width:auto">
+<label for="stale-days"><strong>Stale after</strong></label>
+<select id="stale-days">
+<option value="90">90 days</option>
+<option value="180" selected>180 days</option>
+<option value="365">365 days</option>
+</select>
+<button type="button" id="analyze-btn">Check for rot</button>
+</div>
+<p class="muted" id="input-note" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-labelledby="result-h">
+<h2 id="result-h">Rot report</h2>
+<div class="scorebox">
+<div class="big" id="score-big">–</div>
+<div>
+<p class="serif" id="score-title" style="font-size:1.3rem;margin:0 0 4px">Paste text, or load the fictional sample.</p>
+<p class="muted" id="score-detail" aria-live="polite" style="margin:0">The score runs 0 (fresh) to 100 (heavy rot). Every point comes with a reason below.</p>
+</div>
+</div>
+<div class="bar" aria-hidden="true"><div id="score-bar"></div></div>
+<h3>Where the points came from</h3>
+<ul id="reasons"><li>No report yet.</li></ul>
+<div class="stats" id="stats"></div>
+<h3>Duplicate lines</h3>
+<ul id="dup-lines"><li>Nothing checked yet.</li></ul>
+<h3>Repeated blocks (3 lines or more)</h3>
+<ul id="dup-blocks"><li>Nothing checked yet.</li></ul>
+<h3>Stale or future dates</h3>
+<ul id="dates"><li>Nothing checked yet.</li></ul>
+<h3>Conflicting numbers for the same field</h3>
+<ul id="conflicts"><li>Nothing checked yet.</li></ul>
+<h3>Near-duplicate names</h3>
+<ul id="names"><li>Nothing checked yet.</li></ul>
+<h3>Leftover markers</h3>
+<ul id="markers"><li>Nothing checked yet.</li></ul>
+<div class="row"><button type="button" class="secondary" id="copy-btn">Copy report summary</button><span class="muted" id="copy-status" role="status" aria-live="polite"></span></div>
+</section>
+
+<section class="card" aria-labelledby="example-h">
+<h2 id="example-h">Worked example: a fictional project note</h2>
+<p>The sample is a fictional note for “Project Lantern”, a made-up reading-lamp launch. It looks tidy at a glance. Underneath: the status paragraph was pasted twice, the budget field says both 12,000 and 18,500, the seat count says both 40 and 65, the March 2024 dates are years stale, a June 2027 ship date sits far in the future, one teammate appears as both “Jonah” and “Jonas”, and four TODO-style or provisional markers never got cleaned up.</p>
+<p>Load the sample and run the checker. Against a December 27, 2026 reference date it scores <strong>65 of 100, the bottom of the “heavy rot” band</strong>: conflicts add 20 points, duplicates 19, dates 18, and markers 8. (Run it later and the exact score shifts as dates age; the reasons list always shows the current arithmetic.) Then delete the repeated paragraph in the text box and run it again: the score drops, which is the point. Rot is fixable in small passes, and the report tells you which pass buys the most.</p>
+<p>One caution the example makes plain: “Jonah” and “Jonas” might be two different fictional people. The checker flags the pair so a human can decide. It never merges, edits, or deletes anything for you.</p>
+</section>
+
+<section class="card" aria-labelledby="read-h">
+<h2 id="read-h">How to read the score</h2>
+<ul>
+<li><strong>0–19, fresh.</strong> Little repetition, dates and numbers agree. Keep feeding it.</li>
+<li><strong>20–39, mild rot.</strong> A repeated block or an aging date. A five-minute tidy fixes it.</li>
+<li><strong>40–64, rotting.</strong> Conflicts a model will have to guess between. Expect answers that cite the stale copy.</li>
+<li><strong>65–100, heavy rot.</strong> The file argues with itself. Rewrite from the newest facts instead of patching.</li>
+</ul>
+<p>Points: duplicate lines up to 30, stale and future dates up to 25, conflicting numbers and near-duplicate names up to 25, leftover markers up to 10, and sheer bulk up to 10. Bulk alone never condemns a file; a long, consistent reference can score near zero.</p>
+</section>
+
+<section class="card" aria-labelledby="limits-h">
+<h2 id="limits-h">Honest limits</h2>
+<ul>
+<li>This is pattern matching, not understanding. It cannot tell which of two conflicting numbers is right, or whether an old date is history worth keeping.</li>
+<li>Near-duplicate names are spelling guesses. Two real people with similar names will be flagged; one person under two nicknames will be missed.</li>
+<li>Conflicts are only found in <code>field: number</code> shapes. “The budget grew to 18,500” in prose will not be matched against “budget: 12,000”.</li>
+<li>Dates are read in ISO, “March 4, 2025”, “4 March 2025”, and US numeric forms. Ambiguous numeric dates are read month-first, which can misjudge day-first files.</li>
+<li>Only the first 60,000 characters and 4,000 lines are analyzed, and lists are capped. A clean report on a truncated paste is a clean report on part of the file.</li>
+<li>Every name, project, and number in the sample is fictional. Nothing you paste is sent or stored.</li>
+</ul>
+</section>
+
+
+<section class="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid"><a class="tm-next-card" href="../freshness-auditor/"><span class="cat">Agents at Work</span><span class="name">Freshness auditor</span><span class="promise">Check how stale a page or claim has become before you trust it.</span><span class="go">Open it &rarr;</span></a><a class="tm-next-card" href="../agent-run-replay/"><span class="cat">Agents at Work</span><span class="name">Agent run replay</span><span class="promise">Replay a pasted agent transcript and flag the risky calls in it.</span><span class="go">Open it &rarr;</span></a><a class="tm-next-card" href="../prompt-regression/"><span class="cat">Agents at Work</span><span class="name">Prompt regression</span><span class="promise">Catch a prompt change that quietly broke behavior you relied on.</span><span class="go">Open it &rarr;</span></a></div></section>
+
+<footer>
+<p><a href="../">&larr; Back to the Think Best cupboard</a></p>
+<div class="row"><button type="button" class="secondary tm-share" id="share-btn">Copy link to this tool</button><span class="muted" id="share-status" role="status" aria-live="polite"></span></div>
+<p class="muted" id="selftest-line"></p>
+</footer>
+</main>
+
+<script>
+"use strict";
+
+// LOGIC START
+var MAX_CHARS=60000,MAX_LINES=4000;
+var MONTHS={january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11,jan:0,feb:1,mar:2,apr:3,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
+var COMMON_CAPS={The:1,This:1,That:1,These:1,Those:1,January:1,February:1,March:1,April:1,May:1,June:1,July:1,August:1,September:1,October:1,November:1,December:1,Monday:1,Tuesday:1,Wednesday:1,Thursday:1,Friday:1,Saturday:1,Sunday:1,Note:1,Notes:1,Status:1,Update:1,Summary:1,Project:1,Team:1};
+function normLine(s){return s.trim().toLowerCase().replace(/\s+/g," ");}
+function editDist(a,b,cap){
+  var la=a.length,lb=b.length;
+  if(Math.abs(la-lb)>cap)return cap+1;
+  var prev=[],cur=[],i,j;
+  for(j=0;j<=lb;j++)prev[j]=j;
+  for(i=1;i<=la;i++){
+    cur[0]=i;var rowMin=cur[0];
+    for(j=1;j<=lb;j++){
+      var cost=a.charAt(i-1)===b.charAt(j-1)?0:1;
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+cost);
+      if(cur[j]<rowMin)rowMin=cur[j];
+    }
+    if(rowMin>cap)return cap+1;
+    var t=prev;prev=cur;cur=t;
+  }
+  return prev[lb];
+}
+function parseDateParts(y,m,d){
+  if(m<0||m>11||d<1||d>31||y<1970||y>2100)return null;
+  var t=Date.UTC(y,m,d),dt=new Date(t);
+  if(dt.getUTCFullYear()!==y||dt.getUTCMonth()!==m||dt.getUTCDate()!==d)return null;
+  return t;
+}
+function findDatesInLine(line){
+  var out=[],m;
+  var reIso=/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/g;
+  while((m=reIso.exec(line))!==null&&out.length<20){
+    var t=parseDateParts(+m[1],+m[2]-1,+m[3]);
+    if(t!==null)out.push({text:m[0],time:t});
+  }
+  var reLong=/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b/gi;
+  while((m=reLong.exec(line))!==null&&out.length<20){
+    var t2=parseDateParts(+m[3],MONTHS[m[1].toLowerCase()],+m[2]);
+    if(t2!==null)out.push({text:m[0],time:t2});
+  }
+  var reLong2=/\b(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?\s+(\d{4})\b/gi;
+  while((m=reLong2.exec(line))!==null&&out.length<20){
+    var t3=parseDateParts(+m[3],MONTHS[m[2].toLowerCase()],+m[1]);
+    if(t3!==null)out.push({text:m[0],time:t3});
+  }
+  var reNum=/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g;
+  while((m=reNum.exec(line))!==null&&out.length<20){
+    var t4=parseDateParts(+m[3],+m[1]-1,+m[2]);
+    if(t4!==null)out.push({text:m[0],time:t4});
+  }
+  return out;
+}
+function analyzeContext(text,refTime,staleDays){
+  var truncated=text.length>MAX_CHARS;
+  var src=truncated?text.slice(0,MAX_CHARS):text;
+  var allLines=src.split(/\r?\n/);
+  var linesTruncated=allLines.length>MAX_LINES;
+  var lines=linesTruncated?allLines.slice(0,MAX_LINES):allLines;
+  var words=src.trim()?src.trim().split(/\s+/).length:0;
+  var nonempty=[],i,line;
+  for(i=0;i<lines.length;i++){if(lines[i].trim())nonempty.push({n:i+1,text:lines[i]});}
+  var longest=0;
+  lines.forEach(function(l){if(l.length>longest)longest=l.length;});
+  // duplicate lines
+  var lineMap=new Map();
+  nonempty.forEach(function(e){
+    var k=normLine(e.text);
+    if(k.length<12||!/[\p{L}\p{N}]/u.test(k))return;
+    if(!lineMap.has(k))lineMap.set(k,{count:0,first:e.n,sample:e.text.trim()});
+    lineMap.get(k).count++;
+  });
+  var dupGroups=[],extraCopies=0;
+  lineMap.forEach(function(v){if(v.count>1){dupGroups.push(v);extraCopies+=v.count-1;}});
+  dupGroups.sort(function(a,b){return b.count-a.count;});
+  var dupPct=nonempty.length?extraCopies/nonempty.length:0;
+  // repeated 3-line blocks (shingles over normalized nonempty lines)
+  var norms=nonempty.map(function(e){return normLine(e.text);});
+  var shingleMap=new Map();
+  for(i=0;i+2<norms.length;i++){
+    if(norms[i].length<8||norms[i+1].length<8||norms[i+2].length<8)continue;
+    var key=norms[i]+"\n"+norms[i+1]+"\n"+norms[i+2];
+    if(!shingleMap.has(key))shingleMap.set(key,{count:0,first:nonempty[i].n,sample:nonempty[i].text.trim()});
+    shingleMap.get(key).count++;
+  }
+  var dupBlocks=[];
+  shingleMap.forEach(function(v){if(v.count>1)dupBlocks.push(v);});
+  dupBlocks.sort(function(a,b){return b.count-a.count;});
+  // dates, markers, key-value numbers, capitalized names: one pass per line
+  var stale=[],future=[],markers=[],kv=new Map(),capFreq=new Map(),capTokens=0;
+  var staleCount=0,futureCount=0,markerCount=0; // exact counts; lists below are display-capped
+  var markerRe=/\b(TODO|FIXME|TBD|XXX|HACK)\b|\btemporary\b|\bfor now\b|\bas of\b|\blast updated\b/i;
+  var kvRe=/([A-Za-z][A-Za-z /_-]{1,40}?)\s*[:=]\s*(\$?\d[\d,]*(?:\.\d+)?)\s*(%|ms|seconds?|days?|users?|seats?|usd|dollars?)?/g;
+  var capRe=/\b[A-Z][a-z]{2,}\b/g;
+  lines.forEach(function(raw,idx){
+    var n=idx+1,m;
+    findDatesInLine(raw).forEach(function(d){
+      var ageDays=Math.round((refTime-d.time)/86400000);
+      if(ageDays>staleDays){staleCount++;if(stale.length<50)stale.push({text:d.text,line:n,ageDays:ageDays});}
+      else if(ageDays<-30){futureCount++;if(future.length<50)future.push({text:d.text,line:n,ageDays:ageDays});}
+    });
+    if(markerRe.test(raw)){markerCount++;if(markers.length<50)markers.push({line:n,sample:raw.trim().slice(0,140)});}
+    kvRe.lastIndex=0;
+    while((m=kvRe.exec(raw))!==null){
+      var key=m[1].trim().toLowerCase().replace(/\s+/g," ");
+      var after=raw.charAt(kvRe.lastIndex);
+      if(after===":"||key.length<3||key.indexOf("http")===0)continue;
+      if(/^(on|at|in|by|to|the|and|or|is|was)$/.test(key))continue;
+      var val=m[2].replace(/[$,]/g,"")+(m[3]?" "+m[3].toLowerCase():"");
+      if(!kv.has(key))kv.set(key,new Map());
+      var vm=kv.get(key);
+      if(!vm.has(val))vm.set(val,[]);
+      if(vm.get(val).length<5)vm.get(val).push(n);
+    }
+    if(capTokens<20000){
+      capRe.lastIndex=0;
+      while((m=capRe.exec(raw))!==null&&capTokens<20000){
+        capTokens++;
+        if(COMMON_CAPS[m[0]])continue;
+        capFreq.set(m[0],(capFreq.get(m[0])||0)+1);
+      }
+    }
+  });
+  var conflicts=[];
+  kv.forEach(function(vm,key){
+    if(vm.size>1){
+      var vals=[];
+      vm.forEach(function(ls,v){vals.push(v+" (line "+ls.join(", ")+")");});
+      conflicts.push({key:key,values:vals});
+    }
+  });
+  conflicts.sort(function(a,b){return b.values.length-a.values.length;});
+  // near-duplicate capitalized names, bucketed by first letter to stay linear-ish
+  var names=Array.from(capFreq.entries()).sort(function(a,b){return b[1]-a[1];}).slice(0,600).map(function(e){return e[0];});
+  var buckets=new Map();
+  names.forEach(function(w){
+    var b=w.charAt(0);
+    if(!buckets.has(b))buckets.set(b,[]);
+    if(buckets.get(b).length<200)buckets.get(b).push(w);
+  });
+  var namePairs=[];
+  buckets.forEach(function(bucket){
+    for(var a=0;a<bucket.length&&namePairs.length<25;a++){
+      for(var b=a+1;b<bucket.length&&namePairs.length<25;b++){
+        var x=bucket[a],y=bucket[b];
+        if(Math.abs(x.length-y.length)>2)continue;
+        var d=editDist(x.toLowerCase(),y.toLowerCase(),2);
+        if(d>=1&&d<=2)namePairs.push({a:x,b:y,dist:d});
+      }
+    }
+  });
+  // score with reasons
+  var approxTokens=Math.round(src.length/4);
+  var dupPts=Math.min(30,Math.round(dupPct*100*0.9)+Math.min(6,dupBlocks.length*2));
+  var datePts=Math.min(25,staleCount*5+futureCount*3);
+  var conflictPts=Math.min(25,conflicts.length*8+namePairs.length*4);
+  var markerPts=Math.min(10,markerCount*2);
+  var bulkPts=(approxTokens>16000?10:approxTokens>8000?6:approxTokens>4000?3:0)+(longest>400?2:0);
+  if(bulkPts>10)bulkPts=10;
+  var score=Math.min(100,dupPts+datePts+conflictPts+markerPts+bulkPts);
+  var band=score<20?"Fresh":score<40?"Mild rot":score<65?"Rotting":"Heavy rot";
+  var reasons=[];
+  if(dupPts)reasons.push("Duplicates: +"+dupPts+" — "+extraCopies+" extra copies of repeated lines ("+Math.round(dupPct*100)+"% of nonempty lines) and "+dupBlocks.length+" repeated 3-line block(s).");
+  if(datePts)reasons.push("Dates: +"+datePts+" — "+staleCount+" stale date(s) older than "+staleDays+" days, "+futureCount+" date(s) more than 30 days in the future.");
+  if(conflictPts)reasons.push("Conflicts: +"+conflictPts+" — "+conflicts.length+" field(s) with more than one number, "+namePairs.length+" near-duplicate name pair(s).");
+  if(markerPts)reasons.push("Markers: +"+markerPts+" — "+markerCount+" line(s) with TODO-style or provisional wording.");
+  if(bulkPts)reasons.push("Bulk: +"+bulkPts+" — about "+approxTokens.toLocaleString("en-US")+" tokens"+(longest>400?", longest line "+longest+" characters":"")+".");
+  if(!reasons.length)reasons.push("No rot signals found by these heuristics. That is a lint result, not proof the facts are current.");
+  return{
+    score:score,band:band,reasons:reasons,truncated:truncated,linesTruncated:linesTruncated,
+    stats:{chars:src.length,words:words,lines:lines.length,nonempty:nonempty.length,approxTokens:approxTokens,longestLine:longest},
+    dupGroups:dupGroups.slice(0,12),dupGroupCount:dupGroups.length,extraCopies:extraCopies,
+    dupBlocks:dupBlocks.slice(0,8),dupBlockCount:dupBlocks.length,
+    stale:stale.slice(0,12),staleCount:staleCount,future:future.slice(0,8),futureCount:futureCount,
+    conflicts:conflicts.slice(0,12),conflictCount:conflicts.length,
+    namePairs:namePairs.slice(0,10),markers:markers.slice(0,10),markerCount:markerCount
+  };
+}
+var SAMPLE_CONTEXT=[
+"Project Lantern launch notes (fictional sample)",
+"Owner: Jonah Field. Reviewer: Jonas Field.",
+"Budget: 12000 dollars for the first production run.",
+"Seats: 40 for the launch workshop.",
+"Status: the lamp housing passed its drop test on 2024-03-04.",
+"Status: the lamp housing passed its drop test on 2024-03-04.",
+"The supplier confirmed the hinge design in writing.",
+"The retail partner asked for a matte finish option.",
+"Packaging copy is approved and locked for print.",
+"TODO: confirm the battery supplier before ordering.",
+"Budget: 18500 dollars after the hinge redesign.",
+"Seats: 65 after the venue change.",
+"As of March 4, 2024 the waitlist had 900 names.",
+"The supplier confirmed the hinge design in writing.",
+"The retail partner asked for a matte finish option.",
+"Packaging copy is approved and locked for print.",
+"Jonah will draft the support FAQ this week.",
+"Jonas approved the warranty wording yesterday.",
+"TBD: final price for the travel case.",
+"This pricing note is temporary until finance replies.",
+"Ship date target: 2027-06-15 for the second batch."
+].join("\n");
+function runSelfTests(){
+  var ref=Date.UTC(2026,11,27),cases=[];
+  function t(name,cond){cases.push({name:name,pass:!!cond});}
+  var dup=analyzeContext("alpha beta gamma delta\nalpha beta gamma delta\nalpha beta gamma delta",ref,180);
+  t("duplicate lines counted",dup.extraCopies===2&&dup.dupGroupCount===1);
+  var stale=analyzeContext("Reviewed on 2024-01-15 by the team.",ref,180);
+  t("stale ISO date flagged",stale.staleCount===1);
+  var fresh=analyzeContext("Reviewed on 2026-12-20 by the team.",ref,180);
+  t("fresh date not flagged",fresh.staleCount===0&&fresh.futureCount===0);
+  var conf=analyzeContext("Budget: 12000 dollars\nBudget: 18500 dollars",ref,180);
+  t("conflicting numbers flagged",conf.conflictCount===1);
+  var same=analyzeContext("Budget: 12000 dollars\nBudget: 12,000 dollars",ref,180);
+  t("same number with comma is not a conflict",same.conflictCount===0);
+  var nm=analyzeContext("Jonah leads design. Jonas leads support.",ref,180);
+  t("near-duplicate names flagged",nm.namePairs.length>=1);
+  var clean=analyzeContext("Weekly note. The fictional orchard shipped 12 crates on 2026-12-20. Owner confirmed.",ref,180);
+  t("clean short text scores low",clean.score<20);
+  var big=analyzeContext(new Array(70001).join("x"),ref,180);
+  t("input capped at 60000 chars",big.truncated===true&&big.stats.chars===60000);
+  var sample=analyzeContext(SAMPLE_CONTEXT,ref,180);
+  t("fictional sample lands in rotting band or worse",sample.score>=40);
+  t("sample has conflicts and duplicates",sample.conflictCount>=2&&sample.extraCopies>=4);
+  var passed=cases.filter(function(c){return c.pass;}).length;
+  return{passed:passed,total:cases.length,cases:cases};
+}
+// LOGIC END
+
+var lastReport=null;
+function fmt(n){return n.toLocaleString("en-US");}
+function render(r){
+  lastReport=r;
+  document.getElementById("score-big").textContent=String(r.score);
+  document.getElementById("score-title").textContent=r.band+" — rot score "+r.score+" of 100.";
+  document.getElementById("score-detail").textContent="Heuristic lint over "+fmt(r.stats.chars)+" characters. Fix the biggest reason first, then re-run.";
+  document.getElementById("score-bar").style.width=r.score+"%";
+  fillList(document.getElementById("reasons"),r.reasons,"No reasons recorded.");
+  var stats=document.getElementById("stats");clearNode(stats);
+  [["Characters",fmt(r.stats.chars)],["Words",fmt(r.stats.words)],["Nonempty lines",fmt(r.stats.nonempty)],["Approx. tokens",fmt(r.stats.approxTokens)],["Longest line",fmt(r.stats.longestLine)+" chars"],["Extra duplicate copies",fmt(r.extraCopies)]].forEach(function(p){
+    var d=el("div",null,"stat");d.appendChild(el("span",p[1],"n"));d.appendChild(el("span",p[0],"l"));stats.appendChild(d);
+  });
+  fillList(document.getElementById("dup-lines"),r.dupGroups.map(function(g){
+    return g.count+"× (first at line "+g.first+"): "+g.sample.slice(0,160);
+  }),"No duplicate lines of 12+ characters found.");
+  fillList(document.getElementById("dup-blocks"),r.dupBlocks.map(function(b){
+    return "Block starting “"+b.sample.slice(0,100)+"” repeats "+b.count+" times (first at line "+b.first+").";
+  }),"No repeated 3-line blocks found.");
+  var dateItems=r.stale.map(function(d){return "Stale: "+d.text+" at line "+d.line+" ("+fmt(d.ageDays)+" days before the reference date).";})
+    .concat(r.future.map(function(d){return "Future: "+d.text+" at line "+d.line+" ("+fmt(-d.ageDays)+" days after the reference date).";}));
+  fillList(document.getElementById("dates"),dateItems,"No stale or far-future dates found.");
+  fillList(document.getElementById("conflicts"),r.conflicts.map(function(c){
+    return c.key+": "+c.values.join(" vs ");
+  }),"No field carries two different numbers in field: number form.");
+  fillList(document.getElementById("names"),r.namePairs.map(function(p){
+    return "“"+p.a+"” vs “"+p.b+"” (edit distance "+p.dist+"). Same person, or two people?";
+  }),"No near-duplicate capitalized names found.");
+  fillList(document.getElementById("markers"),r.markers.map(function(mk){
+    return "Line "+mk.line+": "+mk.sample;
+  }),"No TODO-style or provisional markers found.");
+  var note=[];
+  if(r.truncated)note.push("Input was longer than 60,000 characters; only the first 60,000 were analyzed.");
+  if(r.linesTruncated)note.push("Only the first 4,000 lines were analyzed.");
+  document.getElementById("input-note").textContent=note.join(" ");
+}
+function analyze(){
+  var text=document.getElementById("ctx").value;
+  var refVal=document.getElementById("ref-date").value;
+  var ref=refVal?Date.parse(refVal+"T00:00:00Z"):Date.now();
+  if(isNaN(ref))ref=Date.now();
+  var staleDays=parseInt(document.getElementById("stale-days").value,10)||180;
+  if(!text.trim()){
+    document.getElementById("input-note").textContent="Paste some text first, or load the fictional sample.";
+    return;
+  }
+  render(analyzeContext(text,ref,staleDays));
+}
+document.getElementById("analyze-btn").addEventListener("click",analyze);
+document.getElementById("sample-btn").addEventListener("click",function(){
+  document.getElementById("ctx").value=SAMPLE_CONTEXT;
+  analyze();
+});
+document.getElementById("clear-btn").addEventListener("click",function(){
+  document.getElementById("ctx").value="";
+  document.getElementById("input-note").textContent="";
+});
+document.getElementById("copy-btn").addEventListener("click",function(){
+  var status=document.getElementById("copy-status");
+  if(!lastReport){status.textContent="Run the checker first.";return;}
+  var lines=["Context rot report: "+lastReport.score+"/100 ("+lastReport.band+")",""]
+    .concat(lastReport.reasons.map(function(r){return "- "+r;}))
+    .concat(["","Generated locally by the ThinkMax context rot checker. Heuristic only; verify before editing."]);
+  copyText(lines.join("\n"),status,"Report summary copied.");
+});
+(function init(){
+  var today=new Date();
+  var iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  document.getElementById("ref-date").value=iso;
+  var st=runSelfTests();
+  document.getElementById("selftest-line").textContent="Built-in self-checks: "+st.passed+" of "+st.total+" passed on this device.";
+})();
+
+
+function copyText(text,statusEl,okMsg){
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}ta.remove();statusEl.textContent=ok?okMsg:"Copy was blocked. Select the text on this page and copy it manually.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){statusEl.textContent=okMsg;},fallback);}else{fallback();}
+}
+document.getElementById("share-btn").addEventListener("click",function(){
+  copyText(window.location.href,document.getElementById("share-status"),"Link copied.");
+});
+function el(tag,text,cls){var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n;}
+function clearNode(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function fillList(ul,items,emptyText){
+  clearNode(ul);
+  if(!items.length){ul.appendChild(el("li",emptyText));return;}
+  items.forEach(function(t){ul.appendChild(el("li",t));});
+}
+
+</script>
+</body>
+</html>

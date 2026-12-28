@@ -1,21 +1,18 @@
 # Think Best
 
-Fifty small tools for working with AI. Published Dec 26, 2026.
-Audit fixes applied Dec 26, 2026 across all 50 tools.
+43 small tools for working with AI. Published Dec 26, 2026; ten overlapping tools merged into their flagships on Dec 27, 2026, three new tools joined, and old addresses redirect.
+Audit fixes applied Dec 26, 2026 across all 50 tools then live.
 
-Every tool runs in your browser. Nothing you enter is sent or stored.
+Every tool runs in your browser. Nothing you enter is sent. Stored only if you turn on Save on this device in the four log tools; anyone using this browser profile can read a saved copy, so leave saving off on a shared device.
 No accounts, no tracking, no upload. Limits are stated on each page.
 The only shared asset is the site font stylesheet (`../assets/fonts.css`).
 
-## Code & Tools (14)
+## Code & Tools (11)
 
 - [Code Scorecard](code-scorecard/) — Tool
 - [Tokenizer Playground](tokenizer-playground/) — Tool
 - [CSP Validator](csp-validator/) — Tool
-- [Token Budget Visualizer](token-budget-visualizer/) — Tool
 - [Accessibility Audit Kit](accessibility-audit-kit/) — Tool
-- [Tiny Tools Index](tiny-tools-index/) — Article
-- [Keyboard Game Template](keyboard-game-template/) — Template
 - [Diff Narrator](diff-narrator/) — Tool
 - [PR Risk Receipt](pr-risk-receipt/) — Tool
 - [Spec Ambiguity Finder](spec-ambiguity-finder/) — Tool
@@ -24,22 +21,21 @@ The only shared asset is the site font stylesheet (`../assets/fonts.css`).
 - [One-Command Tools Index](one-command-tools-index/) — Tool
 - [Local Model Picker](local-model-picker/) — Tool
 
-## Trust & Safety (12)
+## Trust & Safety (11)
 
 - [AI Evals Atlas](ai-evals-atlas/) — Article
 - [Receipts Skill](receipts-skill/) — Template
 - [Skill Safety Checklist](skill-safety-checklist/) — Template
-- [Claim Checker](claim-checker/) — Tool
 - [Safety Case Builder](safety-case-builder/) — Template
-- [Evidence Table](evidence-table/) — Tool
 - [Red Team](red-team/) — Tool
 - [Number Provenance](number-provenance/) — Tool
 - [Citation Auditor](citation-auditor/) — Tool
 - [Benchmark Honesty Index](benchmark-honesty-index/) — Article
 - [Local-First AI Index](local-first-ai-index/) — Tool
-- [Eval Atlas Index](eval-atlas-index/) — Article
+- [Context Rot Checker](context-rot-checker/) — Tool
+- [Eval Set Builder](eval-set-builder/) — Tool
 
-## Agents at Work (7)
+## Agents at Work (8)
 
 - [Agent Failure Museum](agent-failure-museum/) — Article
 - [Freshness Auditor](freshness-auditor/) — Tool
@@ -48,26 +44,25 @@ The only shared asset is the site font stylesheet (`../assets/fonts.css`).
 - [Handoff Skill](handoff-skill/) — Template
 - [Prompt Regression](prompt-regression/) — Tool
 - [Prompt Pattern Library](prompt-pattern-library/) — Template
+- [Agent Run Replay](agent-run-replay/) — Tool
 
-## Games (6)
+## Games (5)
 
 - [Prompt Injection Game](prompt-injection-game/) — Game
-- [Prompt Golf](prompt-golf/) — Game
 - [Moon Base Keeper](moon-base-keeper/) — Game
 - [Rome in a Day](rome-in-a-day/) — Game
 - [Abstract Shrinker](abstract-shrinker/) — Game
 - [Tiny Games Index](tiny-games-index/) — Game
 
-## Work & Money (11)
+## Work & Money (8)
 
-- [Build-in-Public Ledger](build-in-public-ledger/) — Template
 - [Last 7 Days Brief](last-7-days-brief/) — Tool
-- [Free-Tier Map](free-tier-map/) — Article
 - [Trending Teardown](trending-teardown/) — Article
 - [S&P 500 Insights](sp500-insights/) — Article
 - [Decision & Kill Log](decision-kill-log/) — Template
 - [Meeting to Decisions](meeting-to-decisions/) — Tool
 - [Checklist Compiler](checklist-compiler/) — Template
-- [Tone Lock](tone-lock/) — Tool
 - [Meeting Claim Log](meeting-claim-log/) — Tool
 - [Model Cost Comparator](model-cost-comparator/) — Tool
+
+Dec 27, 2026: catalog is 43 after 10 merges into flagships (old addresses redirect) and 3 new tools, listed in their categories above: [Context Rot Checker](context-rot-checker/) (paste long context, find duplicates, stale dates, and conflicting numbers), [Agent Run Replay](agent-run-replay/) (paste an agent transcript, see the timeline, risky calls, and totals; nothing is executed), and [Eval Set Builder](eval-set-builder/) (turn a task spec into a balanced eval set with a coverage matrix you can export). Four log tools offer opt-in save on this device (off by default, localStorage only, export/import JSON).
