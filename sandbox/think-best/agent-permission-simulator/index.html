@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Agent permission simulator — ThinkMax Think Best</title>
+<meta name="description" content="Toggle what an AI agent may touch, where, for how long, and with what approval. See the blast radius score, worst cases, and the least-privilege fix before you grant access.">
+<link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/agent-permission-simulator/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent permission simulator">
+<meta property="og:description" content="Toggle what an AI agent may touch, where, for how long, and with what approval. See the blast radius score, worst cases, and the least-privilege fix before you grant access.">
+<meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/agent-permission-simulator/">
+<meta property="og:image" content="../og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent permission simulator">
+<meta name="twitter:description" content="Toggle what an AI agent may touch, where, for how long, and with what approval. See the blast radius score, worst cases, and the least-privilege fix before you grant access.">
+<meta name="twitter:image" content="../og-image.svg">
+<style>
+:root{--bg:#fbfaf7;--surface:#ffffff;--surface2:#f1eee6;--text:#1c1b17;--muted:#45423a;--border:#c9c3b4;--accent:#0f4c4c;--on-accent:#ffffff;--good:#1d6b3a;--mid:#7a4d00;--bad:#a12622;--focus:#0b5cad}
+@media (prefers-color-scheme:dark){:root{--bg:#161613;--surface:#22221e;--surface2:#2b2b26;--text:#f3f0e7;--muted:#d2ccbd;--border:#57544a;--accent:#5fb3ab;--on-accent:#10201d;--good:#7fd69b;--mid:#f0c36d;--bad:#ff9d97;--focus:#8fc7ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Source Sans 3",Seravek,Calibri,"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.55;font-size:17px}
+h1,h2,h3,.serif{font-family:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Georgia,"Noto Serif",serif;line-height:1.2}
+a{color:var(--accent);text-underline-offset:3px}
+@media (prefers-color-scheme:dark){a{color:#8fd8d2}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 56px}
+nav.crumbs{padding:16px 0;font-size:.95rem;color:var(--muted)}
+nav.crumbs a{min-height:44px;display:inline-flex;align-items:center}
+.hero{background:var(--accent);color:var(--on-accent);border-radius:14px;padding:30px 26px;margin-bottom:22px}
+.hero h1{margin:8px 0 10px;font-size:2.15rem}
+.hero p{margin:0;max-width:62ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{border:1.5px solid currentColor;border-radius:14px;padding:3px 12px;font-size:.9rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin:18px 0}
+.card h2{margin-top:0;font-size:1.5rem}
+.muted{color:var(--muted)}
+button{font:inherit;min-height:44px;border-radius:999px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:9px 20px;cursor:pointer}
+button.secondary{background:var(--surface);color:var(--text);border-color:var(--border)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+textarea,input[type=text],input[type=date],select{font:inherit;width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text)}
+textarea{line-height:1.45;resize:vertical}
+select{width:auto}
+fieldset{border:1px solid var(--border);border-radius:14px;padding:14px 16px 16px;margin:14px 0}
+legend{font-weight:700;padding:0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border:1.5px solid var(--border);border-radius:999px;cursor:pointer;background:var(--surface2)}
+.opts input{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.opts label:has(input:checked){border-color:var(--accent);font-weight:700}
+.scorebox{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.scorebox .big{font-family:"Source Serif 4","Iowan Old Style",Palatino,Charter,Georgia,serif;font-size:3.2rem;line-height:1;min-width:96px;text-align:center;border:2px solid var(--border);border-radius:14px;padding:14px 8px}
+.bar{height:14px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .35s ease}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1.5px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:600;margin:2px 4px 2px 0}
+.badge.risk{border-color:var(--bad);color:var(--bad);background:var(--surface)}
+.badge.ok{border-color:var(--good);color:var(--good);background:var(--surface)}
+.timeline{list-style:none;padding:0}
+.timeline li{border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.timeline .detail{overflow-wrap:anywhere;white-space:pre-wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:14px 0}
+.stat{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface2)}
+.stat .n{font-family:"Source Serif 4",Palatino,Charter,Georgia,serif;font-size:1.6rem;line-height:1.15;display:block}
+.stat .l{color:var(--muted);font-size:.92rem}
+.tm-next{margin:26px 0 8px}
+.tm-next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.tm-next-card{display:block;background:#0f4c4c;color:#ffffff;border-radius:14px;padding:18px;text-decoration:none;min-height:44px}
+.tm-next-card .cat{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.tm-next-card .name{display:block;font-family:"Source Serif 4",Palatino,Charter,Georgia,serif;font-size:1.3rem;line-height:1.2}
+.tm-next-card .promise{display:block;margin-top:6px;font-size:.96rem}
+.tm-next-card .go{display:block;margin-top:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid var(--border);margin-top:34px;padding-top:18px}
+footer a{display:inline-flex;min-height:44px;align-items:center;margin-right:18px}
+@media (max-width:480px){.hero{padding:22px 18px}.hero h1{font-size:1.7rem}.card{padding:17px}.scorebox .big{font-size:2.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px 16px;z-index:10}.skip:focus{left:12px;top:12px}
+</style>
+
+<style>@media print{body{background:#fff!important;color:#000!important}button,nav,.tm-progress,.tm-pills,.tm-cta-row,.skip{display:none!important}*{box-shadow:none!important;text-shadow:none!important;background-image:none!important}section,article,.card,.panel,.hero,.tm-hero,.tm-next-card{break-inside:avoid;border:1px solid #999!important;background:#fff!important;color:#000!important}a{color:#000!important;text-decoration:underline}table{width:100%}textarea,input,select{border:1px solid #999!important;background:#fff!important;color:#000!important}}</style>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style data-chrome="2026-12-26">
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+.tm-progress{background:#0e6b5e!important;background-image:none!important}
+.tm-hero::after{display:none!important;background-image:none!important}
+.tm-hero,.tm-next-card,.hero,header.hero{background-image:none!important}
+.tm-cta:hover,.tm-share:hover,.tm-next-card:hover,main :is(.card,[class*="card"]):hover{transform:none!important;box-shadow:none!important}
+html.tm-js .tm-reveal{opacity:1!important;transform:none!important;transition:none!important}
+.tm-pills{flex-wrap:wrap;overflow:visible}
+.tm-pills a{min-height:44px;display:inline-flex;align-items:center}
+.tm-global-nav a{min-height:44px;display:inline-flex;align-items:center}
+img,svg,video{max-width:100%;height:auto}
+html,body{overflow-x:clip}
+@media (max-width:640px){table{display:block;max-width:100%;overflow-x:auto}pre{max-width:100%;overflow-x:auto}input,select,textarea{font-size:16px}}
+@media (forced-colors:active){*{box-shadow:none!important;background-image:none!important}:focus-visible{outline:3px solid Highlight!important;outline-offset:2px}a{color:LinkText}button,input,select,textarea{border:1px solid ButtonText}}
+@media print{nav,.tm-share,.tm-progress,.skip,.skip-link,button{display:none!important}body{background:#fff!important;color:#000!important;font-size:11pt}main{max-width:none!important}a{color:#000!important;text-decoration:underline}article,section,li{break-inside:avoid}*{box-shadow:none!important;background-image:none!important}}
+</style>
+<style>nav[aria-label="Breadcrumb"] a,nav.crumbs a{display:inline-flex;align-items:center;min-height:44px}</style>
+<style data-tm-ui="2026-12-28">
+/* ThinkMax unified UI layer, Dec 28 2026. One system every page:
+   same tokens, header, pill nav, hero, breadcrumb, buttons, cards,
+   light and dark, phone to laptop. Page content unchanged. */
+:root{color-scheme:light dark;
+--tm-bg:#fbf6ec;--tm-card:#fffdf7;--tm-ink:#22302c;--tm-muted:#4d5c53;
+--tm-line:#d9c9a8;--tm-link:#0b5560;--tm-pill:#efe3cb;--tm-pill-line:#b49b6d;
+--tm-active:#0a454d;--tm-on-active:#ffffff;--tm-hero:#0a454d;--tm-on-hero:#fffaf0;
+--paper:var(--tm-bg);--paper-2:#f3ead8;--card:var(--tm-card);--ink:var(--tm-ink);
+--muted:var(--tm-muted);--mut:var(--tm-muted);--line:var(--tm-line);--rule:var(--tm-line);
+--bg:var(--tm-bg);--teal:var(--tm-link);--sand:var(--tm-pill);
+--tm-serif:"Source Serif 4","Iowan Old Style",Palatino,"Palatino Linotype",Charter,Cambria,Georgia,serif;
+--tm-sans:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif;
+--serif:var(--tm-serif);--sans:var(--tm-sans)}
+@media (prefers-color-scheme:dark){:root{
+--tm-bg:#14201d;--tm-card:#1e2f2a;--tm-ink:#f2ead8;--tm-muted:#c2cec0;
+--tm-line:#4a6357;--tm-link:#7fd1d8;--tm-pill:#24362f;--tm-pill-line:#4a6357;
+--tm-active:#57c2c9;--tm-on-active:#06231f;--paper-2:#1b2a26}}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--tm-bg)!important;color:var(--tm-ink);font-family:var(--tm-serif)}
+a{color:var(--tm-link)}
+img,svg,video,canvas{max-width:100%}
+pre,table{max-width:100%}
+:focus-visible{outline:3px solid var(--tm-link);outline-offset:2px}
+/* Header + pill nav, identical everywhere */
+.masthead{background:var(--tm-bg)!important;border-bottom:1px solid var(--tm-line);color:var(--tm-ink)}
+.masthead .name a{color:var(--tm-ink)!important;text-decoration:none}
+.masthead .strap{color:var(--tm-muted);font-family:var(--tm-sans)}
+nav[aria-label="Site"],.tm-global,.tm-global-nav,.masthead nav{
+ display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;
+ font-family:var(--tm-sans);border-bottom:0!important}
+nav[aria-label="Site"] a,.tm-global a,.tm-global-nav a,.masthead nav a{
+ display:inline-flex;align-items:center;min-height:44px;padding:.55rem .95rem;
+ border:1px solid var(--tm-pill-line);border-radius:999px;background:var(--tm-pill);
+ color:var(--tm-ink)!important;text-decoration:none!important;font-weight:600;
+ font-size:.95rem;line-height:1.2}
+nav[aria-label="Site"] a:hover,.tm-global a:hover,.tm-global-nav a:hover,.masthead nav a:hover{
+ border-color:var(--tm-link)}
+nav[aria-label="Site"] a[aria-current="page"],.tm-global a[aria-current="page"],
+.tm-global-nav a[aria-current="page"],.masthead nav a[aria-current="page"]{
+ background:var(--tm-active);color:var(--tm-on-active)!important;border-color:var(--tm-active);font-weight:700}
+/* Breadcrumb */
+.crumbs,.breadcrumb{font-family:var(--tm-sans);font-size:.92rem;color:var(--tm-muted);margin:.8rem 0}
+.crumbs ol,.breadcrumb ol{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:0;align-items:center}
+.crumbs a,.breadcrumb a{color:var(--tm-link)!important;display:inline-flex;align-items:center;min-height:44px}
+/* Hero: one scale, one color, both modes */
+.tm-hero,header.hero,.hero{background:var(--tm-hero)!important;color:var(--tm-on-hero);
+ border-radius:16px;padding:clamp(1.4rem,4vw,2.4rem)}
+.tm-hero h1,.tm-hero .tm-hero-title,header.hero h1,.hero h1{
+ color:var(--tm-on-hero);font-size:clamp(2rem,6vw,3.2rem);line-height:1.08;margin:.2rem 0 .7rem}
+.tm-hero p,header.hero p,.hero p,.tm-hero .lede,.hero .lede{color:var(--tm-on-hero)}
+.tm-hero-art{max-width:min(10.5rem,42vw)}
+/* Buttons, chips, cards, forms */
+.btn,.tm-cta{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.3rem;
+ border-radius:999px;background:var(--tm-active);color:var(--tm-on-active)!important;
+ font-family:var(--tm-sans);font-weight:700;text-decoration:none!important;border:1px solid var(--tm-active)}
+.tm-share,.btn.secondary{background:transparent;color:var(--tm-on-hero)!important;border:1px solid var(--tm-on-hero)}
+button,.chip,.tb-chip,.hint-chip,.tm-shelf-chip{min-height:44px;font-family:var(--tm-sans)}
+.card,.featured,.panel,.tool-card{background:var(--tm-card);border:1px solid var(--tm-line);
+ border-radius:14px;color:var(--tm-ink)}
+input,select,textarea{background:var(--tm-card);color:var(--tm-ink);border:1px solid var(--tm-pill-line)}
+.muted,.meta{color:var(--tm-muted)}
+@media (max-width:640px){
+ nav[aria-label="Site"] a,.tm-global a,.tm-global-nav a,.masthead nav a{padding:.5rem .8rem;font-size:.92rem}
+ .tm-hero,header.hero,.hero{padding:1.25rem 1.1rem;border-radius:14px}
+ table{display:block;overflow-x:auto}
+ input,select,textarea{font-size:16px}}
+@media print{body{background:#fff!important;color:#000}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<noscript><p style="border:2px solid currentColor;padding:12px 16px;border-radius:14px"><strong>JavaScript is off.</strong> The worked example, explanation, and honest limits still read fine, but the simulator needs JavaScript. Nothing you select is sent anywhere when it is on.</p></noscript>
+<main class="wrap" id="main" tabindex="-1">
+<!-- tm-nav:v2 --><nav class="tm-global-nav" aria-label="Site" style="display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;align-items:center;margin:0 0 1rem;padding:.6rem 0;border-bottom:1px solid currentColor;font-size:.95rem"><a href="../../" style="color:inherit;text-underline-offset:.2em">Home</a><a href="../../think-best/" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Think Best</a><a href="../../projects/" style="color:inherit;text-underline-offset:.2em">Projects</a><a href="../../ai-leadership/" style="color:inherit;text-underline-offset:.2em">AI Leadership</a><a href="../../ai-feed/" style="color:inherit;text-underline-offset:.2em">AI Feed</a><a href="../../start/" style="color:inherit;text-underline-offset:.2em">Start here</a><a href="../../whats-new/" style="color:inherit;text-underline-offset:.2em">What's new</a></nav><!-- /tm-nav:v2 -->
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">ThinkMax</a> &gt; <a href="../">Think Best</a> &gt; <span aria-current="page">Agent permission simulator</span></nav>
+<header class="hero">
+<div class="tags"><span class="tag">Tool</span><span class="tag">Agents at Work</span></div>
+<h1>Agent permission simulator</h1>
+<p>Before you give an agent keys, see what a bad day looks like. Toggle what it may touch, where, for how long, and with what approval. Get a blast radius score, the worst cases in plain words, and the smallest permission change that cuts the risk most.</p>
+<p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
+</header>
+<section class="card" aria-labelledby="who-h"><h2 id="who-h">Who this helps</h2>
+<p><strong>Who:</strong> Engineering teams and solo builders about to connect an agent to a repo, mailbox, shell, browser, or payment tool, and anyone reviewing a skill or MCP server that asks for broad access.</p>
+<p><strong>Example:</strong> A fictional release bot asks for write files, shell, network, and deploy on production, always on, no approval. The simulator scores it critical and names the combo: one prompt injection could ship code and call out with secrets. Switching approval to risky actions only, and scope to one repo, drops it two bands.</p>
+<p><strong>How it helps:</strong> Turns a vague "is this safe?" into a checklist you can act on in the review: remove delete, time-box the grant, gate spend and send behind approval, keep secrets away from network. Least privilege stops being a slogan and becomes three toggles.</p></section>
+<section class="card" aria-labelledby="sim-h"><h2 id="sim-h">Simulate a grant</h2>
+<div class="row"><button type="button" id="sample">Load fictional sample</button>
+<button type="button" class="secondary" id="clear">Clear</button></div>
+<fieldset><legend>What may the agent do?</legend><div class="opts" id="caps"></div></fieldset>
+<label class="f" for="scope">Where may it act?</label>
+<select id="scope"><option value="0.6">Sandbox folder only</option><option value="1" selected>One repository or workspace</option><option value="1.6">Whole machine or account</option><option value="2.2">Production systems</option></select>
+<label class="f" for="duration">For how long?</label>
+<select id="duration"><option value="0.7">One run, then expires</option><option value="1" selected>One session</option><option value="1.5">Always on</option></select>
+<label class="f" for="approval">Human approval</label>
+<select id="approval"><option value="0.55">Approve every action</option><option value="0.8" selected>Approve risky actions only</option><option value="1.25">No approval step</option></select>
+<div class="scorebox" style="margin-top:18px"><div class="big" id="score" aria-live="polite">0</div>
+<div><strong id="band">No access granted</strong><p class="muted" id="band-note" style="margin:4px 0 0">Select a capability to start.</p></div></div>
+<div class="bar" aria-hidden="true"><div id="barfill"></div></div>
+<h3>Worst cases this grant allows</h3><ul id="worst"><li class="muted">None yet.</li></ul>
+<h3>Least-privilege fixes, biggest cut first</h3><ol id="fixes"><li class="muted">None yet.</li></ol>
+<div class="row"><button type="button" id="copy">Copy summary</button><span id="copied" role="status"></span></div>
+<label class="f" for="summary">Summary (copyable)</label>
+<textarea id="summary" rows="6" readonly></textarea>
+</section>
+<section class="card" aria-labelledby="how-h"><h2 id="how-h">How the score works</h2>
+<p>Each capability carries a weight for how much damage it can do alone: reading secrets and spending money weigh most, reading files least. Scope, duration, and approval multiply the total. Dangerous combinations add warnings on top: secrets plus network is an exfiltration path, delete plus no approval is unrecoverable, spend plus always-on is an open wallet. The score caps at 100. Bands: under 15 low, 15 to 34 moderate, 35 to 59 high, 60 and up critical.</p>
+<p><strong>Worked example:</strong> the fictional release bot (write files, shell, network, deploy; production; always on; no approval) scores 100, critical. The same bot in one repo, one session, approval on risky actions scores 37, high. Read-only in a sandbox for one run with approval scores 1, low.</p></section>
+<section class="card" aria-labelledby="limits-h"><h2 id="limits-h">Honest limits</h2>
+<ul><li>This is a heuristic for review conversations, not a security audit. Weights are judgment calls, printed above so you can argue with them.</li>
+<li>It cannot see your real sandboxing, backups, branch protection, or spend caps. Those controls lower real risk in ways a toggle cannot prove.</li>
+<li>A low score is not permission to skip review. Prompt injection, supply-chain, and account-compromise risks live outside this model.</li>
+<li>Nothing here connects to any agent or account. It simulates a grant; it never makes one.</li></ul></section>
+<section class="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid">
+<a class="tm-next-card" href="../skill-safety-checklist/"><span class="cat">Trust &amp; Safety</span><span class="name">Skill safety checklist</span><span class="promise">Check what an agent skill can touch before you install it.</span><span class="go">Open it &rarr;</span></a>
+<a class="tm-next-card" href="../agent-run-replay/"><span class="cat">Agents at Work</span><span class="name">Agent run replay</span><span class="promise">Replay a pasted agent transcript and flag the risky calls in it.</span><span class="go">Open it &rarr;</span></a>
+<a class="tm-next-card" href="../safety-case-builder/"><span class="cat">Trust &amp; Safety</span><span class="name">Safety case builder</span><span class="promise">Turn scattered safety evidence into one case a reviewer can check.</span><span class="go">Open it &rarr;</span></a>
+</div></section>
+<footer><a href="../">All Think Best tools</a><a href="../../">ThinkMax home</a><a href="../../whats-new/">What's new</a>
+<p class="muted">Built in the open. Sample data is fictional. <span id="tests"></span></p></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var CAPS=[
+ ["read","Read files",3,"Reads project files, including anything sensitive left in them."],
+ ["write","Write files",8,"Changes code or documents; a bad edit ships if nobody reviews the diff."],
+ ["delete","Delete files",14,"Removes files or records; without backups this is unrecoverable."],
+ ["shell","Run shell commands",16,"Runs arbitrary commands with your privileges: install, exfiltrate, persist."],
+ ["network","Network access",8,"Calls external services; combined with secrets this is an exfiltration path."],
+ ["send","Send messages or email",12,"Speaks as you to customers or teammates; hard to unsend, easy to phish with."],
+ ["spend","Spend money",18,"Charges cards or cloud bills; always-on plus spend is an open wallet."],
+ ["deploy","Deploy or release",14,"Ships to users; a compromised run becomes a production incident."],
+ ["secrets","Read secrets or keys",20,"Sees credentials; every other capability gets worse once keys leak."],
+ ["browser","Logged-in browser",12,"Acts inside your signed-in sessions, where approval prompts rarely appear."]];
+var capsEl=document.getElementById("caps");
+CAPS.forEach(function(c){
+ var l=document.createElement("label");
+ var i=document.createElement("input");i.type="checkbox";i.id="cap-"+c[0];i.value=c[0];
+ l.appendChild(i);l.appendChild(document.createTextNode(" "+c[1]));
+ capsEl.appendChild(l);
+});
+function selected(){return CAPS.filter(function(c){return document.getElementById("cap-"+c[0]).checked;});}
+function score(sel,scope,dur,appr){
+ var sum=sel.reduce(function(a,c){return a+c[2];},0);
+ if(!sum)return 0;
+ return Math.min(100,Math.round(sum*scope*dur*appr));
+}
+function band(s){return s===0?"No access granted":s<15?"Low blast radius":s<35?"Moderate blast radius":s<60?"High blast radius":"Critical blast radius";}
+function combos(sel,appr,dur){
+ var has=function(k){return sel.some(function(c){return c[0]===k;});},out=[];
+ if(has("secrets")&&has("network"))out.push("Secrets plus network: one injected instruction can read keys and send them out. Split these grants.");
+ if(has("delete")&&appr>1)out.push("Delete plus no approval: a single bad run can remove work with no human checkpoint.");
+ if(has("spend")&&dur>1)out.push("Spend plus always-on: set a hard cap and expiry, or one loop drains the budget.");
+ if(has("shell")&&has("deploy"))out.push("Shell plus deploy: arbitrary commands can reach production in one run. Gate deploy behind review.");
+ if(has("send")&&appr>1)out.push("Send plus no approval: the agent can message people as you, unreviewed.");
+ if(has("browser")&&has("secrets"))out.push("Logged-in browser plus secrets: session access widens every credential it can see.");
+ return out;
+}
+function render(){
+ var sel=selected();
+ var scope=parseFloat(document.getElementById("scope").value);
+ var dur=parseFloat(document.getElementById("duration").value);
+ var appr=parseFloat(document.getElementById("approval").value);
+ var s=score(sel,scope,dur,appr);
+ document.getElementById("score").textContent=s;
+ document.getElementById("band").textContent=band(s);
+ document.getElementById("barfill").style.width=s+"%";
+ document.getElementById("band-note").textContent=!sel.length?"Select a capability to start.":
+  s<15?"A bad run stays small. Keep the expiry and approval you have.":
+  s<35?"Workable with review. Apply the first fix below before widening scope.":
+  s<60?"A bad run hurts. Cut scope, duration, or the heaviest capability first.":
+  "One bad run can become an incident. Do not grant this as-is.";
+ var worst=document.getElementById("worst");worst.textContent="";
+ var items=combos(sel,appr,dur).concat(sel.slice().sort(function(a,b){return b[2]-a[2];}).map(function(c){return c[1]+": "+c[3];}));
+ if(!items.length)items=["None yet."];
+ items.forEach(function(t){var li=document.createElement("li");li.textContent=t;worst.appendChild(li);});
+ var fixes=[];
+ sel.slice().sort(function(a,b){return b[2]-a[2];}).forEach(function(c){
+  var without=score(sel.filter(function(x){return x!==c;}),scope,dur,appr);
+  if(s-without>=5)fixes.push("Remove or gate \u201c"+c[1]+"\u201d: score "+s+" \u2192 "+without+".");
+ });
+ if(scope>0.6)fixes.push("Narrow scope one step: score "+s+" \u2192 "+score(sel,scope===2.2?1.6:scope===1.6?1:0.6,dur,appr)+".");
+ if(dur>0.7)fixes.push("Time-box the grant: score "+s+" \u2192 "+score(sel,scope,dur===1.5?1:0.7,appr)+".");
+ if(appr>0.55)fixes.push("Add approval on risky actions: score "+s+" \u2192 "+score(sel,scope,dur,appr===1.25?0.8:0.55)+".");
+ var fx=document.getElementById("fixes");fx.textContent="";
+ (fixes.length?fixes.slice(0,5):["None yet."]).forEach(function(t){var li=document.createElement("li");li.textContent=t;fx.appendChild(li);});
+ document.getElementById("summary").value="Agent permission check: "+s+"/100 ("+band(s)+"). Capabilities: "+
+  (sel.map(function(c){return c[1];}).join(", ")||"none")+". Top fix: "+(fixes[0]||"none needed yet")+
+  " Simulated locally; heuristic only, not a security audit.";
+}
+document.querySelectorAll("input,select").forEach(function(el){el.addEventListener("change",render);});
+document.getElementById("sample").addEventListener("click",function(){
+ CAPS.forEach(function(c){document.getElementById("cap-"+c[0]).checked=["write","shell","network","deploy"].indexOf(c[0])>-1;});
+ document.getElementById("scope").value="2.2";document.getElementById("duration").value="1.5";document.getElementById("approval").value="1.25";render();
+});
+document.getElementById("clear").addEventListener("click",function(){
+ CAPS.forEach(function(c){document.getElementById("cap-"+c[0]).checked=false;});
+ document.getElementById("scope").value="1";document.getElementById("duration").value="1";document.getElementById("approval").value="0.8";render();
+});
+document.getElementById("copy").addEventListener("click",function(){
+ var t=document.getElementById("summary");t.select();
+ var done=function(){document.getElementById("copied").textContent="Copied.";};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand("copy");done();});
+ else{document.execCommand("copy");done();}
+});
+/* self-tests */
+var byId=function(k){return CAPS.filter(function(c){return c[0]===k;});};
+var tests=[
+ score([],1,1,0.8)===0,
+ score(byId("read"),0.6,0.7,0.55)===1,
+ score(CAPS,2.2,1.5,1.25)===100,
+ score(byId("shell"),1,1,1.25)>score(byId("shell"),1,1,0.55),
+ combos(byId("secrets").concat(byId("network")),0.8,1).length===1,
+ band(14).indexOf("Low")===0&&band(60).indexOf("Critical")===0];
+document.getElementById("tests").textContent="Self-tests: "+tests.filter(Boolean).length+"/"+tests.length+" passing.";
+render();
+})();
+</script>
+</body>
+</html>
