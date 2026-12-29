@@ -2,7 +2,7 @@
 /* ThinkMax design system v2 — workshop by the sea.
    Warm cream paper, teak, rattan, deep teal, ocean, lush green, hibiscus.
    Abstract theme only: no people, no photos, no personal identity.
-   See DESIGN.md. Zero external assets. */
+   Zero external assets. */
 :root{
   color-scheme:light dark;
   --paper:#fbf6ec; --paper-2:#f3ead8; --card:#fffdf7;
@@ -11,8 +11,8 @@
   --hibiscus:#c22f4e; --teak:#8a5a33; --rattan:#c9a06a; --sand:#efe3cb;
   --green:var(--teal); --rust:var(--hibiscus); --focus:#0e5a63;
   --on-teal:#ffffff;
-  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --serif:"Source Serif 4","Iowan Old Style",Palatino,Charter,Cambria,Georgia,serif;
+  --sans:"Source Sans 3",Seravek,Calibri,"Gill Sans","Trebuchet MS","Segoe UI",Roboto,Verdana,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --radius:18px; --radius-sm:12px;
   --shadow:0 10px 30px rgba(90,64,32,.14),0 2px 6px rgba(90,64,32,.10);
