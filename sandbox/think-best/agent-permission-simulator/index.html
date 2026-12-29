@@ -183,13 +183,13 @@ input,select,textarea{background:var(--tm-card);color:var(--tm-ink);border:1px s
 <header class="hero">
 <div class="tags"><span class="tag">Tool</span><span class="tag">Agents at Work</span></div>
 <h1>Agent permission simulator</h1>
-<p>Before you give an agent keys, see what a bad day looks like. Toggle what it may touch, where, for how long, and with what approval. Get a blast radius score, the worst cases in plain words, and the smallest permission change that cuts the risk most.</p>
+<p>Before you give an agent keys, see the blast radius. Toggle access, scope, duration, and approval. Get a score, worst cases, and the fix that cuts risk most.</p>
 <p class="tm-privacy-line" style="margin:.6rem 0 0;font-size:.9rem;opacity:.92">Runs in your browser. Nothing you enter is sent or stored.</p>
 </header>
 <section class="card" aria-labelledby="who-h"><h2 id="who-h">Who this helps</h2>
-<p><strong>Who:</strong> Engineering teams and solo builders about to connect an agent to a repo, mailbox, shell, browser, or payment tool, and anyone reviewing a skill or MCP server that asks for broad access.</p>
-<p><strong>Example:</strong> A fictional release bot asks for write files, shell, network, and deploy on production, always on, no approval. The simulator scores it critical and names the combo: one prompt injection could ship code and call out with secrets. Switching approval to risky actions only, and scope to one repo, drops it two bands.</p>
-<p><strong>How it helps:</strong> Turns a vague "is this safe?" into a checklist you can act on in the review: remove delete, time-box the grant, gate spend and send behind approval, keep secrets away from network. Least privilege stops being a slogan and becomes three toggles.</p></section>
+<p><strong>Who:</strong> Teams connecting an agent to a repo, mailbox, shell, browser, or payments. Reviewers of skills and MCP servers asking for broad access.</p>
+<p><strong>Example:</strong> A fictional release bot wants write, shell, network, and deploy on production, always on, no approval: critical. One repo, one session, approval on risky actions: high.</p>
+<p><strong>How it helps:</strong> Turns "is this safe?" into three toggles: remove delete, time-box the grant, gate spend and send, keep secrets away from network.</p></section>
 <section class="card" aria-labelledby="sim-h"><h2 id="sim-h">Simulate a grant</h2>
 <div class="row"><button type="button" id="sample">Load fictional sample</button>
 <button type="button" class="secondary" id="clear">Clear</button></div>
@@ -210,12 +210,11 @@ input,select,textarea{background:var(--tm-card);color:var(--tm-ink);border:1px s
 <textarea id="summary" rows="6" readonly></textarea>
 </section>
 <section class="card" aria-labelledby="how-h"><h2 id="how-h">How the score works</h2>
-<p>Each capability carries a weight for how much damage it can do alone: reading secrets and spending money weigh most, reading files least. Scope, duration, and approval multiply the total. Dangerous combinations add warnings on top: secrets plus network is an exfiltration path, delete plus no approval is unrecoverable, spend plus always-on is an open wallet. The score caps at 100. Bands: under 15 low, 15 to 34 moderate, 35 to 59 high, 60 and up critical.</p>
+<p>Each capability has a damage weight: secrets and spend weigh most, read least. Scope, duration, and approval multiply it. Dangerous pairs add warnings. Score caps at 100: under 15 low, 15–34 moderate, 35–59 high, 60+ critical.</p>
 <p><strong>Worked example:</strong> the fictional release bot (write files, shell, network, deploy; production; always on; no approval) scores 100, critical. The same bot in one repo, one session, approval on risky actions scores 37, high. Read-only in a sandbox for one run with approval scores 1, low.</p></section>
 <section class="card" aria-labelledby="limits-h"><h2 id="limits-h">Honest limits</h2>
 <ul><li>This is a heuristic for review conversations, not a security audit. Weights are judgment calls, printed above so you can argue with them.</li>
-<li>It cannot see your real sandboxing, backups, branch protection, or spend caps. Those controls lower real risk in ways a toggle cannot prove.</li>
-<li>A low score is not permission to skip review. Prompt injection, supply-chain, and account-compromise risks live outside this model.</li>
+<li>It cannot see your sandboxing, backups, branch protection, or spend caps. A low score never replaces review.</li>
 <li>Nothing here connects to any agent or account. It simulates a grant; it never makes one.</li></ul></section>
 <section class="tm-next" aria-label="Next tools"><h2>Next tools to try</h2><div class="tm-next-grid">
 <a class="tm-next-card" href="../skill-safety-checklist/"><span class="cat">Trust &amp; Safety</span><span class="name">Skill safety checklist</span><span class="promise">Check what an agent skill can touch before you install it.</span><span class="go">Open it &rarr;</span></a>
