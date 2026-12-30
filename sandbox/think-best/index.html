@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>Think Best — 44 small tools for working with AI</title>
+<title>Think Best — 45 small tools for working with AI</title>
 <meta name="description" content="43 self-contained tools for understanding, verifying, and defending AI work. No accounts, no tracking, nothing leaves your browser.">
 <link rel="canonical" href="https://cherenzac.github.io/Think-maxx/sandbox/think-best/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ThinkMax">
-<meta property="og:title" content="Think Best — 44 small tools for working with AI">
+<meta property="og:title" content="Think Best — 45 small tools for working with AI">
 <meta property="og:description" content="43 self-contained tools for understanding, verifying, and defending AI work. No accounts, no tracking, nothing leaves your browser.">
 <meta property="og:url" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/">
 <meta property="og:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://cherenzac.github.io/Think-maxx/sandbox/think-best/og-image.svg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Think Best — 44 small tools for working with AI">
+<meta name="twitter:title" content="Think Best — 45 small tools for working with AI">
 <meta name="twitter:description" content="43 self-contained tools for understanding, verifying, and defending AI work. No accounts, no tracking, nothing leaves your browser.">
 <style>
 :root{--bg:#faf6ef;--ink:#1c1a17;--mut:#5c564c;--acc:#14532d;--rust:#9a3412;--rule:#d8d0c0;--card:#fffdf8}
@@ -297,10 +297,10 @@ input,select,textarea{background:var(--tm-card);color:var(--tm-ink);border:1px s
 <div class="tm-hero-grid">
 <div class="tm-hero-copy">
 
-<h1 class="tm-hero-title">44 small tools for working with AI.</h1>
+<h1 class="tm-hero-title">45 small tools for working with AI.</h1>
 <p class="tm-promise">Pick a tool, use it in a minute, close the tab. Everything runs in your browser: no account, no tracking, no upload.</p>
 <div class="tm-cta-row">
-<a class="tm-cta" href="#tb-tools">Search 44 tools</a>
+<a class="tm-cta" href="#tb-tools">Search 45 tools</a>
 <button type="button" class="tm-share">Copy link</button>
 <span class="tm-share-status" role="status" aria-live="polite"></span>
 </div>
@@ -316,7 +316,7 @@ input,select,textarea{background:var(--tm-card);color:var(--tm-ink);border:1px s
 <label for="tb-search">Search tools</label>
 <div class="tb-search-row"><input id="tb-search" type="search" placeholder="Try: receipts, token, game" autocomplete="off" aria-describedby="tb-count">
 <button type="button" class="tb-clear" id="tb-clear" hidden>Clear search and filters</button></div>
-<div class="tb-chips" role="group" aria-label="Filter by category"><button type="button" class="tb-chip" data-category="all" aria-pressed="true">All (44)</button><button type="button" class="tb-chip" data-category="Code &amp; Tools" aria-pressed="false">Code &amp; Tools (11)</button><button type="button" class="tb-chip" data-category="Trust &amp; Safety" aria-pressed="false">Trust &amp; Safety (11)</button><button type="button" class="tb-chip" data-category="Agents at Work" aria-pressed="false">Agents at Work (9)</button><button type="button" class="tb-chip" data-category="Games" aria-pressed="false">Games (5)</button><button type="button" class="tb-chip" data-category="Work &amp; Money" aria-pressed="false">Work &amp; Money (8)</button></div>
+<div class="tb-chips" role="group" aria-label="Filter by category"><button type="button" class="tb-chip" data-category="all" aria-pressed="true">All (45)</button><button type="button" class="tb-chip" data-category="Code &amp; Tools" aria-pressed="false">Code &amp; Tools (11)</button><button type="button" class="tb-chip" data-category="Trust &amp; Safety" aria-pressed="false">Trust &amp; Safety (12)</button><button type="button" class="tb-chip" data-category="Agents at Work" aria-pressed="false">Agents at Work (9)</button><button type="button" class="tb-chip" data-category="Games" aria-pressed="false">Games (5)</button><button type="button" class="tb-chip" data-category="Work &amp; Money" aria-pressed="false">Work &amp; Money (8)</button></div>
 </div>
 <p class="tb-count" id="tb-count" aria-live="polite">Showing all 44 tools.</p>
 <p class="tb-empty" id="tb-empty" hidden>No tools match that search and category. Try a shorter word, or clear the search and filters to see all 44 tools.</p>
@@ -325,6 +325,7 @@ input,select,textarea{background:var(--tm-card);color:var(--tm-ink);border:1px s
 <ol id="tb-list">
 <li data-category="Trust &amp; Safety" data-type="Article"><a href="ai-evals-atlas/">AI Evals Atlas</a> <span class="tag">Trust &amp; Safety &middot; Article</span><p>Know what an eval score actually proves, and what it cannot, before you trust a model claim.</p></li>
 <li data-category="Trust &amp; Safety" data-type="Tool"><a href="context-rot-checker/">Context Rot Checker</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>Paste long context and find duplicates, stale dates, and conflicting numbers before they mislead an agent.</p></li>
+<li data-category="Trust &amp; Safety" data-type="Tool"><a href="silent-edit-receipt/">Silent Edit Receipt</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>Paste before and after an agent edit. See removed, added, and risky lines before merge.</p></li>
 <li data-category="Agents at Work" data-type="Tool"><a href="agent-permission-simulator/">Agent Permission Simulator</a> <span class="tag">Agents at Work &middot; Tool</span><p>Toggle what an agent may touch and see the blast radius, worst cases, and least-privilege fix before you grant access.</p></li>
 <li data-category="Agents at Work" data-type="Tool"><a href="agent-run-replay/">Agent Run Replay</a> <span class="tag">Agents at Work &middot; Tool</span><p>Paste an agent transcript and see the timeline, risky calls, and totals. Nothing is executed.</p></li>
 <li data-category="Trust &amp; Safety" data-type="Tool"><a href="eval-set-builder/">Eval Set Builder</a> <span class="tag">Trust &amp; Safety &middot; Tool</span><p>Turn a task spec into a balanced eval set with a coverage matrix you can export.</p></li>
