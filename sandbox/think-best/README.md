@@ -1,6 +1,6 @@
 # Think Best
 
-46 small tools for working with AI. Published Dec 26, 2026. Ten overlapping tools merged into flagships on Dec 27. One new tool a day since.
+47 small tools for working with AI. Published Dec 26, 2026. Ten overlapping tools merged into flagships on Dec 27. One new tool a day since.
 Audit fixes applied Dec 26, 2026 across all 50 tools then live.
 
 Every tool runs in your browser. Nothing you enter is sent. Stored only if you turn on Save on this device in the four log tools; anyone using this browser profile can read a saved copy, so leave saving off on a shared device.
@@ -36,7 +36,7 @@ The only shared asset is the site font stylesheet (`../assets/fonts.css`).
 - [Eval Set Builder](eval-set-builder/) — Tool
 - [Silent Edit Receipt](silent-edit-receipt/) — Tool
 
-## Agents at Work (10)
+## Agents at Work (11)
 
 - [Agent Failure Museum](agent-failure-museum/) — Article
 - [Freshness Auditor](freshness-auditor/) — Tool
@@ -47,6 +47,7 @@ The only shared asset is the site font stylesheet (`../assets/fonts.css`).
 - [Prompt Pattern Library](prompt-pattern-library/) — Template
 - [Agent Run Replay](agent-run-replay/) — Tool
 - [Agent Permission Simulator](agent-permission-simulator/) — Tool
+- [Eval Escape Drill](eval-escape-drill/) — Tool
 - [Explain-Back Gate](explain-back-gate/) — Tool
 
 ## Games (5)
@@ -70,4 +71,4 @@ The only shared asset is the site font stylesheet (`../assets/fonts.css`).
 
 Dec 27, 2026: catalog is 43 after 10 merges into flagships (old addresses redirect) and 3 new tools, listed in their categories above: [Context Rot Checker](context-rot-checker/) (paste long context, find duplicates, stale dates, and conflicting numbers), [Agent Run Replay](agent-run-replay/) (paste an agent transcript, see the timeline, risky calls, and totals; nothing is executed), and [Eval Set Builder](eval-set-builder/) (turn a task spec into a balanced eval set with a coverage matrix you can export). Four log tools offer opt-in save on this device (off by default, localStorage only, export/import JSON).
 
-Dec 28-30, 2026: [Agent Permission Simulator](agent-permission-simulator/) (blast radius before you grant access), [Silent Edit Receipt](silent-edit-receipt/) (what an agent edit removed), and [Explain-Back Gate](explain-back-gate/) (merge only what you can explain) joined. Catalog is 46.
+Dec 28, 2026 to Jan 1, 2027: [Agent Permission Simulator](agent-permission-simulator/) (blast radius before you grant access), [Silent Edit Receipt](silent-edit-receipt/) (what an agent edit removed),  [Explain-Back Gate](explain-back-gate/) (merge only what you can explain), and [Eval Escape Drill](eval-escape-drill/) (drill the failure that escapes) joined. Catalog is 47.
