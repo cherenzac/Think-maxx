@@ -482,6 +482,16 @@ input,select,textarea{background:var(--tm-card);color:var(--tm-ink);border:1px s
  input,select,textarea{font-size:16px}}
 @media print{body{background:#fff!important;color:#000}}
 </style>
+<style data-motion="2027-01-01">
+/* Quiet motion Jan 1 2027: arrival once, book pull, press. Transform only. */
+@keyframes scene-settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.scene-wrap{animation:scene-settle .6s ease-out both}
+.cup-group li a,.hero-book{transition:transform .18s ease,background-color .18s ease}
+.cup-group li a:hover,.cup-group li a:focus-visible{transform:translateX(3px)}
+.cup-group li a:active{transform:translateY(1px)}
+.hero-book:hover,.hero-book:focus-visible{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.scene-wrap{animation:none}.cup-group li a,.hero-book{transition:none}.cup-group li a:hover,.cup-group li a:focus-visible,.cup-group li a:active,.hero-book:hover,.hero-book:focus-visible{transform:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

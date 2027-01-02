@@ -286,6 +286,14 @@ input,select,textarea{background:var(--tm-card);color:var(--tm-ink);border:1px s
  input,select,textarea{font-size:16px}}
 @media print{body{background:#fff!important;color:#000}}
 </style>
+<style data-motion="2027-01-01">
+/* Quiet motion Jan 1 2027: directory nudge, arrow slide. Transform only. */
+ol.index li{transition:transform .18s ease}
+ol.index li:hover,ol.index li:focus-within{transform:translateX(3px)}
+.tm-next-card .tm-next-go{transition:transform .18s ease}
+.tm-next-card:hover .tm-next-go,.tm-next-card:focus-visible .tm-next-go{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){ol.index li,.tm-next-card .tm-next-go{transition:none}ol.index li:hover,ol.index li:focus-within,.tm-next-card:hover .tm-next-go,.tm-next-card:focus-visible .tm-next-go{transform:none}}
+</style>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a><main id="main" tabindex="-1">
 <nav class="tm-global" aria-label="Site"><a href="../index.html">Home</a><a href="./" aria-current="page">Think Best</a><a href="../projects/">Projects</a><a href="../ai-leadership/">AI Leadership</a><a href="../ai-feed/">AI Feed</a><a href="../start/">Start here</a><a href="../whats-new/">What's new</a></nav>
